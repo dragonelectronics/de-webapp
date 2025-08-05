@@ -1,0 +1,11 @@
+mutation registerCustomer($input: RegisterCustomerInput!) {
+  registerCustomer(input: $input) {
+    customer {
+      databaseId
+      username
+      firstName
+      lastName
+      email
+    }
+  }
+}

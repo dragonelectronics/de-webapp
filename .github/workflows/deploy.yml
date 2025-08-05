@@ -1,0 +1,53 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Allow manual triggers
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Deploy to server
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USERNAME }}
+        key: ${{ secrets.PRIVATE_KEY }}
+        script: |
+          # Navigate to project directory
+          cd /root
+          
+          # Pull latest changes
+          cd fe
+          git pull origin main
+          
+          # Install dependencies and build frontend
+          npm install
+          npm run build
+          
+          # Restart frontend
+          pm2 restart woonuxt-frontend
+          
+          # Update backend if needed (restart Docker containers)
+          cd ..
+          docker-compose down
+          docker-compose up -d --build
+          
+          # Check deployment status
+          echo "=== Deployment Status ==="
+          pm2 status
+          docker-compose ps
+          
+          # Health check
+          echo "=== Health Check ==="
+          curl -I https://dragonelectronics.net || echo "Frontend check failed"
+          curl -I https://dragonelectronics.net/wp-admin || echo "WordPress admin check failed"
+          curl -I https://dragonelectronics.net/graphql || echo "GraphQL check failed"
+          
+          echo "🚀 Deployment completed!" 

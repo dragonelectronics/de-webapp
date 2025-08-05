@@ -1,0 +1,46 @@
+name: Daily Backup
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # Daily at 2 AM UTC
+  workflow_dispatch: # Allow manual triggers
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Create backup
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USERNAME }}
+        key: ${{ secrets.PRIVATE_KEY }}
+        script: |
+          # Navigate to project directory
+          cd /root
+          
+          # Create backup directory with timestamp
+          BACKUP_DIR="/root/backups/$(date +%Y%m%d_%H%M%S)"
+          mkdir -p $BACKUP_DIR
+          
+          # Database backup
+          echo "Creating database backup..."
+          docker-compose exec -T db mysqldump --single-transaction --routines --triggers --no-tablespaces --default-character-set=utf8mb4 -u wordpress -pwordpress wordpress > $BACKUP_DIR/backup.sql
+          
+          # WordPress content backup
+          echo "Creating WordPress content backup..."
+          docker-compose exec wordpress tar -czf /tmp/wp-content.tar.gz /var/www/html/wp-content
+          docker-compose cp wordpress:/tmp/wp-content.tar.gz $BACKUP_DIR/wp-content-backup.tar.gz
+          
+          # Compress backup directory
+          cd /root/backups
+          tar -czf $(date +%Y%m%d_%H%M%S)_backup.tar.gz $(date +%Y%m%d_%H%M%S)
+          
+          # Clean up old backups (keep last 7 days)
+          find /root/backups -name "*.tar.gz" -mtime +7 -delete
+          find /root/backups -type d -name "*_*" -mtime +7 -exec rm -rf {} \;
+          
+          echo "✅ Backup completed: $BACKUP_DIR"
+          echo "📁 Backup files:"
+          ls -la $BACKUP_DIR 

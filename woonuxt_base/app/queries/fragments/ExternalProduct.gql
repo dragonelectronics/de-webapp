@@ -1,0 +1,8 @@
+fragment ExternalProduct on ExternalProduct {
+  externalUrl
+  buttonText
+  metaData {
+    key
+    value
+  }
+}

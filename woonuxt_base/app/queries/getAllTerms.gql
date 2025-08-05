@@ -1,0 +1,29 @@
+query getAllTerms($hideEmpty: Boolean = true, $taxonomies: [TaxonomyEnum]!, $first: Int = 100) {
+  terms(where: { taxonomies: $taxonomies, hideEmpty: $hideEmpty }, first: $first) {
+    nodes {
+      taxonomyName
+      name
+      slug
+      count
+      ... on ProductCategory {
+        parent {
+          node {
+            id
+            slug
+            name
+            databaseId
+          }
+        }
+        children(first: 20) {
+          nodes {
+            id
+            slug
+            name
+            count
+            databaseId
+          }
+        }
+      }
+    }
+  }
+}

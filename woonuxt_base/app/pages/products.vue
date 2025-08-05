@@ -1,0 +1,58 @@
+<script setup lang="ts">
+const { setProducts, updateProductList } = useProducts();
+const route = useRoute();
+const { storeSettings } = useAppConfig();
+const { isQueryEmpty } = useHelpers();
+
+const { data, error } = await useAsyncGql('getProducts');
+const allProducts = data.value?.products?.nodes as Product[] || [];
+
+// Only set products if we have valid data
+if (allProducts && Array.isArray(allProducts)) {
+  setProducts(allProducts);
+} else {
+  // If GraphQL fails, set empty array to prevent crashes
+  setProducts([]);
+  
+  // Log the error for debugging
+  if (error.value) {
+    console.error('GraphQL Error:', error.value);
+  } else if (!data.value) {
+    console.error('No data received from GraphQL endpoint');
+  } else if (!data.value.products) {
+    console.error('No products field in GraphQL response');
+  }
+}
+
+onMounted(() => {
+  if (!isQueryEmpty.value) updateProductList();
+});
+
+watch(
+  () => route.query,
+  () => {
+    if (route.name !== 'products') return;
+    updateProductList();
+  },
+);
+
+useHead({
+  title: `Products`,
+  meta: [{ name: 'description', content: 'Discover our products' }],
+});
+</script>
+
+<template>
+  <div class="container flex items-start gap-16" v-if="allProducts.length">
+    <Filters v-if="storeSettings.showFilters" />
+
+    <div class="w-full">
+      <div class="flex items-center justify-between w-full gap-4 mt-8 md:gap-8">
+        <OrderByDropdown class="hidden md:inline-flex" v-if="storeSettings.showOrderByDropdown" />
+        <ShowFilterTrigger v-if="storeSettings.showFilters" class="md:hidden" />
+      </div>
+      <ProductGrid />
+    </div>
+  </div>
+  <NoProductsFound v-else>Could not fetch products from your store. Please check your configuration.</NoProductsFound>
+</template>
