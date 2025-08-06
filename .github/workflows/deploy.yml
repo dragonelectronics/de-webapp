@@ -54,6 +54,8 @@ jobs:
           echo "🔄 Restarting frontend..."
           if [ -d "woonuxt_base/.output" ]; then
             cd /root/fe
+            # Clean up old build artifacts that can cause conflicts
+            rm -rf .output .nuxt
             # Delete and recreate PM2 process to avoid directory cache issues
             pm2 delete woonuxt-frontend || echo "No existing process to delete"
             pm2 start ecosystem.config.js
