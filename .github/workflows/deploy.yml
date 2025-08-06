@@ -47,6 +47,8 @@ jobs:
           rm -rf .nuxt .output node_modules/.cache
           # Fast install with timeout fallback
           timeout 180 npm install --legacy-peer-deps --no-audit --no-fund || echo "Install timed out, continuing with existing modules"
+          # Generate .nuxt directory first (fixes tsconfig extends issue)
+          npm run postinstall
           npm run build
           cd ..
           
