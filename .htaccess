@@ -1,0 +1,35 @@
+# WordPress .htaccess with CORS support
+
+# Enable CORS headers with dynamic origin
+<IfModule mod_headers.c>
+    # Set CORS headers based on origin
+    SetEnvIfNoCase Origin "^https?://(localhost|127\.0\.0\.1):(3000|3001)$" origin_match=$0
+    Header always set Access-Control-Allow-Origin "%{origin_match}e" env=origin_match
+    Header always set Access-Control-Allow-Origin "http://localhost:3001" env=!origin_match
+    
+    Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header always set Access-Control-Allow-Credentials "true"
+    
+    # Handle preflight requests
+    RewriteEngine On
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+</IfModule>
+
+# WordPress rewrite rules
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    RewriteRule ^index\.php$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.php [L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule> 

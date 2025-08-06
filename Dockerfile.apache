@@ -1,0 +1,26 @@
+FROM wordpress:latest
+
+# Copy the Apache configuration files
+COPY apache2.conf /etc/apache2/apache2.conf
+COPY ports.conf /etc/apache2/ports.conf
+
+# Copy WordPress CORS configuration
+COPY wp-config-cors.php /var/www/html/wp-content/mu-plugins/cors-config.php
+
+# Copy .htaccess file
+COPY .htaccess /var/www/html/.htaccess
+
+# Create additional Apache configuration directories if they don't exist
+RUN mkdir -p /etc/apache2/mods-enabled \
+    && mkdir -p /etc/apache2/conf-enabled \
+    && mkdir -p /etc/apache2/sites-enabled \
+    && mkdir -p /etc/apache2/conf.d
+
+# Set proper permissions
+RUN chown -R www-data:www-data /etc/apache2
+
+# Expose port 80
+EXPOSE 80
+
+# Use the default WordPress entrypoint
+CMD ["apache2-foreground"] 

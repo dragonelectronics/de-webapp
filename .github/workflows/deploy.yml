@@ -38,14 +38,19 @@ jobs:
           echo "🔨 Building frontend..."
           cd woonuxt_base
           rm -rf .nuxt .output node_modules/.cache
-          npm install
+          npm install --legacy-peer-deps
           npm run build
           cd ..
           
-          # Restart frontend with PM2
+          # Only restart if build succeeded
           echo "🔄 Restarting frontend..."
-          cd /root/fe
-          pm2 restart woonuxt-frontend || pm2 start ecosystem.config.js
+          if [ -d "woonuxt_base/.output" ]; then
+            cd /root/fe
+            pm2 restart woonuxt-frontend || pm2 start ecosystem.config.js
+          else
+            echo "❌ Build failed - .output directory not found, not restarting"
+            exit 1
+          fi
           
           # Update Docker containers
           echo "🐳 Updating Docker containers..."
