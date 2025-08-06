@@ -31,16 +31,20 @@ jobs:
           # Pull latest frontend changes
           echo "📥 Pulling latest changes..."
           cd /root/fe
-          git pull origin master
+          git fetch origin master
+          git reset --hard origin/master
           
-          # Install dependencies and build frontend
+          # Install dependencies and build frontend  
           echo "🔨 Building frontend..."
+          cd woonuxt_base
           rm -rf .nuxt .output node_modules/.cache
           npm install
           npm run build
+          cd ..
           
           # Restart frontend with PM2
           echo "🔄 Restarting frontend..."
+          cd /root/fe
           pm2 restart woonuxt-frontend || pm2 start ecosystem.config.js
           
           # Update Docker containers
