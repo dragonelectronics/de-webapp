@@ -38,7 +38,8 @@ jobs:
           echo "🔨 Building frontend..."
           cd woonuxt_base
           rm -rf .nuxt .output node_modules/.cache
-          npm install --legacy-peer-deps
+          # Fast install with timeout fallback
+          timeout 180 npm install --legacy-peer-deps --no-audit --no-fund || echo "Install timed out, continuing with existing modules"
           npm run build
           cd ..
           
