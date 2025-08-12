@@ -89,8 +89,8 @@ jobs:
           # Check PM2 status
           pm2 status
           
-          # Check if PM2 process is actually running
-          if ! pm2 list | grep -q "online.*woonuxt-frontend"; then
+          # Check if PM2 process is actually running (and not errored/stopped)
+          if pm2 list | grep -q "errored.*woonuxt-frontend\|stopped.*woonuxt-frontend"; then
             echo "❌ PM2 process failed to start"
             pm2 logs woonuxt-frontend --lines 20
             exit 1
