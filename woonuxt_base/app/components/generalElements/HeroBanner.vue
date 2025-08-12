@@ -49,11 +49,17 @@
         <div class="relative">
           <div class="absolute inset-0 bg-accent/5 rounded-2xl transform rotate-3"></div>
           <div class="relative z-10 w-full h-auto rounded-2xl shadow-2xl overflow-hidden">
-            <img 
-              src="/images/hero8.jpg" 
-              alt="LG OLED TV in modern living room" 
+            <video
               class="w-full h-auto object-cover"
-            />
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="/images/hero8.jpg"
+            >
+              <source src="/videos/TVs_OLED77G5WUA_Bright-Room-Ready_900x600.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
           <div class="absolute -bottom-4 -right-4 bg-accent text-white p-4 rounded-lg shadow-lg">
             <div class="text-xl font-bold">Up to 30% Off</div>
@@ -66,12 +72,8 @@
 </template>
 
 <style scoped>
-/* Mobile-first responsive design */
+/* Mobile-first responsive design - scoped to this component only */
 @media (max-width: 1023px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  
   .space-y-6 > * + * {
     margin-top: 1.5rem;
   }
@@ -135,6 +137,10 @@
 
 /* Large screen optimizations */
 @media (min-width: 1024px) {
+  .hero-banner-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
   .text-6xl {
     font-size: 3.75rem;
     line-height: 1;

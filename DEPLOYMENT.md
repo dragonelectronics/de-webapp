@@ -356,6 +356,36 @@ docker-compose exec wordpress tar -xzf /tmp/wp-content-backup.tar.gz --strip-com
 docker-compose exec wordpress chown -R www-data:www-data /var/www/html/wp-content
 ```
 
+### Automated Backups (GitHub Actions)
+
+- **Workflow file**: `.github/workflows/backup.yml`
+- **Schedule**: Daily at 02:00 UTC (cron: `'0 2 * * *'`); also supports manual runs
+- **Server location**: Backups are stored under `/root/backups/`
+
+What the workflow does on the server (via SSH):
+- Creates a timestamped directory: `/root/backups/YYYYMMDD_HHMMSS`
+- Dumps MySQL with safe flags to `backup.sql`
+- Archives WordPress content (`/var/www/html/wp-content`) to `wp-content-backup.tar.gz`
+- Creates a consolidated tarball alongside the folder: `/root/backups/YYYYMMDD_HHMMSS_backup.tar.gz`
+- Cleans up backups older than 7 days
+
+Restore (using these backups):
+- Pick a timestamp under `/root/backups/` and use the files from that folder:
+  - Database: `backup.sql`
+  - Content: `wp-content-backup.tar.gz`
+- Follow the steps in “Restoring Backups” above (replace the filenames/paths with the chosen timestamped ones).
+
+Run a backup manually:
+- In GitHub → Actions → select "Daily Backup" → "Run workflow".
+
+Required GitHub Secrets (Repository → Settings → Secrets and variables → Actions):
+- **`HOST`**: your server hostname/IP
+- **`USERNAME`**: SSH user (e.g., `root`)
+- **`PRIVATE_KEY`**: the private SSH key contents used for server access
+
+Change schedule or retention:
+- Edit `.github/workflows/backup.yml` (cron line and the cleanup commands).
+
 ## 🛠️ Maintenance Commands
 
 ### Service Management
@@ -462,5 +492,5 @@ docker-compose logs --tail=100
 ---
 
 **Last Updated**: August 5, 2025  
-**Deployed By**: [Your Name]  
-**Version**: WooNuxt v1.0 
+**Deployed By**: Khodabux A. Nazeem  
+**Version**: DEwebapp v1.0 

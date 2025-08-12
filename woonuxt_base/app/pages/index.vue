@@ -9,7 +9,7 @@ if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
 }
 
-const { data: productData, error: productsError } = await useAsyncGql('getProducts', { first: 5, orderby: ProductsOrderByEnum.DATE });
+const { data: productData, error: productsError } = await useAsyncGql('getProducts', { first: 6, orderby: ProductsOrderByEnum.DATE });
 const popularProducts = productData.value?.products?.nodes || [];
 
 if (productsError.value) {
@@ -31,6 +31,14 @@ useSeoMeta({
     <HeroBanner />
     
     <ProductCategories />
+
+    <section class="container my-16">
+      <div class="flex items-end justify-between">
+        <h2 class="text-lg font-semibold md:text-2xl">{{ $t('messages.shop.newArrivals') }}</h2>
+        <NuxtLink class="text-primary" to="/products">{{ $t('messages.general.viewAll') }}</NuxtLink>
+      </div>
+      <ProductCarousel :products="popularProducts" class="mt-8" />
+    </section>
 
     <div class="container flex flex-wrap items-center justify-center my-16 text-center gap-x-8 gap-y-4 brand lg:justify-between">
       <img src="/images/logoipsum-211.svg" alt="Brand 1" width="132" height="35" />
@@ -87,7 +95,7 @@ useSeoMeta({
         <h2 class="text-lg font-semibold md:text-2xl">{{ $t('messages.shop.popularProducts') }}</h2>
         <NuxtLink class="text-primary" to="/products">{{ $t('messages.general.viewAll') }}</NuxtLink>
       </div>
-      <ProductRow :products="popularProducts" class="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-8" />
+      <ProductCarousel :products="popularProducts" class="mt-8" />
     </section>
   </main>
 </template>

@@ -22,9 +22,6 @@
               <p class="text-gray-600 text-sm mb-2">
                 {{ category.description }}
               </p>
-              <span class="text-xs text-accent font-medium">
-                {{ category.count }}
-              </span>
             </div>
           </div>
         </div>
@@ -40,42 +37,36 @@ const categories = [
     icon: 'MonitorIcon',
     title: "TVs & Audio",
     description: "OLED, QNED & Smart TVs",
-    count: "150+ Products",
     color: "bg-blue-50 text-blue-600"
   },
   {
     icon: 'HomeIcon',
     title: "Home Appliances", 
     description: "Refrigerators, Washers & More",
-    count: "200+ Products",
     color: "bg-green-50 text-green-600"
   },
   {
     icon: 'ZapIcon',
     title: "Air Conditioner & Dehumidifier",
     description: "Cooling & Climate Control",
-    count: "80+ Products",
     color: "bg-blue-50 text-blue-600"
   },
   {
     icon: 'HomeIcon',
     title: "Built-in Appliances",
     description: "Ovens, Dishwashers & More",
-    count: "120+ Products",
     color: "bg-purple-50 text-purple-600"
   },
   {
     icon: 'StarIcon',
     title: "Audio",
     description: "Speakers & Sound Systems",
-    count: "60+ Products",
     color: "bg-orange-50 text-orange-600"
   },
   {
     icon: 'SquareIcon',
     title: "Kitchen Appliances",
     description: "Microwaves, Coffee Makers & More",
-    count: "90+ Products",
     color: "bg-red-50 text-red-600"
   }
 ];
@@ -113,31 +104,5 @@ const categories = [
   fill: currentColor;
 }
 
-/* Mobile-first responsive design */
-@media (max-width: 767px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .text-3xl {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
-  }
-  
-  .max-w-2xl {
-    max-width: 100%;
-  }
-}
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
 </style> 

@@ -108,7 +108,7 @@ const addToCartButtonText = computed(() => {
 </script>
 
 <template>
-  <div class="relative group bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
+  <div class="relative group rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
     <!-- Image Section -->
     <div class="relative">
       <NuxtLink v-if="node.slug" :to="`/product/${decodeURIComponent(node.slug)}`" :title="node.name">
@@ -170,15 +170,16 @@ const addToCartButtonText = computed(() => {
       
       <!-- Pricing -->
       <div class="mb-2 sm:mb-3">
+        <div v-if="savings > 0" class="text-xs sm:text-sm text-green-600 font-medium">
+          Save Rs{{ savings.toFixed(0) }}
+        </div>
         <div class="flex items-center gap-2 flex-wrap">
           <span class="text-lg sm:text-xl font-bold text-primary">{{ node.salePrice || node.regularPrice }}</span>
           <span v-if="node.salePrice && node.regularPrice" class="text-xs sm:text-sm text-gray-500 line-through">
             {{ node.regularPrice }}
           </span>
         </div>
-        <div v-if="savings > 0" class="text-xs sm:text-sm text-green-600 font-medium">
-          Save ${{ savings.toFixed(0) }}
-        </div>
+        
       </div>
       
       <!-- Action Buttons -->

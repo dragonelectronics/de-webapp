@@ -186,7 +186,7 @@ const disabledAddToCart = computed(() => {
       </div>
       <div class="my-32" v-if="product.related && storeSettings.showRelatedProducts">
         <div class="mb-4 text-xl font-semibold">{{ $t('messages.shop.youMayLike') }}</div>
-        <LazyProductRow :products="product.related.nodes" class="grid-cols-1 md:grid-cols-2 lg:grid-cols-3" />
+        <LazyProductCarousel :products="product.related.nodes" />
       </div>
     </div>
   </main>

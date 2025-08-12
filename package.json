@@ -1,32 +1,14 @@
 {
   "name": "woonuxt",
-  "private": true,
+  "version": "1.0.0",
+  "description": "WooNuxt e-commerce application",
   "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev --host",
-    "dev:ssl": "NODE_TLS_REJECT_UNAUTHORIZED=0 nuxt dev --https --ssl-cert localhost.pem --ssl-key localhost-key.pem",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "serve": "nuxi generate && npx serve .output/public -l 8080"
+    "dev": "cd woonuxt_base && npm run dev",
+    "build": "cd woonuxt_base && npm run build",
+    "preview": "cd woonuxt_base && npm run preview",
+    "clean": "cd woonuxt_base && Remove-Item -Recurse -Force .nuxt -ErrorAction SilentlyContinue"
   },
-  "dependencies": {
-    "@stripe/stripe-js": "^4.10.0",
-    "@vueform/slider": "^2.1.10",
-    "@vueuse/core": "^13.4.0",
-    "ioredis": "^5.3.2",
-    "redis": "^4.6.13"
-  },
-  "devDependencies": {
-    "@nuxt/devtools": "^2.6.2",
-    "@nuxt/icon": "^1.15.0",
-    "@nuxt/image": "1.10.0",
-    "@nuxtjs/i18n": "^9.5.2",
-    "@nuxtjs/tailwindcss": "^6.14.0",
-    "@tailwindcss/typography": "^0.5.16",
-    "nuxt": "^3.17.6",
-    "nuxt-graphql-client": "^0.2.46",
-    "prettier": "^3.6.2",
-    "woonuxt-settings": "^1.2.1"
-  }
+  "keywords": ["woonuxt", "nuxt", "woocommerce", "ecommerce"],
+  "author": "",
+  "license": "MIT"
 }

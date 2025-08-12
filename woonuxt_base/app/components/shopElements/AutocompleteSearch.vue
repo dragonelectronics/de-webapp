@@ -43,10 +43,11 @@ const formatPrice = (rawPrice) => {
   if (!rawPrice) return '';
   const prices = rawPrice.split(',');
   const maxPrice = Math.max(...prices.map(p => parseFloat(p)));
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD'
+  const formattedNumber = new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
   }).format(maxPrice);
+  return `Rs${formattedNumber}`;
 };
 
 watch(getSearchQuery, (value) => {
@@ -94,7 +95,7 @@ watch(getSearchQuery, (value) => {
         <!-- Results -->
         <div v-else-if="suggestions.length > 0" class="py-1">
           <div
-            v-for="suggestion in suggestions"
+            v-for="suggestion in suggestions.slice(0, 4)"
             :key="suggestion.id"
             class="px-4 py-3 cursor-pointer hover:bg-gray-50 flex items-center gap-3 transition-colors"
             @click="selectSuggestion(suggestion)"
