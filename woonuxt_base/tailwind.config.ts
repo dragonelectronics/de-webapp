@@ -44,9 +44,9 @@ export default <Partial<Config>>{
       },
       colors: {
         primary: {
-          light: '#bfbfbf',
+          light: '#d4266a',
           DEFAULT: primaryColor,
-          dark: '#a1263c',
+          dark: '#9b2a46',
         },
         accent: {
           light: '#d4266a',

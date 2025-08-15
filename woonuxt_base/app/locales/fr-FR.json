@@ -72,6 +72,7 @@
       "failed": "Échec de la mise à jour"
     },
     "shop": {
+      "shop": "Boutique",
       "shopByCategory": "Acheter par catégorie",
       "popularProducts": "Produits populaires",
       "availability": "Disponibilité",

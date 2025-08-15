@@ -70,7 +70,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'LG EI Headline', sans-serif;
 }
 
-p, span, div, a, button, input, textarea, select, label, li, td, th {
+p, span, a, button, input, textarea, select, label, li, td, th {
   font-family: 'LG EI Text', sans-serif;
 }
 

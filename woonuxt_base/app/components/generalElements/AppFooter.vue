@@ -12,7 +12,7 @@ const { wishlistLink } = useAuth();
         <LangSwitcher class="mt-8" />
       </div>
       <div class="w-3/7 lg:w-auto">
-        <div class="mb-1 font-semibold">Shop</div>
+        <div class="mb-1 font-semibold">Shop with Dragon Electronics</div>
         <div class="text-sm">
           <a class="py-1.5 block" href="/">TV/Audio</a>
           <a href="/" class="py-1.5 block">Refrigerator</a>

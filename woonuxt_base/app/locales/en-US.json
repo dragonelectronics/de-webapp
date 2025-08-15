@@ -72,6 +72,7 @@
       "failed": "Failed to update"
     },
     "shop": {
+      "shop": "Shop",
       "shopByCategory": "Shop by Category",
       "popularProducts": "Popular Products",
       "availability": "Availability",

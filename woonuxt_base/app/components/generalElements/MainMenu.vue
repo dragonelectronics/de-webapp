@@ -1,12 +1,60 @@
 <script setup lang="ts">
 const { wishlistLink } = useAuth();
+
+interface Props {
+  isShop2DropdownOpen?: boolean;
+}
+
+const props = defineProps<Props>();
+const emit = defineEmits<{
+  'toggle-shop2-dropdown': [];
+  'open-shop2-dropdown': [];
+  'close-shop2-dropdown': [];
+}>();
+
+const toggleShopDropdown = () => {
+  emit('toggle-shop2-dropdown');
+};
+
+const openShopDropdown = () => {
+  emit('open-shop2-dropdown');
+};
+
+const closeShopDropdown = () => {
+  emit('close-shop2-dropdown');
+};
 </script>
 
 <template>
   <nav class="font-inter">
-    <NuxtLink class="hover:text-primary transition-colors" to="/">{{ $t('messages.general.home') }}</NuxtLink>
-    <NuxtLink class="hover:text-primary transition-colors" to="/products">{{ $t('messages.general.allProducts') }}</NuxtLink>
-    <NuxtLink class="hover:text-primary transition-colors" to="/categories">{{ $t('messages.shop.category', 2) }}</NuxtLink>
+    <!-- Shop Dropdown (Desktop) -->
+    <div class="relative hidden lg:block" @mouseleave="closeShopDropdown">
+      <button 
+        @click="toggleShopDropdown"
+        @mouseenter="openShopDropdown"
+        class="flex items-center gap-1 hover:text-primary transition-colors"
+      >
+        {{ $t('messages.shop.shop') }}
+        <svg 
+          class="w-4 h-4 transition-transform duration-200" 
+          :class="{ 'rotate-180': isShop2DropdownOpen }"
+          fill="none" 
+          stroke="currentColor" 
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Shop Links (Mobile) -->
+    <div class="lg:hidden">
+      <NuxtLink class="hover:text-primary transition-colors" to="/products">{{ $t('messages.general.allProducts') }}</NuxtLink>
+      <NuxtLink class="hover:text-primary transition-colors" to="/categories">{{ $t('messages.shop.category', 2) }}</NuxtLink>
+      <NuxtLink class="hover:text-primary transition-colors" to="/products?onSale=true">{{ $t('messages.shop.onSale') }}</NuxtLink>
+      <NuxtLink class="hover:text-primary transition-colors" to="/products?newArrivals=true">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
+    </div>
+    
     <NuxtLink class="hover:text-primary transition-colors" to="/contact">{{ $t('messages.general.contact') }}</NuxtLink>
     <NuxtLink class="lg:hidden hover:text-primary transition-colors" :to="wishlistLink" :prefetch="false">Wishlist</NuxtLink>
     <NuxtLink class="lg:hidden hover:text-primary transition-colors" to="/my-account" :prefetch="false">My Account</NuxtLink>
@@ -15,6 +63,16 @@ const { wishlistLink } = useAuth();
 
 <style scoped>
 nav {
-  @apply flex gap-6 items-center;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: none;
 }
 </style>
