@@ -58,21 +58,26 @@ watch(getSearchQuery, (value) => {
 <template>
   <div class="relative flex-1">
     <form @submit.prevent="onSubmit" class="relative flex items-center w-full">
-      <Icon name="ion:search-outline" size="20" class="absolute z-10 text-gray-400 transform -translate-y-1/2 pointer-events-none left-3 top-1/2" />
       <input
         ref="inputRef"
         id="search-input"
         v-model="searchQuery"
         type="text"
         :placeholder="t('messages.shop.searchProducts')"
-        class="z-0 w-full p-2 pl-10 text-sm text-gray-500 border border-gray-300 rounded-md shadow-inner outline-none bg-gray-50 shadow-gray-200"
+        class="z-0 w-full p-4 pr-16 text-sm text-gray-700 border border-gray-200 rounded-full shadow-sm outline-none bg-white focus:border-accent focus:ring-1 focus:ring-accent focus:ring-opacity-50"
         @input="onInput"
         @keydown.enter="onSubmit"
       />
       <button
+        type="submit"
+        class="absolute z-10 flex items-center justify-center w-10 h-10 rounded-full bg-accent hover:bg-accent-dark transition-colors duration-200 right-2"
+      >
+        <Icon name="ion:search-outline" size="18" class="text-white" />
+      </button>
+      <button
         v-if="searchQuery"
         type="button"
-        class="absolute z-10 flex items-center gap-1 px-2 py-1 text-xs rounded cursor-pointer bg-accent bg-opacity-10 hover:bg-opacity-20 text-accent right-2"
+        class="absolute z-10 flex items-center gap-1 px-2 py-1 text-xs rounded-full cursor-pointer bg-gray-100 hover:bg-gray-200 text-gray-600 right-14"
         @click="reset">
         {{ t('messages.general.clear') }}
         <Icon name="ion:close-outline" />

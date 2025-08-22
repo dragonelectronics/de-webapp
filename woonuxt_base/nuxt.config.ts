@@ -41,7 +41,7 @@ export default defineNuxtConfig({
         host: process.env.GQL_HOST || 'http://localhost:8080/graphql',
         corsOptions: { mode: 'cors', credentials: 'omit' },
         headers: { 
-          'Origin': process.env.APP_HOST || 'http://localhost:3001',
+          'Origin': process.env.APP_HOST || 'http://localhost:3000',
           'Content-Type': 'application/json'
         },
       },
@@ -80,7 +80,7 @@ export default defineNuxtConfig({
       { code: 'en_US', file: 'en-US.json', name: 'English 🇺🇸' },
       { code: 'fr_FR', file: 'fr-FR.json', name: 'Français 🇫🇷' },
     ],
-    langDir: 'locales',
+    langDir: 'app/locales/',
     defaultLocale: 'en_US',
     strategy: 'no_prefix',
     restructureDir: false,
