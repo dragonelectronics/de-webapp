@@ -61,7 +61,7 @@ const toggleShopDropdown = () => {
           />
         </div>
         <div class="flex justify-end items-center md:w-[250px] flex-1 ml-auto gap-4 md:gap-6">
-          <AutocompleteSearch class="w-[420px]" />
+          <AutocompleteSearch class="!w-[420px] flex-none" />
           <SearchTrigger />
           <div class="flex gap-4 items-center">
             <SignInLink />
