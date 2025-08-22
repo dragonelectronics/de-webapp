@@ -8,7 +8,12 @@
     "preview": "cd woonuxt_base && npm run preview",
     "clean": "cd woonuxt_base && Remove-Item -Recurse -Force .nuxt -ErrorAction SilentlyContinue"
   },
-  "keywords": ["woonuxt", "nuxt", "woocommerce", "ecommerce"],
+  "keywords": [
+    "woonuxt",
+    "nuxt",
+    "woocommerce",
+    "ecommerce"
+  ],
   "author": "",
   "license": "MIT"
 }

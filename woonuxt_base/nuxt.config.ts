@@ -35,6 +35,11 @@ export default defineNuxtConfig({
 
   modules: ['woonuxt-settings', 'nuxt-graphql-client', '@nuxtjs/tailwindcss', '@nuxt/icon', '@nuxt/image', '@nuxtjs/i18n'],
 
+   // ADD THIS BLOCK TO FIX THE ICON ERRORS
+   icon: {
+    mode: 'svg',
+  },
+  
   'graphql-client': {
     clients: {
       default: {
