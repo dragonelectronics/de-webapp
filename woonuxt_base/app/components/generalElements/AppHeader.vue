@@ -26,25 +26,48 @@ const toggleShopDropdown = () => {
 
 <template>
   <header class="sticky top-0 z-40 bg-white shadow-sm shadow-light-500">
-    <div class="container flex items-center justify-between py-4">
-      <div class="flex items-center">
-        <MenuTrigger class="lg:hidden" />
-        <Logo class="md:w-[250px]" />
-      </div>
-      <MainMenu 
-        class="items-center hidden gap-6 text-sm text-gray-500 lg:flex lg:px-4 flex-1" 
-        :is-shop2-dropdown-open="isShopDropdownOpen"
-        @toggle-shop2-dropdown="toggleShopDropdown"
-        @open-shop2-dropdown="openShopDropdown"
-        @close-shop2-dropdown="closeShopDropdown"
-      />
-      <div class="flex justify-end items-center md:w-[250px] flex-1 ml-auto gap-4 md:gap-6">
-        <AutocompleteSearch class="hidden sm:inline-flex max-w-[320px] w-[60%]" />
-        <SearchTrigger />
-        <div class="flex gap-4 items-center">
-          <SignInLink />
+    <!-- Mobile Header -->
+    <div class="lg:hidden px-4">
+      <div class="flex items-center justify-between py-2">
+        <!-- Left: Menu Trigger -->
+        <MenuTrigger />
+        
+        <!-- Center: Logo -->
+        <Logo class="mr-1.5 lg:mr-0" />
+        
+        <!-- Right: Icons -->
+        <div class="flex gap-1 lg:gap-4 items-center">
           <WishlistTrigger />
           <CartTrigger />
+        </div>
+      </div>
+      
+      <!-- Mobile Search Bar (Always Visible) -->
+      <AutocompleteSearch class="w-full" />
+    </div>
+
+    <!-- Desktop Header -->
+    <div class="hidden lg:block">
+      <div class="container flex items-center justify-between py-4 px-4">
+        <div class="flex items-center justify-start">
+          <MenuTrigger />
+          <Logo class="mr-1.5 lg:mr-0" />
+          <MainMenu 
+            class="items-center gap-6 text-sm text-gray-500 lg:flex lg:px-4 flex-1" 
+            :is-shop2-dropdown-open="isShopDropdownOpen"
+            @toggle-shop2-dropdown="toggleShopDropdown"
+            @open-shop2-dropdown="openShopDropdown"
+            @close-shop2-dropdown="closeShopDropdown"
+          />
+        </div>
+        <div class="flex justify-end items-center md:w-[250px] flex-1 ml-auto gap-4 md:gap-6">
+          <AutocompleteSearch class="w-[420px]" />
+          <SearchTrigger />
+          <div class="flex gap-4 items-center">
+            <SignInLink />
+            <WishlistTrigger />
+            <CartTrigger />
+          </div>
         </div>
       </div>
     </div>
@@ -161,7 +184,7 @@ const toggleShopDropdown = () => {
               </NuxtLink>
             </div>
 
-            <!-- Right Column (Bottom 8 by popularity) -->
+            <!-- Right Column (Remaining 8) -->
             <div class="space-y-3">
               <NuxtLink 
                 to="/menu-mwo" 
@@ -268,12 +291,6 @@ const toggleShopDropdown = () => {
             </div>
           </div>
         </div>
-      </div>
-    </Transition>
-    
-    <Transition name="scale-y" mode="out-in">
-      <div class="container mb-3 -mt-1 sm:hidden" v-if="isShowingSearch">
-        <AutocompleteSearch class="flex w-full" />
       </div>
     </Transition>
   </header>
