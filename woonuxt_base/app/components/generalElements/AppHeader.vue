@@ -50,7 +50,6 @@ const toggleShopDropdown = () => {
     <div class="hidden lg:block">
       <div class="container flex items-center justify-between py-4 px-4">
         <div class="flex items-center justify-start">
-          <MenuTrigger />
           <Logo class="mr-1.5 lg:mr-0" />
           <MainMenu 
             class="items-center gap-6 text-sm text-gray-500 lg:flex lg:px-4 flex-1" 
