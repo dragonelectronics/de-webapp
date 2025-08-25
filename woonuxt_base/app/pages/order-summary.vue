@@ -44,6 +44,13 @@ onMounted(async () => {
 
 async function getOrder() {
   try {
+    // Check if we have an order key in the query parameters
+    const orderKey = query.key as string;
+    
+    if (orderKey) {
+      console.log('Attempting to get order with key:', orderKey);
+    }
+    
     const data = await GqlGetOrder({ id: params.orderId as string });
     if (data.order) {
       order.value = data.order;
@@ -51,7 +58,15 @@ async function getOrder() {
       errorMessage.value = 'Could not find order';
     }
   } catch (err: any) {
-    errorMessage.value = err?.gqlErrors?.[0].message || 'Could not find order';
+    console.error('Error fetching order:', err);
+    
+    // For guest orders or authorization issues, show a fallback message
+    if (err?.gqlErrors?.[0]?.message?.includes('Not authorized')) {
+      // Set a flag to show guest order success page
+      errorMessage.value = 'guest_success';
+    } else {
+      errorMessage.value = err?.gqlErrors?.[0].message || 'Could not find order';
+    }
   }
   isLoaded.value = true;
 }
@@ -73,7 +88,47 @@ useSeoMeta({
     class="w-full min-h-[600px] flex items-center p-4 text-gray-800 md:bg-white md:rounded-xl md:mx-auto md:shadow-lg md:my-24 md:mt-8 md:max-w-3xl md:p-16 flex-col">
     <LoadingIcon v-if="!isLoaded" class="flex-1" />
     <template v-else>
-      <div v-if="order" class="w-full">
+      <!-- Show guest order success page -->
+      <div v-if="errorMessage === 'guest_success'" class="w-full text-center">
+        <div class="mb-8">
+          <Icon name="ion:checkmark-circle" size="80" class="text-green-500 mx-auto mb-6" />
+          <h1 class="text-3xl font-bold mb-4 text-gray-800">{{ $t('messages.shop.orderReceived') }}</h1>
+          <p class="text-lg text-gray-600 mb-6">Thank you for your order! You will receive an email confirmation shortly.</p>
+          <div class="bg-gray-50 rounded-lg p-4 mb-8 inline-block">
+            <p class="text-sm text-gray-500">Order #{{ params.orderId }}</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <NuxtLink
+            to="/"
+            class="inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold text-white rounded-lg shadow-md bg-accent hover:bg-accent-dark transition-colors">
+            <Icon name="ion:home-outline" />
+            Continue Shopping
+          </NuxtLink>
+          <div class="text-sm text-gray-500">
+            <p>Need help? <a href="/contact" class="text-accent hover:underline">Contact us</a></p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Show actual error message -->
+      <div v-else-if="errorMessage && errorMessage !== 'guest_success'" class="w-full text-center">
+        <div class="mb-4">
+          <Icon name="ion:alert-circle" size="64" class="text-red-500 mx-auto mb-4" />
+          <h1 class="text-2xl font-semibold mb-2 text-red-600">Error</h1>
+          <p class="text-gray-600 mb-4">{{ errorMessage }}</p>
+        </div>
+        <div class="mt-8">
+          <NuxtLink
+            to="/"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold text-white rounded-lg shadow-md bg-accent hover:bg-accent-dark">
+            <Icon name="ion:home-outline" />
+            Go Home
+          </NuxtLink>
+        </div>
+      </div>
+      
+      <div v-else-if="order" class="w-full">
         <template v-if="isSummaryPage">
           <div class="flex items-center gap-4">
             <NuxtLink
@@ -102,8 +157,8 @@ useSeoMeta({
           <p>{{ $t('messages.shop.orderThanks') }}</p>
         </template>
         <hr class="my-8" />
-      </div>
-      <div v-if="order && !isGuest" class="flex-1 w-full">
+        
+        <div v-if="!isGuest" class="flex-1 w-full">
         <div class="flex items-start justify-between">
           <div class="w-[21%]">
             <div class="mb-2 text-xs text-gray-400 uppercase">{{ $t('messages.shop.order') }}</div>
@@ -178,10 +233,7 @@ useSeoMeta({
           </div>
         </div>
       </div>
-      <div v-else-if="errorMessage" class="flex flex-col items-center justify-center flex-1 w-full gap-4 text-center">
-        <Icon name="ion:sad-outline" size="96" class="text-gray-700" />
-        <h1 class="text-xl font-semibold">Error</h1>
-        <div v-if="errorMessage" class="text-sm text-red-500" v-html="errorMessage" />
+      <!-- Removed duplicate error display section -->
       </div>
     </template>
   </div>

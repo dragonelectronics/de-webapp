@@ -131,6 +131,8 @@ export function useCheckout() {
 
       // Check checkout result with enhanced logging
       console.log('Checkout result:', checkout?.result);
+      console.log('Order ID:', orderId);
+      console.log('Order Key:', orderKey);
       
       if (checkout?.result !== 'success') {
         const errorMsg = `Checkout failed with result: ${checkout?.result}. Order ID: ${orderId}`;

@@ -21,7 +21,9 @@ const isCheckoutDisabled = computed<boolean>(() => {
 });
 
 const isInvalidEmail = ref<boolean>(false);
-const stripe: Stripe | null = stripeKey ? await loadStripe(stripeKey) : null;
+// DISABLED STRIPE FOR TESTING
+// const stripe: Stripe | null = stripeKey ? await loadStripe(stripeKey) : null;
+const stripe: Stripe | null = null;
 const elements = ref<StripeElements>();
 const isPaid = ref<boolean>(false);
 
@@ -51,26 +53,16 @@ const payNow = async () => {
       throw new Error('Please select a payment method');
     }
 
-    const { stripePaymentIntent } = await GqlGetStripePaymentIntent();
-    const clientSecret = stripePaymentIntent?.clientSecret || '';
-
-    try {
-      if (orderInput.value.paymentMethod.id === 'stripe' && stripe && elements.value) {
-        const cardElement = elements.value.getElement('card') as StripeCardElement;
-        const { setupIntent } = await stripe.confirmCardSetup(clientSecret, { payment_method: { card: cardElement } });
-        const { source } = await stripe.createSource(cardElement as CreateSourceData);
-
-        if (source) orderInput.value.metaData.push({ key: '_stripe_source_id', value: source.id });
-        if (setupIntent) orderInput.value.metaData.push({ key: '_stripe_intent_id', value: setupIntent.id });
-
-        isPaid.value = setupIntent?.status === 'succeeded' || false;
-        orderInput.value.transactionId = source?.created?.toString() || new Date().getTime().toString();
-      }
-    } catch (stripeError) {
-      console.error('Stripe error:', stripeError);
-      buttonText.value = t('messages.shop.placeOrder');
-      throw new Error('Payment processing failed. Please check your payment details and try again.');
-    }
+    // DISABLED STRIPE PROCESSING FOR TESTING
+    // Skip Stripe payment intent and processing
+    console.log('Stripe processing disabled for testing');
+    
+    // Set default values for non-Stripe payments
+    isPaid.value = false;
+    orderInput.value.transactionId = new Date().getTime().toString();
+    
+    // Add a note that this is a test order
+    orderInput.value.metaData.push({ key: '_test_order', value: 'true' });
 
     await processCheckout(isPaid.value);
   } catch (error: any) {
@@ -186,7 +178,8 @@ useSeoMeta({
           <div v-if="paymentGateways?.nodes?.length" class="mt-2 col-span-full">
             <h2 class="mb-4 text-xl font-semibold">{{ t('messages.billing.paymentOptions') }}</h2>
             <PaymentOptions v-model="orderInput.paymentMethod" class="mb-4" :paymentGateways="paymentGateways" />
-            <StripeElement v-if="stripe" v-show="orderInput.paymentMethod?.id === 'stripe'" :stripe="stripe" @updateElement="handleStripeElement" />
+            <!-- DISABLED STRIPE ELEMENT FOR TESTING -->
+            <!-- <StripeElement v-if="stripe" v-show="orderInput.paymentMethod?.id === 'stripe'" :stripe="stripe" @updateElement="handleStripeElement" /> -->
           </div>
 
           <!-- Order note -->

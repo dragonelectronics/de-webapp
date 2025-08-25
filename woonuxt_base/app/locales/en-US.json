@@ -75,6 +75,7 @@
       "shop": "Shop",
       "shopByCategory": "Shop by Category",
       "popularProducts": "Popular Products",
+      "emptyCart": "Your cart is empty",
       "availability": "Availability",
       "inStock": "In Stock",
       "outOfStock": "Out of Stock",
