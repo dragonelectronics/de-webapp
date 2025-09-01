@@ -35,7 +35,7 @@ useSeoMeta({
     <section class="container my-16">
       <div class="flex items-end justify-between">
         <h2 class="text-lg font-semibold md:text-2xl">{{ $t('messages.shop.newArrivals') }}</h2>
-        <NuxtLink class="text-primary" to="/products">{{ $t('messages.general.viewAll') }}</NuxtLink>
+        <NuxtLink class="text-primary" to="/shop">{{ $t('messages.general.viewAll') }}</NuxtLink>
       </div>
       <ProductCarousel :products="popularProducts" class="mt-8" />
     </section>
@@ -91,10 +91,10 @@ useSeoMeta({
     </section>
 
     <section class="container my-16" v-if="popularProducts">
-      <div class="flex items-end justify-between">
-        <h2 class="text-lg font-semibold md:text-2xl">{{ $t('messages.shop.popularProducts') }}</h2>
-        <NuxtLink class="text-primary" to="/products">{{ $t('messages.general.viewAll') }}</NuxtLink>
-      </div>
+              <div class="flex items-end justify-between">
+          <h2 class="text-lg font-semibold md:text-2xl">{{ $t('messages.shop.popularProducts') }}</h2>
+          <NuxtLink class="text-primary" to="/shop">{{ $t('messages.general.viewAll') }}</NuxtLink>
+        </div>
       <ProductCarousel :products="popularProducts" class="mt-8" />
     </section>
   </main>

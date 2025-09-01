@@ -21,29 +21,29 @@ const numberOfPages = computed<number>(() => Math.ceil(products.value.length / p
 
 const prevSrc = (pageNumber: number) => {
   if (currentQuery.value === '') {
-    return decodeURIComponent(`/products/page/${pageNumber > 1 ? pageNumber - 1 : pageNumber}`);
+    return decodeURIComponent(`/shop/page/${pageNumber > 1 ? pageNumber - 1 : pageNumber}`);
   } else {
     return decodeURIComponent(
-      pageNumber > 1 ? `/products/page/${pageNumber - 1}/?${currentQuery.value}` : `/products/page/${pageNumber}/?${currentQuery.value}`,
+      pageNumber > 1 ? `/shop/page/${pageNumber - 1}/?${currentQuery.value}` : `/shop/page/${pageNumber}/?${currentQuery.value}`,
     );
   }
 };
 
 const nextSrc = (pageNumber: number) => {
   if (currentQuery.value === '') {
-    return decodeURIComponent(`/products/page/${pageNumber < numberOfPages.value ? pageNumber + 1 : pageNumber}`);
+    return decodeURIComponent(`/shop/page/${pageNumber < numberOfPages.value ? pageNumber + 1 : pageNumber}`);
   } else {
     return decodeURIComponent(
-      pageNumber < numberOfPages.value ? `/products/page/${pageNumber + 1}/?${currentQuery.value}` : `/products/page/${pageNumber}/?${currentQuery.value}`,
+              pageNumber < numberOfPages.value ? `/shop/page/${pageNumber + 1}/?${currentQuery.value}` : `/shop/page/${pageNumber}/?${currentQuery.value}`,
     );
   }
 };
 
 const numberSrc = (pageNumber: number) => {
   if (currentQuery.value === '') {
-    return decodeURIComponent(`/products/page/${pageNumber}`);
+    return decodeURIComponent(`/shop/page/${pageNumber}`);
   } else {
-    return decodeURIComponent(`/products/page/${pageNumber}/?${currentQuery.value}`);
+          return decodeURIComponent(`/shop/page/${pageNumber}/?${currentQuery.value}`);
   }
 };
 </script>

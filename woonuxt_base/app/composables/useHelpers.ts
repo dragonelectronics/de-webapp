@@ -127,6 +127,28 @@ export function useHelpers() {
   };
 
   /**
+   * Generates a product URL with the new structure: shop/category/product-slug
+   * @param {Product} product - The product object
+   * @returns {string} The formatted product URL
+   */
+  function generateProductUrl(product: Product): string {
+    const primaryCategory = product.productCategories?.nodes[0];
+    const categorySlug = primaryCategory?.slug || 'uncategorized';
+    const productSlug = product.slug;
+    
+    return `/shop/${categorySlug}/${productSlug}`;
+  }
+
+  /**
+   * Generates a category URL with the new structure: shop/category-slug
+   * @param {string} categorySlug - The category slug
+   * @returns {string} The formatted category URL
+   */
+  function generateCategoryUrl(categorySlug: string): string {
+    return `/shop/${categorySlug}`;
+  }
+
+  /**
    * Determines if the route query is empty.
    * @returns {boolean} True if the route query is empty, false otherwise.
    */
@@ -230,5 +252,7 @@ export function useHelpers() {
     debounce,
     logGQLError,
     getDomain,
+    generateProductUrl,
+    generateCategoryUrl,
   };
 }

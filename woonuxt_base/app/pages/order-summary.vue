@@ -93,7 +93,7 @@ useSeoMeta({
         <div class="mb-8">
           <Icon name="ion:checkmark-circle" size="80" class="text-green-500 mx-auto mb-6" />
           <h1 class="text-3xl font-bold mb-4 text-gray-800">{{ $t('messages.shop.orderReceived') }}</h1>
-          <p class="text-lg text-gray-600 mb-6">Thank you for your order! You will receive an email confirmation shortly.</p>
+          <p class="text-lg text-gray-600 mb-6">Thank you for shopping with us! You will receive an email confirmation shortly.</p>
           <div class="bg-gray-50 rounded-lg p-4 mb-8 inline-block">
             <p class="text-sm text-gray-500">Order #{{ params.orderId }}</p>
           </div>

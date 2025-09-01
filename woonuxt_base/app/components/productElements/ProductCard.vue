@@ -3,6 +3,7 @@ const route = useRoute();
 const { storeSettings } = useAppConfig();
 const { addToWishlist, removeFromWishlist, isInList } = useWishlist();
 const { addToCart, isUpdatingCart } = useCart();
+const { generateProductUrl } = useHelpers();
 const props = defineProps({
   node: { type: Object as PropType<Product>, required: true },
   index: { type: Number, default: 1 },
@@ -111,7 +112,7 @@ const addToCartButtonText = computed(() => {
   <div class="relative group rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
     <!-- Image Section -->
     <div class="relative">
-      <NuxtLink v-if="node.slug" :to="`/product/${decodeURIComponent(node.slug)}`" :title="node.name">
+      <NuxtLink v-if="node.slug" :to="generateProductUrl(node)" :title="node.name">
         <NuxtImg
           v-if="imagetoDisplay"
           :width="imgWidth"
@@ -149,7 +150,7 @@ const addToCartButtonText = computed(() => {
     <!-- Product Details Section -->
     <div class="p-3 sm:p-4">
       <!-- Product Name -->
-      <NuxtLink v-if="node.slug" :to="`/product/${decodeURIComponent(node.slug)}`" :title="node.name">
+      <NuxtLink v-if="node.slug" :to="generateProductUrl(node)" :title="node.name">
         <h2 class="text-base sm:text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors duration-200 line-clamp-2">
           {{ node.name }}
         </h2>

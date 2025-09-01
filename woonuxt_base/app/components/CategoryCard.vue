@@ -1,10 +1,10 @@
 <script setup lang="ts">
-const { FALLBACK_IMG } = useHelpers();
+const { FALLBACK_IMG, generateCategoryUrl } = useHelpers();
+
 const props = defineProps({
   node: { type: Object, required: true },
   imageLoading: { type: String as PropType<'lazy' | 'eager'>, default: 'lazy' },
 });
-
 const imgWidth = 220;
 const imgHeight = Math.round(imgWidth * 1.125);
 </script>
@@ -12,7 +12,7 @@ const imgHeight = Math.round(imgWidth * 1.125);
 <template>
   <NuxtLink
     v-if="node"
-    :to="`/product-category/${decodeURIComponent(node.slug)}`"
+    :to="generateCategoryUrl(node.slug)"
     class="relative flex justify-center overflow-hidden border border-white rounded-xl item snap-mandatory snap-x">
     <NuxtImg
       :width="imgWidth"

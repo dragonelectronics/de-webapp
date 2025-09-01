@@ -2,11 +2,14 @@
 import { StockStatusEnum, ProductTypesEnum, type AddToCartInput } from '#woo';
 
 const route = useRoute();
+const runtimeConfig = useRuntimeConfig();
 const { storeSettings } = useAppConfig();
 const { arraysEqual, formatArray, checkForVariationTypeOfAny } = useHelpers();
 const { addToCart, isUpdatingCart } = useCart();
 const { t } = useI18n();
-const slug = route.params.slug as string;
+const slug = route.params.productSlug as string;
+
+const productCategoryPermallink = runtimeConfig?.public?.PRODUCT_CATEGORY_PERMALINK || '/product-category/';
 
 const { data } = await useAsyncGql('getProduct', { slug });
 if (!data.value?.product) {
@@ -164,7 +167,7 @@ const disabledAddToCart = computed(() => {
                   <NuxtLink
                     v-for="category in product.productCategories.nodes"
                     :key="category.databaseId"
-                    :to="`/product-category/${decodeURIComponent(category?.slug || '')}`"
+                    :to="`${productCategoryPermallink}${decodeURIComponent(category?.slug || '')}`"
                     class="hover:text-primary"
                     :title="category.name"
                     >{{ category.name }}<span class="comma">, </span>

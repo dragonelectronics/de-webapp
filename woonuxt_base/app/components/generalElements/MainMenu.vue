@@ -49,10 +49,10 @@ const closeShopDropdown = () => {
     
     <!-- Shop Links (Mobile) -->
     <div class="lg:hidden">
-      <NuxtLink class="hover:text-primary transition-colors" to="/products">{{ $t('messages.general.allProducts') }}</NuxtLink>
+      <NuxtLink class="hover:text-primary transition-colors" to="/shop">{{ $t('messages.general.allProducts') }}</NuxtLink>
       <NuxtLink class="hover:text-primary transition-colors" to="/categories">{{ $t('messages.shop.category', 2) }}</NuxtLink>
-      <NuxtLink class="hover:text-primary transition-colors" to="/products?onSale=true">{{ $t('messages.shop.onSale') }}</NuxtLink>
-      <NuxtLink class="hover:text-primary transition-colors" to="/products?newArrivals=true">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
+      <NuxtLink class="hover:text-primary transition-colors" to="/shop?onSale=true">{{ $t('messages.shop.onSale') }}</NuxtLink>
+      <NuxtLink class="hover:text-primary transition-colors" to="/shop?newArrivals=true">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
     </div>
     
     <NuxtLink class="hover:text-primary transition-colors" to="/contact">{{ $t('messages.general.contact') }}</NuxtLink>
