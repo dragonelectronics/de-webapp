@@ -1,8 +1,12 @@
-import { createResolver } from '@nuxt/kit';
-const { resolve } = createResolver(import.meta.url);
+import { createResolver } from '@nuxt/kit'
+const { resolve } = createResolver(import.meta.url)
 
 export default defineNuxtConfig({
+  experimental: {
+    viteNode: true
+  },
   devtools: { enabled: true },
+
   future: {
     compatibilityVersion: 4,
   },
@@ -33,19 +37,43 @@ export default defineNuxtConfig({
 
   components: [{ path: resolve('./app/components'), pathPrefix: false }],
 
-  modules: ['woonuxt-settings', 'nuxt-graphql-client', '@nuxtjs/tailwindcss', '@nuxt/icon', '@nuxt/image', '@nuxtjs/i18n'],
+  modules: [
+    'woonuxt-settings',
+    'nuxt-graphql-client',
+    '@nuxtjs/tailwindcss',
+    '@nuxt/icon',
+    '@nuxt/image',
+    '@nuxtjs/i18n'
+  ],
 
-   // ADD THIS BLOCK TO FIX THE ICON ERRORS
-   icon: {
-    mode: 'svg',
+  /**
+   * FIX 1: Optimize @nuxt/icon
+   * Forces Nuxt to import icons on-demand instead of bundling everything.
+   */
+  icon: {
+    mode: 'svg',             // Render icons as SVGs
+    serverBundle: false,     // ⬅️ This prevents bundling ALL @iconify icons server-side
+    clientBundle: true       // Only bundle used icons client-side
   },
-  
+
+  /**
+   * FIX 2: Stop Vite from pre-bundling ALL @iconify JSON sets
+   */
+  vite: {
+    optimizeDeps: {
+      exclude: ['@iconify-json/*', '@iconify-icons/*']
+    },
+    build: {
+      chunkSizeWarningLimit: 1200 // Avoid noisy warnings on large builds
+    }
+  },
+
   'graphql-client': {
     clients: {
       default: {
         host: process.env.GQL_HOST || 'http://localhost:8080/graphql',
         corsOptions: { mode: 'cors', credentials: 'omit' },
-        headers: { 
+        headers: {
           'Origin': process.env.APP_HOST || 'http://localhost:3000',
           'Content-Type': 'application/json'
         },
@@ -61,16 +89,16 @@ export default defineNuxtConfig({
   hooks: {
     'pages:extend'(pages) {
       const addPage = (name: string, path: string, file: string) => {
-        pages.push({ name, path, file: resolve(`./app/pages/${file}`) });
-      };
+        pages.push({ name, path, file: resolve(`./app/pages/${file}`) })
+      }
 
-      addPage('product-page-pager', '/shop/page/:pageNumber', 'products.vue');
-      addPage('product-category-page-pager', '/shop/:categorySlug/page/:pageNumber', 'product-category/[slug].vue');
-      addPage('product-page', '/shop/:categorySlug/:productSlug', 'product/[slug].vue');
-      addPage('product-category-page', '/shop/:categorySlug', 'product-category/[slug].vue');
-      addPage('shop', '/shop', 'products.vue');
-      addPage('order-received', '/checkout/order-received/:orderId', 'order-summary.vue');
-      addPage('order-summary', '/order-summary/:orderId', 'order-summary.vue');
+      addPage('product-page-pager', '/shop/page/:pageNumber', 'products.vue')
+      addPage('product-category-page-pager', '/shop/:categorySlug/page/:pageNumber', 'product-category/[slug].vue')
+      addPage('product-page', '/shop/:categorySlug/:productSlug', 'product/[slug].vue')
+      addPage('product-category-page', '/shop/:categorySlug', 'product-category/[slug].vue')
+      addPage('shop', '/shop', 'products.vue')
+      addPage('order-received', '/checkout/order-received/:orderId', 'order-summary.vue')
+      addPage('order-summary', '/order-summary/:orderId', 'order-summary.vue')
     },
   },
 
@@ -79,9 +107,12 @@ export default defineNuxtConfig({
       '/checkout/order-received/**': { ssr: false },
       '/order-summary/**': { ssr: false },
     },
+    /**
+     * FIX 3: Faster Nitro builds in dev
+     */
+    preset: 'node-server'
   },
 
-  // Multilingual support
   i18n: {
     locales: [
       { code: 'en_US', file: 'en-US.json', name: 'English 🇺🇸' },
@@ -92,4 +123,4 @@ export default defineNuxtConfig({
     strategy: 'no_prefix',
     restructureDir: false,
   },
-});
+})

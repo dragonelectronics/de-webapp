@@ -60,11 +60,29 @@ export function useCheckout() {
     });
   }
 
+  // Handle Rogers Capital redirect after order creation
+  async function handleRogersCapitalRedirect(orderId: number): Promise<boolean> {
+    try {
+      const backendUrl = 'http://localhost:8080';
+      const response = await $fetch(`${backendUrl}/wp-json/wc/v3/rogers-capital/redirect/${orderId}`);
+      
+      if (response.success && response.redirect_url) {
+        console.log('Redirecting to Rogers Capital Noula:', response.redirect_url);
+        // Redirect to Rogers Capital Noula immediately
+        window.location.href = response.redirect_url;
+        return true;
+      }
+    } catch (error) {
+      console.error('Rogers Capital redirect failed:', error);
+    }
+    return false;
+  }
+
   const processCheckout = async (isPaid = false): Promise<any> => {
     const { customer, loginUser } = useAuth();
     const router = useRouter();
     const { replaceQueryParam } = useHelpers();
-    const { cart, emptyCart, refreshCart } = useCart();
+    const { cart, emptyCart, refreshCart, paymentGateways } = useCart();
 
     isProcessingOrder.value = true;
 
@@ -113,6 +131,7 @@ export function useCheckout() {
 
       // Enhanced logging for debugging
       console.log('Checkout payload:', JSON.stringify(checkoutPayload, null, 2));
+      console.log('Available payment gateways:', paymentGateways.value?.nodes?.map(g => ({id: g.id, title: g.title})));
 
       const { checkout } = await GqlCheckout(checkoutPayload);
 
@@ -128,6 +147,7 @@ export function useCheckout() {
       const orderKey = checkout?.order?.orderKey;
       const orderInputPaymentId = orderInput.value.paymentMethod.id;
       const isPayPal = orderInputPaymentId === 'paypal' || orderInputPaymentId === 'ppcp-gateway';
+      const isRogersCapital = orderInputPaymentId === 'rogers_capital';
 
       // Check checkout result with enhanced logging
       console.log('Checkout result:', checkout?.result);
@@ -142,8 +162,34 @@ export function useCheckout() {
         return checkout;
       }
 
+      // Rogers Capital redirect handling
+      if (isRogersCapital && orderId) {
+        console.log('Processing Rogers Capital payment for order:', orderId);
+        const rcfPhone = orderInput.value.metaData.find(meta => meta.key === 'rcf_phone')?.value || '';
+        console.log('Rogers Capital phone found:', rcfPhone);
+        
+        if (rcfPhone) {
+          try {
+            // Check for Rogers Capital redirect
+            const redirected = await handleRogersCapitalRedirect(orderId);
+            if (redirected) {
+              return checkout; // Don't show confirmation if redirecting
+            }
+          } catch (error) {
+            console.error('Rogers Capital redirect check failed:', error);
+          }
+          
+          // Fallback to order confirmation if redirect fails
+          router.push(`/checkout/order-received/${orderId}/?key=${orderKey}&payment_method=rogers_capital`);
+          return checkout;
+        } else {
+          console.error('Rogers Capital phone number not found in metadata');
+          alert('Rogers Capital phone number not found. Please try again.');
+          return checkout;
+        }
+      }
       // PayPal redirect
-      if (checkout?.redirect && isPayPal) {
+      else if (checkout?.redirect && isPayPal) {
         const frontEndUrl = window.location.origin;
         let redirectUrl = checkout?.redirect ?? '';
         const payPalReturnUrl = `${frontEndUrl}/checkout/order-received/${orderId}/?key=${orderKey}&from_paypal=true`;

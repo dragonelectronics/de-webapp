@@ -7,25 +7,31 @@ const { query } = useRoute();
 const { cart, isUpdatingCart, paymentGateways } = useCart();
 const { customer, viewer } = useAuth();
 const { orderInput, isProcessingOrder, processCheckout } = useCheckout();
+const rcfPhone = ref('');
+const isRCFValid = ref(false);
 const runtimeConfig = useRuntimeConfig();
 const stripeKey = typeof runtimeConfig.public?.STRIPE_PUBLISHABLE_KEY === 'string' ? runtimeConfig.public.STRIPE_PUBLISHABLE_KEY : null;
 
-const buttonText = ref<string>(isProcessingOrder.value ? t('messages.general.processing') : t('messages.shop.checkoutButton'));
-const isCheckoutDisabled = computed<boolean>(() => {
+const buttonText = ref(isProcessingOrder.value ? t('messages.general.processing') : t('messages.shop.checkoutButton'));
+const isCheckoutDisabled = computed(() => {
+  const isRCFSelected = orderInput.value.paymentMethod?.id === 'rogers_capital';
+  const rcfValidation = isRCFSelected ? isRCFValid.value : true;
+  
   return Boolean(
     isProcessingOrder.value || 
     isUpdatingCart.value || 
     !orderInput.value.paymentMethod?.id ||
-    (customer.value?.billing?.email && isInvalidEmail.value)
+    (customer.value?.billing?.email && isInvalidEmail.value) ||
+    !rcfValidation
   );
 });
 
-const isInvalidEmail = ref<boolean>(false);
+const isInvalidEmail = ref(false);
 // DISABLED STRIPE FOR TESTING
 // const stripe: Stripe | null = stripeKey ? await loadStripe(stripeKey) : null;
 const stripe: Stripe | null = null;
-const elements = ref<StripeElements>();
-const isPaid = ref<boolean>(false);
+const elements = ref();
+const isPaid = ref(false);
 
 const hasShippingMethods = computed(() => {
   return Boolean(
@@ -37,7 +43,7 @@ const hasShippingMethods = computed(() => {
 
 const getShippingRates = computed(() => {
   if (!cart.value?.availableShippingMethods?.[0]?.rates) return [];
-  return cart.value.availableShippingMethods[0].rates.filter((rate): rate is NonNullable<typeof rate> => rate !== null);
+  return cart.value.availableShippingMethods[0].rates.filter((rate) => rate !== null);
 });
 
 onBeforeMount(async () => {
@@ -53,16 +59,46 @@ const payNow = async () => {
       throw new Error('Please select a payment method');
     }
 
-    // DISABLED STRIPE PROCESSING FOR TESTING
-    // Skip Stripe payment intent and processing
-    console.log('Stripe processing disabled for testing');
-    
-    // Set default values for non-Stripe payments
-    isPaid.value = false;
-    orderInput.value.transactionId = new Date().getTime().toString();
-    
-    // Add a note that this is a test order
-    orderInput.value.metaData.push({ key: '_test_order', value: 'true' });
+    const isRCFSelected = orderInput.value.paymentMethod.id === 'rogers_capital';
+
+    // Rogers Capital Finance payment processing
+    if (isRCFSelected) {
+      console.log('RCF Phone value:', rcfPhone.value);
+      console.log('RCF Valid state:', isRCFValid.value);
+      
+      if (!rcfPhone.value || rcfPhone.value.length !== 8) {
+        throw new Error('Phone number is required for Rogers Capital Finance');
+      }
+
+      if (!isRCFValid.value) {
+        throw new Error('Please enter a valid 8-digit phone number starting with 5');
+      }
+
+      // Clean phone number and validate
+      const cleanPhone = rcfPhone.value.replace(/[^0-9]/g, '');
+      
+      // Remove existing rcf_phone if present
+      orderInput.value.metaData = orderInput.value.metaData.filter(meta => meta.key !== 'rcf_phone');
+      
+      // Add Rogers Capital metadata with clean phone
+      orderInput.value.metaData.push({ key: 'rcf_phone', value: cleanPhone });
+      orderInput.value.metaData.push({ key: 'payment_type', value: 'rogers_capital' });
+      
+      // Set to not paid initially, RCF will handle payment completion
+      isPaid.value = false;
+      orderInput.value.transactionId = `rcf_${new Date().getTime()}`;
+    } else {
+      // DISABLED STRIPE PROCESSING FOR TESTING
+      // Skip Stripe payment intent and processing
+      console.log('Stripe processing disabled for testing');
+      
+      // Set default values for non-Stripe payments
+      isPaid.value = false;
+      orderInput.value.transactionId = new Date().getTime().toString();
+      
+      // Add a note that this is a test order
+      orderInput.value.metaData.push({ key: '_test_order', value: 'true' });
+    }
 
     await processCheckout(isPaid.value);
   } catch (error: any) {
@@ -180,6 +216,15 @@ useSeoMeta({
             <PaymentOptions v-model="orderInput.paymentMethod" class="mb-4" :paymentGateways="paymentGateways" />
             <!-- DISABLED STRIPE ELEMENT FOR TESTING -->
             <!-- <StripeElement v-if="stripe" v-show="orderInput.paymentMethod?.id === 'stripe'" :stripe="stripe" @updateElement="handleStripeElement" /> -->
+            
+            <!-- Rogers Capital Payment Form -->
+            <RogersCapitalPayment 
+              v-if="cart?.total && orderInput.paymentMethod?.id"
+              :selected-payment-method="orderInput.paymentMethod"
+              :order-total="parseFloat(cart.total.replace(/[^\d.-]/g, '') || '0')"
+              @update:phone="(value) => { console.log('Phone event received:', value); rcfPhone = value; }"
+              @validation-change="(valid) => { console.log('Validation event received:', valid); isRCFValid = valid; }"
+            />
           </div>
 
           <!-- Order note -->
