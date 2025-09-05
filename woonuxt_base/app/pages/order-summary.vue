@@ -211,20 +211,8 @@ useSeoMeta({
 
         <div>
           <div class="flex justify-between">
-            <span>{{ $t('messages.shop.subtotal') }}</span>
-            <span>{{ order.subtotal }}</span>
-          </div>
-          <div class="flex justify-between">
             <span>{{ $t('messages.general.tax') }}</span>
             <span>{{ order.totalTax }}</span>
-          </div>
-          <div class="flex justify-between">
-            <span>{{ $t('messages.general.shipping') }}</span>
-            <span>{{ order.shippingTotal }}</span>
-          </div>
-          <div v-if="hasDiscount" class="flex justify-between text-primary">
-            <span>{{ $t('messages.shop.discount') }}</span>
-            <span>- {{ order.discountTotal }}</span>
           </div>
           <hr class="my-8" />
           <div class="flex justify-between">

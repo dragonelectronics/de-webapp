@@ -17,5 +17,11 @@
       "~~/*": ["./*"],
       "@@/*": ["./*"]
     }
-  }
+  },
+  "include": [
+    ".nuxt",          // <-- This is the missing piece!
+    "nuxt.config.ts",
+    "app/**/*.ts",
+    "app/**/*.vue"
+  ]
 }
