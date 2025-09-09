@@ -43,16 +43,15 @@ export function useSearching() {
     try {
       isLoadingSuggestions.value = true;
       
-      // Get products from the existing products state
-      const { allProducts } = useProducts();
+      // Ensure products are loaded before searching
+      const { allProducts, ensureProductsLoaded } = useProducts();
+      await ensureProductsLoaded();
       
-      // Filter products based on query
+      // Filter products based on query (only product names for performance)
       const searchResults = allProducts.filter((product: Product) => {
         const name = product.name?.toLowerCase();
-        const description = product.description ? product.description.toLowerCase() : null;
-        const shortDescription = product.shortDescription ? product.shortDescription.toLowerCase() : null;
         const searchTerm = query.toLowerCase();
-        return name?.includes(searchTerm) || description?.includes(searchTerm) || shortDescription?.includes(searchTerm);
+        return name?.includes(searchTerm);
       }).slice(0, 6);
 
       suggestions.value = searchResults;

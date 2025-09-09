@@ -1,0 +1,33 @@
+query getProductsForSearch($first: Int = 100) {
+  products(
+    first: $first
+    where: { visibility: VISIBLE, status: "publish" }
+  ) {
+    nodes {
+      id
+      databaseId
+      name
+      slug
+      image {
+        sourceUrl
+        altText
+      }
+      ... on SimpleProduct {
+        price
+        regularPrice
+        salePrice
+        rawPrice: price(format: RAW)
+        rawRegularPrice: regularPrice(format: RAW)
+        rawSalePrice: salePrice(format: RAW)
+      }
+      ... on VariableProduct {
+        price
+        regularPrice
+        salePrice
+        rawPrice: price(format: RAW)
+        rawRegularPrice: regularPrice(format: RAW)
+        rawSalePrice: salePrice(format: RAW)
+      }
+    }
+  }
+}

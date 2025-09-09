@@ -5,8 +5,12 @@ export default defineNuxtConfig({
   experimental: {
     viteNode: true
   },
-  devtools: { enabled: true },
-
+  devtools: { enabled: false },
+  
+  // Development speed optimizations
+  dev: process.env.NODE_ENV === 'development',
+  ssr: true, // Keep SSR for production but optimize dev
+  
   future: {
     compatibilityVersion: 4,
   },
@@ -65,6 +69,16 @@ export default defineNuxtConfig({
     },
     build: {
       chunkSizeWarningLimit: 1200 // Avoid noisy warnings on large builds
+    },
+    // Development optimizations
+    server: {
+      fs: {
+        allow: ['..']
+      }
+    },
+    // Faster rebuilds in development
+    define: {
+      __DEV__: process.env.NODE_ENV === 'development'
     }
   },
 
@@ -94,6 +108,7 @@ export default defineNuxtConfig({
 
       addPage('product-page-pager', '/shop/page/:pageNumber', 'products.vue')
       addPage('product-category-page-pager', '/shop/:categorySlug/page/:pageNumber', 'product-category/[slug].vue')
+      addPage('product-page-new', '/shop/:categorySlug/:productSlug-new', 'product/[slug]-new.vue')  // Temporary route for testing new design
       addPage('product-page', '/shop/:categorySlug/:productSlug', 'product/[slug].vue')
       addPage('product-category-page', '/shop/:categorySlug', 'product-category/[slug].vue')
       addPage('shop', '/shop', 'products.vue')
@@ -110,7 +125,10 @@ export default defineNuxtConfig({
     /**
      * FIX 3: Faster Nitro builds in dev
      */
-    preset: 'node-server'
+    preset: 'node-server',
+    // Development optimizations
+    dev: process.env.NODE_ENV === 'development',
+    minify: process.env.NODE_ENV !== 'development'
   },
 
   i18n: {

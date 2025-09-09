@@ -1,10 +1,23 @@
 <script lang="ts" setup>
 import { StockStatusEnum, ProductTypesEnum, type AddToCartInput } from '#woo';
+import '~/assets/css/single-product-table.css';
 
 const route = useRoute();
 const runtimeConfig = useRuntimeConfig();
-const { storeSettings } = useAppConfig();
-const { arraysEqual, formatArray, checkForVariationTypeOfAny } = useHelpers();
+const { storeSettings } = useAppConfig() as { storeSettings: any };
+// Safe import of useHelpers with fallback
+let helpers;
+try {
+  helpers = useHelpers();
+} catch (error) {
+  console.warn('useHelpers not available, using fallbacks');
+  helpers = {
+    arraysEqual: (a1: any[], a2: any[]) => JSON.stringify(a1) === JSON.stringify(a2),
+    formatArray: (arr: any[]) => arr,
+    checkForVariationTypeOfAny: () => []
+  };
+}
+const { arraysEqual, formatArray, checkForVariationTypeOfAny } = helpers;
 const { addToCart, isUpdatingCart } = useCart();
 const { t } = useI18n();
 const slug = route.params.productSlug as string;
@@ -86,53 +99,137 @@ const disabledAddToCart = computed(() => {
   const isValidActiveVariation = isVariableProduct.value ? !!activeVariation.value : true;
   return isInvalidType || isOutOfStock || isCartUpdating || !isValidActiveVariation;
 });
+
+// Add to cart functionality for sticky bar button (matching ProductCard behavior)
+const isAddingToCartSticky = ref(false);
+const addedToCartSticky = ref(false);
+
+const handleAddToCartSticky = async () => {
+  if (!type.value?.databaseId) return;
+  
+  isAddingToCartSticky.value = true;
+  addedToCartSticky.value = false;
+  
+  try {
+    await addToCart(selectProductInput.value);
+    addedToCartSticky.value = true;
+    
+    // Reset the "Added" state after 2 seconds
+    setTimeout(() => {
+      addedToCartSticky.value = false;
+    }, 2000);
+  } catch (error) {
+    console.error('Failed to add to cart:', error);
+  } finally {
+    isAddingToCartSticky.value = false;
+  }
+};
+
+// Button text based on state (matching ProductCard)
+const addToCartButtonTextSticky = computed(() => {
+  if (addedToCartSticky.value) return 'Added!';
+  if (isAddingToCartSticky.value) return 'Adding...';
+  return t('messages.shop.addToCart');
+});
+
+// Add to cart functionality for form button (matching ProductCard behavior)
+const isAddingToCartForm = ref(false);
+const addedToCartForm = ref(false);
+
+const handleAddToCartForm = async () => {
+  if (!type.value?.databaseId) return;
+  
+  isAddingToCartForm.value = true;
+  addedToCartForm.value = false;
+  
+  try {
+    await addToCart(selectProductInput.value);
+    addedToCartForm.value = true;
+    
+    // Reset the "Added" state after 2 seconds
+    setTimeout(() => {
+      addedToCartForm.value = false;
+    }, 2000);
+  } catch (error) {
+    console.error('Failed to add to cart:', error);
+  } finally {
+    isAddingToCartForm.value = false;
+  }
+};
+
+// Button text based on state for form button (matching ProductCard)
+const addToCartButtonTextForm = computed(() => {
+  if (addedToCartForm.value) return 'Added!';
+  if (isAddingToCartForm.value) return 'Adding...';
+  return t('messages.shop.addToCart');
+});
+
+// Extract product model from WooCommerce meta data
+const productModel = computed(() => {
+  const metaData = product.value?.metaData;
+  if (!metaData) return null;
+  
+  const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
+  return modelMeta?.value || null;
+});
 </script>
 
 <template>
   <div class="flex flex-col min-h-screen">
     <!-- Breadcrumb moved outside main container with custom styling -->
-    <Breadcrumb 
-      v-if="storeSettings.showBreadcrumbOnSingleProduct" 
-      :product 
-      class="flex text-sm leading-none text-gray-400 gap-1 items-center mb-6 px-4 md:px-0"
-      style="padding: 20px 20px 0px 0px; margin-left: 5%; width: 90%;" />
+    <ClientOnly>
+      <Breadcrumb 
+        v-if="storeSettings.showBreadcrumbOnSingleProduct" 
+        :product 
+        class="flex text-sm leading-none text-gray-400 gap-1 items-center mb-6 px-4 md:px-0"
+        style="padding: 20px 20px 0px 0px; margin-left: 5%; width: 90%;" />
+    </ClientOnly>
 
     <!-- New Sticky Title Bar - Mobile Responsive -->
-    <div 
-      class="flex flex-col md:flex-row justify-between mb-4 mx-4 md:mx-auto"
-      style="
-        background-color: #f5f5f5;
-        padding: 20px;
-        border-radius: 20px;
-        z-index: 99;
-        position: sticky;
-        top: 0;
-        width: 90%;
-        align-self: center;
-      ">
-      <!-- Product Title - Full width on mobile, flex-1 on desktop -->
-      <div class="flex-1 mb-4 md:mb-0">
-        <h1 class="flex flex-wrap items-center gap-2 mb-2 text-lg md:text-2xl font-sesmibold">
-          {{ type.name }}
-          <LazyWPAdminLink :link="`/wp-admin/post.php?post=${product.databaseId}&action=edit`">Edit</LazyWPAdminLink>
-        </h1>
-      </div>
-      
-      <!-- Pricing and Add to Cart - Stacked on mobile, side by side on desktop -->
-      <div class="flex flex-col md:flex-row items-center gap-4">
-        <div 
-          class="flex font-semibold text-lg md:text-xl justify-center"
-          style="margin-right: 0; align-self: center;">
-          <span class="text-gray-400 line-through font-normal">{{ type.regularPrice }}</span>
-          <span class="ml-2">{{ type.salePrice || type.regularPrice }}</span>
+    <ClientOnly>
+      <div 
+        class="flex flex-col md:flex-row justify-between mb-4 mx-4 md:mx-auto"
+        style="
+          background-color: #f5f5f5;
+          padding: 22px;
+          border-radius: 60px;
+          z-index: 40;
+          position: sticky;
+          top: 0;
+          width: 90%;
+          align-self: center;
+        ">
+        <!-- Product Title - Full width on mobile, flex-1 on desktop -->
+        <div class="flex-1 mb-4 md:mb-0">
+          <h1 class="flex flex-wrap items-center gap-2 mb-1 text-lg md:text-2xl font-sesmibold">
+            {{ type.name }}
+            <LazyWPAdminLink :link="`/wp-admin/post.php?post=${product.databaseId}&action=edit`">Edit</LazyWPAdminLink>
+          </h1>
+          <div v-if="productModel" class="text-sm text-gray-500 uppercase font-medium" style="line-height: 0.25rem;">
+            {{ productModel }}
+          </div>
         </div>
-        <AddToCartButton 
-          v-if="isVariableProduct || isSimpleProduct"
-          class="rounded-lg flex font-bold text-white text-center min-w-[150px] p-2.5 gap-4 items-center justify-center focus:outline-none w-full md:w-auto" 
-          :disabled="disabledAddToCart" 
-          :class="{ loading: isUpdatingCart }" />
+        
+        <!-- Pricing and Add to Cart - Stacked on mobile, side by side on desktop -->
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div 
+            class="flex font-semibold text-lg md:text-xl justify-center"
+            style="margin-right: 0; align-self: center;">
+            <span class="text-gray-400 line-through font-normal">{{ type.regularPrice }}</span>
+            <span class="ml-2">{{ type.salePrice || type.regularPrice }}</span>
+          </div>
+           <button 
+             v-if="isVariableProduct || isSimpleProduct"
+             type="button"
+             @click="handleAddToCartSticky"
+             class="rounded-lg flex font-bold bg-accent hover:bg-accent-dark text-white text-center min-w-[150px] p-2.5 gap-4 items-center justify-center focus:outline-none w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200" 
+             :disabled="disabledAddToCart || isAddingToCartSticky">
+             <span>{{ addToCartButtonTextSticky }}</span>
+             <LoadingIcon v-if="isAddingToCartSticky" stroke="4" size="12" color="#fff" />
+           </button>
+        </div>
       </div>
-    </div>
+    </ClientOnly>
 
     <main class="container relative py-6 xl:max-w-7xl px-4 md:px-0">
       <div v-if="product">
@@ -157,8 +254,25 @@ const disabledAddToCart = computed(() => {
             <!-- Stock Status and SKU - Mobile optimized -->
             <div class="grid gap-2 my-4 md:my-8 text-sm empty:hidden">
               <div v-if="!isExternalProduct" class="flex items-center gap-2">
-                <span class="text-gray-400">{{ $t('messages.shop.availability') }}: </span>
-                <StockStatus :stockStatus @updated="mergeLiveStockStatus" />
+                <div class="flex items-center gap-2">
+                  <div 
+                    class="w-2 h-2 rounded-full"
+                    :class="{
+                      'bg-green-500': stockStatus === 'IN_STOCK',
+                      'bg-red-500': stockStatus === 'OUT_OF_STOCK',
+                      'bg-yellow-500': stockStatus === 'ON_BACKORDER'
+                    }">
+                  </div>
+                  <span 
+                    class="text-sm font-medium"
+                    :class="{
+                      'text-green-600': stockStatus === 'IN_STOCK',
+                      'text-red-600': stockStatus === 'OUT_OF_STOCK',
+                      'text-yellow-600': stockStatus === 'ON_BACKORDER'
+                    }">
+                    {{ stockStatus === 'IN_STOCK' ? 'In Stock' : stockStatus === 'OUT_OF_STOCK' ? 'Out of Stock' : 'On Backorder' }}
+                  </span>
+                </div>
               </div>
               <div class="flex items-center gap-2" v-if="storeSettings.showSKU && product.sku">
                 <span class="text-gray-400">{{ $t('messages.shop.sku') }}: </span>
@@ -172,7 +286,7 @@ const disabledAddToCart = computed(() => {
             <hr class="my-4 md:my-6" />
 
             <!-- Product Form - Mobile optimized -->
-            <form @submit.prevent="addToCart(selectProductInput)">
+            <form @submit.prevent="handleAddToCartForm">
               <AttributeSelections
                 v-if="isVariableProduct && product.attributes && product.variations"
                 class="mt-4 mb-6 md:mb-8"
@@ -191,7 +305,13 @@ const disabledAddToCart = computed(() => {
                   min="1"
                   aria-label="Quantity"
                   class="bg-white border rounded-lg flex text-left p-2.5 w-20 gap-4 items-center justify-center focus:outline-none" />
-                <AddToCartButton class="flex-1 w-full md:max-w-xs" :disabled="disabledAddToCart" :class="{ loading: isUpdatingCart }" />
+                <button 
+                  type="submit"
+                  class="flex-1 w-full md:max-w-xs rounded-lg flex font-bold bg-accent hover:bg-accent-dark text-white text-center p-2.5 gap-4 items-center justify-center focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+                  :disabled="disabledAddToCart || isAddingToCartForm">
+                  <span>{{ addToCartButtonTextForm }}</span>
+                  <LoadingIcon v-if="isAddingToCartForm" stroke="4" size="12" color="#fff" />
+                </button>
               </div>
               
               <a
@@ -203,25 +323,7 @@ const disabledAddToCart = computed(() => {
               </a>
             </form>
 
-            <!-- Product Categories - Mobile optimized -->
-            <div v-if="storeSettings.showProductCategoriesOnSingleProduct && product.productCategories">
-              <div class="grid gap-2 my-4 md:my-8 text-sm">
-                <div class="flex items-center gap-2">
-                  <span class="text-gray-400">{{ $t('messages.shop.category', 2) }}:</span>
-                  <div class="product-categories">
-                    <NuxtLink
-                      v-for="category in product.productCategories.nodes"
-                      :key="category.databaseId"
-                      :to="`${productCategoryPermallink}${decodeURIComponent(category?.slug || '')}`"
-                      class="hover:text-primary"
-                      :title="category.name"
-                      >{{ category.name }}<span class="comma">, </span>
-                    </NuxtLink>
-                  </div>
-                </div>
-              </div>
-              <hr class="my-4 md:my-6" />
-            </div>
+            <hr class="my-4 md:my-6" />
 
             <!-- Wishlist and Share buttons - Mobile optimized -->
             <div class="flex flex-wrap gap-4 mb-8 md:mb-0">
@@ -254,6 +356,8 @@ const disabledAddToCart = computed(() => {
 input[type='number']::-webkit-inner-spin-button {
   opacity: 1;
 }
+
+
 </style>
 
 

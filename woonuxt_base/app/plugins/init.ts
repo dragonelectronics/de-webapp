@@ -1,20 +1,5 @@
 export default defineNuxtPlugin(async (nuxtApp) => {
-  const { setProducts } = useProducts();
-
-  // Load all products globally for search functionality
-  try {
-    const { data } = await useAsyncGql('getProducts');
-    const allProducts = data.value?.products?.nodes as Product[] || [];
-    
-    if (allProducts && Array.isArray(allProducts)) {
-      setProducts(allProducts);
-    } else {
-      setProducts([]);
-    }
-  } catch (error) {
-    console.error('Error loading products for search:', error);
-    setProducts([]);
-  }
+  // Products are loaded lazily when search functionality is used
 
   if (!import.meta.env.SSR) {
     const { storeSettings } = useAppConfig();
