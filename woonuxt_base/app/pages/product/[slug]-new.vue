@@ -188,17 +188,17 @@ const productModel = computed(() => {
     <!-- New Sticky Title Bar - Mobile Responsive -->
     <ClientOnly>
       <div 
-        class="flex flex-col md:flex-row justify-between mb-4 mx-4 md:mx-auto"
-        style="
-          background-color: #f5f5f5;
-          padding: 22px;
-          border-radius: 60px;
-          z-index: 40;
-          position: sticky;
-          top: 0;
-          width: 90%;
-          align-self: center;
-        ">
+          class="flex flex-col md:flex-row justify-between mb-4 mx-4 md:mx-auto"
+          style="
+            background-color: #f5f5f5;
+            padding: 22px;
+            border-radius: 60px;
+            position: sticky;
+            top: 0;
+            width: 90%;
+            align-self: center;
+            z-index: 999;
+          ">
         <!-- Product Title - Full width on mobile, flex-1 on desktop -->
         <div class="flex-1 mb-4 md:mb-0">
           <h1 class="flex flex-wrap items-center gap-2 mb-1 text-lg md:text-2xl font-sesmibold">
@@ -213,16 +213,21 @@ const productModel = computed(() => {
         <!-- Pricing and Add to Cart - Stacked on mobile, side by side on desktop -->
         <div class="flex flex-col md:flex-row items-center gap-4">
           <div 
-            class="flex font-semibold text-lg md:text-xl justify-center"
-            style="margin-right: 0; align-self: center;">
-            <span class="text-gray-400 line-through font-normal">{{ type.regularPrice }}</span>
-            <span class="ml-2">{{ type.salePrice || type.regularPrice }}</span>
-          </div>
+             class="flex flex-col items-end font-semibold text-lg md:text-xl justify-center"
+             style="margin-right: 0; align-self: center;">
+             <div class="flex items-center gap-2">
+               <span class="text-gray-400 line-through font-normal">{{ type.regularPrice }}</span>
+               <span class="ml-2">{{ type.salePrice || type.regularPrice }}</span>
+             </div>
+             <div v-if="type.salePrice" class="bg-accent text-white text-xs font-medium px-2 py-1 rounded-full mt-1">
+               -{{ Math.round((1 - parseFloat(type.salePrice.replace(/[^0-9.]/g, '')) / parseFloat(type.regularPrice.replace(/[^0-9.]/g, ''))) * 100) }}%
+             </div>
+           </div>
            <button 
              v-if="isVariableProduct || isSimpleProduct"
              type="button"
              @click="handleAddToCartSticky"
-             class="rounded-lg flex font-bold bg-accent hover:bg-accent-dark text-white text-center min-w-[150px] p-2.5 gap-4 items-center justify-center focus:outline-none w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200" 
+             class="rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center min-w-[150px] p-2.5 gap-4 items-center justify-center focus:outline-none w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200" 
              :disabled="disabledAddToCart || isAddingToCartSticky">
              <span>{{ addToCartButtonTextSticky }}</span>
              <LoadingIcon v-if="isAddingToCartSticky" stroke="4" size="12" color="#fff" />
@@ -239,40 +244,38 @@ const productModel = computed(() => {
         <div class="flex flex-col gap-6 md:gap-10 md:flex-row md:justify-between lg:gap-24">
           <!-- Product Image Gallery - Full width on mobile -->
           <div class="w-full md:flex-1">
-            <ProductImageGallery
-              v-if="product.image"
-              class="relative w-full"
-              :main-image="product.image"
-              :gallery="product.galleryImages!"
-              :node="type"
-              :activeVariation="activeVariation || {}" />
+             <ProductImageGalleryNoSale
+               v-if="product.image"
+               class="relative w-full"
+               :main-image="product.image"
+               :gallery="product.galleryImages!"
+               :node="type"
+               :activeVariation="activeVariation || {}" />
             <NuxtImg v-else class="relative w-full skeleton" src="/images/placeholder.jpg" :alt="product?.name || 'Product'" />
           </div>
 
           <!-- Product Details - Full width on mobile, constrained on desktop -->
           <div class="w-full md:lg:max-w-md xl:max-w-lg md:py-2">
             <!-- Stock Status and SKU - Mobile optimized -->
-            <div class="grid gap-2 my-4 md:my-8 text-sm empty:hidden">
+            <div class="grid gap-2 text-sm empty:hidden" style="padding-left: 0.65rem;">
               <div v-if="!isExternalProduct" class="flex items-center gap-2">
-                <div class="flex items-center gap-2">
-                  <div 
-                    class="w-2 h-2 rounded-full"
-                    :class="{
-                      'bg-green-500': stockStatus === 'IN_STOCK',
-                      'bg-red-500': stockStatus === 'OUT_OF_STOCK',
-                      'bg-yellow-500': stockStatus === 'ON_BACKORDER'
-                    }">
-                  </div>
-                  <span 
-                    class="text-sm font-medium"
-                    :class="{
-                      'text-green-600': stockStatus === 'IN_STOCK',
-                      'text-red-600': stockStatus === 'OUT_OF_STOCK',
-                      'text-yellow-600': stockStatus === 'ON_BACKORDER'
-                    }">
-                    {{ stockStatus === 'IN_STOCK' ? 'In Stock' : stockStatus === 'OUT_OF_STOCK' ? 'Out of Stock' : 'On Backorder' }}
-                  </span>
+                <div 
+                  class="w-2 h-2 rounded-full"
+                  :class="{
+                    'bg-green-500': stockStatus === 'IN_STOCK',
+                    'bg-red-500': stockStatus === 'OUT_OF_STOCK',
+                    'bg-yellow-500': stockStatus === 'ON_BACKORDER'
+                  }">
                 </div>
+                <span 
+                  class="text-sm font-medium"
+                  :class="{
+                    'text-green-600': stockStatus === 'IN_STOCK',
+                    'text-red-600': stockStatus === 'OUT_OF_STOCK',
+                    'text-yellow-600': stockStatus === 'ON_BACKORDER'
+                  }">
+                  {{ stockStatus === 'IN_STOCK' ? 'In Stock' : stockStatus === 'OUT_OF_STOCK' ? 'Out of Stock' : 'On Backorder' }}
+                </span>
               </div>
               <div class="flex items-center gap-2" v-if="storeSettings.showSKU && product.sku">
                 <span class="text-gray-400">{{ $t('messages.shop.sku') }}: </span>
@@ -307,7 +310,7 @@ const productModel = computed(() => {
                   class="bg-white border rounded-lg flex text-left p-2.5 w-20 gap-4 items-center justify-center focus:outline-none" />
                 <button 
                   type="submit"
-                  class="flex-1 w-full md:max-w-xs rounded-lg flex font-bold bg-accent hover:bg-accent-dark text-white text-center p-2.5 gap-4 items-center justify-center focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+                  class="flex-1 w-full md:max-w-xs rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center p-2.5 gap-4 items-center justify-center focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
                   :disabled="disabledAddToCart || isAddingToCartForm">
                   <span>{{ addToCartButtonTextForm }}</span>
                   <LoadingIcon v-if="isAddingToCartForm" stroke="4" size="12" color="#fff" />

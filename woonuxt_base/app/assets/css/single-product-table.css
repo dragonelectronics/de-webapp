@@ -105,29 +105,50 @@
     border-top-right-radius: 14px;
   }
   
-  /* Mobile-friendly */
-  /* @media (max-width: 600px) {
-    .warranty .table thead {
-      display: none;
-    }
-    .warranty .table,
-    .warranty .table tbody,
-    .warranty .table tr,
-    .warranty .table td,
-    .warranty .table th {
-      display: block;
-      width: 100%;
-    }
-    .warranty .table tr {
-      margin-bottom: 12px;
-      border-radius: 12px;
-      background-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      padding: 10px;
-    }
-    .warranty .table td {
-      text-align: left;
-      padding: 8px 12px;
-    }
-  } */
+  /* Product Dimensions Table */
+.product-dimensions .table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 14px;
+  color: #222;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+/* Table cells */
+.product-dimensions .table th,
+.product-dimensions .table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Table headers */
+.product-dimensions .table th {
+  background-color: rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+  width: 35%;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Last row cleanup */
+.product-dimensions .table tbody tr:last-child th,
+.product-dimensions .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Rounded corners */
+.product-dimensions .table tbody tr:first-child th:first-child {
+  border-top-left-radius: 14px;
+}
+.product-dimensions .table tbody tr:first-child td:last-child {
+  border-top-right-radius: 14px;
+}
   

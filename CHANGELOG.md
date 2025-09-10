@@ -50,7 +50,7 @@ All notable changes to this project will be documented in this file.
 - **Instant Search**: Added debounced search with 200ms delay for optimal UX
 - **Search Suggestions**: Interactive dropdown with product names, images, and prices
 - **Lightweight Query**: Created `getProductsForSearch.gql` - fetches only essential data (name, slug, image, prices)
-- **Smart Loading**: Products load automatically on first search, cached for subsequent searches
+- **Instant Search**: Products preloaded (17kb payload) for instant search results
 - **Visual Feedback**: Loading states and proper error handling
 
 ### Technical Details

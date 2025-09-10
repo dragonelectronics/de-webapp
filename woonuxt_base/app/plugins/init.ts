@@ -1,5 +1,15 @@
 export default defineNuxtPlugin(async (nuxtApp) => {
-  // Products are loaded lazily when search functionality is used
+  // Preload products for instant search (small payload)
+  const { setProducts } = useProducts();
+  try {
+    const { products } = await GqlGetProductsForSearch();
+    const loadedProducts = products?.nodes as Product[] || [];
+    if (loadedProducts && Array.isArray(loadedProducts)) {
+      setProducts(loadedProducts);
+    }
+  } catch (error) {
+    console.error('Error preloading products for search:', error);
+  }
 
   if (!import.meta.env.SSR) {
     const { storeSettings } = useAppConfig();

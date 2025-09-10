@@ -43,9 +43,8 @@ export function useSearching() {
     try {
       isLoadingSuggestions.value = true;
       
-      // Ensure products are loaded before searching
-      const { allProducts, ensureProductsLoaded } = useProducts();
-      await ensureProductsLoaded();
+      // Products are preloaded in plugin
+      const { allProducts } = useProducts();
       
       // Filter products based on query (only product names for performance)
       const searchResults = allProducts.filter((product: Product) => {
@@ -70,10 +69,8 @@ export function useSearching() {
     return search
       ? products.filter((product: Product) => {
           const name = product.name?.toLowerCase();
-          const description = product.description ? product.description.toLowerCase() : null;
-          const shortDescription = product.shortDescription ? product.shortDescription.toLowerCase() : null;
           const query = search.toLowerCase();
-          return name?.includes(query) || description?.includes(query) || shortDescription?.includes(query);
+          return name?.includes(query);
         })
       : products;
   }

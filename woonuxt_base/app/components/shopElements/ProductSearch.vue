@@ -1,6 +1,21 @@
 <script setup>
 const { getSearchQuery, setSearchQuery, clearSearchQuery, handleSearchInput, suggestions, showSuggestions, isLoadingSuggestions } = useSearching();
 const searchQuery = ref(getSearchQuery());
+const searchInput = ref(null);
+const inputPosition = ref({ top: 0, left: 0, width: 0, height: 0 });
+
+// Update dropdown position when showing suggestions
+watch(showSuggestions, (show) => {
+  if (show && searchInput.value) {
+    const rect = searchInput.value.getBoundingClientRect();
+    inputPosition.value = {
+      top: rect.top + window.scrollY,
+      left: rect.left,
+      width: rect.width,
+      height: rect.height
+    };
+  }
+});
 
 const reset = () => {
   clearSearchQuery();
@@ -22,10 +37,11 @@ watch(getSearchQuery, (value) => {
 </script>
 
 <template>
-  <div class="relative">
+  <div class="relative z-[60]"> <!-- Higher than header's z-40 to ensure dropdown appears above -->
     <form class="relative items-center flex-1 -space-x-px rounded-md shadow-sm" @submit.prevent="setSearchQuery(searchQuery)">
       <Icon name="ion:search-outline" size="20" class="absolute z-10 opacity-50 pointer-events-none left-2" />
       <input
+        ref="searchInput"
         id="product-search-input"
         v-model="searchQuery"
         type="text"
@@ -42,7 +58,7 @@ watch(getSearchQuery, (value) => {
     </form>
     
     <!-- Search Suggestions Dropdown -->
-    <div v-if="showSuggestions && suggestions.length > 0" class="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg">
+    <div v-if="showSuggestions && suggestions.length > 0" class="fixed z-[9999] w-full bg-white border border-gray-200 rounded-md shadow-lg" :style="{ top: `${inputPosition.top + inputPosition.height}px`, left: `${inputPosition.left}px`, width: `${inputPosition.width}px` }">
       <div v-if="isLoadingSuggestions" class="p-3 text-sm text-gray-500">
         Searching...
       </div>
