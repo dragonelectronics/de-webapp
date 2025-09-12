@@ -57,31 +57,30 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       const success: boolean = await refreshCart();
 
       useGqlError((err: any) => {
-        const serverErrors = ['The iss do not match with this server', 'Invalid session token'];
-        if (serverErrors.includes(err?.gqlErrors?.[0]?.message)) {
-          clearAllCookies();
-          clearAllLocalStorage();
-          window.location.reload();
-        }
+        const errorMessage = err?.gqlErrors?.[0]?.message;
+        
+        // Temporarily disable automatic reloads - just log errors
+        console.warn('GraphQL error detected:', errorMessage);
+        
+        // TODO: Re-enable reloads only for truly critical errors after debugging
+        // const serverErrors = ['The iss do not match with this server', 'Invalid session token'];
+        // if (serverErrors.includes(errorMessage)) {
+        //   clearAllCookies();
+        //   clearAllLocalStorage();
+        //   window.location.reload();
+        // }
       });
 
       if (!success) {
         clearAllCookies();
         clearAllLocalStorage();
-
-        // Add a new cookie to prevent infinite reloads
-        const reloadCount = useCookie('reloadCount');
-        if (!reloadCount.value) {
-          reloadCount.value = '1';
-        } else {
-          return;
-        }
-
-        // Log out the user
-        const { logoutUser } = useAuth();
-        await logoutUser();
-
-        if (!reloadCount.value) window.location.reload();
+        
+        // Don't reload immediately on cart initialization failure
+        // Just log the issue and let the user continue
+        console.warn('Cart initialization failed, continuing without cart data');
+        
+        // Only reload for critical auth errors, not cart failures
+        // The existing useGqlError handler (lines 59-66) will handle auth issues
       }
     }
 

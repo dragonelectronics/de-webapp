@@ -4,7 +4,7 @@ import '~/assets/css/single-product-table.css';
 
 const route = useRoute();
 const runtimeConfig = useRuntimeConfig();
-const { storeSettings } = useAppConfig() as { storeSettings: any };
+const { storeSettings } = useAppConfig() as any;
 // Safe import of useHelpers with fallback
 let helpers;
 try {
@@ -18,7 +18,12 @@ try {
   };
 }
 const { arraysEqual, formatArray, checkForVariationTypeOfAny } = helpers;
-const { addToCart, isUpdatingCart } = useCart();
+const { addToCart, addToCartWithAccessories, isUpdatingCart } = useCart();
+const { 
+  extractProductExtensions, 
+  isAirConditioner, 
+  calculateInstallationFee 
+} = useProductExtensions();
 const { t } = useI18n();
 const slug = route.params.productSlug as string;
 
@@ -111,7 +116,38 @@ const handleAddToCartSticky = async () => {
   addedToCartSticky.value = false;
   
   try {
-    await addToCart(selectProductInput.value);
+    // Check if we have accessories or installation fees
+    const hasAccessories = selectedAccessories.value.length > 0;
+    const hasInstallationFee = installationFeeAmount.value > 0;
+    
+    if (hasAccessories || hasInstallationFee) {
+      // Prepare accessories data for GraphQL
+      const accessoriesForCart = selectedAccessories.value.map(acc => ({
+        name: acc.name,
+        price: acc.price
+      }));
+      
+      // Prepare installation fee data for GraphQL (backend expects name and price)
+      const installationFeeForCart = hasInstallationFee ? {
+        name: `Installation Service (${installationMeters.value}m cable)`,
+        price: installationFeeAmount.value
+      } : undefined;
+      
+      // Add main product with accessories and installation fee to cart
+      await addToCartWithAccessories(
+        type.value.databaseId, 
+        quantity.value, 
+        accessoriesForCart,
+        installationFeeForCart
+      );
+    } else {
+      // Use regular addToCart for products without accessories or installation fees
+      await addToCart({
+        productId: type.value.databaseId,
+        quantity: quantity.value
+      });
+    }
+    
     addedToCartSticky.value = true;
     
     // Reset the "Added" state after 2 seconds
@@ -143,7 +179,38 @@ const handleAddToCartForm = async () => {
   addedToCartForm.value = false;
   
   try {
-    await addToCart(selectProductInput.value);
+    // Check if we have accessories or installation fees
+    const hasAccessories = selectedAccessories.value.length > 0;
+    const hasInstallationFee = installationFeeAmount.value > 0;
+    
+    if (hasAccessories || hasInstallationFee) {
+      // Prepare accessories data for GraphQL
+      const accessoriesForCart = selectedAccessories.value.map(acc => ({
+        name: acc.name,
+        price: acc.price
+      }));
+      
+      // Prepare installation fee data for GraphQL (backend expects name and price)
+      const installationFeeForCart = hasInstallationFee ? {
+        name: `Installation Service (${installationMeters.value}m cable)`,
+        price: installationFeeAmount.value
+      } : undefined;
+      
+      // Add main product with accessories and installation fee to cart
+      await addToCartWithAccessories(
+        type.value.databaseId, 
+        quantity.value, 
+        accessoriesForCart,
+        installationFeeForCart
+      );
+    } else {
+      // Use regular addToCart for products without accessories or installation fees
+      await addToCart({
+        productId: type.value.databaseId,
+        quantity: quantity.value
+      });
+    }
+    
     addedToCartForm.value = true;
     
     // Reset the "Added" state after 2 seconds
@@ -171,6 +238,56 @@ const productModel = computed(() => {
   
   const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
   return modelMeta?.value || null;
+});
+
+// Product extensions (accessories and installation fees)
+const productExtensions = ref<any>(null);
+const selectedAccessories = ref<any[]>([]);
+const installationFeeAmount = ref(0);
+const installationMeters = ref(0);
+const isLoadingExtensions = ref(false);
+
+// Check if this is an air conditioner product
+const showInstallationCalculator = computed(() => {
+  return isAirConditioner(product.value) && productExtensions.value?.installation_fee;
+});
+
+// Extract product extensions from existing product data
+onMounted(() => {
+  if (product.value) {
+    isLoadingExtensions.value = true;
+    try {
+      productExtensions.value = extractProductExtensions(product.value);
+    } catch (error) {
+      console.error('Failed to extract product extensions:', error);
+    } finally {
+      isLoadingExtensions.value = false;
+    }
+  }
+});
+
+// Handle accessories selection change
+const handleAccessoriesChange = (accessories: any[]) => {
+  selectedAccessories.value = accessories;
+};
+
+// Handle installation fee change
+const handleInstallationChange = (fee: number, meters: number) => {
+  installationFeeAmount.value = fee;
+  installationMeters.value = meters;
+};
+
+// Calculate total price including accessories and installation fee
+const totalPrice = computed(() => {
+  const basePrice = parseFloat((type.value?.salePrice || type.value?.regularPrice || '0').replace(/[^0-9.]/g, ''));
+  const accessoriesTotal = selectedAccessories.value.reduce((sum, acc) => sum + acc.price, 0);
+  const installationTotal = installationFeeAmount.value || 0;
+  return basePrice + accessoriesTotal + installationTotal;
+});
+
+// Format total price for display
+const formattedTotalPrice = computed(() => {
+  return `Rs ${totalPrice.value.toLocaleString()}`;
 });
 </script>
 
@@ -216,11 +333,11 @@ const productModel = computed(() => {
              class="flex flex-col items-end font-semibold text-lg md:text-xl justify-center"
              style="margin-right: 0; align-self: center;">
              <div class="flex items-center gap-2">
-               <span class="text-gray-400 line-through font-normal">{{ type.regularPrice }}</span>
-               <span class="ml-2">{{ type.salePrice || type.regularPrice }}</span>
+               <span class="text-gray-400 line-through font-normal">{{ type.regularPrice || '' }}</span>
+               <span class="ml-2">{{ formattedTotalPrice }}</span>
              </div>
              <div v-if="type.salePrice" class="bg-accent text-white text-xs font-medium px-2 py-1 rounded-full mt-1">
-               -{{ Math.round((1 - parseFloat(type.salePrice.replace(/[^0-9.]/g, '')) / parseFloat(type.regularPrice.replace(/[^0-9.]/g, ''))) * 100) }}%
+               -{{ Math.round((1 - parseFloat(type.salePrice.replace(/[^0-9.]/g, '')) / parseFloat((type.regularPrice || '0').replace(/[^0-9.]/g, ''))) * 100) }}%
              </div>
            </div>
            <button 
@@ -297,6 +414,22 @@ const productModel = computed(() => {
                 :defaultAttributes="product.defaultAttributes"
                 :variations="product.variations.nodes"
                 @attrs-changed="updateSelectedVariations" />
+
+              <!-- Product Accessories -->
+              <ProductAccessories
+                v-if="productExtensions?.product_accessories?.length > 0"
+                :accessories="productExtensions.product_accessories"
+                @accessories-changed="handleAccessoriesChange"
+                class="mb-6 md:mb-8"
+              />
+
+              <!-- Installation Calculator for Air Conditioners -->
+              <InstallationCalculator
+                v-if="showInstallationCalculator"
+                :installation-fee="productExtensions.installation_fee"
+                @installation-changed="handleInstallationChange"
+                class="mb-6 md:mb-8"
+              />
               
               <!-- Mobile: Fixed bottom bar, Desktop: Static -->
               <div

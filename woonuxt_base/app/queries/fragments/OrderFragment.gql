@@ -53,6 +53,14 @@ fragment OrderFragment on Order {
           }
         }
       }
+      accessories {
+        name
+        price
+      }
+      installationFee {
+        name
+        price
+      }
     }
   }
   customer {

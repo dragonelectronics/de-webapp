@@ -105,50 +105,62 @@
     border-top-right-radius: 14px;
   }
   
-  /* Product Dimensions Table */
+  /* Compact, balanced Product Dimensions card */
 .product-dimensions .table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  background-color: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  background-color: rgba(255,255,255,0.95);    /* slightly more solid so text is crisp */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(12, 20, 30, 0.06); /* softer, subtler shadow */
   font-family: 'Segoe UI', Tahoma, sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   color: #222;
   overflow: hidden;
-  margin-top: 18px;
+  margin: 18px 0;
+  padding: 6px; /* small inner padding so the grid rows can have rounded corners */
 }
 
-/* Table cells */
-.product-dimensions .table th,
-.product-dimensions .table td {
-  padding: 12px 16px;
+/* Use CSS grid per-row for exact control (two columns only) */
+.product-dimensions .table tbody tr {
+  display: grid;
+  grid-template-columns: 36% 64%; /* label column narrower, value column wider */
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(12, 20, 30, 0.04);
+  background: transparent;
+}
+
+/* Label (left) */
+.product-dimensions .table th[scope="row"] {
+  margin: 0;
+  padding: 0;
   text-align: left;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+  color: #222;
 }
 
-/* Table headers */
-.product-dimensions .table th {
-  background-color: rgba(255, 255, 255, 0.35);
-  font-weight: 600;
-  width: 35%;
-  border-right: 1px solid rgba(255, 255, 255, 0.3);
+/* Value (right) */
+.product-dimensions .table td {
+  margin: 0;
+  padding: 0;
+  text-align: right;         /* values sit flush right for neatness */
+  font-weight: 500;
+  color: #444;
 }
 
-/* Last row cleanup */
-.product-dimensions .table tbody tr:last-child th,
-.product-dimensions .table tbody tr:last-child td {
+/* Remove last row border & round bottom corners */
+.product-dimensions .table tbody tr:last-child {
   border-bottom: none;
 }
-
-/* Rounded corners */
-.product-dimensions .table tbody tr:first-child th:first-child {
-  border-top-left-radius: 14px;
+.product-dimensions .table tbody tr:first-child {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
 }
-.product-dimensions .table tbody tr:first-child td:last-child {
-  border-top-right-radius: 14px;
+.product-dimensions .table tbody tr:last-child > *:last-child {
+  border-bottom-right-radius: 12px;
 }
   

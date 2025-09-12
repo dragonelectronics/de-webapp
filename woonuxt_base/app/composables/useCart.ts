@@ -64,13 +64,37 @@ export function useCart() {
 
     try {
       const { addToCart } = await GqlAddToCart({ input });
-      if (addToCart?.cart) cart.value = addToCart.cart;
+      if (addToCart?.cart) {
+        cart.value = addToCart.cart;
+      }
       // Auto open the cart when an item is added to the cart if the setting is enabled
-      const { storeSettings } = useAppConfig();
+      const { storeSettings } = useAppConfig() as any;
       if (storeSettings.autoOpenCart && !isShowingCart.value) toggleCart(true);
     } catch (error: any) {
       logGQLError(error);
+    } finally {
+      isUpdatingCart.value = false;
     }
+  }
+
+  // add an item to the cart with accessories and installation fee
+  async function addToCartWithAccessories(productId: number, quantity: number, accessories: Array<{name: string, price: number}> = [], installationFee?: {name: string, price: number}): Promise<void> {
+    const input: any = {
+      productId,
+      quantity
+    };
+
+    // Only add accessories if there are any
+    if (accessories && accessories.length > 0) {
+      input.accessories = accessories;
+    }
+
+    // Only add installation fee if it exists
+    if (installationFee) {
+      input.installationFee = installationFee;
+    }
+
+    await addToCart(input);
   }
 
   // remove an item from the cart
@@ -147,7 +171,7 @@ export function useCart() {
   });
 
   // Check if the billing address is enabled
-  const isBillingAddressEnabled = computed(() => (storeSettings.hideBillingAddressForVirtualProducts ? !allProductsAreVirtual.value : true));
+  const isBillingAddressEnabled = computed(() => ((storeSettings as any).hideBillingAddressForVirtualProducts ? !allProductsAreVirtual.value : true));
 
   return {
     cart,
@@ -160,6 +184,7 @@ export function useCart() {
     refreshCart,
     toggleCart,
     addToCart,
+    addToCartWithAccessories,
     removeItem,
     updateItemQuantity,
     emptyCart,

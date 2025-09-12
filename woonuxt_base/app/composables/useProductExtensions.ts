@@ -1,0 +1,196 @@
+/**
+ * @name useProductExtensions
+ * @description A composable that handles product accessories and installation fees via REST API
+ */
+
+interface ProductAccessory {
+  id: number;
+  name: string;
+  description?: string;
+  price: number;
+}
+
+interface InstallationFee {
+  base_fee: number;
+  additional_cost: number;
+  description?: string;
+}
+
+interface ProductExtensions {
+  product_accessories?: ProductAccessory[];
+  installation_fee?: InstallationFee;
+}
+
+export function useProductExtensions() {
+  const runtimeConfig = useRuntimeConfig();
+  
+  // Get the backend URL from runtime config or default to localhost
+  const backendUrl = runtimeConfig.public?.WORDPRESS_URL || 'http://localhost:8080';
+
+  /**
+   * Extract product extensions from GraphQL metaData
+   * @param product - The product object from GraphQL
+   * @returns ProductExtensions data
+   */
+  function extractProductExtensions(product: any): ProductExtensions | null {
+    if (!product?.metaData) {
+      return null;
+    }
+
+    let productAccessories: ProductAccessory[] = [];
+    let installationFee: InstallationFee | undefined = undefined;
+
+    // Extract data from metaData
+    let baseFee = null;
+    let additionalCost = null;
+
+    product.metaData.forEach((meta: any) => {
+      if ((meta.key === 'product_accessories' || meta.key === '_product_accessories') && meta.value) {
+        try {
+          // Parse JSON string or use direct value
+          const accessoriesData = typeof meta.value === 'string' ? JSON.parse(meta.value) : meta.value;
+          if (Array.isArray(accessoriesData)) {
+            // Add id field to each accessory if it doesn't exist
+            productAccessories = accessoriesData.map((accessory: any, index: number) => ({
+              ...accessory,
+              id: accessory.id || index + 1 // Use existing id or generate one
+            }));
+          }
+        } catch (error) {
+          console.error('Failed to parse product_accessories:', error);
+        }
+      }
+
+      // Handle installation fee fields separately (with or without underscore prefix)
+      if ((meta.key === '_base_installation_fee' || meta.key === 'base_installation_fee') && meta.value) {
+        baseFee = parseFloat(meta.value) || 0;
+      }
+
+      if ((meta.key === '_additional_cost_per_meter' || meta.key === 'additional_cost_per_meter') && meta.value) {
+        additionalCost = parseFloat(meta.value) || 0;
+      }
+
+      // Also check for combined installation_fee object
+      if (meta.key === 'installation_fee' && meta.value) {
+        try {
+          // Parse JSON string or use direct value
+          const feeData = typeof meta.value === 'string' ? JSON.parse(meta.value) : meta.value;
+          if (feeData && typeof feeData === 'object') {
+            installationFee = feeData;
+          }
+        } catch (error) {
+          console.error('Failed to parse installation_fee:', error);
+        }
+      }
+    });
+
+    // If we have separate base fee and additional cost, combine them
+    if (baseFee !== null && additionalCost !== null) {
+      installationFee = {
+        base_fee: baseFee,
+        additional_cost: additionalCost
+      };
+    }
+
+    return {
+      product_accessories: productAccessories,
+      installation_fee: installationFee,
+    };
+  }
+
+  /**
+   * Check if a product belongs to the air conditioner category
+   * @param product - The product object with categories
+   * @returns boolean indicating if it's an air conditioner
+   */
+  function isAirConditioner(product: any): boolean {
+    if (!product?.productCategories?.nodes) return false;
+    
+    return product.productCategories.nodes.some((category: any) => 
+      category.slug === 'menu-aircon' || category.slug === 'air-conditioner'
+    );
+  }
+
+  /**
+   * Calculate installation fee based on cable length
+   * @param installationFee - The installation fee configuration
+   * @param meters - Cable length in meters
+   * @returns Calculated total installation fee
+   */
+  function calculateInstallationFee(installationFee: InstallationFee, meters: number): number {
+    if (!installationFee || meters <= 0) return 0;
+    
+    const additionalMeters = Math.max(0, meters - 3);
+    return installationFee.base_fee + (additionalMeters * installationFee.additional_cost);
+  }
+
+  // Note: addAccessoriesToCart is deprecated - use addToCartWithAccessories from useCart instead
+
+  /**
+   * Add installation fee to cart as a custom item
+   * @param installationFee - The calculated installation fee
+   * @param meters - Cable length
+   * @param productId - The main product ID
+   */
+  async function addInstallationFeeToCart(installationFee: number, meters: number, productId: number): Promise<void> {
+    // Note: This would require a custom cart item implementation
+    // For now, we'll store it in the session or add it as a fee
+    // This might need backend support to add custom fees to WooCommerce cart
+    
+    try {
+      // This is a placeholder - the actual implementation would depend on your backend setup
+      // You might need to create a virtual product for installation fees
+      // or use WooCommerce hooks to add custom fees
+      
+      console.log(`Adding installation fee: $${installationFee} for ${meters} meters to product ${productId}`);
+      
+      // Store installation details in session for checkout processing
+      const installationData = {
+        fee: installationFee,
+        meters: meters,
+        productId: productId,
+        timestamp: Date.now()
+      };
+      
+      if (process.client) {
+        sessionStorage.setItem('installation_fee', JSON.stringify(installationData));
+      }
+      
+    } catch (error) {
+      console.error('Failed to add installation fee to cart:', error);
+    }
+  }
+
+  /**
+   * Get stored installation fee from session
+   */
+  function getStoredInstallationFee(): any {
+    if (!process.client) return null;
+    
+    try {
+      const stored = sessionStorage.getItem('installation_fee');
+      return stored ? JSON.parse(stored) : null;
+    } catch (error) {
+      console.error('Failed to get stored installation fee:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Clear stored installation fee
+   */
+  function clearStoredInstallationFee(): void {
+    if (process.client) {
+      sessionStorage.removeItem('installation_fee');
+    }
+  }
+
+  return {
+    extractProductExtensions,
+    isAirConditioner,
+    calculateInstallationFee,
+    addInstallationFeeToCart,
+    getStoredInstallationFee,
+    clearStoredInstallationFee,
+  };
+}

@@ -1,6 +1,43 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2025-09-11] - Product Accessories & Installation Fees Implementation
+
+### Added
+- **Product Accessories Functionality**: Complete implementation of product accessories system
+  - `ProductAccessories` component for selecting accessories on product pages
+  - Support for accessories with name, description, and price fields
+  - Automatic ID generation for accessories without IDs
+  - Integration with cart system via `addToCartWithAccessories` function
+  - Display accessories in cart cards with separate containers beneath main items
+  - Support for both `product_accessories` and `_product_accessories` meta fields
+  - Accessories display in checkout and order summary pages
+
+- **Installation Fees System**: Complete implementation for air conditioner installation fees
+  - `InstallationCalculator` component for calculating installation costs based on cable length
+  - Support for base installation fee and additional cost per meter beyond 3 meters
+  - Integration with cart system for installation fee calculations
+  - Display installation fees in cart cards with separate containers
+  - Support for both `base_installation_fee`/`_base_installation_fee` and `additional_cost_per_meter`/`_additional_cost_per_meter` meta fields
+  - Installation fees display in checkout and order summary pages
+  - Automatic detection of air conditioner products for installation fee calculator
+
+### Enhanced
+- **useProductExtensions Composable**: Updated to handle both accessories and installation fees extraction from GraphQL metaData
+- **useCart Composable**: Added `addToCartWithAccessories` function for handling accessories and installation fees in cart
+- **Product Page Logic**: Smart detection of accessories/installation fees to use appropriate cart function
+  - Uses `addToCartWithAccessories` when accessories or installation fees are present
+  - Falls back to regular `addToCart` for products without accessories or installation fees
+- **Cart Display**: Enhanced cart cards to show both accessories and installation fees in separate containers
+- **Checkout Flow**: Order summary now displays both accessories and installation fees for complete transparency
+
+### Fixed
+- **ProductAccessories Component**: Now properly handles accessories without ID fields
+- **Installation Calculator**: Properly calculates fees based on cable length with base fee and additional costs
+- **Cart Integration**: Both accessories and installation fee data properly passed to GraphQL mutations
+- **TypeScript Types**: Fixed type compatibility issues with ProductExtensions interface
+- **Product Detection**: Improved air conditioner category detection for installation fee display
+
 ## [2025-09-05] - TypeScript Module Resolution Fix
 
 ### Fixed

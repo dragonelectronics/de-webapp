@@ -162,7 +162,7 @@ useSeoMeta({
         <div class="flex items-start justify-between">
           <div class="w-[21%]">
             <div class="mb-2 text-xs text-gray-400 uppercase">{{ $t('messages.shop.order') }}</div>
-            <div class="leading-none">#{{ order.databaseId! }}</div>
+            <div class="leading-none">#{{ order.orderNumber }}</div>
           </div>
           <div class="w-[21%]">
             <div class="mb-2 text-xs text-gray-400 uppercase">{{ $t('messages.general.date') }}</div>
@@ -182,22 +182,48 @@ useSeoMeta({
           <hr class="my-8" />
 
           <div class="grid gap-2">
-            <div v-for="item in order.lineItems.nodes" :key="item.id" class="flex items-center justify-between gap-8">
-              <NuxtLink v-if="item.product?.node" :to="`/product/${item.product.node.slug}`">
-                <NuxtImg
-                  class="w-16 h-16 rounded-xl"
-                  :src="item.variation?.node?.image?.sourceUrl || item.product.node?.image?.sourceUrl || '/images/placeholder.png'"
-                  :alt="item.variation?.node?.image?.altText || item.product.node?.image?.altText || 'Product image'"
-                  :title="item.variation?.node?.image?.title || item.product.node?.image?.title || 'Product image'"
-                  width="64"
-                  height="64"
-                  loading="lazy" />
-              </NuxtLink>
-              <div class="flex-1 leading-tight">
-                {{ item.variation ? item.variation?.node?.name : item.product?.node.name! }}
+            <div v-for="item in order.lineItems.nodes" :key="item.id" class="border-b pb-4 mb-4 last:border-b-0 last:pb-0 last:mb-0">
+              <div class="flex items-center justify-between gap-8">
+                <NuxtLink v-if="item.product?.node" :to="`/product/${item.product.node.slug}`">
+                  <NuxtImg
+                    class="w-16 h-16 rounded-xl"
+                    :src="item.variation?.node?.image?.sourceUrl || item.product.node?.image?.sourceUrl || '/images/placeholder.png'"
+                    :alt="item.variation?.node?.image?.altText || item.product.node?.image?.altText || 'Product image'"
+                    :title="item.variation?.node?.image?.title || item.product.node?.image?.title || 'Product image'"
+                    width="64"
+                    height="64"
+                    loading="lazy" />
+                </NuxtLink>
+                <div class="flex-1 leading-tight">
+                  {{ item.variation ? item.variation?.node?.name : item.product?.node.name! }}
+                </div>
+                <div class="text-sm text-gray-600">Qty. {{ item.quantity }}</div>
+                <span class="text-sm font-semibold">{{ formatPrice(item.total!) }}</span>
               </div>
-              <div class="text-sm text-gray-600">Qty. {{ item.quantity }}</div>
-              <span class="text-sm font-semibold">{{ formatPrice(item.total!) }}</span>
+              
+              <!-- Display accessories if any -->
+              <div v-if="item.accessories && item.accessories.length > 0" class="mt-3 ml-20">
+                <div class="text-xs text-gray-500 mb-2">Accessories:</div>
+                <div class="space-y-1">
+                  <div 
+                    v-for="accessory in item.accessories" 
+                    :key="accessory.name"
+                    class="flex justify-between text-sm text-gray-600"
+                  >
+                    <span>+ {{ accessory.name }}</span>
+                    <span>Rs {{ accessory.price.toLocaleString() }}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Display installation fee if any -->
+              <div v-if="item.installationFee" class="mt-3 ml-20">
+                <div class="text-xs text-gray-500 mb-2">Services:</div>
+                <div class="flex justify-between text-sm text-gray-600">
+                  <span>+ {{ item.installationFee.name }}</span>
+                  <span>Rs {{ item.installationFee.price.toLocaleString() }}</span>
+                </div>
+              </div>
             </div>
           </div>
         </template>

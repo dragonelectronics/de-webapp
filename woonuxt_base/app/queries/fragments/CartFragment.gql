@@ -57,6 +57,16 @@ fragment Cart on Cart {
           }
         }
       }
+      accessories {
+        name
+        price
+      }
+      installationFee {
+        meters
+        baseFee
+        additionalCost
+        totalFee
+      }
     }
   }
 }
