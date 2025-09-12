@@ -122,7 +122,7 @@ const addToCartButtonText = computed(() => {
           :title="node.image?.title || node.name"
           :loading="index <= 3 ? 'eager' : 'lazy'"
           :sizes="`sm:${imgWidth / 2}px md:${imgWidth}px`"
-          class="w-full aspect-9/8 object-cover object-top rounded-t-lg"
+          class="w-full aspect-9/8 object-cover object-top rounded-t-lg p-7"
           placeholder
           placeholder-class="blur-xl" />
       </NuxtLink>

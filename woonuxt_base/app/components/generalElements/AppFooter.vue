@@ -53,7 +53,7 @@ const { wishlistLink } = useAuth();
       <div class="copywrite">
         <p class="py-4 text-xs text-center">
           <a href="https://woonuxt.com" target="_blank">Dragon Electronics 2025 V2</a> - by
-          <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Web Developer" target="_blank">KNA</a>
+          <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Web Developer" target="_blank">KN20</a>
         </p>
       </div>
       <SocialIcons class="ml-auto" />

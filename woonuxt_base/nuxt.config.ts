@@ -117,6 +117,13 @@ export default defineNuxtConfig({
     },
   },
 
+  runtimeConfig: {
+    public: {
+      CURRENCY_SYMBOL: process.env.CURRENCY_SYMBOL || 'Rs.',
+      MAX_PRICE: process.env.MAX_PRICE || 1000
+    }
+  },
+
   nitro: {
     routeRules: {
       '/checkout/order-received/**': { ssr: false },

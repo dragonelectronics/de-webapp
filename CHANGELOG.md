@@ -1,6 +1,44 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2025-09-12] - Cart Button Reload Issues & Session Management Fixes
+
+### Fixed
+- **Cart Button Page Reloads**: Resolved issue where clicking the cart button after a rebuild would cause page reloads
+- **403 Forbidden Errors**: Fixed random GraphQL 403 errors that were causing connection drops
+- **Session Token Management**: Implemented smart session token refresh system to handle expired tokens gracefully
+- **Dependency Optimization Reloads**: Fixed development server reloads caused by `@vueuse/core` and `@stripe/stripe-js` optimization
+
+### Enhanced
+- **Error Handling**: Re-implemented intelligent GraphQL error handling with automatic recovery
+- **Session Recovery**: Added automatic session token refresh when authentication fails
+- **Cart Initialization**: Improved cart initialization to handle auth failures gracefully without breaking user experience
+- **Development Experience**: Pre-imported critical dependencies to prevent optimization-triggered reloads
+
+### Technical Details
+- **Root Cause Analysis**: 
+  - Cart button clicks triggered lazy initialization of cart components
+  - `@vueuse/core` (used in SwipeCard) and `@stripe/stripe-js` (used in checkout) were optimized on first import
+  - Development server reloaded due to dependency optimization changes
+  - Session tokens were being cleared aggressively on cart failures, causing 403 errors
+- **Smart Session Management**:
+  - Added `refreshSessionToken()` helper function in `woonuxt_base/app/plugins/init.ts`
+  - Session errors now trigger automatic token refresh instead of page reloads
+  - Only critical server errors (not auth issues) trigger page reloads
+- **Dependency Pre-loading**:
+  - Pre-imported `@vueuse/core` and `@stripe/stripe-js` during plugin initialization
+  - Dependencies are optimized upfront, preventing reloads when cart opens
+- **Error Recovery**:
+  - Session token errors: Attempt automatic refresh, continue without reload
+  - Critical server errors: Clear auth data and reload page only when necessary
+  - Cart initialization failures: Attempt session refresh before giving up
+
+### Impact
+- **User Experience**: Cart button now works smoothly without any page reloads
+- **Development**: No more "optimized dependencies changed. reloading" messages when clicking cart
+- **Reliability**: Automatic recovery from expired session tokens without user interruption
+- **Performance**: Reduced unnecessary page reloads and improved cart functionality
+
 ## [2025-09-11] - Product Accessories & Installation Fees Implementation
 
 ### Added

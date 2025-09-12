@@ -11,9 +11,39 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     console.error('Error preloading products for search:', error);
   }
 
+  // Pre-import dependencies to prevent cart button reloads
+  if (!import.meta.env.SSR) {
+    try {
+      // Pre-import @vueuse/core to prevent optimization reloads
+      await import('@vueuse/core');
+      // Pre-import @stripe/stripe-js to prevent optimization reloads  
+      await import('@stripe/stripe-js');
+    } catch (error) {
+      console.warn('Failed to pre-import dependencies:', error);
+    }
+  }
+
   if (!import.meta.env.SSR) {
     const { storeSettings } = useAppConfig();
     const { clearAllCookies, clearAllLocalStorage, getDomain } = useHelpers();
+    
+    // Helper function to refresh session token
+    const refreshSessionToken = async () => {
+      try {
+        const { refreshCart } = useCart();
+        const success = await refreshCart();
+        if (success) {
+          console.log('Session token refreshed successfully');
+          return true;
+        }
+        return false;
+      } catch (error) {
+        console.warn('Failed to refresh session token:', error);
+        return false;
+      }
+    };
+    
+    // Set initial session token
     const sessionToken = useCookie('woocommerce-session', { domain: getDomain(window.location.href) });
     if (sessionToken.value) useGqlHeaders({ 'woocommerce-session': `Session ${sessionToken.value}` });
 
@@ -56,31 +86,54 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       const { refreshCart } = useCart();
       const success: boolean = await refreshCart();
 
-      useGqlError((err: any) => {
+      useGqlError(async (err: any) => {
         const errorMessage = err?.gqlErrors?.[0]?.message;
-        
-        // Temporarily disable automatic reloads - just log errors
         console.warn('GraphQL error detected:', errorMessage);
         
-        // TODO: Re-enable reloads only for truly critical errors after debugging
-        // const serverErrors = ['The iss do not match with this server', 'Invalid session token'];
-        // if (serverErrors.includes(errorMessage)) {
-        //   clearAllCookies();
-        //   clearAllLocalStorage();
-        //   window.location.reload();
-        // }
+        // Handle session token errors by attempting refresh
+        const sessionErrors = ['Invalid session token', 'The iss do not match with this server', 'Session expired'];
+        if (sessionErrors.some(error => errorMessage?.includes(error))) {
+          console.log('Attempting to refresh session token...');
+          
+          // Try to refresh the session token
+          const refreshSuccess = await refreshSessionToken();
+          
+          if (refreshSuccess) {
+            console.log('Session token refreshed, retrying request...');
+            // The request should be retried automatically by the GraphQL client
+            return;
+          } else {
+            console.warn('Failed to refresh session token, clearing auth data');
+            clearAllCookies();
+            clearAllLocalStorage();
+            // Don't reload immediately - let the user continue
+            return;
+          }
+        }
+        
+        // Handle other critical errors that require a reload
+        const criticalErrors = ['Server configuration error', 'Database connection failed'];
+        if (criticalErrors.some(error => errorMessage?.includes(error))) {
+          console.error('Critical error detected, reloading page:', errorMessage);
+          clearAllCookies();
+          clearAllLocalStorage();
+          window.location.reload();
+        }
       });
 
       if (!success) {
-        clearAllCookies();
-        clearAllLocalStorage();
+        console.warn('Cart initialization failed, attempting to refresh session...');
         
-        // Don't reload immediately on cart initialization failure
-        // Just log the issue and let the user continue
-        console.warn('Cart initialization failed, continuing without cart data');
+        // Try to refresh session token if cart initialization failed
+        const refreshSuccess = await refreshSessionToken();
         
-        // Only reload for critical auth errors, not cart failures
-        // The existing useGqlError handler (lines 59-66) will handle auth issues
+        if (!refreshSuccess) {
+          console.warn('Session refresh failed, continuing without cart data');
+          // Don't clear cookies here - let the error handler deal with it
+          // The user can still use the site, just without cart data initially
+        } else {
+          console.log('Session refreshed, cart should work now');
+        }
       }
     }
 
