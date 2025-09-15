@@ -27,11 +27,7 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon/apple-touch-icon.png' },
         { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon/android-chrome-192x192.png' },
         { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/favicon/android-chrome-512x512.png' },
-        { rel: 'manifest', href: '/favicon/site.webmanifest' },
-        { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css' }
-      ],
-      script: [
-        { src: 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js' }
+        { rel: 'manifest', href: '/favicon/site.webmanifest' }
       ],
     },
     pageTransition: { name: 'page', mode: 'default' },

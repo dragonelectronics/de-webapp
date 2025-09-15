@@ -10,25 +10,64 @@
       fetchpriority="high"
       placeholder
       placeholder-class="blur-xl" />
-    <div v-if="gallery.nodes.length" class="my-4 gallery-images">
-      <NuxtImg
-        v-for="galleryImg in galleryImages"
-        :key="galleryImg.databaseId"
-        class="cursor-pointer rounded-xl"
-        :width="imgWidth"
-        :height="imgWidth"
-        :src="galleryImg.sourceUrl"
-        :alt="galleryImg.altText || node.name"
-        :title="galleryImg.title || node.name"
-        placeholder
-        placeholder-class="blur-xl"
-        loading="lazy"
-        @click.native="changeImage(galleryImg)" />
+    <div v-if="gallery.nodes.length" class="my-4 max-w-full">
+      <div class="flex items-center gap-3">
+        <!-- Left arrow -->
+        <div class="swiper-button-prev gallery-nav-prev flex-shrink-0"></div>
+        
+        <!-- Carousel container -->
+        <div class="flex-1 overflow-hidden">
+          <Swiper
+            :modules="[Navigation]"
+            :space-between="8"
+            :slides-per-view="3"
+            :breakpoints="{
+              640: { slidesPerView: 4 },
+              768: { slidesPerView: 5 }
+            }"
+            :centered-slides="false"
+            :grab-cursor="true"
+            :allow-touch-move="true"
+            :navigation="{
+              nextEl: '.gallery-nav-next',
+              prevEl: '.gallery-nav-prev'
+            }"
+            class="gallery-swiper"
+          >
+            <SwiperSlide 
+              v-for="galleryImg in galleryImages" 
+              :key="galleryImg.databaseId"
+              class="gallery-slide"
+            >
+              <NuxtImg
+                class="cursor-pointer rounded-xl transition-all duration-200"
+                :class="imageToShow.databaseId === galleryImg.databaseId ? 'border-2 border-accent' : 'border-2 border-transparent'"
+                :width="160"
+                :height="160"
+                :src="galleryImg.sourceUrl"
+                :alt="galleryImg.altText || node.name"
+                :title="galleryImg.title || node.name"
+                placeholder
+                placeholder-class="blur-xl"
+                loading="lazy"
+                @click="changeImage(galleryImg)" />
+            </SwiperSlide>
+          </Swiper>
+        </div>
+        
+        <!-- Right arrow -->
+        <div class="swiper-button-next gallery-nav-next flex-shrink-0"></div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { Swiper, SwiperSlide } from "swiper/vue"
+import { Navigation } from "swiper/modules"
+import "swiper/css"
+import "swiper/css/navigation"
+
 const { FALLBACK_IMG } = useHelpers();
 
 const props = defineProps({
@@ -70,30 +109,68 @@ const imgWidth = 640;
 </script>
 
 <style scoped>
-.gallery-images {
-  display: flex;
-  overflow: auto;
-  gap: 1rem;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
+.gallery-swiper {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  position: relative;
 }
 
-.gallery-images img {
-  width: 72px;
-  aspect-ratio: 5/6;
+.gallery-swiper :deep(.swiper-wrapper) {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.gallery-slide {
+  width: 72px !important;
+  flex-shrink: 0 !important;
+  max-width: 72px !important;
+}
+
+.gallery-slide img {
+  width: 72px !important;
+  height: 72px !important;
   object-fit: cover;
+  display: block;
 }
 
-@media (min-width: 768px) {
-  .gallery-images {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+/* Custom navigation arrows styling */
+.gallery-nav-next,
+.gallery-nav-prev {
+  color: #c40653 !important;
+  background: white !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 10 !important;
+}
 
-    img {
-      width: 100%;
-    }
+.gallery-nav-next:hover,
+.gallery-nav-prev:hover {
+  background: #c40653 !important;
+  color: white !important;
+  transform: scale(1.1) !important;
+}
+
+.gallery-nav-next:after,
+.gallery-nav-prev:after {
+  font-size: 16px !important;
+  font-weight: bold !important;
+}
+
+/* Hide arrows on mobile */
+@media (max-width: 768px) {
+  .gallery-nav-next,
+  .gallery-nav-prev {
+    display: none !important;
   }
 }
 </style>

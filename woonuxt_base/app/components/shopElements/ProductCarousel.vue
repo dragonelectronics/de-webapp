@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import { Swiper } from 'swiper'
+import { Navigation, Pagination, Autoplay } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
+
 interface Props {
   products: any[];
   slidesPerView?: number | 'auto';
@@ -37,8 +43,9 @@ const swiperContainer = ref<HTMLElement>();
 const swiper = ref<any>(null);
 
 onMounted(() => {
-  if (typeof window !== 'undefined' && window.Swiper && swiperContainer.value) {
-    swiper.value = new window.Swiper(swiperContainer.value, {
+  if (swiperContainer.value) {
+    swiper.value = new Swiper(swiperContainer.value, {
+      modules: [Navigation, Pagination, Autoplay],
       slidesPerView: props.slidesPerView,
       spaceBetween: props.spaceBetween,
       loop: props.loop,

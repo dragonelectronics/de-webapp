@@ -360,7 +360,7 @@ const formattedTotalPrice = computed(() => {
         <!-- Mobile-first layout: Stack vertically on mobile, side-by-side on desktop -->
         <div class="flex flex-col gap-6 md:gap-10 md:flex-row md:justify-between lg:gap-24">
           <!-- Product Image Gallery - Full width on mobile -->
-          <div class="w-full md:flex-1">
+          <div class="w-full md:w-1/2">
              <ProductImageGalleryNoSale
                v-if="product.image"
                class="relative w-full"
