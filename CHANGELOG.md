@@ -1,6 +1,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2025-09-16] - Breadcrumb Navigation & Category Filtering Fix
+
+### Fixed
+- **Breadcrumb Category Navigation**: Fixed issue where clicking category names in breadcrumbs would redirect to main products page instead of filtered category page
+- **Category Filtering**: Resolved problem where `/shop/category-name` routes were showing all products instead of category-specific products
+- **Route Parameter Mapping**: Fixed incorrect route parameter access (`route.params.slug` → `route.params.categorySlug`)
+- **Query Parameter Watching**: Fixed route name mismatch in watch function (`'product-category-slug'` → `'product-category-page'`)
+
+### Technical Details
+- **Root Cause**: 
+  - Route parameter was incorrectly accessed as `route.params.slug` instead of `route.params.categorySlug`
+  - Watch function was checking for wrong route name, preventing query parameter updates
+  - GraphQL query was receiving undefined slug parameter, defaulting to show all products
+- **Files Modified**:
+  - `woonuxt_base/app/pages/product-category/[slug].vue` - Fixed route parameter access and route name check
+- **Impact**: 
+  - Breadcrumb navigation now properly filters products by category
+  - Category pages show only relevant products instead of all products
+  - Query parameter watching works correctly for filters and sorting
+
 ## [2025-09-12] - Cart Button Reload Issues & Session Management Fixes
 
 ### Fixed

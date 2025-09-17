@@ -3,7 +3,9 @@ const { setProducts, updateProductList } = useProducts();
 const { isQueryEmpty } = useHelpers();
 const { storeSettings } = useAppConfig();
 const route = useRoute();
-const slug = route.params.slug;
+const slug = route.params.categorySlug;
+
+console.log('Category page - slug:', slug, 'route name:', route.name);
 
 const { data } = await useAsyncGql('getProducts', { slug });
 const productsInCategory = (data.value?.products?.nodes || []) as Product[];
@@ -16,7 +18,7 @@ onMounted(() => {
 watch(
   () => route.query,
   () => {
-    if (route.name !== 'product-category-slug') return;
+    if (route.name !== 'product-category-page') return;
     updateProductList();
   },
 );
