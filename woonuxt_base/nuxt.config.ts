@@ -104,7 +104,6 @@ export default defineNuxtConfig({
 
       addPage('product-page-pager', '/shop/page/:pageNumber', 'products.vue')
       addPage('product-category-page-pager', '/shop/:categorySlug/page/:pageNumber', 'product-category/[slug].vue')
-      addPage('product-page-new', '/shop/:categorySlug/:productSlug-new', 'product/[slug]-new.vue')  // Temporary route for testing new design
       addPage('product-page', '/shop/:categorySlug/:productSlug', 'product/[slug].vue')
       addPage('product-category-page', '/shop/:categorySlug', 'product-category/[slug].vue')
       addPage('shop', '/shop', 'products.vue')

@@ -1,11 +1,29 @@
 <script lang="ts" setup>
 import { StockStatusEnum, ProductTypesEnum, type AddToCartInput } from '#woo';
+import '~/assets/css/single-product-table.css';
 
 const route = useRoute();
 const runtimeConfig = useRuntimeConfig();
-const { storeSettings } = useAppConfig();
-const { arraysEqual, formatArray, checkForVariationTypeOfAny } = useHelpers();
-const { addToCart, isUpdatingCart } = useCart();
+const { storeSettings } = useAppConfig() as any;
+// Safe import of useHelpers with fallback
+let helpers;
+try {
+  helpers = useHelpers();
+} catch (error) {
+  console.warn('useHelpers not available, using fallbacks');
+  helpers = {
+    arraysEqual: (a1: any[], a2: any[]) => JSON.stringify(a1) === JSON.stringify(a2),
+    formatArray: (arr: any[]) => arr,
+    checkForVariationTypeOfAny: () => []
+  };
+}
+const { arraysEqual, formatArray, checkForVariationTypeOfAny } = helpers;
+const { addToCart, addToCartWithAccessories, isUpdatingCart } = useCart();
+const { 
+  extractProductExtensions, 
+  isAirConditioner, 
+  calculateInstallationFee 
+} = useProductExtensions();
 const { t } = useI18n();
 const slug = route.params.productSlug as string;
 
@@ -86,113 +104,384 @@ const disabledAddToCart = computed(() => {
   const isValidActiveVariation = isVariableProduct.value ? !!activeVariation.value : true;
   return isInvalidType || isOutOfStock || isCartUpdating || !isValidActiveVariation;
 });
+
+// Add to cart functionality for sticky bar button (matching ProductCard behavior)
+const isAddingToCartSticky = ref(false);
+const addedToCartSticky = ref(false);
+
+const handleAddToCartSticky = async () => {
+  if (!type.value?.databaseId) return;
+  
+  isAddingToCartSticky.value = true;
+  addedToCartSticky.value = false;
+  
+  try {
+    // Check if we have accessories or installation fees
+    const hasAccessories = selectedAccessories.value.length > 0;
+    const hasInstallationFee = installationFeeAmount.value > 0;
+    
+    if (hasAccessories || hasInstallationFee) {
+      // Prepare accessories data for GraphQL
+      const accessoriesForCart = selectedAccessories.value.map(acc => ({
+        name: acc.name,
+        price: acc.price
+      }));
+      
+      // Prepare installation fee data for GraphQL (backend expects name and price)
+      const installationFeeForCart = hasInstallationFee ? {
+        name: `Installation Service (${installationMeters.value}m cable)`,
+        price: installationFeeAmount.value
+      } : undefined;
+      
+      // Add main product with accessories and installation fee to cart
+      await addToCartWithAccessories(
+        type.value.databaseId, 
+        quantity.value, 
+        accessoriesForCart,
+        installationFeeForCart
+      );
+    } else {
+      // Use regular addToCart for products without accessories or installation fees
+      await addToCart({
+        productId: type.value.databaseId,
+        quantity: quantity.value
+      });
+    }
+    
+    addedToCartSticky.value = true;
+    
+    // Reset the "Added" state after 2 seconds
+    setTimeout(() => {
+      addedToCartSticky.value = false;
+    }, 2000);
+  } catch (error) {
+    console.error('Failed to add to cart:', error);
+  } finally {
+    isAddingToCartSticky.value = false;
+  }
+};
+
+// Button text based on state (matching ProductCard)
+const addToCartButtonTextSticky = computed(() => {
+  if (addedToCartSticky.value) return 'Added!';
+  if (isAddingToCartSticky.value) return 'Adding...';
+  return t('messages.shop.addToCart');
+});
+
+// Add to cart functionality for form button (matching ProductCard behavior)
+const isAddingToCartForm = ref(false);
+const addedToCartForm = ref(false);
+
+const handleAddToCartForm = async () => {
+  if (!type.value?.databaseId) return;
+  
+  isAddingToCartForm.value = true;
+  addedToCartForm.value = false;
+  
+  try {
+    // Check if we have accessories or installation fees
+    const hasAccessories = selectedAccessories.value.length > 0;
+    const hasInstallationFee = installationFeeAmount.value > 0;
+    
+    if (hasAccessories || hasInstallationFee) {
+      // Prepare accessories data for GraphQL
+      const accessoriesForCart = selectedAccessories.value.map(acc => ({
+        name: acc.name,
+        price: acc.price
+      }));
+      
+      // Prepare installation fee data for GraphQL (backend expects name and price)
+      const installationFeeForCart = hasInstallationFee ? {
+        name: `Installation Service (${installationMeters.value}m cable)`,
+        price: installationFeeAmount.value
+      } : undefined;
+      
+      // Add main product with accessories and installation fee to cart
+      await addToCartWithAccessories(
+        type.value.databaseId, 
+        quantity.value, 
+        accessoriesForCart,
+        installationFeeForCart
+      );
+    } else {
+      // Use regular addToCart for products without accessories or installation fees
+      await addToCart({
+        productId: type.value.databaseId,
+        quantity: quantity.value
+      });
+    }
+    
+    addedToCartForm.value = true;
+    
+    // Reset the "Added" state after 2 seconds
+    setTimeout(() => {
+      addedToCartForm.value = false;
+    }, 2000);
+  } catch (error) {
+    console.error('Failed to add to cart:', error);
+  } finally {
+    isAddingToCartForm.value = false;
+  }
+};
+
+// Button text based on state for form button (matching ProductCard)
+const addToCartButtonTextForm = computed(() => {
+  if (addedToCartForm.value) return 'Added!';
+  if (isAddingToCartForm.value) return 'Adding...';
+  return t('messages.shop.addToCart');
+});
+
+// Extract product model from WooCommerce meta data
+const productModel = computed(() => {
+  const metaData = product.value?.metaData;
+  if (!metaData) return null;
+  
+  const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
+  return modelMeta?.value || null;
+});
+
+// Product extensions (accessories and installation fees)
+const productExtensions = ref<any>(null);
+const selectedAccessories = ref<any[]>([]);
+const installationFeeAmount = ref(0);
+const installationMeters = ref(0);
+const isLoadingExtensions = ref(false);
+
+// Check if this is an air conditioner product
+const showInstallationCalculator = computed(() => {
+  return isAirConditioner(product.value) && productExtensions.value?.installation_fee;
+});
+
+// Extract product extensions from existing product data
+onMounted(() => {
+  if (product.value) {
+    isLoadingExtensions.value = true;
+    try {
+      productExtensions.value = extractProductExtensions(product.value);
+    } catch (error) {
+      console.error('Failed to extract product extensions:', error);
+    } finally {
+      isLoadingExtensions.value = false;
+    }
+  }
+});
+
+// Handle accessories selection change
+const handleAccessoriesChange = (accessories: any[]) => {
+  selectedAccessories.value = accessories;
+};
+
+// Handle installation fee change
+const handleInstallationChange = (fee: number, meters: number) => {
+  installationFeeAmount.value = fee;
+  installationMeters.value = meters;
+};
+
+// Calculate total price including accessories and installation fee
+const totalPrice = computed(() => {
+  const basePrice = parseFloat((type.value?.salePrice || type.value?.regularPrice || '0').replace(/[^0-9.]/g, ''));
+  const accessoriesTotal = selectedAccessories.value.reduce((sum, acc) => sum + acc.price, 0);
+  const installationTotal = installationFeeAmount.value || 0;
+  return basePrice + accessoriesTotal + installationTotal;
+});
+
+// Format total price for display
+const formattedTotalPrice = computed(() => {
+  return `Rs ${totalPrice.value.toLocaleString()}`;
+});
 </script>
 
 <template>
-  <main class="container relative py-6 xl:max-w-7xl">
-    <div v-if="product">
-      <SEOHead :info="product" />
-      <Breadcrumb :product class="mb-6" v-if="storeSettings.showBreadcrumbOnSingleProduct" />
+  <div class="flex flex-col min-h-screen">
+    <!-- Breadcrumb moved outside main container with custom styling -->
+    <ClientOnly>
+      <Breadcrumb 
+        v-if="storeSettings.showBreadcrumbOnSingleProduct" 
+        :product 
+        class="flex text-sm leading-none text-gray-400 gap-1 items-center mb-6 px-4 md:px-0"
+        style="padding: 20px 20px 0px 0px; margin-left: 5%; width: 90%;" />
+    </ClientOnly>
 
-      <div class="flex flex-col gap-10 md:flex-row md:justify-between lg:gap-24">
-        <ProductImageGallery
-          v-if="product.image"
-          class="relative flex-1"
-          :main-image="product.image"
-          :gallery="product.galleryImages!"
-          :node="type"
-          :activeVariation="activeVariation || {}" />
-        <NuxtImg v-else class="relative flex-1 skeleton" src="/images/placeholder.jpg" :alt="product?.name || 'Product'" />
-
-        <div class="lg:max-w-md xl:max-w-lg md:py-2 w-full">
-          <div class="flex justify-between mb-4">
-            <div class="flex-1">
-              <h1 class="flex flex-wrap items-center gap-2 mb-2 text-2xl font-sesmibold">
-                {{ type.name }}
-                <LazyWPAdminLink :link="`/wp-admin/post.php?post=${product.databaseId}&action=edit`">Edit</LazyWPAdminLink>
-              </h1>
-              <StarRating :rating="product.averageRating || 0" :count="product.reviewCount || 0" v-if="storeSettings.showReviews" />
-            </div>
-            <ProductPrice class="text-xl" :sale-price="type.salePrice" :regular-price="type.regularPrice" />
-          </div>
-
-          <div class="grid gap-2 my-8 text-sm empty:hidden">
-            <div v-if="!isExternalProduct" class="flex items-center gap-2">
-              <span class="text-gray-400">{{ $t('messages.shop.availability') }}: </span>
-              <StockStatus :stockStatus @updated="mergeLiveStockStatus" />
-            </div>
-            <div class="flex items-center gap-2" v-if="storeSettings.showSKU && product.sku">
-              <span class="text-gray-400">{{ $t('messages.shop.sku') }}: </span>
-              <span>{{ product.sku || 'N/A' }}</span>
-            </div>
-          </div>
-
-          <div class="mb-8 font-light prose" v-html="product.shortDescription || product.description" />
-
-          <hr />
-
-          <form @submit.prevent="addToCart(selectProductInput)">
-            <AttributeSelections
-              v-if="isVariableProduct && product.attributes && product.variations"
-              class="mt-4 mb-8"
-              :attributes="product.attributes.nodes"
-              :defaultAttributes="product.defaultAttributes"
-              :variations="product.variations.nodes"
-              @attrs-changed="updateSelectedVariations" />
-            <div
-              v-if="isVariableProduct || isSimpleProduct"
-              class="fixed bottom-0 left-0 z-10 flex items-center w-full gap-4 p-4 mt-12 bg-white md:static md:bg-transparent bg-opacity-90 md:p-0">
-              <input
-                v-model="quantity"
-                type="number"
-                min="1"
-                aria-label="Quantity"
-                class="bg-white border rounded-lg flex text-left p-2.5 w-20 gap-4 items-center justify-center focus:outline-none" />
-              <AddToCartButton class="flex-1 w-full md:max-w-xs" :disabled="disabledAddToCart" :class="{ loading: isUpdatingCart }" />
-            </div>
-            <a
-              v-if="isExternalProduct && product.externalUrl"
-              :href="product.externalUrl"
-              target="_blank"
-              class="rounded-lg flex font-bold bg-gray-800 text-white text-center min-w-[150px] p-2.5 gap-4 items-center justify-center focus:outline-none">
-              {{ product?.buttonText || 'View product' }}
-            </a>
-          </form>
-
-          <div v-if="storeSettings.showProductCategoriesOnSingleProduct && product.productCategories">
-            <div class="grid gap-2 my-8 text-sm">
-              <div class="flex items-center gap-2">
-                <span class="text-gray-400">{{ $t('messages.shop.category', 2) }}:</span>
-                <div class="product-categories">
-                  <NuxtLink
-                    v-for="category in product.productCategories.nodes"
-                    :key="category.databaseId"
-                    :to="`${productCategoryPermallink}${decodeURIComponent(category?.slug || '')}`"
-                    class="hover:text-primary"
-                    :title="category.name"
-                    >{{ category.name }}<span class="comma">, </span>
-                  </NuxtLink>
-                </div>
-              </div>
-            </div>
-            <hr />
-          </div>
-
-          <div class="flex flex-wrap gap-4">
-            <WishlistButton :product />
-            <ShareButton :product />
+    <!-- New Sticky Title Bar - Mobile Responsive -->
+    <ClientOnly>
+      <div 
+          class="flex flex-col md:flex-row justify-between mb-4 mx-4 md:mx-auto"
+          style="
+            background-color: #f5f5f5;
+            padding: 22px;
+            border-radius: 60px;
+            position: sticky;
+            top: 0;
+            width: 90%;
+            align-self: center;
+            z-index: 39;
+          ">
+        <!-- Product Title - Full width on mobile, flex-1 on desktop -->
+        <div class="flex-1 mb-4 md:mb-0">
+          <h1 class="flex flex-wrap items-center gap-2 mb-1 text-lg md:text-2xl font-sesmibold">
+            {{ type.name }}
+            <LazyWPAdminLink :link="`/wp-admin/post.php?post=${product.databaseId}&action=edit`">Edit</LazyWPAdminLink>
+          </h1>
+          <div v-if="productModel" class="text-sm text-gray-500 uppercase font-medium" style="line-height: 0.25rem;">
+            {{ productModel }}
           </div>
         </div>
+        
+        <!-- Pricing and Add to Cart - Stacked on mobile, side by side on desktop -->
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div 
+             class="flex flex-col items-end font-semibold text-lg md:text-xl justify-center"
+             style="margin-right: 0; align-self: center;">
+             <div class="flex items-center gap-2">
+               <span class="text-gray-400 line-through font-normal">{{ type.regularPrice || '' }}</span>
+               <span class="ml-2">{{ formattedTotalPrice }}</span>
+             </div>
+             <div v-if="type.salePrice" class="bg-accent text-white text-xs font-medium px-2 py-1 rounded-full mt-1">
+               -{{ Math.round((1 - parseFloat(type.salePrice.replace(/[^0-9.]/g, '')) / parseFloat((type.regularPrice || '0').replace(/[^0-9.]/g, ''))) * 100) }}%
+             </div>
+           </div>
+           <button 
+             v-if="isVariableProduct || isSimpleProduct"
+             type="button"
+             @click="handleAddToCartSticky"
+             class="rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center min-w-[150px] p-2.5 gap-4 items-center justify-center focus:outline-none w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200" 
+             :disabled="disabledAddToCart || isAddingToCartSticky">
+             <span>{{ addToCartButtonTextSticky }}</span>
+             <LoadingIcon v-if="isAddingToCartSticky" stroke="4" size="12" color="#fff" />
+           </button>
+        </div>
       </div>
-      <div v-if="product.description || product.reviews" class="my-32">
-        <ProductTabs :product />
+    </ClientOnly>
+
+    <main class="container relative py-6 xl:max-w-7xl px-4 md:px-0">
+      <div v-if="product">
+        <SEOHead :info="product" />
+
+        <!-- Mobile-first layout: Stack vertically on mobile, side-by-side on desktop -->
+        <div class="flex flex-col gap-6 md:gap-10 md:flex-row md:justify-between lg:gap-24">
+          <!-- Product Image Gallery - Full width on mobile -->
+          <div class="w-full md:w-1/2">
+             <ProductImageGalleryNoSale
+               v-if="product.image"
+               class="relative w-full"
+               :main-image="product.image"
+               :gallery="product.galleryImages!"
+               :node="type"
+               :activeVariation="activeVariation || {}" />
+            <NuxtImg v-else class="relative w-full skeleton" src="/images/placeholder.jpg" :alt="product?.name || 'Product'" />
+          </div>
+
+          <!-- Product Details - Full width on mobile, constrained on desktop -->
+          <div class="w-full md:lg:max-w-md xl:max-w-lg md:py-2">
+            <!-- Stock Status and SKU - Mobile optimized -->
+            <div class="grid gap-2 text-sm empty:hidden" style="padding-left: 0.65rem;">
+              <div v-if="!isExternalProduct" class="flex items-center gap-2">
+                <div 
+                  class="w-2 h-2 rounded-full"
+                  :class="{
+                    'bg-green-500': stockStatus === 'IN_STOCK',
+                    'bg-red-500': stockStatus === 'OUT_OF_STOCK',
+                    'bg-yellow-500': stockStatus === 'ON_BACKORDER'
+                  }">
+                </div>
+                <span 
+                  class="text-sm font-medium"
+                  :class="{
+                    'text-green-600': stockStatus === 'IN_STOCK',
+                    'text-red-600': stockStatus === 'OUT_OF_STOCK',
+                    'text-yellow-600': stockStatus === 'ON_BACKORDER'
+                  }">
+                  {{ stockStatus === 'IN_STOCK' ? 'In Stock' : stockStatus === 'OUT_OF_STOCK' ? 'Out of Stock' : 'On Backorder' }}
+                </span>
+              </div>
+              <div class="flex items-center gap-2" v-if="storeSettings.showSKU && product.sku">
+                <span class="text-gray-400">{{ $t('messages.shop.sku') }}: </span>
+                <span>{{ product.sku || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Product Description - Mobile optimized -->
+            <div class="mb-6 md:mb-8 font-light prose text-sm md:text-base" v-html="product.shortDescription || product.description" />
+
+            <hr class="my-4 md:my-6" />
+
+            <!-- Product Form - Mobile optimized -->
+            <form @submit.prevent="handleAddToCartForm">
+              <AttributeSelections
+                v-if="isVariableProduct && product.attributes && product.variations"
+                class="mt-4 mb-6 md:mb-8"
+                :attributes="product.attributes.nodes"
+                :defaultAttributes="product.defaultAttributes"
+                :variations="product.variations.nodes"
+                @attrs-changed="updateSelectedVariations" />
+
+              <!-- Product Accessories -->
+              <ProductAccessories
+                v-if="productExtensions?.product_accessories?.length > 0"
+                :accessories="productExtensions.product_accessories"
+                @accessories-changed="handleAccessoriesChange"
+                class="mb-6 md:mb-8"
+              />
+
+              <!-- Installation Calculator for Air Conditioners -->
+              <InstallationCalculator
+                v-if="showInstallationCalculator"
+                :installation-fee="productExtensions.installation_fee"
+                @installation-changed="handleInstallationChange"
+                class="mb-6 md:mb-8"
+              />
+              
+              <!-- Mobile: Fixed bottom bar, Desktop: Static -->
+              <div
+                v-if="isVariableProduct || isSimpleProduct"
+                class="fixed bottom-0 left-0 z-10 flex items-center w-full gap-4 p-4 mt-12 bg-white md:static md:bg-transparent bg-opacity-90 md:p-0 md:mt-0">
+                <input
+                  v-model="quantity"
+                  type="number"
+                  min="1"
+                  aria-label="Quantity"
+                  class="bg-white border rounded-lg flex text-left p-2.5 w-20 gap-4 items-center justify-center focus:outline-none" />
+                <button 
+                  type="submit"
+                  class="flex-1 w-full md:max-w-xs rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center p-2.5 gap-4 items-center justify-center focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+                  :disabled="disabledAddToCart || isAddingToCartForm">
+                  <span>{{ addToCartButtonTextForm }}</span>
+                  <LoadingIcon v-if="isAddingToCartForm" stroke="4" size="12" color="#fff" />
+                </button>
+              </div>
+              
+              <a
+                v-if="isExternalProduct && product.externalUrl"
+                :href="product.externalUrl"
+                target="_blank"
+                class="rounded-lg flex font-bold bg-gray-800 text-white text-center min-w-[150px] p-2.5 gap-4 items-center justify-center focus:outline-none w-full md:w-auto">
+                {{ product?.buttonText || 'View product' }}
+              </a>
+            </form>
+
+            <hr class="my-4 md:my-6" />
+
+            <!-- Wishlist and Share buttons - Mobile optimized -->
+            <div class="flex flex-wrap gap-4 mb-8 md:mb-0">
+              <WishlistButton :product />
+              <ShareButton :product />
+            </div>
+          </div>
+        </div>
+        
+        <!-- Product Tabs - Mobile optimized -->
+        <div v-if="product.description || product.reviews" class="my-16 md:my-32">
+          <ProductTabs :product />
+        </div>
+        
+        <!-- Related Products - Mobile optimized -->
+        <div class="my-16 md:my-32" v-if="product.related && storeSettings.showRelatedProducts">
+          <div class="mb-4 text-lg md:text-xl font-semibold">{{ $t('messages.shop.youMayLike') }}</div>
+          <LazyProductCarousel :products="product.related.nodes" />
+        </div>
       </div>
-      <div class="my-32" v-if="product.related && storeSettings.showRelatedProducts">
-        <div class="mb-4 text-xl font-semibold">{{ $t('messages.shop.youMayLike') }}</div>
-        <LazyProductCarousel :products="product.related.nodes" />
-      </div>
-    </div>
-  </main>
+    </main>
+  </div>
 </template>
 
 <style scoped>
@@ -203,4 +492,9 @@ const disabledAddToCart = computed(() => {
 input[type='number']::-webkit-inner-spin-button {
   opacity: 1;
 }
+
+
 </style>
+
+
+

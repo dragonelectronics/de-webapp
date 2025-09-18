@@ -25,7 +25,7 @@ const toggleShopDropdown = () => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-white">
+  <header class="top-0 z-40 bg-white">
     <!-- Mobile Header -->
     <div class="lg:hidden px-4">
       <div class="flex items-center justify-between py-2">

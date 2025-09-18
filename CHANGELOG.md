@@ -1,6 +1,37 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2025-09-18] - Hero Banner Carousel Implementation
+
+### Added
+- **HeroBannerCarousel Component**: New carousel component with 3 slides featuring LG Innovation Days theme
+- **Progress Bar Navigation**: Custom progress bars that fill during each slide's duration (5 seconds)
+- **Inline Controls**: Previous, Pause/Play, and Next buttons positioned next to progress bars
+- **Auto-advance Functionality**: Slides automatically advance when progress bars reach 100%
+- **Swiper.js Integration**: Built on Swiper.js for smooth transitions and touch/swipe support
+
+### Features
+- **Responsive Design**: Mobile-first approach with tablet and desktop optimizations
+- **Custom Progress Animation**: Smooth progress bar filling with 50ms update intervals
+- **Pause/Resume**: Toggle functionality that stops progress animation and auto-advancement
+- **Manual Navigation**: Next/Previous buttons for user control
+
+### Technical Implementation
+- **Custom Progress Tracking**: Uses `setInterval` for smooth progress bar animation
+- **Memory Management**: Properly clears intervals on component unmount
+- **Type Safety**: Added TypeScript types for progress array and slide indices
+- **Error Handling**: Comprehensive null checks and bounds validation
+- **Performance**: Optimized with `nextTick()` for proper DOM initialization
+
+### Files Modified
+- `woonuxt_base/app/components/generalElements/HeroBannerCarousel.vue` - New carousel component
+- `woonuxt_base/app/pages/index.vue` - Updated to use new carousel component
+
+### Impact
+- Enhanced homepage with dynamic, engaging hero banner
+- Improved user experience with interactive carousel controls
+- Maintains brand consistency with LG-themed content and styling
+
 ## [2025-09-16] - Breadcrumb Navigation & Category Filtering Fix
 
 ### Fixed

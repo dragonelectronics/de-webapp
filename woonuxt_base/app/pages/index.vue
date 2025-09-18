@@ -28,7 +28,7 @@ useSeoMeta({
 
 <template>
   <main>
-    <HeroBanner />
+    <HeroBannerCarousel />
     
     <ProductCategories />
 
