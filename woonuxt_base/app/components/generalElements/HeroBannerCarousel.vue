@@ -3,22 +3,26 @@
     <div class="swiper hero-carousel" ref="swiperContainer">
       <div class="swiper-wrapper">
         <!-- Slide 1: LG Innovation Days -->
-        <div class="swiper-slide">
-          <div class="container mx-auto px-4 h-full flex items-center">
-            <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
-              <!-- Left Panel - Text Content -->
-              <div class="space-y-6">
+        <div class="swiper-slide relative">
+          <!-- Background Image -->
+          <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/HS_REF_BOGO_August-v6_1600x600.avif')"></div>
+          <div class="absolute inset-0 bg-black/20"></div>
+          
+          <div class="container mx-auto px-4 h-full flex items-center relative z-10">
+            <div class="w-full">
+              <!-- Text Content -->
+              <div class="space-y-6 max-w-4xl">
                 <div class="space-y-2">
                   <span class="text-accent font-semibold tracking-wide uppercase text-sm">
                     LG INNOVATION DAYS
                   </span>
-                  <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-gray-900">
+                  <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-white drop-shadow-lg">
                     One event, endless innovation—
                     <span class="text-accent">Save up to $2,000</span>
                   </h1>
                 </div>
                 
-                <p class="text-lg text-gray-600 max-w-lg">
+                <p class="text-lg text-white/90 max-w-lg drop-shadow-md">
                   Celebrate technology with LG's most advanced home appliances. For the first time ever, get double the savings during our Buy More, Save More Event—now including top home electronics and OLED TVs.
                 </p>
                 
@@ -26,20 +30,20 @@
                   <button class="px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200">
                     Shop Now
                   </button>
-                  <button class="px-8 py-4 bg-white text-gray-800 font-semibold border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                  <button class="px-8 py-4 bg-white/90 text-gray-800 font-semibold border border-white/30 rounded-lg hover:bg-white transition-colors duration-200 backdrop-blur-sm">
                     Learn More
                   </button>
                 </div>
                 
                 <!-- Progress indicators + controls -->
                 <div class="flex items-center gap-3 pt-4">
-                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[0] + '%' }"></div>
                   </div>
-                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[1] + '%' }"></div>
                   </div>
-                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[2] + '%' }"></div>
                   </div>
 
@@ -69,68 +73,6 @@
                     >
                       <Icon name="ion:chevron-forward" size="18" />
                     </button>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Right Panel - Products -->
-              <div class="relative">
-                <div class="absolute inset-0 bg-gradient-to-br from-red-900 via-purple-900 to-red-800 rounded-2xl transform rotate-3 opacity-90"></div>
-                <div class="relative z-10 w-full h-[500px] rounded-2xl overflow-hidden flex items-center justify-center">
-                  <!-- Circuit pattern background -->
-                  <div class="absolute inset-0 opacity-20">
-                    <div class="w-full h-full bg-gradient-to-br from-orange-400/30 to-red-500/30"></div>
-                  </div>
-                  
-                  <!-- Large title -->
-                  <div class="absolute top-8 right-8 text-white">
-                    <div class="text-6xl font-bold leading-none">
-                      <div>INNOVATION</div>
-                      <div>DAYS</div>
-                    </div>
-                  </div>
-                  
-                  <!-- Products showcase -->
-                  <div class="relative z-10 flex items-center justify-center space-x-4">
-                    <!-- Washer/Dryer -->
-                    <div class="w-16 h-24 bg-gray-800 rounded-lg shadow-lg"></div>
-                    
-                    <!-- Kitchen appliances -->
-                    <div class="space-y-2">
-                      <div class="w-20 h-12 bg-gray-800 rounded"></div>
-                      <div class="w-20 h-16 bg-gray-300 rounded"></div>
-                    </div>
-                    
-                    <!-- Refrigerator -->
-                    <div class="w-16 h-32 bg-gray-300 rounded-lg shadow-lg relative">
-                      <div class="absolute right-0 top-4 w-6 h-24 bg-gray-400 rounded-l-lg"></div>
-                    </div>
-                    
-                    <!-- TV -->
-                    <div class="w-24 h-16 bg-black rounded-lg shadow-lg relative">
-                      <div class="absolute inset-1 bg-gradient-to-br from-purple-500 to-orange-400 rounded"></div>
-                    </div>
-                    
-                    <!-- Monitor -->
-                    <div class="w-20 h-12 bg-white rounded-lg shadow-lg relative">
-                      <div class="absolute inset-1 bg-gradient-to-br from-blue-400 to-green-400 rounded grid grid-cols-3 gap-1 p-1">
-                        <div class="bg-white rounded-sm"></div>
-                        <div class="bg-white rounded-sm"></div>
-                        <div class="bg-white rounded-sm"></div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <!-- Award badge -->
-                  <div class="absolute bottom-8 left-8 bg-white/10 backdrop-blur-sm border-2 border-accent p-4 rounded-lg">
-                    <div class="text-white text-center">
-                      <div class="flex justify-center mb-2">
-                        <span class="text-yellow-400">★★★★★</span>
-                      </div>
-                      <div class="text-xs font-semibold">AMERICA'S MOST</div>
-                      <div class="text-lg font-bold">RELIABLE</div>
-                      <div class="text-xs font-semibold">LINE OF APPLIANCES</div>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -138,45 +80,49 @@
           </div>
         </div>
 
-        <!-- Slide 2: OLED TV Focus -->
-        <div class="swiper-slide">
-          <div class="container mx-auto px-4 h-full flex items-center">
-            <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
-              <!-- Left Panel - Text Content -->
-              <div class="space-y-6">
+        <!-- Slide 2: Heat Pump Dryer -->
+        <div class="swiper-slide relative">
+          <!-- Background Image -->
+          <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/HS_HeatPump_Dryer_Save300-v2_1600x600.avif')"></div>
+          <div class="absolute inset-0 bg-black/20"></div>
+          
+          <div class="container mx-auto px-4 h-full flex items-center relative z-10">
+            <div class="w-full">
+              <!-- Text Content -->
+              <div class="space-y-6 max-w-4xl">
                 <div class="space-y-2">
                   <span class="text-accent font-semibold tracking-wide uppercase text-sm">
-                    OLED Technology
+                    Heat Pump Technology
                   </span>
-                  <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-gray-900">
-                    Experience 
-                    <span class="text-accent">Perfect Black</span> 
-                    & Infinite Contrast
+                  <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-white drop-shadow-lg">
+                    Save up to 
+                    <span class="text-accent">$300</span> 
+                    on Heat Pump Dryers
                   </h1>
                 </div>
                 
-                <p class="text-lg text-gray-600 max-w-lg">
-                  Discover the future of television with LG's OLED evo AI technology. Self-lit pixels deliver perfect blacks, infinite contrast, and stunning color accuracy for an unparalleled viewing experience.
+                <p class="text-lg text-white/90 max-w-lg drop-shadow-md">
+                  Experience energy-efficient drying with LG's advanced heat pump technology. Save money on energy bills while protecting your clothes with gentle, low-temperature drying.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row gap-4">
                   <button class="px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200">
-                    Shop OLED TVs
+                    Shop Heat Pump Dryers
                   </button>
-                  <button class="px-8 py-4 bg-white text-gray-800 font-semibold border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
-                    Compare Models
+                  <button class="px-8 py-4 bg-white/90 text-gray-800 font-semibold border border-white/30 rounded-lg hover:bg-white transition-colors duration-200 backdrop-blur-sm">
+                    Learn More
                   </button>
                 </div>
                 
                 <!-- Progress indicators + controls -->
                 <div class="flex items-center gap-3 pt-4">
-                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[0] + '%' }"></div>
                   </div>
-                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[1] + '%' }"></div>
                   </div>
-                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[2] + '%' }"></div>
                   </div>
 
@@ -206,28 +152,6 @@
                     >
                       <Icon name="ion:chevron-forward" size="18" />
                     </button>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Right Panel - OLED TV -->
-              <div class="relative">
-                <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-800 rounded-2xl transform rotate-3"></div>
-                <div class="relative z-10 w-full h-[500px] rounded-2xl overflow-hidden flex items-center justify-center">
-                  <!-- TV Display -->
-                  <div class="w-80 h-48 bg-black rounded-lg shadow-2xl relative">
-                    <div class="absolute inset-2 bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 rounded flex items-center justify-center">
-                      <div class="text-white text-center">
-                        <div class="text-2xl font-bold mb-2">OLED evo AI</div>
-                        <div class="text-sm opacity-80">Perfect Black Technology</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <!-- Floating elements -->
-                  <div class="absolute top-8 right-8 text-white">
-                    <div class="text-4xl font-bold">OLED</div>
-                    <div class="text-sm opacity-80">Self-lit Pixels</div>
                   </div>
                 </div>
               </div>
@@ -238,9 +162,9 @@
         <!-- Slide 3: Smart Home Appliances -->
         <div class="swiper-slide">
           <div class="container mx-auto px-4 h-full flex items-center">
-            <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
-              <!-- Left Panel - Text Content -->
-              <div class="space-y-6">
+            <div class="w-full">
+              <!-- Text Content -->
+              <div class="space-y-6 max-w-4xl">
                 <div class="space-y-2">
                   <span class="text-accent font-semibold tracking-wide uppercase text-sm">
                     Smart Home
@@ -303,49 +227,6 @@
                     >
                       <Icon name="ion:chevron-forward" size="18" />
                     </button>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Right Panel - Smart Appliances -->
-              <div class="relative">
-                <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-800 rounded-2xl transform rotate-3"></div>
-                <div class="relative z-10 w-full h-[500px] rounded-2xl overflow-hidden flex items-center justify-center">
-                  <!-- Smart appliances grid -->
-                  <div class="grid grid-cols-2 gap-4">
-                    <!-- Smart Fridge -->
-                    <div class="w-24 h-32 bg-gray-300 rounded-lg shadow-lg relative">
-                      <div class="absolute inset-1 bg-gradient-to-br from-blue-400 to-cyan-400 rounded flex items-center justify-center">
-                        <div class="text-white text-xs font-bold text-center">AI<br/>FRIDGE</div>
-                      </div>
-                    </div>
-                    
-                    <!-- Smart Washer -->
-                    <div class="w-24 h-32 bg-gray-800 rounded-lg shadow-lg relative">
-                      <div class="absolute inset-1 bg-gradient-to-br from-green-400 to-emerald-400 rounded flex items-center justify-center">
-                        <div class="text-white text-xs font-bold text-center">SMART<br/>WASH</div>
-                      </div>
-                    </div>
-                    
-                    <!-- Smart Oven -->
-                    <div class="w-24 h-24 bg-gray-300 rounded-lg shadow-lg relative">
-                      <div class="absolute inset-1 bg-gradient-to-br from-orange-400 to-red-400 rounded flex items-center justify-center">
-                        <div class="text-white text-xs font-bold text-center">AI<br/>OVEN</div>
-                      </div>
-                    </div>
-                    
-                    <!-- Smart Dishwasher -->
-                    <div class="w-24 h-24 bg-gray-800 rounded-lg shadow-lg relative">
-                      <div class="absolute inset-1 bg-gradient-to-br from-purple-400 to-pink-400 rounded flex items-center justify-center">
-                        <div class="text-white text-xs font-bold text-center">SMART<br/>WASH</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <!-- Smart home indicator -->
-                  <div class="absolute top-8 right-8 text-white">
-                    <div class="text-4xl font-bold">SMART</div>
-                    <div class="text-sm opacity-80">Connected Living</div>
                   </div>
                 </div>
               </div>
