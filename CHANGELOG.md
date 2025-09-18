@@ -1,6 +1,44 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2025-01-27] - ProductCategories Component Redesign
+
+### Added
+- **Horizontal Carousel Layout**: Transformed ProductCategories from grid to horizontal carousel design
+- **Product Image Integration**: Added category images from `/images/categories/` folder
+- **Navigation Controls**: Left/right arrows and pagination dots for carousel navigation
+- **Responsive Design**: Mobile-first approach with adaptive items per slide
+
+### Features
+- **Dynamic Items Per Slide**: 
+  - Mobile (< 640px): 4 items per slide
+  - Small Tablet (640-768px): 4 items per slide
+  - Tablet (768-1024px): 4 items per slide
+  - Desktop (≥ 1024px): 5 items per slide
+- **Responsive Card Sizes**: Adaptive card widths from 96px (mobile) to 192px (desktop)
+- **Smooth Transitions**: CSS transitions for carousel movement and hover effects
+- **Touch/Swipe Support**: Built-in carousel functionality for mobile devices
+
+### Technical Implementation
+- **Vue 3 Composition API**: Uses `ref`, `computed`, `onMounted`, and `onUnmounted`
+- **Window Resize Detection**: Dynamic recalculation of slides on screen size changes
+- **Memory Management**: Proper event listener cleanup on component unmount
+- **Type Safety**: Full TypeScript support with proper type definitions
+
+### Categories Updated
+- OLED TVs, Refrigerators, Monitors, Laundry, Air Conditioners
+- Cooking, Laptops, Dishwashers, Soundbars, Vacuums
+- All categories now use proper product images instead of icons
+
+### Files Modified
+- `woonuxt_base/app/components/ProductCategories.vue` - Complete redesign with carousel functionality
+
+### Impact
+- **Improved User Experience**: Better visual representation with product images
+- **Mobile Optimization**: Fully responsive design that works across all devices
+- **Performance**: Efficient carousel implementation with proper memory management
+- **Accessibility**: Proper navigation controls and touch support
+
 ## [2025-09-18] - Hero Banner Carousel Implementation
 
 ### Added

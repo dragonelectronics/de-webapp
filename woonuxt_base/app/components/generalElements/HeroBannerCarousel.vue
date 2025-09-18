@@ -6,7 +6,7 @@
         <div class="swiper-slide relative">
           <!-- Background Image -->
           <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/HS_REF_BOGO_August-v6_1600x600.avif')"></div>
-          <div class="absolute inset-0 bg-black/20"></div>
+          <div class="absolute inset-0"></div>
           
           <div class="container mx-auto px-4 h-full flex items-center relative z-10">
             <div class="w-full">
@@ -84,7 +84,7 @@
         <div class="swiper-slide relative">
           <!-- Background Image -->
           <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/HS_HeatPump_Dryer_Save300-v2_1600x600.avif')"></div>
-          <div class="absolute inset-0 bg-black/20"></div>
+          <div class="absolute inset-0"></div>
           
           <div class="container mx-auto px-4 h-full flex items-center relative z-10">
             <div class="w-full">
@@ -94,14 +94,14 @@
                   <span class="text-accent font-semibold tracking-wide uppercase text-sm">
                     Heat Pump Technology
                   </span>
-                  <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-white drop-shadow-lg">
+                  <h1 class="text-4xl lg:text-4xl font-bold leading-tight text-black drop-shadow-lg">
                     Save up to 
                     <span class="text-accent">$300</span> 
                     on Heat Pump Dryers
                   </h1>
                 </div>
                 
-                <p class="text-lg text-white/90 max-w-lg drop-shadow-md">
+                <p class="text-lg text-black/90 max-w-lg drop-shadow-md">
                   Experience energy-efficient drying with LG's advanced heat pump technology. Save money on energy bills while protecting your clothes with gentle, low-temperature drying.
                 </p>
                 
@@ -109,10 +109,9 @@
                   <button class="px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200">
                     Shop Heat Pump Dryers
                   </button>
-                  <button class="px-8 py-4 bg-white/90 text-gray-800 font-semibold border border-white/30 rounded-lg hover:bg-white transition-colors duration-200 backdrop-blur-sm">
-                    Learn More
-                  </button>
                 </div>
+        
+               
                 
                 <!-- Progress indicators + controls -->
                 <div class="flex items-center gap-3 pt-4">

@@ -1,29 +1,81 @@
 <template>
-  <section class="py-16">
+  <section class="py-16 bg-stone-50">
     <div class="container mx-auto px-4">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl font-bold mb-4 text-gray-900">Shop top appliances and electronics</h2>
+      <div class="text-center mb-8 md:mb-12">
+        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop top appliances and electronics</h2>
       </div>
       
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div 
-          v-for="(category, index) in categories" 
-          :key="index" 
-          class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 cursor-pointer hover:-translate-y-1"
-        >
-          <div class="flex items-start gap-4">
-            <div :class="`p-3 rounded-full ${category.color}`">
-              <CategoryIcons :name="category.icon" />
-            </div>
-            <div class="flex-1">
-              <h3 class="font-semibold text-lg mb-1 text-gray-900">
-                {{ category.title }}
-              </h3>
-              <p class="text-gray-600 text-sm mb-2">
-                {{ category.description }}
-              </p>
+      <!-- Carousel Container -->
+      <div class="relative">
+        <!-- Categories Carousel -->
+        <div class="overflow-hidden">
+          <div 
+            class="flex transition-transform duration-300 ease-in-out"
+            :style="{ transform: `translateX(-${currentSlide * 100}%)` }"
+          >
+            <div 
+              v-for="(slide, slideIndex) in slides" 
+              :key="slideIndex"
+              class="w-full flex-shrink-0 flex justify-center"
+            >
+              <div class="flex gap-3 md:gap-4 lg:gap-6 justify-center px-2">
+                <div 
+                  v-for="(category, index) in slide" 
+                  :key="index"
+                  class="bg-white rounded-lg shadow-sm p-2 md:p-3 lg:p-4 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 w-24 sm:w-32 md:w-40 lg:w-48"
+                >
+                  <div class="aspect-square mb-2 md:mb-3 lg:mb-4 overflow-hidden rounded-lg">
+                    <img 
+                      :src="category.image" 
+                      :alt="category.title"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <h3 class="text-center font-medium text-gray-900 text-xs sm:text-sm md:text-base">
+                    {{ category.title }}
+                  </h3>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex items-center justify-center mt-6 md:mt-8 gap-3 md:gap-4">
+          <!-- Left Arrow -->
+          <button 
+            @click="previousSlide"
+            :disabled="currentSlide === 0"
+            class="p-1.5 md:p-2 rounded-full hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+
+          <!-- Pagination Dots -->
+          <div class="flex gap-1.5 md:gap-2">
+            <button 
+              v-for="(slide, index) in slides" 
+              :key="index"
+              @click="currentSlide = index"
+              :class="[
+                'w-1.5 h-1.5 md:w-2 md:h-2 rounded-full transition-colors',
+                currentSlide === index ? 'bg-gray-600' : 'bg-gray-300'
+              ]"
+            ></button>
+          </div>
+
+          <!-- Right Arrow -->
+          <button 
+            @click="nextSlide"
+            :disabled="currentSlide === slides.length - 1"
+            class="p-1.5 md:p-2 rounded-full hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -31,78 +83,104 @@
 </template>
 
 <script setup lang="ts">
-import CategoryIcons from './icons/CategoryIcons.vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
+
+// Category data with images from the attached folder
 const categories = [
   {
-    icon: 'MonitorIcon',
-    title: "TVs & Audio",
-    description: "OLED, QNED & Smart TVs",
-    color: "bg-blue-50 text-blue-600"
+    title: "OLED TVs",
+    image: "/images/categories/plpselect-oledtvs-v3.avif"
   },
   {
-    icon: 'HomeIcon',
-    title: "Home Appliances", 
-    description: "Refrigerators, Washers & More",
-    color: "bg-green-50 text-green-600"
+    title: "Refrigerators", 
+    image: "/images/categories/plpselect-refrigerators.avif"
   },
   {
-    icon: 'ZapIcon',
-    title: "Air Conditioner & Dehumidifier",
-    description: "Cooling & Climate Control",
-    color: "bg-blue-50 text-blue-600"
+    title: "Monitors",
+    image: "/images/categories/plpselect-monitors.avif"
   },
   {
-    icon: 'HomeIcon',
-    title: "Built-in Appliances",
-    description: "Ovens, Dishwashers & More",
-    color: "bg-purple-50 text-purple-600"
+    title: "Laundry",
+    image: "/images/categories/plpselect-laundry.avif"
   },
   {
-    icon: 'StarIcon',
-    title: "Audio",
-    description: "Speakers & Sound Systems",
-    color: "bg-orange-50 text-orange-600"
+    title: "Air Conditioners",
+    image: "/images/categories/category-seclector-LW1024RSMX.avif"
   },
   {
-    icon: 'SquareIcon',
-    title: "Kitchen Appliances",
-    description: "Microwaves, Coffee Makers & More",
-    color: "bg-red-50 text-red-600"
+    title: "Cooking",
+    image: "/images/categories/plpselect-cooking.avif"
+  },
+  {
+    title: "Laptops",
+    image: "/images/categories/plpselect-laptops.avif"
+  },
+  {
+    title: "Dishwashers",
+    image: "/images/categories/plpselect-dishwashers.avif"
+  },
+  {
+    title: "Soundbars",
+    image: "/images/categories/plpselect-soundbars.avif" // Using soundbars image for earbuds as placeholder
+  },
+  {
+    title: "Vacuums",
+    image: "/images/categories/plpselect-vacuums.avif"
   }
 ];
+
+// Carousel state
+const currentSlide = ref(0);
+const windowWidth = ref(0);
+
+// Responsive items per slide
+const itemsPerSlide = computed(() => {
+  if (windowWidth.value < 640) return 4; // Mobile: 2 items
+  if (windowWidth.value < 768) return 4; // Small tablet: 3 items  
+  if (windowWidth.value < 1024) return 4; // Tablet: 4 items
+  return 5; // Desktop: 5 items
+});
+
+// Split categories into slides based on screen size
+const slides = computed(() => {
+  const result = [];
+  for (let i = 0; i < categories.length; i += itemsPerSlide.value) {
+    result.push(categories.slice(i, i + itemsPerSlide.value));
+  }
+  return result;
+});
+
+// Update window width on mount and resize
+onMounted(() => {
+  windowWidth.value = window.innerWidth;
+  window.addEventListener('resize', () => {
+    windowWidth.value = window.innerWidth;
+  });
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', () => {
+    windowWidth.value = window.innerWidth;
+  });
+});
+
+// Navigation functions
+const nextSlide = () => {
+  if (currentSlide.value < slides.value.length - 1) {
+    currentSlide.value++;
+  }
+};
+
+const previousSlide = () => {
+  if (currentSlide.value > 0) {
+    currentSlide.value--;
+  }
+};
 </script>
 
 <style scoped>
-/* Custom icon components using SVG */
-.MonitorIcon {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
+/* Carousel styles */
+.aspect-square {
+  aspect-ratio: 1 / 1;
 }
-
-.HomeIcon {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
-
-.ZapIcon {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
-
-.StarIcon {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
-
-.SquareIcon {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
-
-
 </style> 

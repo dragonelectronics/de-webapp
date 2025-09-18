@@ -25,7 +25,7 @@ const toggleShopDropdown = () => {
 </script>
 
 <template>
-  <header class="top-0 z-40 bg-white">
+  <header class="relative z-40 bg-white">
     <!-- Mobile Header -->
     <div class="lg:hidden px-4">
       <div class="flex items-center justify-between py-2">
@@ -52,7 +52,7 @@ const toggleShopDropdown = () => {
         <div class="flex items-center justify-start">
           <Logo class="mr-1.5 lg:mr-0" />
           <MainMenu 
-            class="items-center gap-6 text-sm text-gray-500 lg:flex lg:px-4 flex-1" 
+            class="relative items-center gap-6 text-sm text-gray-500 lg:flex lg:px-4 flex-1" 
             :is-shop2-dropdown-open="isShopDropdownOpen"
             @toggle-shop2-dropdown="toggleShopDropdown"
             @open-shop2-dropdown="openShopDropdown"
@@ -84,7 +84,7 @@ const toggleShopDropdown = () => {
         v-if="isShopDropdownOpen" 
         @mouseenter="openShopDropdown"
         @mouseleave="closeShopDropdown"
-        class="absolute top-full left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-1/2"
+        class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-1/2"
       >
         <div class="p-6">
           <div class="grid grid-cols-2 gap-8">
