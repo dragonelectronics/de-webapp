@@ -63,10 +63,10 @@
 </template>
 
 <script setup lang="ts">
-import { Swiper, SwiperSlide } from "swiper/vue"
-import { Navigation } from "swiper/modules"
-import "swiper/css"
-import "swiper/css/navigation"
+import { Swiper } from 'swiper'
+import { Navigation } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/navigation'
 
 const { FALLBACK_IMG } = useHelpers();
 

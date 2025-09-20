@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   experimental: {
     viteNode: true
   },
-  devtools: { enabled: false },
+  devtools: { enabled: true },
   
   // Development speed optimizations
   dev: process.env.NODE_ENV === 'development',
@@ -61,7 +61,8 @@ export default defineNuxtConfig({
    */
   vite: {
     optimizeDeps: {
-      exclude: ['@iconify-json/*', '@iconify-icons/*']
+      exclude: ['@iconify-json/*', '@iconify-icons/*'],
+      include: ['swiper', 'swiper/modules']
     },
     build: {
       chunkSizeWarningLimit: 1200 // Avoid noisy warnings on large builds
@@ -115,7 +116,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       CURRENCY_SYMBOL: process.env.CURRENCY_SYMBOL || 'Rs.',
-      MAX_PRICE: process.env.MAX_PRICE || 1000
+      MAX_PRICE: process.env.MAX_PRICE || 100000
     }
   },
 

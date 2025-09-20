@@ -127,24 +127,14 @@ const addToCartButtonText = computed(() => {
           placeholder-class="blur-xl" />
       </NuxtLink>
       
+      <!-- Sale Badge (Top Right) -->
+      <SaleBadge :node="node" class="absolute top-2 right-2 z-20" />
+      
       <!-- Communication Tags (Best Seller, etc.) -->
       <CommunicationTags 
         v-if="node.metaData" 
         :meta-data="node.metaData.filter(meta => meta && meta.key && meta.value) as { key: string; value: string }[]" 
         class="absolute top-2 left-2 z-10" />
-      
-             <!-- Wishlist Button (Top Right) -->
-       <div class="absolute top-2 right-2">
-         <button 
-           type="button" 
-           class="bg-white rounded-lg p-2 shadow-sm hover:shadow-md transition-shadow duration-200 w-8 h-8 flex items-center justify-center"
-           @click="toggleWishlist">
-           <Icon 
-             :name="isWishlisted ? 'ion:heart' : 'ion:heart-outline'" 
-             size="16" 
-             :class="isWishlisted ? 'text-primary' : 'text-gray-600'" />
-         </button>
-       </div>
     </div>
 
     <!-- Product Details Section -->

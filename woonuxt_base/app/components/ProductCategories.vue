@@ -88,7 +88,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 // Category data with images from the attached folder
 const categories = [
   {
-    title: "OLED TVs",
+    title: "TVs",
     image: "/images/categories/plpselect-oledtvs-v3.avif"
   },
   {

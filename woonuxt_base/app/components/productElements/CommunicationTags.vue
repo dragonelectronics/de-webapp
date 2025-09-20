@@ -31,7 +31,7 @@ const tags = computed(() => getCommunicationTags(props.metaData));
   display: inline-block;
   padding: 4px 8px;
   margin: 2px;
-  border-radius: 12px;
+  border-radius: 5cqi;
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -40,8 +40,8 @@ const tags = computed(() => getCommunicationTags(props.metaData));
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.communication-tag--new-arrival { background-color: #c40653; }
-.communication-tag--limited-stock { background-color: #c40653; }
-.communication-tag--best-seller { background-color: #c40653; }
-.communication-tag--trending { background-color: #c40653; }
+.communication-tag--new-arrival { background-color: #666666; }
+.communication-tag--limited-stock { background-color: #666666; }
+.communication-tag--best-seller { background-color: #666666; }
+.communication-tag--trending { background-color: #666666; }
 </style> 

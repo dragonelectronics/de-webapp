@@ -56,7 +56,8 @@ const closeShopDropdown = () => {
     </div>
     
     <NuxtLink class="hover:text-primary transition-colors" to="/contact">{{ $t('messages.general.contact') }}</NuxtLink>
-    <NuxtLink class="lg:hidden hover:text-primary transition-colors" :to="wishlistLink" :prefetch="false">Wishlist</NuxtLink>
+        <NuxtLink class="hover:text-primary transition-colors" to="/contact">{{ $t('messages.general.aboutUs') }}</NuxtLink>
+<NuxtLink class="lg:hidden hover:text-primary transition-colors" :to="wishlistLink" :prefetch="false">Wishlist</NuxtLink>
     <NuxtLink class="lg:hidden hover:text-primary transition-colors" to="/my-account" :prefetch="false">My Account</NuxtLink>
   </nav>
 </template>

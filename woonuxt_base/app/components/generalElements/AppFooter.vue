@@ -4,12 +4,18 @@ const { wishlistLink } = useAuth();
 </script>
 
 <template>
+  <Banner 
+      image-src="/images/banners/OPTSSEPPICKV2.webp"
+      alt="Our Promise The Service Banner"
+    />
   <footer class="bg-white order-last">
     <div class="container flex flex-wrap justify-between gap-12 my-24 md:gap-24">
       <div class="mr-auto">
         <Logo />
         <WebsiteShortDescription />
+        <SocialIcons class="mt-8" />
         <LangSwitcher class="mt-8" />
+        
       </div>
       <div class="w-3/7 lg:w-auto">
         <div class="mb-1 font-semibold">Shop with Dragon Electronics</div>
@@ -52,8 +58,8 @@ const { wishlistLink } = useAuth();
     <div class="container border-t flex items-center justify-center mb-4">
       <div class="copywrite">
         <p class="py-4 text-xs text-center">
-          <a href="https://woonuxt.com" target="_blank">Dragon Electronics 2025 V2</a> - by
-          <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Web Developer" target="_blank">KN20</a>
+          <a href="https://woonuxt.com" target="_blank">Dragon Electronics 2025 V2</a>
+          <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Web Developer" target="_blank">.</a>
         </p>
       </div>
       <SocialIcons class="ml-auto" />

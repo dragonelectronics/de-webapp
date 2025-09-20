@@ -5,7 +5,7 @@
         <!-- Slide 1: LG Innovation Days -->
         <div class="swiper-slide relative">
           <!-- Background Image -->
-          <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/HS_REF_BOGO_August-v6_1600x600.avif')"></div>
+          <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/2025_MS_OLED-TV-NCAA_MB_D_1600x600.avif')"></div>
           <div class="absolute inset-0"></div>
           
           <div class="container mx-auto px-4 h-full flex items-center relative z-10">
@@ -13,25 +13,19 @@
               <!-- Text Content -->
               <div class="space-y-6 max-w-4xl">
                 <div class="space-y-2">
-                  <span class="text-accent font-semibold tracking-wide uppercase text-sm">
-                    LG INNOVATION DAYS
-                  </span>
+                
                   <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-white drop-shadow-lg">
-                    One event, endless innovation—
-                    <span class="text-accent">Save up to $2,000</span>
+                    Elevate the game with up to 40% off TVs 
+                    <span class="text-accent">Save up to Rs20,000</span>
                   </h1>
                 </div>
                 
                 <p class="text-lg text-white/90 max-w-lg drop-shadow-md">
-                  Celebrate technology with LG's most advanced home appliances. For the first time ever, get double the savings during our Buy More, Save More Event—now including top home electronics and OLED TVs.
-                </p>
-                
+                  Bring home brilliant picture quality on an epic screen with savings on select OLED, QNED and UHD TVs.</p>
+            
                 <div class="flex flex-col sm:flex-row gap-4">
                   <button class="px-8 py-4 bg-accent text-white font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200">
-                    Shop Now
-                  </button>
-                  <button class="px-8 py-4 bg-white/90 text-gray-800 font-semibold border border-white/30 rounded-lg hover:bg-white transition-colors duration-200 backdrop-blur-sm">
-                    Learn More
+                    Shop LG TVs
                   </button>
                 </div>
                 
@@ -115,13 +109,13 @@
                 
                 <!-- Progress indicators + controls -->
                 <div class="flex items-center gap-3 pt-4">
-                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[0] + '%' }"></div>
                   </div>
-                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[1] + '%' }"></div>
                   </div>
-                  <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
+                  <div class="w-16 h-1 bg-gray-300 rounded-full overflow-hidden">
                     <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[2] + '%' }"></div>
                   </div>
 
@@ -159,8 +153,12 @@
         </div>
 
         <!-- Slide 3: Smart Home Appliances -->
-        <div class="swiper-slide">
-          <div class="container mx-auto px-4 h-full flex items-center">
+        <div class="swiper-slide relative">
+          <!-- Background Image -->
+          <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/HS_REF_BOGO_August-v6_1600x600.avif')"></div>
+          <div class="absolute inset-0"></div>
+          
+          <div class="container mx-auto px-4 h-full flex items-center relative z-10">
             <div class="w-full">
               <!-- Text Content -->
               <div class="space-y-6 max-w-4xl">
@@ -292,6 +290,24 @@ const startProgressAnimation = () => {
 onMounted(async () => {
   await nextTick() // Wait for DOM to be ready
   
+  // Wait for images to load before initializing Swiper
+  const images = swiperContainer.value?.querySelectorAll('img')
+  if (images && images.length > 0) {
+    await Promise.all(Array.from(images).map(img => {
+      return new Promise(resolve => {
+        if (img.complete) {
+          resolve(true)
+        } else {
+          img.onload = () => resolve(true)
+          img.onerror = () => resolve(true) // Resolve even on error
+        }
+      })
+    }))
+  }
+  
+  // Additional delay to ensure layout is stable
+  await new Promise(resolve => setTimeout(resolve, 100))
+  
   if (swiperContainer.value) {
     swiper.value = new Swiper(swiperContainer.value, {
       modules: [Navigation, Autoplay],
@@ -299,6 +315,8 @@ onMounted(async () => {
       autoplay: false, // We'll handle autoplay manually
       speed: 800,
       effect: 'slide',
+      observer: true, // Enable observer for dynamic content changes
+      observeParents: true, // Watch parent elements
       on: {
         slideChange: () => {
           if (swiper.value && typeof swiper.value.realIndex === 'number') {
@@ -312,6 +330,12 @@ onMounted(async () => {
           setTimeout(() => {
             startProgressAnimation()
           }, 100)
+        },
+        resize: () => {
+          // Recalculate dimensions when window resizes
+          if (swiper.value) {
+            swiper.value.update()
+          }
         }
       }
     })

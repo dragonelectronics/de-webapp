@@ -6,13 +6,23 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 
 interface Props {
-  products: any[];
+  products?: any[];
+  // Targeting options - if provided, will fetch products instead of using products prop
+  categorySlugs?: string[];
+  tagSlugs?: string[];
+  productIds?: string[];
+  excludeIds?: string[];
+  featured?: boolean;
+  orderBy?: 'DATE' | 'RATING' | 'PRICE' | 'TITLE' | 'MENU_ORDER';
+  order?: 'ASC' | 'DESC';
+  limit?: number;
+  // Carousel settings
   slidesPerView?: number | 'auto';
   spaceBetween?: number;
   navigation?: boolean;
   pagination?: boolean;
   autoplay?: boolean | object;
-  breakpoints?: object;
+  breakpoints?: { [width: number]: any; [ratio: string]: any };
   loop?: boolean;
 }
 
@@ -23,6 +33,9 @@ const props = withDefaults(defineProps<Props>(), {
   pagination: true,
   autoplay: false,
   loop: false,
+  orderBy: 'DATE',
+  order: 'DESC',
+  limit: 10,
   breakpoints: () => ({
     320: {
       slidesPerView: 1,
@@ -41,26 +54,166 @@ const props = withDefaults(defineProps<Props>(), {
 
 const swiperContainer = ref<HTMLElement>();
 const swiper = ref<any>(null);
+const carouselProducts = ref<any[]>([]);
+const nextButton = ref<HTMLElement>();
+const prevButton = ref<HTMLElement>();
+const paginationEl = ref<HTMLElement>();
 
-onMounted(() => {
+// Check if we need to fetch products based on targeting options
+const shouldFetchProducts = computed(() => {
+  return props.categorySlugs?.length || 
+         props.tagSlugs?.length || 
+         props.productIds?.length || 
+         props.excludeIds?.length ||
+         props.featured !== undefined;
+});
+
+// Fetch products based on targeting options
+const fetchTargetedProducts = async () => {
+  if (!shouldFetchProducts.value) {
+    carouselProducts.value = props.products || [];
+    return;
+  }
+
+  try {
+    // Build query variables
+    const queryVars: any = {
+      first: props.limit,
+      orderby: props.orderBy,
+    };
+
+    // Add category filtering
+    if (props.categorySlugs?.length) {
+      queryVars.slug = props.categorySlugs;
+    }
+
+    // Add tag filtering (we'll need to extend the GraphQL query)
+    if (props.tagSlugs?.length) {
+      queryVars.tagSlugs = props.tagSlugs;
+    }
+
+    // Add specific product IDs (convert to integers)
+    if (props.productIds?.length) {
+      queryVars.include = props.productIds.map(id => parseInt(id, 10));
+    }
+
+    // Add exclusion IDs (convert to integers)
+    if (props.excludeIds?.length) {
+      queryVars.exclude = props.excludeIds.map(id => parseInt(id, 10));
+    }
+
+    // Add featured filter
+    if (props.featured !== undefined) {
+      queryVars.featured = props.featured;
+    }
+
+    const { data } = await useAsyncGql('getProducts', queryVars);
+    carouselProducts.value = data.value?.products?.nodes || [];
+  } catch (error) {
+    console.error('Error fetching targeted products:', error);
+    carouselProducts.value = props.products || [];
+  }
+};
+
+// Watch for changes in targeting props
+watch([
+  () => props.categorySlugs,
+  () => props.tagSlugs,
+  () => props.productIds,
+  () => props.excludeIds,
+  () => props.featured,
+  () => props.orderBy,
+  () => props.limit
+], () => {
+  fetchTargetedProducts();
+}, { immediate: true });
+
+// Watch for changes in products prop
+watch(() => props.products, (newProducts) => {
+  if (!shouldFetchProducts.value) {
+    carouselProducts.value = newProducts || [];
+  }
+}, { immediate: true });
+
+// Watch for changes in carousel products and update Swiper
+watch(carouselProducts, async (newProducts) => {
+  if (newProducts && newProducts.length > 0 && swiper.value) {
+    // Wait for DOM to update with new products
+    await nextTick();
+    
+    // Wait for new images to load
+    const images = swiperContainer.value?.querySelectorAll('img')
+    if (images && images.length > 0) {
+      await Promise.all(Array.from(images).map(img => {
+        return new Promise(resolve => {
+          if (img.complete) {
+            resolve(true)
+          } else {
+            img.onload = () => resolve(true)
+            img.onerror = () => resolve(true)
+          }
+        })
+      }))
+    }
+    
+    // Update Swiper dimensions
+    setTimeout(() => {
+      if (swiper.value) {
+        swiper.value.update();
+      }
+    }, 100);
+  }
+}, { deep: true });
+
+onMounted(async () => {
+  await nextTick() // Wait for DOM to be ready
+  
+  // Wait for images to load before initializing Swiper
+  const images = swiperContainer.value?.querySelectorAll('img')
+  if (images && images.length > 0) {
+    await Promise.all(Array.from(images).map(img => {
+      return new Promise(resolve => {
+        if (img.complete) {
+          resolve(true)
+        } else {
+          img.onload = () => resolve(true)
+          img.onerror = () => resolve(true) // Resolve even on error
+        }
+      })
+    }))
+  }
+  
+  // Additional delay to ensure layout is stable
+  await new Promise(resolve => setTimeout(resolve, 100))
+  
   if (swiperContainer.value) {
     swiper.value = new Swiper(swiperContainer.value, {
       modules: [Navigation, Pagination, Autoplay],
       slidesPerView: props.slidesPerView,
       spaceBetween: props.spaceBetween,
       loop: props.loop,
+      observer: true, // Enable observer for dynamic content changes
+      observeParents: true, // Watch parent elements
       navigation: props.navigation ? {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
+        nextEl: nextButton.value,
+        prevEl: prevButton.value,
       } : false,
       pagination: props.pagination ? {
-        el: '.swiper-pagination',
+        el: paginationEl.value,
         clickable: true,
         dynamicBullets: true,
         dynamicMainBullets: 1,
       } : false,
       autoplay: props.autoplay,
       breakpoints: props.breakpoints,
+      on: {
+        resize: () => {
+          // Recalculate dimensions when window resizes
+          if (swiper.value) {
+            swiper.value.update()
+          }
+        }
+      }
     });
   }
 });
@@ -73,11 +226,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div v-if="products && products.length" class="product-carousel-container">
+  <div v-if="carouselProducts && carouselProducts.length" class="product-carousel-container">
     <div ref="swiperContainer" class="swiper">
       <div class="swiper-wrapper">
         <div 
-          v-for="(product, index) in products" 
+          v-for="(product, index) in carouselProducts" 
           :key="product.id || product.databaseId || index" 
           class="swiper-slide"
         >
@@ -86,11 +239,11 @@ onUnmounted(() => {
       </div>
       
       <!-- Navigation buttons -->
-      <div v-if="navigation" class="swiper-button-prev"></div>
-      <div v-if="navigation" class="swiper-button-next"></div>
+      <div v-if="navigation" ref="prevButton" class="swiper-button-prev"></div>
+      <div v-if="navigation" ref="nextButton" class="swiper-button-next"></div>
       
       <!-- Pagination -->
-      <div v-if="pagination" class="swiper-pagination"></div>
+      <div v-if="pagination" ref="paginationEl" class="swiper-pagination"></div>
     </div>
   </div>
 </template>
@@ -99,6 +252,7 @@ onUnmounted(() => {
 .product-carousel-container {
   @apply relative w-full;
   padding-bottom: 3rem; /* Space for pagination */
+  min-height: 200px; /* Ensure minimum height */
 }
 
 .swiper {
