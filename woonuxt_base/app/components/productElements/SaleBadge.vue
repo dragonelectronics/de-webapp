@@ -13,7 +13,7 @@ const salePercentage = computed((): string => {
   return Math.round(((salePrice - regularPrice) / regularPrice) * 100) + ` %`;
 });
 
-const showSaleBadge = computed(() => node.rawSalePrice && storeSettings.saleBadge !== 'hidden');
+const showSaleBadge = computed(() => node.rawSalePrice && storeSettings?.saleBadge !== 'hidden');
 
 const textToDisplay = computed(() => {
   if (storeSettings?.saleBadge === 'percent') return salePercentage.value;

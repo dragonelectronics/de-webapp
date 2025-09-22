@@ -116,7 +116,15 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       CURRENCY_SYMBOL: process.env.CURRENCY_SYMBOL || 'Rs.',
-      MAX_PRICE: process.env.MAX_PRICE || 100000
+      MAX_PRICE: process.env.MAX_PRICE || 100000,
+      WOO_NUXT_SEO: [
+        { provider: 'whatsapp', url: 'https://whatsapp.com/channel/0029VajHx7Y5K3zUufPRUW1u' },
+        { provider: 'facebook', url: 'https://www.facebook.com/dragonelectronics/' },
+        { provider: 'instagram', url: 'https://www.instagram.com/dragonelectronics/' },
+        { provider: 'youtube', url: 'https://www.youtube.com/channel/UCAUu85Ly7gJCzPQwv2cyupw' },
+        { provider: 'tiktok', url: 'https://www.tiktok.com/@dragonelectronics?is_from_webapp=1&sender_device=pc' },
+        { provider: 'linkedin', url: 'https://www.linkedin.com/company/dragonelectronics' },
+      ]
     }
   },
 

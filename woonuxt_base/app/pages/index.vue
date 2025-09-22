@@ -32,11 +32,10 @@ useSeoMeta({
 
   <ProductCategories />
     <Banner 
-      image-src="/images/banners/AFTERIDP2024DEBANNER.jpg"
+      image-src="/images/banners/SEPPICKPROMOBANNER.png"
       alt="60 Years Anniversary Banner"
     />
     <section class="py-16 container gap-y-4">
-      <h2 class="text-2xl text-center font-bold mb-4">New Arrivals</h2>
       <ProductCarousel 
         :featured="true"
         :limit="4"
@@ -56,6 +55,17 @@ useSeoMeta({
       />
       </section>
 
+    <Banner 
+  image-src="/images/banners/2025_Vacuum-Cleaners-NEW-CordZero_MB_D_1600x600.avif"
+  heading="Powerful everyday cleaning with the NEW CordZero™ 3"
+  paragraph="Go beyond routine cleaning with the new, powerful LG CordZero™ Q3 Cordless Stick Vacuum - featuring AUto Multi-Surface Dettect Dual Floor Max™ Lite Nozzle and 5-Step Filtration."
+  button-text="Shop Now"
+  content-position="left"
+  text-color="light"
+  button-variant="accent"
+  @button-click="() => navigateTo('/shop')"
+/>
+    
       <section class="py-16 container gap-y-4">
     <ProductCarousel 
         :category-slugs="['vacuum-cleaner']"

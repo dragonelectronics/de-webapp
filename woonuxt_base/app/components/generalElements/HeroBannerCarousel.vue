@@ -11,7 +11,7 @@
           <div class="container mx-auto px-4 h-full flex items-center relative z-10">
             <div class="w-full">
               <!-- Text Content -->
-              <div class="space-y-6 max-w-4xl">
+              <div class="space-y-6 max-w-[44rem]">
                 <div class="space-y-2">
                 
                   <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-white drop-shadow-lg">
@@ -161,7 +161,7 @@
           <div class="container mx-auto px-4 h-full flex items-center relative z-10">
             <div class="w-full">
               <!-- Text Content -->
-              <div class="space-y-6 max-w-4xl">
+              <div class="space-y-6 max-w-[44rem]">
                 <div class="space-y-2">
                   <span class="text-accent font-semibold tracking-wide uppercase text-sm">
                     Smart Home
@@ -173,7 +173,7 @@
                   </h1>
                 </div>
                 
-                <p class="text-lg text-gray-600 max-w-lg">
+                <p class="text-lg text-white max-w-lg">
                   Transform your home with LG's smart appliances. From AI-powered refrigerators to energy-efficient washers, experience the convenience of connected living with cutting-edge technology.
                 </p>
                 
