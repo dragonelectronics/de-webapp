@@ -29,16 +29,16 @@ const attributesWithTerms = globalProductAttributes.map((attr) => ({ ...attr, te
 </script>
 
 <template>
-  <aside id="filters">
+  <aside class="mt-8" id="filters">
     <OrderByDropdown class="block w-full md:hidden" />
-    <div class="relative z-30 grid mb-12 space-y-8 divide-y">
+    <div class="relative z-30 grid mb-12 space-y-4 divide-y pl-3">
+      <OnSaleFilter />
       <PriceFilter />
       <CategoryFilter v-if="!hideCategories" :terms="productCategoryTerms" />
       <div v-for="attribute in attributesWithTerms" :key="attribute.slug">
         <ColorFilter v-if="attribute.slug == 'pa_color' || attribute.slug == 'pa_colour'" :attribute />
         <GlobalFilter v-else :attribute />
       </div>
-      <OnSaleFilter />
       <LazyStarRatingFilter v-if="storeSettings.showReviews" />
       <ResetFiltersButton v-if="isFiltersActive" />
     </div>
@@ -56,6 +56,17 @@ const attributesWithTerms = globalProductAttributes.map((attr) => ({ ...attr, te
 
 #filters {
   @apply w-[280px];
+
+  /* Desktop: Make filters sticky */
+  @media (min-width: 769px) {
+    @apply sticky top-4 h-fit max-h-[calc(100vh-2rem)] overflow-y-auto pr-4 bg-white/95 backdrop-blur-sm;
+    
+    /* Add subtle border for visual separation */
+    border-right: 1px solid #e5e7eb;
+    padding-right: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  }
 
   /* Price slider styling - use exact same color as scrollbars */
   & .slider-connect {

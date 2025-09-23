@@ -2,35 +2,46 @@
 const { getFilter, setFilter, isFiltersActive } = useFiltering();
 const selectedTerms = ref(getFilter('sale') || []);
 
-const isOpen = ref(true);
-
 watch(isFiltersActive, () => {
   // uncheck all radio boxes when filters are cleared
   if (!isFiltersActive.value) selectedTerms.value = [];
 });
 
-const checkboxClicked = (e) => {
+const toggleSale = () => {
   if (selectedTerms.value.length === 0) {
-    selectedTerms.value = [e.target.value];
-    setFilter('sale', [e.target.value]);
+    selectedTerms.value = [true];
+    setFilter('sale', [true]);
   } else {
     selectedTerms.value = [];
     setFilter('sale', []);
   }
 };
+
+const isOnSale = computed(() => selectedTerms.value.length > 0);
 </script>
 
 <template>
-  <div>
-    <div class="cursor-pointer flex font-semibold mt-8 leading-none justify-between items-center" @click="isOpen = !isOpen">
-      <span>Sale Products Only</span>
-      <Icon name="ion:chevron-down-outline" class="transform" :class="isOpen ? 'rotate-180' : ''" />
-    </div>
-    <div v-if="isOpen" class="mt-3 mr-1 max-h-[240px] grid gap-1 overflow-auto custom-scrollbar">
-      <div class="flex gap-2 items-center">
-        <label for="sale-true" class="cursor-pointer m-0 text-sm sr-only" aria-label="Only show products on sale"> Only show products on sale</label>
-        <input id="sale-true" v-model="selectedTerms" type="checkbox" :value="true" aria-label="Sale Products Only" @click="checkboxClicked" />
-      </div>
-    </div>
+  <div class="flex items-center gap-3 py-2">
+    <!-- Toggle Switch -->
+    <button
+      @click="toggleSale"
+      :class="[
+        'relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none',
+        isOnSale ? 'bg-primary' : 'bg-gray-600'
+      ]"
+      :aria-pressed="isOnSale"
+      aria-label="Toggle on-sale filter"
+    >
+      <!-- Toggle Handle -->
+      <span
+        :class="[
+          'inline-block h-4 w-4 transform rounded-full bg-white transition duration-200 ease-in-out',
+          isOnSale ? 'translate-x-6' : 'translate-x-1'
+        ]"
+      />
+    </button>
+    
+    <!-- Label -->
+    <span class="text-sm font-medium text-gray-900">Promo Only</span>
   </div>
 </template>

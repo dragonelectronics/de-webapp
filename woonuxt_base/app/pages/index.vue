@@ -32,7 +32,7 @@ useSeoMeta({
 
   <ProductCategories />
     <Banner 
-      image-src="/images/banners/SEPPICKPROMOBANNER.png"
+      image-src="/images/banners/OURPROMISETHESERVICE.png"
       alt="60 Years Anniversary Banner"
     />
     <section class="py-16 container gap-y-4">

@@ -56,9 +56,13 @@ const featureTags = computed(() => {
   return ['1.5 Ton', 'Dual Inverter', 'Energy Star'];
 });
 
-// Model number - will come from product SKU or attributes
+// Model number - extracted from WooCommerce meta data (same as single product page)
 const modelNumber = computed(() => {
-  return props.node.sku || 'AP-C066HLPAO';
+  const metaData = props.node?.metaData;
+  if (!metaData) return props.node.sku || '';
+  
+  const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
+  return modelMeta?.value || props.node.sku || '';
 });
 
 // Wishlist functionality
@@ -122,7 +126,7 @@ const addToCartButtonText = computed(() => {
           :title="node.image?.title || node.name"
           :loading="index <= 3 ? 'eager' : 'lazy'"
           :sizes="`sm:${imgWidth / 2}px md:${imgWidth}px`"
-          class="w-full aspect-9/8 object-cover object-top rounded-t-lg p-7"
+          class="w-full aspect-9/8 object-contain object-top rounded-t-lg p-7"
           placeholder
           placeholder-class="blur-xl" />
       </NuxtLink>
@@ -141,7 +145,7 @@ const addToCartButtonText = computed(() => {
     <div class="p-3 sm:p-4">
       <!-- Product Name -->
       <NuxtLink v-if="node.slug" :to="generateProductUrl(node)" :title="node.name">
-        <h2 class="text-base sm:text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors duration-200 line-clamp-2">
+        <h2 class="text-base sm:text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors duration-200 line-clamp-1 h-6 sm:h-7">
           {{ node.name }}
         </h2>
       </NuxtLink>
@@ -161,16 +165,22 @@ const addToCartButtonText = computed(() => {
       
       <!-- Pricing -->
       <div class="mb-2 sm:mb-3">
-        <div v-if="savings > 0" class="text-xs sm:text-sm text-green-600 font-medium">
-          Save Rs{{ savings.toFixed(0) }}
-        </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-lg sm:text-xl font-bold text-primary">{{ node.salePrice || node.regularPrice }}</span>
-          <span v-if="node.salePrice && node.regularPrice" class="text-xs sm:text-sm text-gray-500 line-through">
-            {{ node.regularPrice }}
+          <span
+            :class="[
+              'text-lg sm:text-3xl font-bold',
+              node.salePrice ? 'text-primary' : 'text-gray-800'
+            ]"
+          >
+            {{ node.salePrice || node.regularPrice }}
           </span>
+          <div v-if="savings > 0" class="text-xs grid sm:text-sm text-green-600 font-medium">
+            <span v-if="node.salePrice && node.regularPrice" class="text-xs sm:text-sm text-gray-500 line-through">
+              {{ node.regularPrice }}
+            </span>
+            Save Rs{{ savings.toFixed(0) }}
+          </div>
         </div>
-        
       </div>
       
       <!-- Action Buttons -->
