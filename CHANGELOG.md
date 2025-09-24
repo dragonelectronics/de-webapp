@@ -1,7 +1,28 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2025-01-27] - ProductCategories Component Redesign
+## [2025-09-23] - Filtering UX and Attribute Logic
+
+### Added
+- Sticky filters on desktop: filter panel remains visible while products scroll
+- Conditional attribute visibility: `pa_size` (Screen size) shown only when `tv-audio` category is selected
+
+### Changed
+- Renamed `pa_size` label to `Screen size` via `runtimeConfig.public.GLOBAL_PRODUCT_ATTRIBUTES`
+
+### Fixed
+- Actual product filtering wired to URL query: selecting Screen size updates `?filter=pa_size[...]` and filters product grid accordingly
+- Ensured categories remain functional alongside conditional attribute filters
+
+### Files Modified
+- `woonuxt_base/app/components/filtering/Filters.vue`
+- `woonuxt_base/nuxt.config.ts`
+
+### Impact
+- Cleaner UX: only relevant filters appear for selected categories
+- Better discoverability: filters remain accessible during scrolling on desktop
+
+## [2025-09-27] - ProductCategories Component Redesign
 
 ### Added
 - **Horizontal Carousel Layout**: Transformed ProductCategories from grid to horizontal carousel design

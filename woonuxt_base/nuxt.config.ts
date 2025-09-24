@@ -117,6 +117,15 @@ export default defineNuxtConfig({
     public: {
       CURRENCY_SYMBOL: process.env.CURRENCY_SYMBOL || 'Rs.',
       MAX_PRICE: process.env.MAX_PRICE || 100000,
+      GLOBAL_PRODUCT_ATTRIBUTES: [
+        {
+          slug: 'pa_size',
+          label: 'Screen size',
+          hideEmpty: true,
+          showCount: true,
+          openByDefault: true
+        }
+      ],
       WOO_NUXT_SEO: [
         { provider: 'whatsapp', url: 'https://whatsapp.com/channel/0029VajHx7Y5K3zUufPRUW1u' },
         { provider: 'facebook', url: 'https://www.facebook.com/dragonelectronics/' },

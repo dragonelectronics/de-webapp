@@ -210,5 +210,13 @@ export function useFiltering() {
     });
   }
 
-  return { getFilter, setFilter, resetFilter, isFiltersActive, filterProducts, setCategoryTerms };
+  /**
+   * Get currently selected categories
+   * @returns {string[]} - Array of selected category slugs
+   */
+  function getSelectedCategories(): string[] {
+    return getFilter('category') || [];
+  }
+
+  return { getFilter, setFilter, resetFilter, isFiltersActive, filterProducts, setCategoryTerms, getSelectedCategories };
 }

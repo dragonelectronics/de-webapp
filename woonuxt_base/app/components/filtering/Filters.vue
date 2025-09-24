@@ -2,7 +2,7 @@
 import { TaxonomyEnum } from '#woo';
 import ResetFiltersButton from './ResetFiltersButton.vue';
 
-const { isFiltersActive, setCategoryTerms } = useFiltering();
+const { isFiltersActive, setCategoryTerms, getSelectedCategories } = useFiltering();
 const { removeBodyClass } = useHelpers();
 const runtimeConfig = useRuntimeConfig();
 const { storeSettings } = useAppConfig();
@@ -10,22 +10,50 @@ const { storeSettings } = useAppConfig();
 // hide-categories prop is used to hide the category filter on the product category page
 const { hideCategories } = defineProps({ hideCategories: { type: Boolean, default: false } });
 
-const globalProductAttributes = (runtimeConfig?.public?.GLOBAL_PRODUCT_ATTRIBUTES as WooNuxtFilter[]) || [];
-const taxonomies = globalProductAttributes.map((attr) => attr?.slug?.toUpperCase().replace(/_/g, '')) as TaxonomyEnum[];
+// Step 2b: Back to just pa_size while we find the correct enum for pa_brand
+const { data } = await useAsyncGql('getAllTerms', { taxonomies: [TaxonomyEnum.PRODUCTCATEGORY, 'PASIZE' as any] });
+const terms = data.value?.terms?.nodes || [];
 
-const { data } = await useAsyncGql('getAllTerms', { taxonomies: [...taxonomies, TaxonomyEnum.PRODUCTCATEGORY] });
-const terms = data.value?.terms?.nodes;
-
-// Filter out the product category terms and the global product attributes with their terms
-const productCategoryTerms = terms?.filter((term) => term.taxonomyName === 'product_cat');
+// Filter out the product category terms
+const productCategoryTerms = terms.filter((term) => term.taxonomyName === 'product_cat');
 
 // Set the category terms in the filtering composable for hierarchy resolution
-if (productCategoryTerms) {
+if (productCategoryTerms.length > 0) {
   setCategoryTerms(productCategoryTerms);
 }
 
-// Filter out the color attribute and the rest of the global product attributes
-const attributesWithTerms = globalProductAttributes.map((attr) => ({ ...attr, terms: terms?.filter((term) => term.taxonomyName === attr.slug) }));
+// Step 3: Use runtime config attributes for proper filtering
+const globalProductAttributes = (runtimeConfig?.public?.GLOBAL_PRODUCT_ATTRIBUTES as WooNuxtFilter[]) || [];
+
+const allAttributes = globalProductAttributes
+  .map((attr) => ({ 
+    ...attr, 
+    terms: terms.filter((term) => term.taxonomyName === attr.slug) 
+  }))
+  .filter((attr) => attr.terms && attr.terms.length > 0);
+
+// Category-attribute mapping for conditional display
+const categoryAttributeMapping: Record<string, string[]> = {
+  'tv-audio': ['pa_size']
+};
+
+// Computed property to filter attributes based on selected categories
+const filteredAttributes = computed(() => {
+  const selectedCategories = getSelectedCategories();
+  
+  // If no categories are selected, show no attributes
+  if (!selectedCategories.length) {
+    return [];
+  }
+  
+  // Filter attributes based on selected categories
+  return allAttributes.filter(attr => {
+    return selectedCategories.some(categorySlug => {
+      const categoryAttributes = categoryAttributeMapping[categorySlug] || [];
+      return categoryAttributes.includes(attr.slug);
+    });
+  });
+});
 </script>
 
 <template>
@@ -35,7 +63,7 @@ const attributesWithTerms = globalProductAttributes.map((attr) => ({ ...attr, te
       <OnSaleFilter />
       <PriceFilter />
       <CategoryFilter v-if="!hideCategories" :terms="productCategoryTerms" />
-      <div v-for="attribute in attributesWithTerms" :key="attribute.slug">
+      <div v-for="attribute in filteredAttributes" :key="attribute.slug">
         <ColorFilter v-if="attribute.slug == 'pa_color' || attribute.slug == 'pa_colour'" :attribute />
         <GlobalFilter v-else :attribute />
       </div>

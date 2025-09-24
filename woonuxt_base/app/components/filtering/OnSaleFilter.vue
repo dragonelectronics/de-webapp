@@ -21,7 +21,7 @@ const isOnSale = computed(() => selectedTerms.value.length > 0);
 </script>
 
 <template>
-  <div class="flex items-center gap-3 py-2">
+  <div class="flex mt-4 items-center gap-3 py-2">
     <!-- Toggle Switch -->
     <button
       @click="toggleSale"

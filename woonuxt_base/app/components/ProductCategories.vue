@@ -28,7 +28,7 @@
                     <img 
                       :src="category.image" 
                       :alt="category.title"
-                      class="w-full h-full object-cover"
+                      class="w-full h-full object-none"
                     />
                   </div>
                   <h3 class="text-center font-medium text-gray-900 text-xs sm:text-sm md:text-base">
@@ -96,12 +96,20 @@ const categories = [
     image: "/images/categories/plpselect-refrigerators.avif"
   },
   {
-    title: "Monitors",
-    image: "/images/categories/plpselect-monitors.avif"
-  },
-  {
     title: "Laundry",
     image: "/images/categories/plpselect-laundry.avif"
+  },
+  {
+    title: "Dishwashers",
+    image: "/images/categories/plpselect-dishwashers.avif"
+  },
+  {
+    title: "Vacuums",
+    image: "/images/categories/plpselect-vacuums.avif"
+  },
+  {
+    title: "Monitors",
+    image: "/images/categories/plpselect-monitors.avif"
   },
   {
     title: "Air Conditioners",
@@ -116,17 +124,9 @@ const categories = [
     image: "/images/categories/plpselect-laptops.avif"
   },
   {
-    title: "Dishwashers",
-    image: "/images/categories/plpselect-dishwashers.avif"
-  },
-  {
     title: "Soundbars",
     image: "/images/categories/plpselect-soundbars.avif" // Using soundbars image for earbuds as placeholder
   },
-  {
-    title: "Vacuums",
-    image: "/images/categories/plpselect-vacuums.avif"
-  }
 ];
 
 // Carousel state

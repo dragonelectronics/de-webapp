@@ -1,7 +1,9 @@
 <script setup lang="ts">
 const { isShowingSearch } = useSearching();
 const isShopDropdownOpen = ref(false);
+const isCareDropdownOpen = ref(false);
 let closeShopTimeout: NodeJS.Timeout | null = null;
+let closeCareTimeout: NodeJS.Timeout | null = null;
 
 const closeShopDropdown = () => {
   if (closeShopTimeout) {
@@ -21,6 +23,26 @@ const openShopDropdown = () => {
 
 const toggleShopDropdown = () => {
   isShopDropdownOpen.value = !isShopDropdownOpen.value;
+};
+
+const closeCareDropdown = () => {
+  if (closeCareTimeout) {
+    clearTimeout(closeCareTimeout);
+  }
+  closeCareTimeout = setTimeout(() => {
+    isCareDropdownOpen.value = false;
+  }, 300);
+};
+
+const openCareDropdown = () => {
+  if (closeCareTimeout) {
+    clearTimeout(closeCareTimeout);
+  }
+  isCareDropdownOpen.value = true;
+};
+
+const toggleCareDropdown = () => {
+  isCareDropdownOpen.value = !isCareDropdownOpen.value;
 };
 </script>
 
@@ -54,9 +76,13 @@ const toggleShopDropdown = () => {
           <MainMenu 
             class="relative items-center gap-6 text-sm text-gray-500 lg:flex lg:px-4 flex-1" 
             :is-shop2-dropdown-open="isShopDropdownOpen"
+            :is-care-dropdown-open="isCareDropdownOpen"
             @toggle-shop2-dropdown="toggleShopDropdown"
             @open-shop2-dropdown="openShopDropdown"
             @close-shop2-dropdown="closeShopDropdown"
+            @toggle-care-dropdown="toggleCareDropdown"
+            @open-care-dropdown="openCareDropdown"
+            @close-care-dropdown="closeCareDropdown"
           />
         </div>
         <div class="flex justify-end items-center md:w-[250px] flex-1 ml-auto gap-4 md:gap-6">
@@ -95,10 +121,10 @@ const toggleShopDropdown = () => {
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
-                <div class="w-6 h-6 bg-blue-500 rounded flex items-center justify-center">
-                  <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
-                  </svg>
+                <div class="w-6 h-6 rounded flex items-center justify-center">
+                  <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" d="M20.5 9h-17M9 6h.125M6 6h.125M15 6h.125M17.5 6h.125m1.378 15.004H4.997a2 2 0 0 1-2-2.001V4.997a2 2 0 0 1 2-2h14.006a2 2 0 0 1 2 2v14.006a2 2 0 0 1-2 2ZM5.569 12H18.43v6.431H5.57z"></path>
+                </svg>
                 </div>
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Built-In Appliance</span>
               </NuxtLink>
@@ -190,10 +216,17 @@ const toggleShopDropdown = () => {
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
-                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="M20.5 9h-17M9 6h.125M6 6h.125M15 6h.125M17.5 6h.125m1.378 15.004H4.997a2 2 0 0 1-2-2.001V4.997a2 2 0 0 1 2-2h14.006a2 2 0 0 1 2 2v14.006a2 2 0 0 1-2 2ZM5.569 12H18.43v6.431H5.57z"></path>
-                </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Microwave Oven</span>
+              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="
+    M1.2 5.44h21.54c.24 0 .44.2.44.44v11.41c0 .24-.2.44-.44.44H1.2a.44.44 0 0 1-.44-.44V5.88c0-.24.2-.44.44-.44Z 
+    M17.64 5.44v12.29
+    M19.04 8.81h2.85
+    M20.44 13a1.16 1.16 0 1 1 0 2.32 1.16 1.16 0 0 1 0-2.32Z
+    M3 7.68h12.4v7.63H3z
+  " />
+</svg>
+                
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Microwave Oven</span>
               </NuxtLink>
 
               <NuxtLink 
@@ -243,10 +276,21 @@ const toggleShopDropdown = () => {
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
-                <div class="w-6 h-6 bg-emerald-500 rounded flex items-center justify-center">
-                  <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
-                  </svg>
+                <div class="w-6 h-6 rounded flex items-center justify-center">
+                  <svg class="w-6 h-6 text-primary" xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none">
+                 <!-- Outer rounded rectangle -->
+                <rect x="8.72" y="0.74" width="6.55" height="22.44" rx="0.68" ry="0.68"/>
+  
+                  <!-- Horizontal lines -->
+                <line x1="10.29" y1="6.38" x2="11.2" y2="6.38"/>
+              <line x1="11.54" y1="6.38" x2="12.46" y2="6.38"/>
+              <line x1="12.8"  y1="6.38" x2="13.71" y2="6.38"/>
+    
+              <line x1="10.29" y1="8.29" x2="11.2" y2="8.29"/>
+              <line x1="11.54" y1="8.29" x2="12.46" y2="8.29"/>
+              <line x1="12.8"  y1="8.29" x2="13.71" y2="8.29"/>
+                </svg>
                 </div>
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Styler [Steam Clothing Care]</span>
               </NuxtLink>
@@ -288,6 +332,78 @@ const toggleShopDropdown = () => {
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Iron</span>
               </NuxtLink>
             </div>
+          </div>
+        </div>
+      </div>
+    </Transition>
+
+    <!-- Powered by Care Dropdown -->
+    <Transition
+      enter-active-class="transition duration-200 ease-out"
+      enter-from-class="transform scale-95 opacity-0"
+      enter-to-class="transform scale-100 opacity-100"
+      leave-active-class="transition duration-75 ease-in"
+      leave-from-class="transform scale-100 opacity-100"
+      leave-to-class="transform scale-95 opacity-0"
+    >
+      <div 
+        v-if="isCareDropdownOpen" 
+        @mouseenter="openCareDropdown"
+        @mouseleave="closeCareDropdown"
+        class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-80"
+      >
+        <div class="p-6">
+          <div class="space-y-3">
+            <!-- Option 1 -->
+            <NuxtLink
+              to="#"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="closeCareDropdown"
+            >
+              <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Care Service</span>
+                <p class="text-xs text-gray-500">Professional care services</p>
+              </div>
+            </NuxtLink>
+
+            <!-- Option 2 -->
+            <NuxtLink
+              to="#"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="closeCareDropdown"
+            >
+              <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Care Guide</span>
+                <p class="text-xs text-gray-500">Learn how to care for your products</p>
+              </div>
+            </NuxtLink>
+
+            <!-- Option 3 -->
+            <NuxtLink
+              to="#"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="closeCareDropdown"
+            >
+              <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 100 19.5 9.75 9.75 0 000-19.5z" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Care Support</span>
+                <p class="text-xs text-gray-500">Get help with your care needs</p>
+              </div>
+            </NuxtLink>
           </div>
         </div>
       </div>
