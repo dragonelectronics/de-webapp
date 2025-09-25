@@ -238,14 +238,10 @@
 </template>
 
 <script setup lang="ts">
-import { Swiper } from 'swiper'
-import { Navigation, Pagination, Autoplay } from 'swiper/modules'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
 
 const swiperContainer = ref<HTMLElement>()
 const swiper = ref<any>(null)
+const swiperId = ref<string>('')
 const isPaused = ref(false)
 const slideProgress = ref<[number, number, number]>([0, 0, 0])
 const currentSlide = ref(0)
@@ -288,57 +284,43 @@ const startProgressAnimation = () => {
 }
 
 onMounted(async () => {
-  await nextTick() // Wait for DOM to be ready
+  if (!process.client || !swiperContainer.value) return;
   
-  // Wait for images to load before initializing Swiper
-  const images = swiperContainer.value?.querySelectorAll('img')
-  if (images && images.length > 0) {
-    await Promise.all(Array.from(images).map(img => {
-      return new Promise(resolve => {
-        if (img.complete) {
-          resolve(true)
-        } else {
-          img.onload = () => resolve(true)
-          img.onerror = () => resolve(true) // Resolve even on error
+  const { $createSwiper } = useNuxtApp();
+  
+  const result = await $createSwiper(swiperContainer.value, {
+    slidesPerView: 1, // Ensure only one slide is visible
+    spaceBetween: 0,
+    loop: true,
+    autoplay: false, // We'll handle autoplay manually
+    speed: 800,
+    effect: 'slide',
+    // Override default breakpoints to always show 1 slide
+    breakpoints: {
+      320: { slidesPerView: 1, spaceBetween: 0 },
+      768: { slidesPerView: 1, spaceBetween: 0 },
+      1024: { slidesPerView: 1, spaceBetween: 0 },
+    },
+    on: {
+      slideChange: () => {
+        if (swiper.value && typeof swiper.value.realIndex === 'number') {
+          currentSlide.value = swiper.value.realIndex
+          startProgressAnimation()
         }
-      })
-    }))
-  }
-  
-  // Additional delay to ensure layout is stable
-  await new Promise(resolve => setTimeout(resolve, 100))
-  
-  if (swiperContainer.value) {
-    swiper.value = new Swiper(swiperContainer.value, {
-      modules: [Navigation, Autoplay],
-      loop: true,
-      autoplay: false, // We'll handle autoplay manually
-      speed: 800,
-      effect: 'slide',
-      observer: true, // Enable observer for dynamic content changes
-      observeParents: true, // Watch parent elements
-      on: {
-        slideChange: () => {
-          if (swiper.value && typeof swiper.value.realIndex === 'number') {
-            currentSlide.value = swiper.value.realIndex
-            startProgressAnimation()
-          }
-        },
-        init: () => {
-          currentSlide.value = 0
-          // Start progress animation after a small delay to ensure everything is ready
-          setTimeout(() => {
-            startProgressAnimation()
-          }, 100)
-        },
-        resize: () => {
-          // Recalculate dimensions when window resizes
-          if (swiper.value) {
-            swiper.value.update()
-          }
-        }
+      },
+      init: () => {
+        currentSlide.value = 0
+        // Start progress animation after a small delay to ensure everything is ready
+        setTimeout(() => {
+          startProgressAnimation()
+        }, 100)
       }
-    })
+    }
+  });
+  
+  if (result) {
+    swiper.value = result.swiper;
+    swiperId.value = result.id;
   }
 })
 
@@ -372,19 +354,27 @@ onUnmounted(() => {
   if (progressInterval.value) {
     clearInterval(progressInterval.value)
   }
-  if (swiper.value) {
-    swiper.value.destroy(true, true)
+  if (swiperId.value) {
+    const { $destroySwiper } = useNuxtApp();
+    $destroySwiper(swiperId.value);
   }
 })
 </script>
 
 <style scoped>
+/* Import Swiper CSS as fallback */
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
 .hero-carousel {
   @apply w-full h-full;
+  overflow: hidden; /* Ensure slides don't overflow */
 }
 
 .swiper-slide {
   @apply h-[600px] flex items-center;
+  width: 100% !important; /* Force full width */
+  flex-shrink: 0; /* Prevent shrinking */
 }
 
 

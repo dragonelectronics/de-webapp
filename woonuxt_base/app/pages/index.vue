@@ -74,6 +74,14 @@ useSeoMeta({
       />
       </section>
   </main>
+  <section id="all-faqs" class="mb-12">
+            <FAQ
+              title="Frequently Asked Questions"
+              :max-items="5"
+              :show-categories="false"
+              :show-search="false"
+            />
+          </section>
 </template> 
 
 

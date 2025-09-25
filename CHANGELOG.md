@@ -1,6 +1,80 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2025-01-27] - FAQ Component Implementation
+
+### Added
+- **FAQ Component**: New reusable FAQ component with collapsible accordion functionality
+- **Search Functionality**: Real-time search through FAQ items with debounced input
+- **Category Filtering**: Optional category-based filtering for organized FAQ sections
+- **FAQ Page**: Complete `/faq` page with organized sections and contact CTA
+- **Responsive Design**: Mobile-first approach with consistent layout and no layout shifts
+
+### Features
+- **Collapsible Items**: Smooth expand/collapse animations with proper ARIA labels
+- **Search Control**: Optional `showSearch` prop to hide/show search functionality
+- **Category Organization**: Support for FAQ categorization with filter buttons
+- **Accessibility**: Full keyboard navigation, screen reader support, and semantic HTML
+- **TypeScript Support**: Fully typed with proper interfaces and prop validation
+
+### Technical Implementation
+- **Vue 3 Composition API**: Uses modern Vue patterns with reactive state management
+- **Layout Stability**: Fixed width consistency to prevent layout shifts during expand/collapse
+- **Performance**: Efficient filtering algorithms and smooth CSS transitions
+- **Integration**: Updated footer navigation to link to new FAQ page
+
+### Files Added
+- `woonuxt_base/app/components/generalElements/FAQ.vue` - Main FAQ component
+- `woonuxt_base/app/pages/faq.vue` - FAQ page with organized sections
+- `woonuxt_base/app/components/generalElements/README-FAQ.md` - Component documentation
+
+### Files Modified
+- `woonuxt_base/app/components/generalElements/AppFooter.vue` - Updated FAQ link to use NuxtLink
+
+### Impact
+- **User Experience**: Easy access to common questions and answers
+- **SEO**: Dedicated FAQ page with proper meta tags and structured content
+- **Maintainability**: Reusable component with customizable props and placeholder data
+- **Accessibility**: Full compliance with web accessibility standards
+
+## [2025-09-25] - Professional Swiper Integration & Carousel Loading Fixes
+
+### Added
+- **Centralized Swiper Plugin**: Created `swiper.client.ts` plugin for professional Swiper.js management
+- **Container Dimension Validation**: Prevents carousel initialization before proper container sizing
+- **Image Loading Detection**: Waits for images to load before Swiper initialization
+- **ResizeObserver Integration**: Automatic carousel updates on window/container resize
+- **Instance Management**: Proper cleanup and memory management for multiple carousel instances
+
+### Fixed
+- **Large Carousel Issue**: Fixed carousels appearing oversized on initial load
+- **Refresh at Scroll Position**: Resolved carousels not loading when page refreshed at scrolled locations
+- **Multiple Carousel Conflicts**: Eliminated race conditions between simultaneous carousel initializations
+- **HeroBannerCarousel Display**: Fixed all 3 slides showing simultaneously instead of one at a time
+- **SSR/Hydration Mismatches**: Client-side only initialization prevents server-side rendering issues
+
+### Changed
+- **ProductCarousel Component**: Updated to use centralized Swiper plugin with better data synchronization
+- **HeroBannerCarousel Component**: Enhanced with explicit slide configuration and overflow handling
+- **Initialization Timing**: Improved async initialization with proper dimension and image loading checks
+
+### Technical Improvements
+- **Professional Pattern**: Follows industry-standard Swiper integration practices
+- **Error Handling**: Comprehensive error handling and retry logic for failed initializations
+- **Performance**: Reduced bundle duplication and improved memory usage
+- **Maintainability**: Centralized configuration reduces code duplication across components
+
+### Files Modified
+- `woonuxt_base/app/plugins/swiper.client.ts` (NEW)
+- `woonuxt_base/app/components/shopElements/ProductCarousel.vue`
+- `woonuxt_base/app/components/generalElements/HeroBannerCarousel.vue`
+- `woonuxt_base/nuxt.config.ts`
+
+### Impact
+- **Production Ready**: Eliminates carousel loading issues in both development and production builds
+- **Better UX**: Consistent carousel behavior across all screen sizes and loading conditions
+- **Scalable**: Professional architecture supports easy addition of new carousel components
+
 ## [2025-09-23] - Filtering UX and Attribute Logic
 
 ### Added
@@ -22,7 +96,7 @@ All notable changes to this project will be documented in this file.
 - Cleaner UX: only relevant filters appear for selected categories
 - Better discoverability: filters remain accessible during scrolling on desktop
 
-## [2025-09-27] - ProductCategories Component Redesign
+## [2025-09-21] - ProductCategories Component Redesign
 
 ### Added
 - **Horizontal Carousel Layout**: Transformed ProductCategories from grid to horizontal carousel design

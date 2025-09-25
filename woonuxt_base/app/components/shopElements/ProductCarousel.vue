@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import { Swiper } from 'swiper'
-import { Navigation, Pagination, Autoplay } from 'swiper/modules'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
 
 interface Props {
   products?: any[];
@@ -54,6 +49,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const swiperContainer = ref<HTMLElement>();
 const swiper = ref<any>(null);
+const swiperId = ref<string>('');
 const carouselProducts = ref<any[]>([]);
 const nextButton = ref<HTMLElement>();
 const prevButton = ref<HTMLElement>();
@@ -135,92 +131,64 @@ watch(() => props.products, (newProducts) => {
   }
 }, { immediate: true });
 
-// Watch for changes in carousel products and update Swiper
+// Watch for changes in carousel products and reinitialize Swiper if needed
 watch(carouselProducts, async (newProducts) => {
-  if (newProducts && newProducts.length > 0 && swiper.value) {
-    // Wait for DOM to update with new products
-    await nextTick();
-    
-    // Wait for new images to load
-    const images = swiperContainer.value?.querySelectorAll('img')
-    if (images && images.length > 0) {
-      await Promise.all(Array.from(images).map(img => {
-        return new Promise(resolve => {
-          if (img.complete) {
-            resolve(true)
-          } else {
-            img.onload = () => resolve(true)
-            img.onerror = () => resolve(true)
-          }
-        })
-      }))
+  if (newProducts && newProducts.length > 0) {
+    // If Swiper already exists, just update it
+    if (swiper.value && !swiper.value.destroyed) {
+      await nextTick();
+      swiper.value.update();
+      return;
     }
     
-    // Update Swiper dimensions
-    setTimeout(() => {
-      if (swiper.value) {
-        swiper.value.update();
-      }
-    }, 100);
+    // If no Swiper exists, initialize it
+    if (swiperContainer.value && !swiper.value) {
+      await initializeSwiper();
+    }
   }
 }, { deep: true });
 
-onMounted(async () => {
-  await nextTick() // Wait for DOM to be ready
+// Initialize Swiper using the plugin
+const initializeSwiper = async () => {
+  if (!process.client || !swiperContainer.value) return;
   
-  // Wait for images to load before initializing Swiper
-  const images = swiperContainer.value?.querySelectorAll('img')
-  if (images && images.length > 0) {
-    await Promise.all(Array.from(images).map(img => {
-      return new Promise(resolve => {
-        if (img.complete) {
-          resolve(true)
-        } else {
-          img.onload = () => resolve(true)
-          img.onerror = () => resolve(true) // Resolve even on error
-        }
-      })
-    }))
+  const { $createSwiper } = useNuxtApp();
+  
+  const result = await $createSwiper(swiperContainer.value, {
+    slidesPerView: props.slidesPerView,
+    spaceBetween: props.spaceBetween,
+    loop: props.loop,
+    navigation: props.navigation ? {
+      nextEl: nextButton.value,
+      prevEl: prevButton.value,
+    } : false,
+    pagination: props.pagination ? {
+      el: paginationEl.value,
+      clickable: true,
+      dynamicBullets: true,
+      dynamicMainBullets: 1,
+    } : false,
+    autoplay: props.autoplay,
+    breakpoints: props.breakpoints,
+  });
+  
+  if (result) {
+    swiper.value = result.swiper;
+    swiperId.value = result.id;
   }
-  
-  // Additional delay to ensure layout is stable
-  await new Promise(resolve => setTimeout(resolve, 100))
-  
-  if (swiperContainer.value) {
-    swiper.value = new Swiper(swiperContainer.value, {
-      modules: [Navigation, Pagination, Autoplay],
-      slidesPerView: props.slidesPerView,
-      spaceBetween: props.spaceBetween,
-      loop: props.loop,
-      observer: true, // Enable observer for dynamic content changes
-      observeParents: true, // Watch parent elements
-      navigation: props.navigation ? {
-        nextEl: nextButton.value,
-        prevEl: prevButton.value,
-      } : false,
-      pagination: props.pagination ? {
-        el: paginationEl.value,
-        clickable: true,
-        dynamicBullets: true,
-        dynamicMainBullets: 1,
-      } : false,
-      autoplay: props.autoplay,
-      breakpoints: props.breakpoints,
-      on: {
-        resize: () => {
-          // Recalculate dimensions when window resizes
-          if (swiper.value) {
-            swiper.value.update()
-          }
-        }
-      }
-    });
+};
+
+onMounted(async () => {
+  // Wait for products to load first
+  if (carouselProducts.value.length > 0) {
+    await initializeSwiper();
   }
 });
 
 onUnmounted(() => {
-  if (swiper.value) {
-    swiper.value.destroy(true, true);
+  if (swiperId.value) {
+    const { $destroySwiper } = useNuxtApp();
+    $destroySwiper(swiperId.value);
   }
 });
 </script>

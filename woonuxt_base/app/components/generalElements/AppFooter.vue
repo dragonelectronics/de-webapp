@@ -4,10 +4,6 @@ const { wishlistLink } = useAuth();
 </script>
 
 <template>
-  <Banner 
-      image-src="/images/banners/OPTSSEPPICKV2.webp"
-      alt="Our Promise The Service Banner"
-    />
   <footer class="bg-white order-last">
     <div class="container flex flex-wrap justify-between gap-12 mt-24 mb-12 md:gap-24">
       <div class="mr-auto">
@@ -44,7 +40,7 @@ const { wishlistLink } = useAuth();
           <a href="/" class="py-1.5 block">Care & Maintenance</a>
           <a href="/" class="py-1.5 block">Warranty Policy</a>
           <a href="/" class="py-1.5 block">Delivery Policy</a>
-          <a href="/" class="py-1.5 block">FAQs</a>
+          <NuxtLink to="/faq" class="py-1.5 block">FAQs</NuxtLink>
         </div>
       </div>
       <div class="w-3/7 lg:w-auto">
@@ -58,20 +54,27 @@ const { wishlistLink } = useAuth();
       </div>
     </div>
     <div class="container border-t flex items-center justify-center mb-4">
-      <div class="copywrite flex flex-col md:flex-row w-full items-center justify-between py-4">
-        <p class="text-xs text-center md:text-left">
-          <a href="https://woonuxt.com" target="_blank">Dragon Electronics 2025 V2</a>
-          <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Web Developer" target="_blank">.</a>
-        </p>
-        <div class="flex gap-4 mt-2 md:mt-0">
-          <NuxtLink to="/terms-and-conditions" class="text-xs hover:underline">
-            Terms &amp; Conditions
-          </NuxtLink>
-          <NuxtLink to="/privacy-policy" class="text-xs hover:underline">
-            Privacy Policy
-          </NuxtLink>
+        <div class="copywrite flex flex-col md:flex-row w-full items-center justify-between py-4">
+          <p class="text-xs text-center md:text-left">
+            <a href="https://woonuxt.com" target="_blank">Dragon Electronics 2025 V2</a>
+            <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Web Developer" target="_blank">.</a>
+          </p>
+          <div class="flex items-center gap-8 mt-2 md:mt-0">
+            <div class="flex items-center gap-2">
+              <img src="/images/paymenticons/Image71.png" alt="Juice by MCB" class="h-6 w-auto" />
+              <img src="/images/paymenticons/MaskGroup43.png" alt="Rogers Capital" class="h-4 w-auto" />
+              <img src="/images/paymenticons/Screenshot 202-2.png" alt="Blink Emtel" class="h-8 mb-4 w-auto" />
+            </div>
+            <div class="flex gap-4">
+              <NuxtLink to="/terms-and-conditions" class="text-xs hover:underline">
+                Terms &amp; Conditions
+              </NuxtLink>
+              <NuxtLink to="/privacy-policy" class="text-xs hover:underline">
+                Privacy Policy
+              </NuxtLink>
+            </div>
+          </div>
         </div>
-      </div>
     </div>
   </footer>
 </template>

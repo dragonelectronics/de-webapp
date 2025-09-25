@@ -1,5 +1,6 @@
 ---
 alwaysApply: true
 ---
-Terminal operations should always be for Windows terminal only. DO NOT SUGGEST LINUX COMMANDS. 
+Terminal operations should always be for Windows terminal only. DO NOT SUGGEST LINUX COMMANDS.
+ 
 
