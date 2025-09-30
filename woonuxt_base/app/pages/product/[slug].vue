@@ -289,6 +289,11 @@ const totalPrice = computed(() => {
 const formattedTotalPrice = computed(() => {
   return `Rs ${totalPrice.value.toLocaleString()}`;
 });
+
+// Get category slugs for fetching related products from same category
+const categorySlugs = computed(() => {
+  return product.value?.productCategories?.nodes?.map((cat: any) => cat.slug) || [];
+});
 </script>
 
 <template>
@@ -361,14 +366,21 @@ const formattedTotalPrice = computed(() => {
         <div class="flex flex-col gap-6 md:gap-10 md:flex-row md:justify-between lg:gap-24">
           <!-- Product Image Gallery - Full width on mobile -->
           <div class="w-full md:w-1/2">
-             <ProductImageGalleryNoSale
-               v-if="product.image"
-               class="relative w-full"
-               :main-image="product.image"
-               :gallery="product.galleryImages!"
-               :node="type"
-               :activeVariation="activeVariation || {}" />
-            <NuxtImg v-else class="relative w-full skeleton" src="/images/placeholder.jpg" :alt="product?.name || 'Product'" />
+            <ClientOnly>
+              <LazyProductImageGalleryNoSale
+                v-if="product.image"
+                class="relative w-full"
+                :main-image="product.image"
+                :gallery="product.galleryImages!"
+                :node="type"
+                :activeVariation="activeVariation || {}" />
+              <template #fallback>
+                <div class="relative w-full h-96 bg-gray-100 rounded-xl animate-pulse flex items-center justify-center">
+                  <span class="text-gray-500">Loading images...</span>
+                </div>
+              </template>
+            </ClientOnly>
+            <NuxtImg v-if="!product.image" class="relative w-full skeleton" src="/images/placeholder.jpg" :alt="product?.name || 'Product'" />
           </div>
 
           <!-- Product Details - Full width on mobile, constrained on desktop -->
@@ -471,13 +483,24 @@ const formattedTotalPrice = computed(() => {
         
         <!-- Product Tabs - Mobile optimized -->
         <div v-if="product.description || product.reviews" class="my-16 md:my-32">
-          <ProductTabs :product />
+          <LazyProductTabs :product />
         </div>
         
         <!-- Related Products - Mobile optimized -->
-        <div class="my-16 md:my-32" v-if="product.related && storeSettings.showRelatedProducts">
+        <div class="my-16 md:my-32" v-if="categorySlugs.length && storeSettings.showRelatedProducts">
           <div class="mb-4 text-lg md:text-xl font-semibold">{{ $t('messages.shop.youMayLike') }}</div>
-          <LazyProductCarousel :products="product.related.nodes" />
+          <ClientOnly>
+            <LazyProductCarousel 
+              :category-slugs="categorySlugs" 
+              :exclude-ids="[product.databaseId.toString()]"
+              :limit="4" 
+            />
+            <template #fallback>
+              <div class="h-64 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
+                <span class="text-gray-500">Loading related products...</span>
+              </div>
+            </template>
+          </ClientOnly>
         </div>
       </div>
     </main>

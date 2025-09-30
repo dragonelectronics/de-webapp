@@ -137,7 +137,12 @@ watch(carouselProducts, async (newProducts) => {
     // If Swiper already exists, just update it
     if (swiper.value && !swiper.value.destroyed) {
       await nextTick();
-      swiper.value.update();
+      try {
+        swiper.value.update();
+      } catch (error) {
+        console.warn('Failed to update Swiper, reinitializing:', error);
+        await initializeSwiper();
+      }
       return;
     }
     
@@ -152,29 +157,40 @@ watch(carouselProducts, async (newProducts) => {
 const initializeSwiper = async () => {
   if (!process.client || !swiperContainer.value) return;
   
-  const { $createSwiper } = useNuxtApp();
-  
-  const result = await $createSwiper(swiperContainer.value, {
-    slidesPerView: props.slidesPerView,
-    spaceBetween: props.spaceBetween,
-    loop: props.loop,
-    navigation: props.navigation ? {
-      nextEl: nextButton.value,
-      prevEl: prevButton.value,
-    } : false,
-    pagination: props.pagination ? {
-      el: paginationEl.value,
-      clickable: true,
-      dynamicBullets: true,
-      dynamicMainBullets: 1,
-    } : false,
-    autoplay: props.autoplay,
-    breakpoints: props.breakpoints,
-  });
-  
-  if (result) {
-    swiper.value = result.swiper;
-    swiperId.value = result.id;
+  try {
+    const { $createSwiper } = useNuxtApp();
+    
+    // Add timeout to prevent hanging
+    const result = await Promise.race([
+      $createSwiper(swiperContainer.value, {
+        slidesPerView: props.slidesPerView,
+        spaceBetween: props.spaceBetween,
+        loop: props.loop,
+        navigation: props.navigation ? {
+          nextEl: nextButton.value,
+          prevEl: prevButton.value,
+        } : false,
+        pagination: props.pagination ? {
+          el: paginationEl.value,
+          clickable: true,
+          dynamicBullets: true,
+          dynamicMainBullets: 1,
+        } : false,
+        autoplay: props.autoplay,
+        breakpoints: props.breakpoints,
+      }),
+      new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Swiper initialization timeout')), 5000)
+      )
+    ]);
+    
+    if (result && typeof result === 'object' && 'swiper' in result && 'id' in result) {
+      swiper.value = (result as any).swiper;
+      swiperId.value = (result as any).id;
+    }
+  } catch (error) {
+    console.error('Failed to initialize Swiper:', error);
+    // Fallback: continue without Swiper functionality
   }
 };
 
@@ -281,6 +297,20 @@ onUnmounted(() => {
   height: 8px;
 }
 
+/* Fallback styling when Swiper fails to initialize */
+.swiper-wrapper:not(.swiper-wrapper-initialized) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  width: 100% !important;
+  transform: none !important;
+}
+
+.swiper-wrapper:not(.swiper-wrapper-initialized) .swiper-slide {
+  width: auto !important;
+  margin-right: 0 !important;
+}
+
 /* Mobile adjustments */
 @media (max-width: 768px) {
   :deep(.swiper-button-next),
@@ -294,6 +324,10 @@ onUnmounted(() => {
   
   .swiper {
     padding-bottom: 1.5rem;
+  }
+  
+  .swiper-wrapper:not(.swiper-wrapper-initialized) {
+    grid-template-columns: 1fr;
   }
 }
 </style>

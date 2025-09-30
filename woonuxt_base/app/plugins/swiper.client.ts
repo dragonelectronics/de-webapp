@@ -12,7 +12,7 @@ export default defineNuxtPlugin(() => {
   const swiperInstances = new Map<string, Swiper>()
   
   // Utility to wait for container dimensions
-  const waitForDimensions = (container: HTMLElement, maxWait = 3000): Promise<boolean> => {
+  const waitForDimensions = (container: HTMLElement, maxWait = 1000): Promise<boolean> => {
     return new Promise((resolve) => {
       const startTime = Date.now()
       
@@ -35,23 +35,33 @@ export default defineNuxtPlugin(() => {
     })
   }
   
-  // Utility to wait for images to load
-  const waitForImages = (container: HTMLElement): Promise<void> => {
+  // Utility to wait for images to load (with timeout)
+  const waitForImages = (container: HTMLElement, timeout = 2000): Promise<void> => {
     const images = container.querySelectorAll('img')
     if (!images.length) return Promise.resolve()
     
-    const imagePromises = Array.from(images).map(img => {
-      return new Promise<void>(resolve => {
-        if (img.complete) {
+    return new Promise<void>(resolve => {
+      let loadedCount = 0
+      const totalImages = images.length
+      const timeoutId = setTimeout(() => resolve(), timeout) // Force resolve after timeout
+      
+      const checkComplete = () => {
+        loadedCount++
+        if (loadedCount >= totalImages) {
+          clearTimeout(timeoutId)
           resolve()
+        }
+      }
+      
+      Array.from(images).forEach(img => {
+        if (img.complete) {
+          checkComplete()
         } else {
-          img.onload = () => resolve()
-          img.onerror = () => resolve() // Resolve even on error
+          img.onload = checkComplete
+          img.onerror = checkComplete // Count errors as "loaded"
         }
       })
     })
-    
-    return Promise.all(imagePromises).then(() => {})
   }
   
   return {
@@ -63,18 +73,18 @@ export default defineNuxtPlugin(() => {
         }
         
         try {
-          // Wait for images to load first
-          await waitForImages(container)
-          
-          // Wait for container to have proper dimensions
+          // Wait for container to have proper dimensions first (faster check)
           const hasDimensions = await waitForDimensions(container)
           if (!hasDimensions) {
             console.warn('Swiper: Container still has no dimensions after timeout')
             return null
           }
           
-          // Additional delay to ensure layout stability
-          await new Promise(resolve => setTimeout(resolve, 100))
+          // Wait for images to load (with timeout to prevent blocking)
+          await waitForImages(container, 1000)
+          
+          // Small delay for layout stability
+          await new Promise(resolve => setTimeout(resolve, 50))
           
           // Create Swiper with enhanced default options
           const swiper = new Swiper(container, {

@@ -32,6 +32,9 @@
               nextEl: '.gallery-nav-next',
               prevEl: '.gallery-nav-prev'
             }"
+            :lazy="true"
+            :preload-images="false"
+            :watch-slides-progress="true"
             class="gallery-swiper"
           >
             <SwiperSlide 
@@ -40,10 +43,11 @@
               class="gallery-slide"
             >
               <NuxtImg
-                class="cursor-pointer rounded-xl transition-all duration-200"
+                class="cursor-pointer rounded-xl transition-all duration-200 swiper-lazy"
                 :class="imageToShow.databaseId === galleryImg.databaseId ? 'border-2 border-accent' : 'border-2 border-transparent'"
                 :width="160"
                 :height="160"
+                :data-src="galleryImg.sourceUrl"
                 :src="galleryImg.sourceUrl"
                 :alt="galleryImg.altText || node.name"
                 :title="galleryImg.title || node.name"
@@ -51,6 +55,7 @@
                 placeholder-class="blur-xl"
                 loading="lazy"
                 @click="changeImage(galleryImg)" />
+              <div class="swiper-lazy-preloader"></div>
             </SwiperSlide>
           </Swiper>
         </div>
@@ -63,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { Swiper } from 'swiper'
+import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
