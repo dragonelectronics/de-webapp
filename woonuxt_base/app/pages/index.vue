@@ -38,10 +38,13 @@ useSeoMeta({
     <section class="py-16 container gap-y-4">
       <ProductCarousel 
         :featured="true"
-        :limit="4"
+        :limit="8"
         order-by="RATING"
+        card-type="alternate"
       />
     </section>
+
+  
 
       <Banner 
       image-src="/images/banners/SaveEnergy-WLPproduct banner_F4V5VYP2T.jpg"
@@ -49,8 +52,11 @@ useSeoMeta({
     />
     <section class="py-16 container gap-y-4">
     <ProductCarousel 
+    
         :category-slugs="['washing-machine-dryer']"
-        :limit="4"
+        :limit="8"
+        card-type="alternate"
+        :slides-per-view="1"
         order-by="DATE"
       />
       </section>
@@ -71,6 +77,7 @@ useSeoMeta({
         :category-slugs="['vacuum-cleaner']"
         :limit="8"
         order-by="DATE"
+        card-type="alternate"
       />
       </section>
   </main>

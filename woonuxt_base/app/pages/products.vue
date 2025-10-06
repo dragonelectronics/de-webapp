@@ -43,16 +43,15 @@ useHead({
 </script>
 
 <template>
-  <div class="container" v-if="allProducts.length">
+  <div class="w-[90%] mx-auto" v-if="allProducts.length">
     <div class="flex items-start gap-16">
       <Filters v-if="storeSettings.showFilters" />
-
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between w-full gap-4 mt-8 md:gap-8">
           <OrderByDropdown class="hidden md:inline-flex" v-if="storeSettings.showOrderByDropdown" />
           <ShowFilterTrigger v-if="storeSettings.showFilters" class="md:hidden" />
         </div>
-        <ProductGrid />
+        <ProductGrid card-type="alternate" />
       </div>
     </div>
   </div>

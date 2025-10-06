@@ -4,13 +4,26 @@ const { productsPerPage } = useHelpers();
 const { products } = useProducts();
 const page = ref(parseInt(route.params.pageNumber as string) || 1);
 const productsToShow = computed(() => products.value.slice((page.value - 1) * productsPerPage, page.value * productsPerPage));
+
+interface Props {
+  cardType?: 'default' | 'alternate';
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  cardType: 'default',
+});
 </script>
 
 <template>
   <Transition name="fade" mode="out-in">
     <section v-if="!!products.length" class="relative w-full">
       <TransitionGroup name="shrink" tag="div" mode="in-out" class="product-grid">
-        <ProductCard v-for="(node, i) in productsToShow" :key="node.id || i" :node :index="i" />
+        <template v-if="cardType === 'alternate'">
+          <ProductCardAlternate v-for="(node, i) in productsToShow" :key="node.id || i" :node :index="i" />
+        </template>
+        <template v-else>
+          <ProductCard v-for="(node, i) in productsToShow" :key="node.id || i" :node :index="i" />
+        </template>
       </TransitionGroup>
       <Pagination />
     </section>

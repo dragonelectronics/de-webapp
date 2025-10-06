@@ -11,6 +11,8 @@ interface Props {
   orderBy?: 'DATE' | 'RATING' | 'PRICE' | 'TITLE' | 'MENU_ORDER';
   order?: 'ASC' | 'DESC';
   limit?: number;
+  // Card type
+  cardType?: 'default' | 'alternate';
   // Carousel settings
   slidesPerView?: number | 'auto';
   spaceBetween?: number;
@@ -22,7 +24,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  slidesPerView: 'auto',
+  slidesPerView: 3,
   spaceBetween: 32,
   navigation: true,
   pagination: true,
@@ -31,6 +33,7 @@ const props = withDefaults(defineProps<Props>(), {
   orderBy: 'DATE',
   order: 'DESC',
   limit: 10,
+  cardType: 'default',
   breakpoints: () => ({
     320: {
       slidesPerView: 1,
@@ -218,7 +221,8 @@ onUnmounted(() => {
           :key="product.id || product.databaseId || index" 
           class="swiper-slide"
         >
-          <ProductCard :node="product" :index="index" />
+          <ProductCardAlternate v-if="cardType === 'alternate'" :node="product" :index="index" />
+          <ProductCard v-else :node="product" :index="index" />
         </div>
       </div>
       
@@ -297,20 +301,6 @@ onUnmounted(() => {
   height: 8px;
 }
 
-/* Fallback styling when Swiper fails to initialize */
-.swiper-wrapper:not(.swiper-wrapper-initialized) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-  width: 100% !important;
-  transform: none !important;
-}
-
-.swiper-wrapper:not(.swiper-wrapper-initialized) .swiper-slide {
-  width: auto !important;
-  margin-right: 0 !important;
-}
-
 /* Mobile adjustments */
 @media (max-width: 768px) {
   :deep(.swiper-button-next),
@@ -324,10 +314,6 @@ onUnmounted(() => {
   
   .swiper {
     padding-bottom: 1.5rem;
-  }
-  
-  .swiper-wrapper:not(.swiper-wrapper-initialized) {
-    grid-template-columns: 1fr;
   }
 }
 </style>

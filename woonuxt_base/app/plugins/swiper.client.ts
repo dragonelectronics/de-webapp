@@ -5,9 +5,6 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 
 export default defineNuxtPlugin(() => {
-  // Register modules globally
-  Swiper.use([Navigation, Pagination, Autoplay])
-  
   // Global Swiper manager
   const swiperInstances = new Map<string, Swiper>()
   
@@ -88,29 +85,16 @@ export default defineNuxtPlugin(() => {
           
           // Create Swiper with enhanced default options
           const swiper = new Swiper(container, {
-            // Essential options for stability
-            observer: true,
-            observeParents: true,
-            watchOverflow: true,
-            
-            // Default responsive behavior
-            breakpoints: {
-              320: {
-                slidesPerView: 1,
-                spaceBetween: 16,
-              },
-              768: {
-                slidesPerView: 2,
-                spaceBetween: 24,
-              },
-              1024: {
-                slidesPerView: 3,
-                spaceBetween: 32,
-              },
-            },
-            
-            // Merge with user options (user options override defaults)
+            // Merge with user options FIRST
             ...options,
+            
+            // Register modules (Swiper v11+ requirement)
+            modules: [Navigation, Pagination, Autoplay],
+            
+            // Essential options for stability (won't override user options)
+            observer: options.observer ?? true,
+            observeParents: options.observeParents ?? true,
+            watchOverflow: options.watchOverflow ?? true,
             
             // Ensure these callbacks are preserved/extended
             on: {
