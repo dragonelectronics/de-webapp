@@ -9,12 +9,15 @@ if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
 }
 
-const { data: productData, error: productsError } = await useAsyncGql('getProducts', { first: 6, orderby: ProductsOrderByEnum.DATE });
-const popularProducts = productData.value?.products?.nodes || [];
+// Fetch products for the carousels
+const { data: featuredData } = await useAsyncGql('getProducts', { featured: true, limit: 8, orderby: 'RATING' });
+const featuredProducts = computed(() => featuredData.value?.products?.nodes);
 
-if (productsError.value) {
-  console.error('Error loading popular products:', productsError.value);
-}
+const { data: washingMachineData } = await useAsyncGql('getProducts', { slug: ['washing-machine-dryer'], first: 8, orderby: 'DATE' });
+const washingMachineProducts = computed(() => washingMachineData.value?.products?.nodes);
+
+const { data: vacuumData } = await useAsyncGql('getProducts', { slug: ['vacuum-cleaner'], first: 8, orderby: 'DATE' });
+const vacuumProducts = computed(() => vacuumData.value?.products?.nodes);
 
 useSeoMeta({
   title: `Home`,
@@ -39,10 +42,9 @@ useSeoMeta({
       alt="60 Years Anniversary Banner"
     />
     <section class="py-16 container gap-y-4">
-      <ProductCarousel 
-        :featured="true"
-        :limit="8"
-        order-by="RATING"
+      <ProductCarousel
+        v-if="featuredProducts"
+        :products="featuredProducts"
         card-type="alternate"
       />
     </section>
@@ -52,13 +54,10 @@ useSeoMeta({
       alt="60 Years Anniversary Banner"
     />
     <section class="py-16 container gap-y-4">
-    <ProductCarousel 
-    
-        :category-slugs="['washing-machine-dryer']"
-        :limit="8"
+    <ProductCarousel
+        v-if="washingMachineProducts"
+        :products="washingMachineProducts"
         card-type="alternate"
-        :slides-per-view="1"
-        order-by="DATE"
       />
       </section>
 
@@ -75,14 +74,13 @@ useSeoMeta({
 />
     
       <section class="py-16 container gap-y-4">
-    <ProductCarousel 
-        :category-slugs="['vacuum-cleaner']"
-        :limit="8"
-        order-by="DATE"
+    <ProductCarousel
+        v-if="vacuumProducts"
+        :products="vacuumProducts"
         card-type="alternate"
       />
       </section>
-  
+
   <section id="all-faqs" class="flex flex-row container mb-12">
             <FAQ
               title="Frequently Asked Questions"

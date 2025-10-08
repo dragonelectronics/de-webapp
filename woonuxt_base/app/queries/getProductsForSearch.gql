@@ -1,7 +1,7 @@
-query getProductsForSearch($first: Int = 100) {
+query getProductsForSearch($first: Int = 100, $search: String) {
   products(
     first: $first
-    where: { visibility: VISIBLE, status: "publish" }
+    where: { visibility: VISIBLE, status: "publish", search: $search }
   ) {
     nodes {
       id

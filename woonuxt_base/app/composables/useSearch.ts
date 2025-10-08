@@ -43,16 +43,9 @@ export function useSearching() {
     try {
       isLoadingSuggestions.value = true;
       
-      // Products are preloaded in plugin
-      const { allProducts } = useProducts();
+      const { products } = await GqlGetProductsForSearch({ search: query, first: 6 });
+      const searchResults = products?.nodes || [];
       
-      // Filter products based on query (only product names for performance)
-      const searchResults = allProducts.filter((product: Product) => {
-        const name = product.name?.toLowerCase();
-        const searchTerm = query.toLowerCase();
-        return name?.includes(searchTerm);
-      }).slice(0, 6);
-
       suggestions.value = searchResults;
       showSuggestions.value = searchResults.length > 0;
     } catch (error) {

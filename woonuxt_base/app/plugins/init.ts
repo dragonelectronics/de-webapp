@@ -1,14 +1,16 @@
 export default defineNuxtPlugin(async (nuxtApp) => {
   // Preload products for instant search (small payload)
-  const { setProducts } = useProducts();
-  try {
-    const { products } = await GqlGetProductsForSearch();
-    const loadedProducts = products?.nodes as Product[] || [];
-    if (loadedProducts && Array.isArray(loadedProducts)) {
-      setProducts(loadedProducts);
+  if (process.server) {
+    const { setProducts } = useProducts();
+    try {
+      const { products } = await GqlGetProductsForSearch();
+      const loadedProducts = products?.nodes as Product[] || [];
+      if (loadedProducts && Array.isArray(loadedProducts)) {
+        setProducts(loadedProducts);
+      }
+    } catch (error) {
+      console.error('Error preloading products for search:', error);
     }
-  } catch (error) {
-    console.error('Error preloading products for search:', error);
   }
 
   // Pre-import dependencies to prevent cart button reloads

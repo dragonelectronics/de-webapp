@@ -13,7 +13,7 @@ if (allProducts && Array.isArray(allProducts)) {
 } else {
   // If GraphQL fails, set empty array to prevent crashes
   setProducts([]);
-  
+
   // Log the error for debugging
   if (error.value) {
     console.error('GraphQL Error:', error.value);

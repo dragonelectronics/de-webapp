@@ -2,15 +2,6 @@
 
 interface Props {
   products?: any[];
-  // Targeting options - if provided, will fetch products instead of using products prop
-  categorySlugs?: string[];
-  tagSlugs?: string[];
-  productIds?: string[];
-  excludeIds?: string[];
-  featured?: boolean;
-  orderBy?: 'DATE' | 'RATING' | 'PRICE' | 'TITLE' | 'MENU_ORDER';
-  order?: 'ASC' | 'DESC';
-  limit?: number;
   // Card type
   cardType?: 'default' | 'alternate';
   // Carousel settings
@@ -30,9 +21,6 @@ const props = withDefaults(defineProps<Props>(), {
   pagination: true,
   autoplay: false,
   loop: false,
-  orderBy: 'DATE',
-  order: 'DESC',
-  limit: 10,
   cardType: 'default',
   breakpoints: () => ({
     320: {
@@ -53,86 +41,10 @@ const props = withDefaults(defineProps<Props>(), {
 const swiperContainer = ref<HTMLElement>();
 const swiper = ref<any>(null);
 const swiperId = ref<string>('');
-const carouselProducts = ref<any[]>([]);
+const carouselProducts = computed(() => props.products || []);
 const nextButton = ref<HTMLElement>();
 const prevButton = ref<HTMLElement>();
 const paginationEl = ref<HTMLElement>();
-
-// Check if we need to fetch products based on targeting options
-const shouldFetchProducts = computed(() => {
-  return props.categorySlugs?.length || 
-         props.tagSlugs?.length || 
-         props.productIds?.length || 
-         props.excludeIds?.length ||
-         props.featured !== undefined;
-});
-
-// Fetch products based on targeting options
-const fetchTargetedProducts = async () => {
-  if (!shouldFetchProducts.value) {
-    carouselProducts.value = props.products || [];
-    return;
-  }
-
-  try {
-    // Build query variables
-    const queryVars: any = {
-      first: props.limit,
-      orderby: props.orderBy,
-    };
-
-    // Add category filtering
-    if (props.categorySlugs?.length) {
-      queryVars.slug = props.categorySlugs;
-    }
-
-    // Add tag filtering (we'll need to extend the GraphQL query)
-    if (props.tagSlugs?.length) {
-      queryVars.tagSlugs = props.tagSlugs;
-    }
-
-    // Add specific product IDs (convert to integers)
-    if (props.productIds?.length) {
-      queryVars.include = props.productIds.map(id => parseInt(id, 10));
-    }
-
-    // Add exclusion IDs (convert to integers)
-    if (props.excludeIds?.length) {
-      queryVars.exclude = props.excludeIds.map(id => parseInt(id, 10));
-    }
-
-    // Add featured filter
-    if (props.featured !== undefined) {
-      queryVars.featured = props.featured;
-    }
-
-    const { data } = await useAsyncGql('getProducts', queryVars);
-    carouselProducts.value = data.value?.products?.nodes || [];
-  } catch (error) {
-    console.error('Error fetching targeted products:', error);
-    carouselProducts.value = props.products || [];
-  }
-};
-
-// Watch for changes in targeting props
-watch([
-  () => props.categorySlugs,
-  () => props.tagSlugs,
-  () => props.productIds,
-  () => props.excludeIds,
-  () => props.featured,
-  () => props.orderBy,
-  () => props.limit
-], () => {
-  fetchTargetedProducts();
-}, { immediate: true });
-
-// Watch for changes in products prop
-watch(() => props.products, (newProducts) => {
-  if (!shouldFetchProducts.value) {
-    carouselProducts.value = newProducts || [];
-  }
-}, { immediate: true });
 
 // Watch for changes in carousel products and reinitialize Swiper if needed
 watch(carouselProducts, async (newProducts) => {
