@@ -4,7 +4,8 @@ export const useCommunicationTags = () => {
       '_new_arrival': { label: 'New Arrival', class: 'new-arrival' },
       '_limited_stock': { label: 'Limited Stock', class: 'limited-stock' },
       '_best_seller': { label: 'Best Seller', class: 'best-seller' },
-      '_trending': { label: 'Trending', class: 'trending' }
+      '_trending': { label: 'Trending', class: 'trending' },
+      '_no_stock': { label: 'No Stock', class: 'no-stock' }
     };
     
     return metaData

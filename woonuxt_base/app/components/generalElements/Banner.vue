@@ -9,12 +9,12 @@
     <!-- Optional Content Overlay -->
     <div 
       v-if="heading || paragraph || buttonText"
-      class="absolute inset-0 flex items-center"
-      :class="contentPosition"
+      class="absolute inset-0 flex"
+      :class="[contentPosition, verticalAlignment]"
     >
-      <div class="container mx-auto px-4">
+      <div class="container mx-auto">
         <div 
-          class="max-w-md space-y-4"
+          class="max-w-md space-y-4 px-10"
           :class="contentAlignment"
         >
           <h2 
@@ -35,7 +35,7 @@
           
           <button 
             v-if="buttonText"
-            class="px-6 py-3 font-semibold rounded-lg transition-colors duration-200"
+            class="px-6 py-3 font-semibold rounded-lg transition-colors duration-200 mb-8"
             :class="buttonClass"
             @click="handleButtonClick"
           >
@@ -60,6 +60,7 @@ interface BannerProps {
   
   // Positioning
   contentPosition?: 'left' | 'center' | 'right'
+  verticalAlign?: 'top' | 'center' | 'bottom'
   
   // Styling
   textColor?: 'light' | 'dark'
@@ -69,6 +70,7 @@ interface BannerProps {
 const props = withDefaults(defineProps<BannerProps>(), {
   alt: 'Banner image',
   contentPosition: 'left',
+  verticalAlign: 'center',
   textColor: 'light',
   buttonVariant: 'accent'
 })
@@ -80,7 +82,7 @@ const emit = defineEmits<{
 // Computed classes
 const contentPosition = computed(() => {
   const positions = {
-    left: 'justify-start pl-32',
+    left: 'justify-start',
     center: 'justify-center',
     right: 'justify-end'
   }
@@ -94,6 +96,15 @@ const contentAlignment = computed(() => {
     right: 'text-right'
   }
   return alignments[props.contentPosition]
+})
+
+const verticalAlignment = computed(() => {
+  const alignments = {
+    top: 'items-start',
+    center: 'items-center',
+    bottom: 'items-end'
+  }
+  return alignments[props.verticalAlign]
 })
 
 const headingColor = computed(() => {

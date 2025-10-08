@@ -28,11 +28,14 @@ useSeoMeta({
 
 <template>
   <main>
-    <HeroBannerCarousel />
+    <div class=" container mx-auto w-full">
+ <img src="/images/banners/OPTSSEPPICKV2.png" alt="FAQ Image" class="h-full object-cover flex justify-center items-center">
+  </div>
+  <HeroBannerCarouselV2 />
 
   <ProductCategories />
     <Banner 
-      image-src="/images/banners/OURPROMISETHESERVICE.png"
+      image-src="/images/banners/Airconbanner.png"
       alt="60 Years Anniversary Banner"
     />
     <section class="py-16 container gap-y-4">
@@ -43,8 +46,6 @@ useSeoMeta({
         card-type="alternate"
       />
     </section>
-
-  
 
       <Banner 
       image-src="/images/banners/SaveEnergy-WLPproduct banner_F4V5VYP2T.jpg"
@@ -67,6 +68,7 @@ useSeoMeta({
   paragraph="Go beyond routine cleaning with the new, powerful LG CordZero™ Q3 Cordless Stick Vacuum - featuring AUto Multi-Surface Dettect Dual Floor Max™ Lite Nozzle and 5-Step Filtration."
   button-text="Shop Now"
   content-position="left"
+  verticalAlign="center"
   text-color="light"
   button-variant="accent"
   @button-click="() => navigateTo('/shop')"
@@ -80,8 +82,8 @@ useSeoMeta({
         card-type="alternate"
       />
       </section>
-  </main>
-  <section id="all-faqs" class="mb-12">
+  
+  <section id="all-faqs" class="flex flex-row container mb-12">
             <FAQ
               title="Frequently Asked Questions"
               :max-items="5"
@@ -89,9 +91,8 @@ useSeoMeta({
               :show-search="false"
             />
           </section>
-</template> 
-
-
+        </main>
+</template>
 
 <style scoped>
 .brand img {

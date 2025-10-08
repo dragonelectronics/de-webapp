@@ -35,13 +35,14 @@ const tags = computed(() => getCommunicationTags(props.metaData));
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  color: #fff;
   line-height: 1.2;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.5px;
 }
 
-.communication-tag--new-arrival { background-color: #666666; }
-.communication-tag--limited-stock { background-color: #666666; }
+.communication-tag--new-arrival { background-color: #19c265; color:rgb(0, 0, 0) }
+.communication-tag--limited-stock { background-color: #fbff00; color:rgb(0, 0, 0) }
 .communication-tag--best-seller { background-color: #666666; }
 .communication-tag--trending { background-color: #666666; }
+.communication-tag--no-stock { background-color: #ff4444; color: #fbff00; }
 </style> 

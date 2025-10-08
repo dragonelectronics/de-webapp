@@ -134,7 +134,7 @@ const selectCategory = (category: string) => {
 </script>
 
 <template>
-  <div class="faq-section bg-white rounded-lg shadow-sm">
+  <div class="faq-section bg-white rounded-lg shadow-sm w-3/4">
     <!-- Header -->
     <div class="px-6 py-8 border-b border-gray-200">
       <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
@@ -248,10 +248,13 @@ const selectCategory = (category: string) => {
       <p class="text-sm text-gray-600 text-center">
         Can't find what you're looking for?
         <NuxtLink to="/contact" class="text-primary hover:text-primary-dark font-medium">
-          Contact our support team
+          Contact our customer relationship team
         </NuxtLink>
       </p>
     </div>
+  </div>
+  <div class="w-1/4">
+ <img src="/images/banners/whatsappUScrt.png" alt="FAQ Image" class="h-full object-cover flex justify-center items-center">
   </div>
 </template>
 
