@@ -165,9 +165,9 @@ const addToCartButtonText = computed(() => {
           </div>
         </div>
         
-        <!-- Discount Badge -->
-        <div v-if="discountPercentage > 0" style="background-color: #FE0000;" class="flex-shrink-0 bg-accent text-white rounded-full px-4 sm:px-2 py-2 sm:py-1 min-w-[80px] sm:min-w-[80px]">
-          <div class="text-3xl sm:text-3xl font-bold text-center leading-none">
+        <!-- Sale Badge -->
+        <div v-if="discountPercentage > 0" style="background-color: #FE0000;" class="flex-shrink-0 bg-accent text-white rounded-full px-4 sm:px-2 py-2 sm:py-2 min-w-[80px] sm:min-w-[80px]">
+          <div class="text-3xl sm:text-4xl font-bold text-center leading-none">
             {{ discountPercentage }}%
           </div>
         </div>

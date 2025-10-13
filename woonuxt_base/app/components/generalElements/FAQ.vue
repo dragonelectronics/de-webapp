@@ -254,7 +254,7 @@ const selectCategory = (category: string) => {
     </div>
   </div>
   <div class="w-1/4">
- <img src="/images/banners/whatsappUScrt.png" alt="FAQ Image" class="h-full object-cover flex justify-center items-center">
+ <img src="/images/banners/whatsappUScrt.png" alt="FAQ Image" class="max-h-[512px] object-cover flex justify-center items-center">
   </div>
 </template>
 

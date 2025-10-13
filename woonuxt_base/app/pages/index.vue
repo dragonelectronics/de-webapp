@@ -19,6 +19,26 @@ const washingMachineProducts = computed(() => washingMachineData.value?.products
 const { data: vacuumData } = await useAsyncGql('getProducts', { slug: ['vacuum-cleaner'], first: 8, orderby: 'DATE' });
 const vacuumProducts = computed(() => vacuumData.value?.products?.nodes);
 
+// Brands data
+const brands = [
+  {
+    name: 'Brand 1',
+    logo: '/images/logoipsum-211.svg'
+  },
+  {
+    name: 'Brand 2',
+    logo: '/images/logoipsum-215.svg'
+  },
+  {
+    name: 'Brand 3',
+    logo: '/images/logoipsum-221.svg'
+  },
+  {
+    name: 'Brand 4',
+    logo: '/images/logoipsum-225.svg'
+  }
+];
+
 useSeoMeta({
   title: `Home`,
   ogTitle: siteName,
@@ -37,9 +57,35 @@ useSeoMeta({
   <HeroBannerCarouselV2 />
 
   <ProductCategories />
+
+  <!-- Shop by Brands Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-8 md:mb-12">
+        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop by Brands</h2>
+      </div>
+      
+      <!-- Brands Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto">
+        <div 
+          v-for="brand in brands" 
+          :key="brand.name"
+          class="bg-stone-50 rounded-lg shadow-sm p-6 md:p-8 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 flex items-center justify-center"
+        >
+          <img 
+            :src="brand.logo" 
+            :alt="brand.name"
+            class="w-full h-20 md:h-24 object-contain"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
     <Banner 
       image-src="/images/banners/Airconbanner.png"
       alt="60 Years Anniversary Banner"
+      class="rounded-[140px]"
     />
     <section class="py-16 container gap-y-4">
       <ProductCarousel
@@ -81,14 +127,14 @@ useSeoMeta({
       />
       </section>
 
-  <section id="all-faqs" class="flex flex-row container mb-12">
+  <!-- <section id="all-faqs" class="flex flex-row container mb-12">
             <FAQ
               title="Frequently Asked Questions"
               :max-items="5"
               :show-categories="false"
               :show-search="false"
             />
-          </section>
+          </section> -->
         </main>
 </template>
 

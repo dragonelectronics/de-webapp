@@ -328,7 +328,7 @@ const categorySlugs = computed(() => {
             <LazyWPAdminLink :link="`/wp-admin/post.php?post=${product.databaseId}&action=edit`">Edit</LazyWPAdminLink>
           </h1>
           <div v-if="productModel" class="text-sm text-gray-500 uppercase font-medium" style="line-height: 0.25rem;">
-            {{ productModel }}
+            MODEL {{ productModel }}
           </div>
         </div>
         
@@ -385,27 +385,8 @@ const categorySlugs = computed(() => {
 
           <!-- Product Details - Full width on mobile, constrained on desktop -->
           <div class="w-full md:lg:max-w-md xl:max-w-lg md:py-2">
-            <!-- Stock Status and SKU - Mobile optimized -->
+            <!-- SKU - Mobile optimized -->
             <div class="grid gap-2 text-sm empty:hidden" style="padding-left: 0.65rem;">
-              <div v-if="!isExternalProduct" class="flex items-center gap-2">
-                <div 
-                  class="w-2 h-2 rounded-full"
-                  :class="{
-                    'bg-green-500': stockStatus === 'IN_STOCK',
-                    'bg-red-500': stockStatus === 'OUT_OF_STOCK',
-                    'bg-yellow-500': stockStatus === 'ON_BACKORDER'
-                  }">
-                </div>
-                <span 
-                  class="text-sm font-medium"
-                  :class="{
-                    'text-green-600': stockStatus === 'IN_STOCK',
-                    'text-red-600': stockStatus === 'OUT_OF_STOCK',
-                    'text-yellow-600': stockStatus === 'ON_BACKORDER'
-                  }">
-                  {{ stockStatus === 'IN_STOCK' ? 'In Stock' : stockStatus === 'OUT_OF_STOCK' ? 'Out of Stock' : 'On Backorder' }}
-                </span>
-              </div>
               <div class="flex items-center gap-2" v-if="storeSettings.showSKU && product.sku">
                 <span class="text-gray-400">{{ $t('messages.shop.sku') }}: </span>
                 <span>{{ product.sku || 'N/A' }}</span>

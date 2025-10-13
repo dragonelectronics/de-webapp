@@ -48,7 +48,7 @@ const closeCareDropdown = () => {
       <button 
         @click="toggleShopDropdown"
         @mouseenter="openShopDropdown"
-        class="flex items-center gap-1 hover:text-primary transition-colors"
+        class="flex items-center gap-1 hover:text-primary transition-colors font-bold text-black"
       >
         {{ $t('messages.shop.shop') }}
         <svg 
@@ -70,8 +70,8 @@ const closeCareDropdown = () => {
       <NuxtLink class="hover:text-primary transition-colors" to="/shop?onSale=true">{{ $t('messages.shop.onSale') }}</NuxtLink>
       <NuxtLink class="hover:text-primary transition-colors" to="/shop?newArrivals=true">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
     </div>
-    <NuxtLink class="hover:text-primary transition-colors" to="/contact">{{ $t('messages.general.aboutUs') }}</NuxtLink>
-    <NuxtLink class="hover:text-primary transition-colors" to="/contact">{{ $t('messages.general.contact') }}</NuxtLink>
+    <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/contact">{{ $t('messages.general.aboutUs') }}</NuxtLink>
+    <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/contact">{{ $t('messages.general.contact') }}</NuxtLink>
     
     <!-- Powered by Care Dropdown (Desktop) -->
     <div class="relative hidden lg:block" @mouseleave="closeCareDropdown">
