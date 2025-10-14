@@ -202,11 +202,20 @@ export function useFiltering() {
         })
         .every((condition: any) => condition);
 
+      // Brand filter (from product_brand taxonomy with underscore)
+      const selectedBrands = getFilter('brand') || [];
+      const brandCondition = selectedBrands.length 
+        ? product.terms?.nodes?.find((term: any) => 
+            (term.taxonomyName === 'product_brand' || term.taxonomyName === '_product_brand') && 
+            selectedBrands.includes(term.slug)
+          )
+        : true;
+
       // onSale filter
       const onSale = getFilter('sale');
       const saleItemsOnlyCondition = onSale.length ? product.onSale : true;
 
-      return ratingCondition && priceCondition && attributeCondition && categoryCondition && saleItemsOnlyCondition;
+      return ratingCondition && priceCondition && attributeCondition && categoryCondition && brandCondition && saleItemsOnlyCondition;
     });
   }
 

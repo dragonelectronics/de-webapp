@@ -1,0 +1,10 @@
+query getProductBrands {
+  productBrands {
+    nodes {
+      id
+      name
+      slug
+      count
+    }
+  }
+}

@@ -19,10 +19,24 @@ export function useSearching() {
   function setSearchQuery(search: string): void {
     const { updateProductList } = useProducts();
     searchQuery.value = search;
-    router.push({ query: { ...route.query, search: search || undefined } });
-    setTimeout(() => {
-      updateProductList();
-    }, 50);
+    
+    // Check if we're on a shop-related page
+    const isOnShopPage = route.path.startsWith('/shop') || route.path.startsWith('/products');
+    
+    if (isOnShopPage) {
+      // If already on shop page, just update query params
+      router.push({ query: { ...route.query, search: search || undefined } });
+      setTimeout(() => {
+        updateProductList();
+      }, 50);
+    } else {
+      // If not on shop page, redirect to shop page with search query
+      router.push({ 
+        path: '/shop', 
+        query: { search: search || undefined } 
+      });
+    }
+    
     showSuggestions.value = false;
   }
 

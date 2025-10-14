@@ -10,9 +10,23 @@ const { storeSettings } = useAppConfig();
 // hide-categories prop is used to hide the category filter on the product category page
 const { hideCategories } = defineProps({ hideCategories: { type: Boolean, default: false } });
 
-// Step 2b: Back to just pa_size while we find the correct enum for pa_brand
-const { data } = await useAsyncGql('getAllTerms', { taxonomies: [TaxonomyEnum.PRODUCTCATEGORY, 'PASIZE' as any] });
+// Include brand (pa_brand) and size (pa_size) attributes; fall back to string enums when necessary
+// Revert to known-good taxonomies to avoid breaking the panel if brand isn't exposed yet
+const { data } = await useAsyncGql('getAllTerms', { taxonomies: [
+  TaxonomyEnum.PRODUCTCATEGORY,
+  'PASIZE' as any,
+] });
 const terms = data.value?.terms?.nodes || [];
+
+// Get brands directly from productBrands query
+const { data: brandsData } = await useAsyncGql('getProductBrands');
+const availableBrands = computed(() => {
+  return brandsData.value?.productBrands?.nodes?.map((brand: any) => ({
+    name: brand.name,
+    slug: brand.slug,
+    count: brand.count
+  })) || [];
+});
 
 // Filter out the product category terms
 const productCategoryTerms = terms.filter((term) => term.taxonomyName === 'product_cat');
@@ -25,12 +39,21 @@ if (productCategoryTerms.length > 0) {
 // Step 3: Use runtime config attributes for proper filtering
 const globalProductAttributes = (runtimeConfig?.public?.GLOBAL_PRODUCT_ATTRIBUTES as WooNuxtFilter[]) || [];
 
-const allAttributes = globalProductAttributes
-  .map((attr) => ({ 
-    ...attr, 
-    terms: terms.filter((term) => term.taxonomyName === attr.slug) 
+// Build attributes from runtime config and ensure Brand is available even if not configured globally
+const baseAttributes = globalProductAttributes
+  .map((attr) => ({
+    ...attr,
+    terms: terms.filter((term) => term.taxonomyName === attr.slug),
   }))
   .filter((attr) => attr.terms && attr.terms.length > 0);
+
+// Ensure Brand (pa_brand) attribute exists
+const brandTerms = terms.filter((term) => term.taxonomyName === 'pa_brand');
+const brandAttribute: WooNuxtFilter | null = brandTerms.length
+  ? ({ slug: 'pa_brand', label: 'Brand', type: 'select', terms: brandTerms } as unknown as WooNuxtFilter)
+  : null;
+
+const allAttributes = brandAttribute ? [...baseAttributes, brandAttribute] : baseAttributes;
 
 // Category-attribute mapping for conditional display
 const categoryAttributeMapping: Record<string, string[]> = {
@@ -41,15 +64,17 @@ const categoryAttributeMapping: Record<string, string[]> = {
 const filteredAttributes = computed(() => {
   const selectedCategories = getSelectedCategories();
   
-  // If no categories are selected, show no attributes
+  // If no categories are selected, show Brand (and any global attributes that don't require category mapping)
   if (!selectedCategories.length) {
-    return [];
+    return allAttributes.filter((attr) => attr.slug === 'pa_brand');
   }
   
   // Filter attributes based on selected categories
   return allAttributes.filter(attr => {
     return selectedCategories.some(categorySlug => {
       const categoryAttributes = categoryAttributeMapping[categorySlug] || [];
+      // Always allow Brand
+      if (attr.slug === 'pa_brand') return true;
       return categoryAttributes.includes(attr.slug);
     });
   });
@@ -63,6 +88,9 @@ const filteredAttributes = computed(() => {
       <OnSaleFilter />
       <PriceFilter />
       <CategoryFilter v-if="!hideCategories" :terms="productCategoryTerms" />
+      <div v-if="availableBrands.length > 0" class="pt-4">
+        <BrandFilter :brands="availableBrands" />
+      </div>
       <div v-for="attribute in filteredAttributes" :key="attribute.slug">
         <ColorFilter v-if="attribute.slug == 'pa_color' || attribute.slug == 'pa_colour'" :attribute />
         <GlobalFilter v-else :attribute />

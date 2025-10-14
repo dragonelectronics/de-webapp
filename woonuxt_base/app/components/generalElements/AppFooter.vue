@@ -26,10 +26,10 @@ const { wishlistLink } = useAuth();
       <div class="w-3/7 lg:w-auto">
         <div class="mb-1 font-semibold text-white">Products</div>
         <div class="text-sm text-gray-300">
-          <NuxtLink to="/products?filter=sale[true]" class="py-1.5 block hover:text-white transition-colors">Promo</NuxtLink>
-          <NuxtLink to="/products" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
-          <NuxtLink to="/products?orderby=rating&order=ASC&filter=rating[1]" class="py-1.5 block hover:text-white transition-colors">Top rated</NuxtLink>
-          <NuxtLink to="/products?orderby=rating&order=ASC&filter=rating[1]" class="py-1.5 block hover:text-white transition-colors">Best Sellers</NuxtLink>
+          <NuxtLink to="/shop?filter=sale[true]" class="py-1.5 block hover:text-white transition-colors">Promo</NuxtLink>
+          <NuxtLink to="/shop" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
+          <NuxtLink to="/shop?orderby=rating&order=ASC&filter=rating[1]" class="py-1.5 block hover:text-white transition-colors">Top rated</NuxtLink>
+          <NuxtLink to="/shop?orderby=rating&order=ASC&filter=rating[1]" class="py-1.5 block hover:text-white transition-colors">Best Sellers</NuxtLink>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.giftCards') }}</a>
         </div>
       </div>
