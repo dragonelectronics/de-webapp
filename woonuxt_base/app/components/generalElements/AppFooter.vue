@@ -4,7 +4,7 @@ const { wishlistLink } = useAuth();
 </script>
 
 <template>
-  <footer class="bg-gray-900 text-gray-200 order-last">
+  <footer class="bg-black text-gray-200 order-last">
     <div class="container flex flex-wrap justify-between gap-12 mt-24 mb-12 md:gap-24">
       <div class="mr-auto">
         <LogoV2 />
@@ -38,8 +38,8 @@ const { wishlistLink } = useAuth();
         <div class="text-sm text-gray-300">
           <NuxtLink to="/contact" class="py-1.5 block hover:text-white transition-colors">Contact Us</NuxtLink>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Care & Maintenance</a>
-          <a href="/" class="py-1.5 block hover:text-white transition-colors">Warranty Policy</a>
-          <a href="/" class="py-1.5 block hover:text-white transition-colors">Delivery Policy</a>
+          <a href="/terms-and-conditions#warranty" class="py-1.5 block hover:text-white transition-colors">Warranty Policy</a>
+          <a href="/terms-and-conditions#home-delivery" class="py-1.5 block hover:text-white transition-colors">Delivery Policy</a>
           <NuxtLink to="/faq" class="py-1.5 block hover:text-white transition-colors">FAQs</NuxtLink>
         </div>
       </div>
@@ -64,7 +64,7 @@ const { wishlistLink } = useAuth();
               <NuxtLink to="/terms-and-conditions" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors">
                 Terms &amp; Conditions
               </NuxtLink>
-              <NuxtLink to="/privacy-policy" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors">
+              <NuxtLink to="/terms-and-conditions#confidentiality-and-data-protection" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors">
                 Privacy Policy
               </NuxtLink>
             </div>

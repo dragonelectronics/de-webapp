@@ -253,9 +253,6 @@ const selectCategory = (category: string) => {
       </p>
     </div>
   </div>
-  <div class="w-1/4">
- <img src="/images/banners/whatsappUScrt.png" alt="FAQ Image" class="max-h-[512px] object-cover flex justify-center items-center">
-  </div>
 </template>
 
 <style scoped lang="postcss">
