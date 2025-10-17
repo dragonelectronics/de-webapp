@@ -369,7 +369,7 @@ const categorySlugs = computed(() => {
             <ClientOnly>
               <LazyProductImageGalleryNoSale
                 v-if="product.image"
-                class="relative w-full"
+                class="sticky top-24 w-full"
                 :main-image="product.image"
                 :gallery="product.galleryImages!"
                 :node="type"

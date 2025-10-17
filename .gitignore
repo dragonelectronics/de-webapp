@@ -29,4 +29,8 @@ logs
 # Local env files
 .env
 .env.*
+
+# WordPress files
+wordpress-files/
+
 woonuxt_base/public/videos/TVs_OLED77G5WUA_Bright-Room-Ready_900x600.mp4
