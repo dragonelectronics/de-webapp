@@ -40,7 +40,7 @@ useHead({
           <OrderByDropdown class="hidden md:inline-flex" v-if="storeSettings.showOrderByDropdown" />
           <ShowFilterTrigger v-if="storeSettings.showFilters" class="md:hidden" />
         </div>
-        <ProductGrid />
+        <ProductGrid card-type="alternate" />
       </div>
     </div>
   </div>
