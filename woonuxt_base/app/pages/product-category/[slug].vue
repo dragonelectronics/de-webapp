@@ -30,7 +30,7 @@ useHead({
 </script>
 
 <template>
-  <div class="container" v-if="productsInCategory.length">
+  <div class="w-[90%] mx-auto" v-if="productsInCategory.length">
     <div class="flex items-start gap-16">
       <Filters v-if="storeSettings.showFilters" :hide-categories="true" />
 
