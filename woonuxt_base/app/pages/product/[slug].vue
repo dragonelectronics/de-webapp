@@ -334,17 +334,32 @@ const categorySlugs = computed(() => {
         
         <!-- Pricing and Add to Cart - Stacked on mobile, side by side on desktop -->
         <div class="flex flex-col md:flex-row items-center gap-4">
-          <div 
-             class="flex flex-col items-end font-semibold text-lg md:text-xl justify-center"
-             style="margin-right: 0; align-self: center;">
-             <div class="flex items-center gap-2">
-               <span class="text-gray-400 line-through font-normal">{{ type.regularPrice || '' }}</span>
-               <span class="ml-2">{{ formattedTotalPrice }}</span>
-             </div>
-             <div v-if="type.salePrice" class="bg-accent text-white text-xs font-medium px-2 py-1 rounded-full mt-1">
-               -{{ Math.round((1 - parseFloat(type.salePrice.replace(/[^0-9.]/g, '')) / parseFloat((type.regularPrice || '0').replace(/[^0-9.]/g, ''))) * 100) }}%
-             </div>
-           </div>
+          <!-- Price layout matching ProductCardAlternate -->
+          <div class="flex items-start gap-2 md:gap-3">
+            <!-- Main price with VAT INC underneath -->
+            <div class="flex flex-col">
+              <span 
+                :class="[
+                  'text-2xl md:text-3xl leading-none',
+                  type.salePrice ? 'text-accent' : 'text-gray-800'
+                ]">
+                <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ type.rawPrice ? parseFloat(type.rawPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+              </span>
+              <span class="text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[2px]">
+                VAT INC
+              </span>
+            </div>
+            
+            <!-- Savings and crossed out price (only for sale items) -->
+            <div v-if="type.salePrice && type.regularPrice" class="flex flex-col gap-0 pt-0.5">
+              <span class="text-green-600 font-semibold text-sm leading-tight">
+                Save Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+              </span>
+              <span class="text-gray-500 line-through text-sm leading-tight">
+                <span style="font-weight: 600;">Rs</span><span class="font-semibold">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+              </span>
+            </div>
+          </div>
            <button 
              v-if="isVariableProduct || isSimpleProduct"
              type="button"

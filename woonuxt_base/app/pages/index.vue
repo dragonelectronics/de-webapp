@@ -95,17 +95,46 @@ useSeoMeta({
       />
     </section>
 
-      <Banner 
-      image-src="/images/banners/SaveEnergy-WLPproduct banner_F4V5VYP2T.jpg"
-      alt="60 Years Anniversary Banner"
-    />
-    <section class="py-16 container gap-y-4">
-    <ProductCarousel
-        v-if="washingMachineProducts"
-        :products="washingMachineProducts"
-        card-type="alternate"
-      />
-      </section>
+  <!-- Promotional Deals Section -->
+  <section class="py-8 md:py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-8 md:mb-12">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 text-gray-900">Special Offers</h2>
+        <p class="text-base md:text-lg text-gray-600">Don't miss out on our latest deals and promotions</p>
+      </div>
+      
+      <!-- Promo Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <PromoCard
+          image-src="/images/for-pcards/HS_TopDeals_September_640x640.avif"
+          heading="Save 30-56% on select home appliances"
+          button-text="Shop Now"
+          link="/products"
+        />
+        
+        <PromoCard
+          image-src="/images/for-pcards/MS_Best_Monitor_deal_Ultragear_OCT_1080x1080.webp"
+          heading="Save up to 40% on select LG monitors"
+          button-text="Shop Now"
+          link="/products"
+        />
+        
+        <PromoCard
+          image-src="/images/for-pcards/MS_REF_BOGO_SEPTEMBER_640x640.avif"
+          heading="FREE Single door fridge with french door refrigerator purchase"
+          button-text="Shop Now"
+          link="/products"
+        />
+        
+        <PromoCard
+          image-src="/images/for-pcards/MS_OLED_QNED_Lifes_Good_Deal_days-v4_1080x1080.avif"
+          heading="Save up to 40% on select ultra-large 2025 LG TVs"
+          button-text="Shop Now"
+          link="/products"
+        />
+      </div>
+    </div>
+  </section>
 
     <Banner 
   image-src="/images/banners/2025_Vacuum-Cleaners-NEW-CordZero_MB_D_1600x600.avif"
@@ -126,6 +155,44 @@ useSeoMeta({
         card-type="alternate"
       />
       </section>
+
+  <!-- Expert Chat Section -->
+  <section class="py-8 md:py-16">
+    <div class="container mx-auto px-4">
+      <div class="bg-gradient-to-r from-gray-100 to-white rounded-3xl md:rounded-[60px] overflow-hidden shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-0 items-center">
+          <!-- Left: Image -->
+          <div class="order-2 md:order-1 p-6 md:p-8 lg:p-12">
+            <img 
+              src="/images/banners/2024_XBU_-Generic-HP-Banner-776x320.avif" 
+              alt="LG Product Expert Chat" 
+              class="w-full h-auto rounded-2xl object-cover"
+            />
+          </div>
+          
+          <!-- Right: Content -->
+          <div class="order-1 md:order-2 p-6 md:p-8 lg:p-12">
+            <div class="max-w-lg">
+              <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 md:mb-6 text-gray-900">
+                Our Customer Relationship Team are available to chat right now
+              </h2>
+              
+              <p class="text-base md:text-lg text-gray-700 mb-6 md:mb-8 leading-relaxed">
+                Whether you are just starting your research or have narrowed down your search, Dragon Electronics Customer Relationship Team are available to help you find the product that is right for you.
+              </p>
+              
+              <button 
+                class="bg-accent text-white px-8 py-3 md:px-10 md:py-4 rounded-lg font-semibold text-base md:text-lg hover:bg-accent-dark transition-colors duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+                @click="() => navigateTo('/contact')"
+              >
+                Start Chat
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- <section id="all-faqs" class="flex flex-row container mb-12">
             <FAQ

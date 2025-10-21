@@ -4,7 +4,7 @@ const { product } = defineProps({
 });
 const { storeSettings } = useAppConfig();
 
-// Extract custom fields from metaData
+// Extract dimension and warranty from metaData to append to description
 const customFields = computed(() => {
   if (!product.metaData) return [];
   
@@ -22,44 +22,50 @@ const customFields = computed(() => {
 // Get display label for custom field
 const getFieldLabel = (key: string): string => {
   const labels: Record<string, string> = {
-    '_dimension': 'Dimensions',
-    '_warranty': 'Warranty'
+    'dimension': 'Dimensions',
+    'warranty': 'Warranty'
   };
   return labels[key] || key.charAt(0).toUpperCase() + key.slice(1);
 };
 
-// Check if specifications tab should be shown
-const hasCustomFields = computed(() => customFields.value.length > 0);
+// Combine description with custom fields
+const fullDescription = computed(() => {
+  let content = product.description || '';
+  
+  // Append dimension and warranty to description if they exist
+  if (customFields.value.length > 0) {
+    content += '<div class="custom-fields-section mt-8">';
+    customFields.value.forEach(field => {
+      content += `
+        <div class="custom-field mb-6 border-b border-gray-200 pb-6 last:border-b-0">
+          <h4 class="font-semibold text-gray-900 mb-3 text-lg">${field.label}</h4>
+          <div class="text-gray-700">${field.value}</div>
+        </div>
+      `;
+    });
+    content += '</div>';
+  }
+  
+  return content;
+});
 
-// Determine initial tab based on available content
-const getInitialTab = () => {
-  if (product.description) return 0; // Features tab
-  if (hasCustomFields.value) return 1; // Specifications tab
-  if (storeSettings.showReviews) return 2; // Reviews tab
-  return 0; // Default to first available tab
-};
-
-const show = ref(getInitialTab());
+const show = ref(0); // 0 for description, 1 for reviews
 </script>
 
 <template>
   <div>
-    <nav class="border-b flex gap-8 tabs">
-      <button v-if="product.description" type="button" :class="show === 0 ? 'active' : ''" @click.prevent="show = 0">{{ $t('messages.shop.productDescription') }}</button>
-      <button v-if="hasCustomFields" type="button" :class="show === 1 ? 'active' : ''" @click.prevent="show = 1">{{ $t('messages.shop.productSpecifications') }}</button>
-      <button v-if="storeSettings.showReviews" type="button" :class="show === 2 ? 'active' : ''" @click.prevent="show = 2">{{ $t('messages.shop.reviews') }} ({{ product.reviewCount }})</button>
+    <!-- Only show tabs if reviews are enabled -->
+    <nav v-if="storeSettings.showReviews && product.description" class="border-b flex gap-8 tabs">
+      <button type="button" :class="show === 0 ? 'active' : ''" @click.prevent="show = 0">{{ $t('messages.shop.productDescription') }}</button>
+      <button type="button" :class="show === 1 ? 'active' : ''" @click.prevent="show = 1">{{ $t('messages.shop.reviews') }} ({{ product.reviewCount }})</button>
     </nav>
+    
     <div class="tab-contents">
-      <div v-if="show === 0 && product.description" class="font-light mt-8 prose prose-lg max-w-none" v-html="product.description" />
-      <div v-if="show === 1 && hasCustomFields" class="font-light mt-8 lg:w-1/2">
-        <div class="grid gap-6">
-          <div v-for="field in customFields" :key="field.key" class="border-b border-gray-200 pb-6 last:border-b-0">
-            <h4 class="font-semibold text-gray-900 mb-3 text-lg">{{ field.label }}</h4>
-            <div class="text-gray-700 prose prose-sm max-w-none" v-html="field.value" />
-          </div>
-        </div>
-      </div>
-      <ProductReviews v-if="show === 2" :product="product" />
+      <!-- Description with custom fields integrated -->
+      <div v-if="show === 0 && product.description" class="font-light mt-8 prose prose-lg max-w-none" v-html="fullDescription" />
+      
+      <!-- Reviews -->
+      <ProductReviews v-if="show === 1" :product="product" />
     </div>
   </div>
 </template>

@@ -50,6 +50,64 @@ export default defineNuxtConfig({
   ],
 
   /**
+   * Image optimization configuration
+   */
+  image: {
+    // Enable automatic image optimization
+    quality: 80,
+    format: ['webp', 'avif', 'jpeg'],
+    screens: {
+      xs: 320,
+      sm: 640,
+      md: 768,
+      lg: 1024,
+      xl: 1280,
+      xxl: 1536,
+    },
+    // WordPress/WooCommerce specific domains
+    domains: [
+      'localhost:8080',
+      'be.dragonelectronics.net',
+      'dragonelectronics.net'
+    ],
+    // Enable lazy loading by default
+    loading: 'lazy',
+    // Enable placeholder blur
+    placeholder: true,
+    // Optimize for different densities
+    densities: [1, 2],
+    // Enable responsive images
+    responsive: true,
+    // Preset configurations for different use cases
+    presets: {
+      avatar: {
+        modifiers: {
+          format: 'webp',
+          width: 150,
+          height: 150,
+          quality: 80
+        }
+      },
+      product: {
+        modifiers: {
+          format: 'webp',
+          quality: 85,
+          fit: 'cover'
+        }
+      },
+      thumbnail: {
+        modifiers: {
+          format: 'webp',
+          width: 300,
+          height: 300,
+          quality: 75,
+          fit: 'cover'
+        }
+      }
+    }
+  },
+
+  /**
    * FIX 1: Optimize @nuxt/icon
    * Forces Nuxt to import icons on-demand instead of bundling everything.
    */
