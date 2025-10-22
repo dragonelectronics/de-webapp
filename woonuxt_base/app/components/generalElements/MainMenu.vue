@@ -45,22 +45,29 @@ const closeCareDropdown = () => {
   <nav class="font-inter">
     <!-- Shop Dropdown (Desktop) -->
     <div class="relative hidden lg:block" @mouseleave="closeShopDropdown">
-      <button 
-        @click="toggleShopDropdown"
-        @mouseenter="openShopDropdown"
-        class="flex items-center gap-1 hover:text-primary transition-colors font-bold text-black"
-      >
-        {{ $t('messages.shop.shop') }}
-        <svg 
-          class="w-4 h-4 transition-transform duration-200" 
-          :class="{ 'rotate-180': isShop2DropdownOpen }"
-          fill="none" 
-          stroke="currentColor" 
-          viewBox="0 0 24 24"
+      <div class="flex items-center gap-1">
+        <NuxtLink 
+          to="/shop"
+          class="hover:text-primary transition-colors font-bold text-black"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
+          {{ $t('messages.shop.shop') }}
+        </NuxtLink>
+        <button 
+          @click="toggleShopDropdown"
+          @mouseenter="openShopDropdown"
+          class="hover:text-primary transition-colors"
+        >
+          <svg 
+            class="w-4 h-4 transition-transform duration-200" 
+            :class="{ 'rotate-180': isShop2DropdownOpen }"
+            fill="none" 
+            stroke="currentColor" 
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
     </div>
     
     <!-- Shop Links (Mobile) -->

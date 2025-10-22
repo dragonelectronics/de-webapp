@@ -117,7 +117,7 @@ const toggleCareDropdown = () => {
             <!-- Left Column (Top 8 by popularity) -->
             <div class="space-y-3">
               <NuxtLink
-                to="/menu-built-in"
+                to="shop/built-in-appliance"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -130,7 +130,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink
-                to="/menu-tv"
+                to="/shop/tv"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -141,7 +141,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink
-                to="/menu-wd"
+                to="shop/washing-machine-dryer"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -152,7 +152,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink
-                to="/menu-ref"
+                to="shop/refrigerator-freezer"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -163,7 +163,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink
-                to="/menu-aircon"
+                to="shop/menu-aircon"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -174,7 +174,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/menu-hood" 
+                to="shop/kitchen-hood" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -185,7 +185,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/menu-audio" 
+                to="shop/audio" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -201,7 +201,7 @@ const toggleCareDropdown = () => {
             <!-- Right Column (Remaining 8) -->
             <div class="space-y-3">
               <NuxtLink 
-                to="/menu-mwo" 
+                to="shop/microwave" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -219,7 +219,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/menu-vc" 
+                to="shop/vacuum-cleaner" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -230,7 +230,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/menu-dw" 
+                to="shop/dishwashers" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -241,7 +241,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/menu-fsc" 
+                to="shop/cooker" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -261,7 +261,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/S3MFC" 
+                to="shop/styler-5-2kg-clothing-care-made-in-korea" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -285,7 +285,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/menu-fan" 
+                to="shop/electric-fan" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
@@ -296,7 +296,7 @@ const toggleCareDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/menu-sda" 
+                to="shop/small-kitchen-appliances" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
