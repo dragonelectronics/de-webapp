@@ -43,7 +43,7 @@ useHead({
 </script>
 
 <template>
-  <Banner image-src="/images/banners/crt_new.webp" alt="Customer Relationship Team" />
+  <div class="mt-8 md:mt-0 rounded-full"><Banner image-src="/images/banners/crt_new.webp" alt="Customer Relationship Team" /></div>
   <div class="w-[90%] mx-auto" v-if="allProducts.length">
     <div class="flex items-start gap-16">
       <Filters v-if="storeSettings.showFilters" />

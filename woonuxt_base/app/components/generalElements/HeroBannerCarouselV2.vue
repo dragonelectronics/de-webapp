@@ -1,7 +1,7 @@
 <template>
   <section class="relative bg-white">
     <div class="container mx-auto px-4 py-8">
-      <div class="flex flex-col lg:flex-row gap-2">
+      <div class="flex flex-col lg:flex-row gap-6 lg:gap-2">
         <!-- Left Side - Carousel (50% width) -->
         <div class="w-full lg:w-1/2 relative">
           <div class="swiper carousel-v2 rounded-t-[60px] overflow-hidden" ref="swiperContainer">
