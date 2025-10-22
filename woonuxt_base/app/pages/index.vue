@@ -22,20 +22,20 @@ const vacuumProducts = computed(() => vacuumData.value?.products?.nodes);
 // Brands data
 const brands = [
   {
-    name: 'Brand 1',
-    logo: '/images/logoipsum-211.svg'
+    name: 'LG',
+    logo: '/images/brand_logos/LG_logo.avif'
   },
   {
-    name: 'Brand 2',
-    logo: '/images/logoipsum-215.svg'
+    name: 'Ariston',
+    logo: '/images/brand_logos/Ariston_logo.avif'
   },
   {
-    name: 'Brand 3',
-    logo: '/images/logoipsum-221.svg'
+    name: 'Ufesa',
+    logo: '/images/brand_logos/Ufesa_logo.avif'
   },
   {
-    name: 'Brand 4',
-    logo: '/images/logoipsum-225.svg'
+    name: 'Turbo Air',
+    logo: '/images/brand_logos/Turboair_logo.avif'
   }
 ];
 
