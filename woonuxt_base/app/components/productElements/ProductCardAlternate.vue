@@ -205,7 +205,7 @@ const addToCartButtonText = computed(() => {
         <span 
           v-for="tag in featureTags" 
           :key="tag"
-          class="bg-gray-200 text-gray-700 text-xs sm:text-sm px-2 sm:px-3 py-1 sm:py-1.5 rounded-full font-medium">
+          class="product-card-feature-tags bg-gray-200 text-gray-700 text-xs sm:text-sm px-2 sm:px-3 py-1 sm:py-1.5 rounded-full font-medium">
           {{ tag }}
         </span>
       </div>
@@ -213,7 +213,7 @@ const addToCartButtonText = computed(() => {
       <!-- Pricing Section -->
       <div class="mb-4 sm:mb-2">
         <!-- PROMO label for sale items -->
-        <div class="mb-1">
+        <div class="mb-[-6px]">
           <span :class="[
             'text-xl sm:text-xl font-bold uppercase tracking-wide',
             node.salePrice ? '' : 'text-gray-700'
@@ -224,10 +224,10 @@ const addToCartButtonText = computed(() => {
         </div>
         
         <!-- Price layout for SALE items -->
-        <div v-if="node.salePrice" class="flex items-start gap-2 sm:gap-3 mb-1">
+        <div v-if="node.salePrice" class="flex items-center gap-2 sm:gap-3 mb-1">
           <!-- Main sale price with VAT INC underneath -->
           <div class="flex flex-col">
-            <span style="color: #FE0000;" class="text-3xl sm:text-[2.5rem] leading-none">
+            <span style="color: #FE0000;" class="product-card-price text-3xl sm:text-[2.5rem] leading-none">
               <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawSalePrice ? parseFloat(node.rawSalePrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
             </span>
             <span class="text-xs sm:text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[5px] -mb-[5px]">
@@ -248,7 +248,7 @@ const addToCartButtonText = computed(() => {
         
         <!-- Regular price layout (no sale) -->
         <div v-else class="mb-1 flex flex-col">
-          <span class="text-3xl sm:text-[2.5rem] text-gray-800 leading-none">
+          <span class="product-card-price text-3xl sm:text-[2.5rem] text-gray-800 leading-none">
             <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
           </span>
           <span class="text-xs sm:text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[5px] -mb-[5px] max-w-[48%]">

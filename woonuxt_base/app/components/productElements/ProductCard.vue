@@ -158,7 +158,7 @@ const addToCartButtonText = computed(() => {
         <span 
           v-for="tag in featureTags" 
           :key="tag"
-          class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">
+          class="product-card-feature-tags bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">
           {{ tag }}
         </span>
       </div>
@@ -168,7 +168,7 @@ const addToCartButtonText = computed(() => {
         <div class="flex items-center gap-2 flex-wrap">
           <span
             :class="[
-              'text-lg sm:text-3xl font-bold',
+              'product-card-price text-lg sm:text-3xl font-bold',
               node.salePrice ? 'text-primary' : 'text-gray-800'
             ]"
           >

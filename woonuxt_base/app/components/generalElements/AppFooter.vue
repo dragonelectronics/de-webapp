@@ -16,27 +16,36 @@ const { wishlistLink } = useAuth();
       <div class="w-3/7 lg:w-auto">
         <div class="mb-1 font-semibold text-white">Shop with Dragon Electronics</div>
         <div class="text-sm text-gray-300">
-          <a class="py-1.5 block hover:text-white transition-colors" href="/">TV/Audio</a>
+          <a class="py-1.5 block hover:text-white transition-colors" href="/">LG TVs</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Built-in Appliances</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Refrigerator</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Washing Machine</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Air Conditioner</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Kitchen Hood</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Audio</a>
         </div>
       </div>
       <div class="w-3/7 lg:w-auto">
-        <div class="mb-1 font-semibold text-white">Products</div>
         <div class="text-sm text-gray-300">
-          <NuxtLink to="/shop?filter=sale[true]" class="py-1.5 block hover:text-white transition-colors">Promo</NuxtLink>
+          <!-- <NuxtLink to="/shop?filter=sale[true]" class="py-1.5 block hover:text-white transition-colors">Promo</NuxtLink>
           <NuxtLink to="/shop" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
           <NuxtLink to="/shop?orderby=rating&order=ASC&filter=rating[1]" class="py-1.5 block hover:text-white transition-colors">Top rated</NuxtLink>
           <NuxtLink to="/shop?orderby=rating&order=ASC&filter=rating[1]" class="py-1.5 block hover:text-white transition-colors">Best Sellers</NuxtLink>
-          <a href="/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.giftCards') }}</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.giftCards') }}</a> -->
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Microwave Oven</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Vacuum Cleaner</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Dishwasher</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Free Standing Cooker</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Steam Clothing Care</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Fan</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Small Appliances</a>
         </div>
       </div>
       <div class="w-3/7 lg:w-auto">
         <div class="mb-1 font-semibold text-white">{{ $t('messages.general.customerService') }}</div>
         <div class="text-sm text-gray-300">
           <NuxtLink to="/contact" class="py-1.5 block hover:text-white transition-colors">Contact Us</NuxtLink>
+          <NuxtLink to="/my-account/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.account.myAccount') }}</NuxtLink>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Care & Maintenance</a>
           <a href="/terms-and-conditions#warranty" class="py-1.5 block hover:text-white transition-colors">Warranty Policy</a>
           <a href="/terms-and-conditions#home-delivery" class="py-1.5 block hover:text-white transition-colors">Delivery Policy</a>
@@ -44,12 +53,10 @@ const { wishlistLink } = useAuth();
         </div>
       </div>
       <div class="w-3/7 lg:w-auto">
-        <div class="mb-1 font-semibold text-white">{{ $t('messages.account.myAccount') }}</div>
         <div class="text-sm text-gray-300">
-          <NuxtLink to="/my-account/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.account.myAccount') }}</NuxtLink>
           <NuxtLink to="/my-account/?tab=orders" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.orderHistory') }}</NuxtLink>
           <NuxtLink :to="wishlistLink" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.wishlist') }}</NuxtLink>
-          <a href="/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.general.newsletter') }}</a>
+          <!-- <a href="/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.general.newsletter') }}</a> -->
         </div>
       </div>
     </div>

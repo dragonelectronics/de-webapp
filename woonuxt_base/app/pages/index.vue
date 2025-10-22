@@ -83,7 +83,7 @@ useSeoMeta({
   </section>
 
     <Banner 
-      image-src="/images/banners/Airconbanner.png"
+      image-src="/images/banners/Airconbanner.avif"
       alt="60 Years Anniversary Banner"
       class="rounded-[140px]"
     />
