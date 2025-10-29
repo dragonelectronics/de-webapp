@@ -7,14 +7,15 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative inline-flex -space-x-px shadow-sm rounded-m isolate">
+  <div class="relative inline-flex">
     <button
-      class="relative inline-flex items-center p-2 text-sm text-gray-500 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:z-20"
+      class="relative inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-accent rounded-lg hover:bg-accent/90 transition-colors shadow-sm"
       aria-label="Show filters"
       @click.prevent="toggleBodyClass('show-filters')"
       title="Show filters">
-      <Icon name="ion:funnel-outline" size="18" class="transition-transform transform transform-origin-center" />
+      <Icon name="ion:funnel-outline" size="18" />
+      <span>Filters</span>
     </button>
-    <span class="absolute z-20 w-2.5 h-2.5 rounded-full bg-accent -top-1 -right-1" v-if="isFiltersActive" />
+    <span class="absolute z-20 w-2.5 h-2.5 rounded-full bg-white border-2 border-accent -top-1 -right-1" v-if="isFiltersActive" />
   </div>
 </template>

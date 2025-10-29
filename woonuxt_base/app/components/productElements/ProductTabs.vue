@@ -4,51 +4,6 @@ const { product } = defineProps({
 });
 const { storeSettings } = useAppConfig();
 
-// Extract dimension and warranty from metaData to append to description
-const customFields = computed(() => {
-  if (!product.metaData) return [];
-  
-  const fields = ['dimension', 'warranty'];
-  
-  return product.metaData
-    .filter(meta => meta && fields.includes(meta.key) && meta.value)
-    .map(meta => ({
-      key: meta!.key,
-      value: meta!.value,
-      label: getFieldLabel(meta!.key)
-    }));
-});
-
-// Get display label for custom field
-const getFieldLabel = (key: string): string => {
-  const labels: Record<string, string> = {
-    'dimension': 'Dimensions',
-    'warranty': 'Warranty'
-  };
-  return labels[key] || key.charAt(0).toUpperCase() + key.slice(1);
-};
-
-// Combine description with custom fields
-const fullDescription = computed(() => {
-  let content = product.description || '';
-  
-  // Append dimension and warranty to description if they exist
-  if (customFields.value.length > 0) {
-    content += '<div class="custom-fields-section mt-8">';
-    customFields.value.forEach(field => {
-      content += `
-        <div class="custom-field mb-6 border-b border-gray-200 pb-6 last:border-b-0">
-          <h4 class="font-semibold text-gray-900 mb-3 text-lg">${field.label}</h4>
-          <div class="text-gray-700">${field.value}</div>
-        </div>
-      `;
-    });
-    content += '</div>';
-  }
-  
-  return content;
-});
-
 const show = ref(0); // 0 for description, 1 for reviews
 </script>
 
@@ -61,8 +16,8 @@ const show = ref(0); // 0 for description, 1 for reviews
     </nav>
     
     <div class="tab-contents">
-      <!-- Description with custom fields integrated -->
-      <div v-if="show === 0 && product.description" class="font-light mt-8 prose prose-lg max-w-none" v-html="fullDescription" />
+      <!-- Description -->
+      <div v-if="show === 0 && product.description" class="font-light mt-8 prose prose-lg max-w-none" v-html="product.description" />
       
       <!-- Reviews -->
       <ProductReviews v-if="show === 1" :product="product" />

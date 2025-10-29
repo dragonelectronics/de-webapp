@@ -57,15 +57,7 @@ const mergeLiveStockStatus = (payload: Product): void => {
   });
 };
 
-onMounted(async () => {
-  try {
-    const { product } = await GqlGetStockStatus({ slug });
-    if (product) mergeLiveStockStatus(product as Product);
-  } catch (error: any) {
-    const errorMessage = error?.gqlErrors?.[0].message;
-    if (errorMessage) console.error(errorMessage);
-  }
-});
+// Consolidated onMounted hook - defined later after all refs are declared
 
 const updateSelectedVariations = (variations: VariationAttribute[]): void => {
   if (!product.value.variations) return;
@@ -252,19 +244,7 @@ const showInstallationCalculator = computed(() => {
   return isAirConditioner(product.value) && productExtensions.value?.installation_fee;
 });
 
-// Extract product extensions from existing product data
-onMounted(() => {
-  if (product.value) {
-    isLoadingExtensions.value = true;
-    try {
-      productExtensions.value = extractProductExtensions(product.value);
-    } catch (error) {
-      console.error('Failed to extract product extensions:', error);
-    } finally {
-      isLoadingExtensions.value = false;
-    }
-  }
-});
+// Extract product extensions - will be called in consolidated onMounted
 
 // Handle accessories selection change
 const handleAccessoriesChange = (accessories: any[]) => {
@@ -294,10 +274,62 @@ const formattedTotalPrice = computed(() => {
 const categorySlugs = computed(() => {
   return product.value?.productCategories?.nodes?.map((cat: any) => cat.slug) || [];
 });
+
+// Fetch related products from the same categories
+const relatedProducts = ref<Product[]>([]);
+const isLoadingRelatedProducts = ref(false);
+
+// Consolidated onMounted hook
+onMounted(async () => {
+  // 1. Fetch and merge live stock status
+  try {
+    const { product: stockProduct } = await GqlGetStockStatus({ slug });
+    if (stockProduct) mergeLiveStockStatus(stockProduct as Product);
+  } catch (error: any) {
+    const errorMessage = error?.gqlErrors?.[0].message;
+    if (errorMessage) console.error(errorMessage);
+  }
+
+  // 2. Extract product extensions
+  if (product.value) {
+    isLoadingExtensions.value = true;
+    try {
+      productExtensions.value = extractProductExtensions(product.value);
+    } catch (error) {
+      console.error('Failed to extract product extensions:', error);
+    } finally {
+      isLoadingExtensions.value = false;
+    }
+  }
+
+  // 3. Fetch related products if we have categories
+  if (categorySlugs.value.length > 0) {
+    isLoadingRelatedProducts.value = true;
+    try {
+      const { data: relatedData } = await useAsyncGql('getProducts', {
+        slug: categorySlugs.value,
+        first: 8,
+        exclude: [product.value.databaseId],
+        orderby: 'DATE'
+      });
+      
+      if (relatedData.value?.products?.nodes) {
+        // Filter out the current product and limit to 4
+        relatedProducts.value = relatedData.value.products.nodes
+          .filter((p: Product) => p.databaseId !== product.value.databaseId)
+          .slice(0, 4);
+      }
+    } catch (error) {
+      console.error('Failed to fetch related products:', error);
+    } finally {
+      isLoadingRelatedProducts.value = false;
+    }
+  }
+});
 </script>
 
 <template>
-  <div class="flex flex-col min-h-screen">
+  <div class="container flex flex-col min-h-screen">
     <!-- Breadcrumb moved outside main container with custom styling -->
     <ClientOnly>
       <Breadcrumb 
@@ -307,10 +339,10 @@ const categorySlugs = computed(() => {
         style="padding: 20px 20px 0px 0px; margin-left: 5%; width: 90%;" />
     </ClientOnly>
 
-    <!-- New Sticky Title Bar - Mobile Responsive -->
+    <!-- New Sticky Title Bar - Hidden on mobile/tablet, visible on desktop (1024px+) -->
     <ClientOnly>
       <div 
-          class="flex flex-col md:flex-row justify-between mb-4 mx-4 md:mx-auto"
+          class="hidden lg:flex flex-col md:flex-row justify-between mb-4 mx-4 md:mx-auto"
           style="
             background-color: #f5f5f5;
             padding: 22px;
@@ -381,21 +413,26 @@ const categorySlugs = computed(() => {
         <div class="flex flex-col gap-6 md:gap-10 md:flex-row md:justify-between lg:gap-24">
           <!-- Product Image Gallery - Full width on mobile -->
           <div class="w-full md:w-1/2">
-            <ClientOnly>
-              <LazyProductImageGalleryNoSale
-                v-if="product.image"
-                class="sticky top-24 w-full"
-                :main-image="product.image"
-                :gallery="product.galleryImages!"
-                :node="type"
-                :activeVariation="activeVariation || {}" />
-              <template #fallback>
-                <div class="relative w-full h-96 bg-gray-100 rounded-xl animate-pulse flex items-center justify-center">
-                  <span class="text-gray-500">Loading images...</span>
-                </div>
-              </template>
-            </ClientOnly>
-            <NuxtImg v-if="!product.image" class="relative w-full skeleton" src="/images/placeholder.jpg" :alt="product?.name || 'Product'" />
+            <div class="sticky top-24 w-full relative">
+              <!-- Energy Efficiency Badge Overlay -->
+              <EnergyEfficiencyBadge :product="product" />
+              
+              <ClientOnly>
+                <LazyProductImageGalleryNoSale
+                  v-if="product.image"
+                  class="w-full"
+                  :main-image="product.image"
+                  :gallery="product.galleryImages!"
+                  :node="type"
+                  :activeVariation="activeVariation || {}" />
+                <template #fallback>
+                  <div class="relative w-full h-96 bg-gray-100 rounded-xl animate-pulse flex items-center justify-center">
+                    <span class="text-gray-500">Loading images...</span>
+                  </div>
+                </template>
+              </ClientOnly>
+              <NuxtImg v-if="!product.image" class="relative w-full skeleton" src="/images/placeholder.jpg" :alt="product?.name || 'Product'" />
+            </div>
           </div>
 
           <!-- Product Details - Full width on mobile, constrained on desktop -->
@@ -486,11 +523,23 @@ const categorySlugs = computed(() => {
         <div class="my-16 md:my-32" v-if="categorySlugs.length && storeSettings.showRelatedProducts">
           <div class="mb-4 text-lg md:text-xl font-semibold">{{ $t('messages.shop.youMayLike') }}</div>
           <ClientOnly>
+            <!-- Loading state -->
+            <div v-if="isLoadingRelatedProducts" class="h-64 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
+              <span class="text-gray-500">Loading related products...</span>
+            </div>
+            
+            <!-- Display related products -->
             <LazyProductCarousel 
-              :category-slugs="categorySlugs" 
-              :exclude-ids="[product.databaseId.toString()]"
-              :limit="4" 
+              v-else-if="relatedProducts.length > 0"
+              :products="relatedProducts"
+              card-type="alternate"
             />
+            
+            <!-- No related products found -->
+            <div v-else class="text-center text-gray-500 py-8">
+              No related products found.
+            </div>
+            
             <template #fallback>
               <div class="h-64 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
                 <span class="text-gray-500">Loading related products...</span>

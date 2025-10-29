@@ -32,13 +32,13 @@ useHead({
 <template>
   <div class="w-[90%] mx-auto" v-if="productsInCategory.length">
     <div class="flex items-start gap-16">
-      <Filters v-if="storeSettings.showFilters" :hide-categories="true" />
+      <Filters v-if="storeSettings.showFilters" :hide-categories="true" class="hidden xl:block" />
 
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between w-full gap-4 mt-8 md:gap-8">
-          <ProductResultCount />
+          <ShowFilterTrigger v-if="storeSettings.showFilters" class="xl:hidden" />
+          <ProductResultCount class="flex-1" />
           <OrderByDropdown class="hidden md:inline-flex" v-if="storeSettings.showOrderByDropdown" />
-          <ShowFilterTrigger v-if="storeSettings.showFilters" class="md:hidden" />
         </div>
         <ProductGrid card-type="alternate" />
       </div>

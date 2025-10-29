@@ -106,28 +106,28 @@ useSeoMeta({
       <!-- Promo Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <PromoCard
-          image-src="/images/for-pcards/HS_TopDeals_September_640x640.avif"
+          image-src="/images/callout-cards/CARE&MAINTENACE.avif"
           heading="Save 30-56% on select home appliances"
           button-text="Shop Now"
           link="/products"
         />
         
         <PromoCard
-          image-src="/images/for-pcards/MS_Best_Monitor_deal_Ultragear_OCT_1080x1080.webp"
+          image-src="/images/callout-cards/STAGE301.avif"
           heading="Save up to 40% on select LG monitors"
           button-text="Shop Now"
           link="/products"
         />
         
         <PromoCard
-          image-src="/images/for-pcards/MS_REF_BOGO_SEPTEMBER_640x640.avif"
-          heading="FREE Single door fridge with french door refrigerator purchase"
+          image-src="/images/callout-cards/MINILED.avif"
+          heading="Save up to 40% on select LG monitors"
           button-text="Shop Now"
           link="/products"
         />
         
         <PromoCard
-          image-src="/images/for-pcards/MS_OLED_QNED_Lifes_Good_Deal_days-v4_1080x1080.avif"
+          image-src="/images/callout-cards/CARE&MAINTENACE.avif"
           heading="Save up to 40% on select ultra-large 2025 LG TVs"
           button-text="Shop Now"
           link="/products"
@@ -148,7 +148,7 @@ useSeoMeta({
   @button-click="() => navigateTo('/shop')"
 /> -->
     
-      <section class="md:py-16 container gap-y-4">
+      <section class="container gap-y-4">
     <ProductCarousel
         v-if="vacuumProducts"
         :products="vacuumProducts"

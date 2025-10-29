@@ -113,8 +113,8 @@ const filteredAttributes = computed(() => {
 #filters {
   @apply w-[280px];
 
-  /* Desktop: Make filters sticky */
-  @media (min-width: 769px) {
+  /* Large Desktop (1600px+): Make filters sticky sidebar */
+  @media (min-width: 1600px) {
     @apply sticky top-4 h-fit max-h-[calc(100vh-2rem)] overflow-y-auto pr-4 bg-white/95 backdrop-blur-sm;
     
     /* Add subtle border for visual separation */
@@ -150,7 +150,8 @@ const filteredAttributes = computed(() => {
   }
 }
 
-@media (max-width: 768px) {
+/* Mobile and Tablet (below 1600px): Overlay filters */
+@media (max-width: 1599px) {
   #filters {
     @apply bg-white h-full p-8 transform pl-2 transition-all ease-in-out bottom-0 left-4 -translate-x-[110vw] duration-300 overflow-auto fixed;
 

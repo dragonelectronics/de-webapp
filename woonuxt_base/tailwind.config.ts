@@ -58,6 +58,8 @@ export default <Partial<Config>>{
         '9/8': '1 / 1.125',
       },
       screens: {
+        'lg': '1300px',
+        'xl': '1600px',
         '2xl': '1400px',
       },
     },

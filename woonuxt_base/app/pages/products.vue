@@ -43,14 +43,16 @@ useHead({
 </script>
 
 <template>
-  <div class="mt-8 md:mt-0 rounded-full"><Banner image-src="/images/banners/crt_new.webp" alt="Customer Relationship Team" /></div>
+  <div class="mt-8 md:mt-8 rounded-full">
+    <Banner image-src="/images/banners/crt_new.webp" alt="Customer Relationship Team" />
+  </div>
   <div class="w-[90%] mx-auto" v-if="allProducts.length">
     <div class="flex items-start gap-16">
-      <Filters v-if="storeSettings.showFilters" />
+      <Filters v-if="storeSettings.showFilters" class="hidden xl:block" />
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between w-full gap-4 mt-8 md:gap-8">
-          <OrderByDropdown class="hidden md:inline-flex" v-if="storeSettings.showOrderByDropdown" />
-          <ShowFilterTrigger v-if="storeSettings.showFilters" class="md:hidden" />
+          <ShowFilterTrigger v-if="storeSettings.showFilters" class="xl:hidden" />
+          <OrderByDropdown class="hidden md:inline-flex ml-auto" v-if="storeSettings.showOrderByDropdown" />
         </div>
         <ProductGrid card-type="alternate" />
       </div>
