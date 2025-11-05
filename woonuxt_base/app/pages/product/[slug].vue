@@ -244,6 +244,20 @@ const showInstallationCalculator = computed(() => {
   return isAirConditioner(product.value) && productExtensions.value?.installation_fee;
 });
 
+// Check if this is an EOL (End of Life) product - Mobile or Laptop
+const isEOLProduct = computed(() => {
+  if (!product.value?.productCategories?.nodes) return false;
+  
+  return product.value.productCategories.nodes.some((category: any) => 
+    category.slug === 'mobile' || 
+    category.slug === 'mobiles' || 
+    category.slug === 'laptop' || 
+    category.slug === 'laptops' ||
+    category.slug === 'smartphones' ||
+    category.slug === 'notebooks'
+  );
+});
+
 // Extract product extensions - will be called in consolidated onMounted
 
 // Handle accessories selection change
@@ -375,7 +389,7 @@ onMounted(async () => {
                   'text-2xl md:text-3xl leading-none',
                   type.salePrice ? 'text-accent' : 'text-gray-800'
                 ]">
-                <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ type.rawPrice ? parseFloat(type.rawPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+                <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</span>
               </span>
               <span class="text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[2px]">
                 VAT INC
@@ -473,6 +487,14 @@ onMounted(async () => {
                 v-if="showInstallationCalculator"
                 :installation-fee="productExtensions.installation_fee"
                 @installation-changed="handleInstallationChange"
+                class="mb-6 md:mb-8"
+              />
+
+              <!-- Hire Purchase Calculator -->
+              <HirePurchaseCalculator
+                v-if="totalPrice >= 5000"
+                :total-price="totalPrice"
+                :is-e-o-l-product="isEOLProduct"
                 class="mb-6 md:mb-8"
               />
               

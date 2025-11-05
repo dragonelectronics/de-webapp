@@ -6,7 +6,7 @@
 export default defineAppConfig({
   siteName: 'Dragon Electronics',
   shortDescription: 'Dragon Electronics is the official distributor of LG Electronics, Ariston, Turboair and Ufesa in Mauritius.',
-  description: `For over six decades, Dragon Electronics has proudly served as the exclusive representative of world-renowned brands like LG, Ariston, TurboAir, and Ufesa. With a legacy built on reliability and innovation, we remain committed to delivering quality products and exceptional customer service to homes and businesses across the island.`,
+  description: `For over six decades, Dragon Electronics has proudly served as the exclusive representative of world-renowned brands like LG, Ariston, TurboAir, and Ufesa. With a legacy built on reliability, innovation, and service, we remain committed to delivering quality products and exceptional customer service to homes and businesses across the island.`,
   baseUrl: 'https://v3.woonuxt.com',
   siteImage: 'https://user-images.githubusercontent.com/5116925/218879668-f4c1f9fd-bef4-44b0-bc7f-e87d994aa3a1.png',
   storeSettings: {

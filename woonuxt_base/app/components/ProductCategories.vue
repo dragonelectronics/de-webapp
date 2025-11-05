@@ -2,7 +2,7 @@
   <section class="py-16 bg-stone-50">
     <div class="container mx-auto px-4">
       <div class="text-center mb-8 md:mb-12">
-        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop top appliances and electronics</h2>
+        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop Top Appliances and Electronics</h2>
       </div>
       
       <!-- Carousel Container -->
@@ -88,11 +88,11 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 // Category data with images from the attached folder
 const categories = [
   {
-    title: "TVs",
+    title: "TV",
     image: "/images/categories/plpselect-oledtvs-v3.avif"
   },
   {
-    title: "Refrigerators", 
+    title: "Refrigerator", 
     image: "/images/categories/plpselect-refrigerators.avif"
   },
   {
@@ -100,19 +100,19 @@ const categories = [
     image: "/images/categories/plpselect-laundry.avif"
   },
   {
-    title: "Dishwashers",
+    title: "Dishwasher",
     image: "/images/categories/plpselect-dishwashers.avif"
   },
   {
-    title: "Vacuums",
+    title: "Vacuum Cleaner",
     image: "/images/categories/plpselect-vacuums.avif"
   },
   {
-    title: "Monitors",
+    title: "Monitor",
     image: "/images/categories/plpselect-monitors.avif"
   },
   {
-    title: "Air Conditioners",
+    title: "Air Conditioner",
     image: "/images/categories/category-seclector-LW1024RSMX.avif"
   },
   {
@@ -120,11 +120,11 @@ const categories = [
     image: "/images/categories/plpselect-cooking.avif"
   },
   {
-    title: "Laptops",
+    title: "Laptop",
     image: "/images/categories/plpselect-laptops.avif"
   },
   {
-    title: "Soundbars",
+    title: "Soundbar",
     image: "/images/categories/plpselect-soundbars.avif" // Using soundbars image for earbuds as placeholder
   },
 ];

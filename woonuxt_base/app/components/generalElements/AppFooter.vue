@@ -16,7 +16,7 @@ const { wishlistLink } = useAuth();
       <div class="w-3/7 lg:w-auto">
         <div class="mb-1 font-semibold text-white">Shop with Dragon Electronics</div>
         <div class="text-sm text-gray-300">
-          <a class="py-1.5 block hover:text-white transition-colors" href="/">LG TVs</a>
+          <a class="py-1.5 block hover:text-white transition-colors" href="/">TV</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Built-in Appliances</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Refrigerator</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Washing Machine</a>
@@ -38,7 +38,7 @@ const { wishlistLink } = useAuth();
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Free Standing Cooker</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Steam Clothing Care</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Fan</a>
-          <a href="/" class="py-1.5 block hover:text-white transition-colors">Small Appliances</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Small Appliance</a>
         </div>
       </div>
       <div class="w-3/7 lg:w-auto">
