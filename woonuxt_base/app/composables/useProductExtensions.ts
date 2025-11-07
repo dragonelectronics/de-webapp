@@ -14,6 +14,7 @@ interface InstallationFee {
   base_fee: number;
   additional_cost: number;
   description?: string;
+  max_installation_distance?: number;
 }
 
 interface ProductExtensions {
@@ -43,6 +44,7 @@ export function useProductExtensions() {
     // Extract data from metaData
     let baseFee = null;
     let additionalCost = null;
+    let maxDistance = null;
 
     product.metaData.forEach((meta: any) => {
       if ((meta.key === 'product_accessories' || meta.key === '_product_accessories') && meta.value) {
@@ -70,6 +72,10 @@ export function useProductExtensions() {
         additionalCost = parseFloat(meta.value) || 0;
       }
 
+      if ((meta.key === '_max_installation_distance' || meta.key === 'max_installation_distance') && meta.value) {
+        maxDistance = parseFloat(meta.value) || null;
+      }
+
       // Also check for combined installation_fee object
       if (meta.key === 'installation_fee' && meta.value) {
         try {
@@ -88,7 +94,8 @@ export function useProductExtensions() {
     if (baseFee !== null && additionalCost !== null) {
       installationFee = {
         base_fee: baseFee,
-        additional_cost: additionalCost
+        additional_cost: additionalCost,
+        ...(maxDistance !== null && { max_installation_distance: maxDistance })
       };
     }
 

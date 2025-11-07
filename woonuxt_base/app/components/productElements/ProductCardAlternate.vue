@@ -200,7 +200,7 @@ const addToCartButtonText = computed(() => {
         Model {{ modelNumber }}
       </p>
       
-      <!-- Feature Tags -->
+      <!-- Feature Tags
       <div v-if="featureTags.length > 0" class="flex flex-wrap gap-2 mb-2 mt-2">
         <span 
           v-for="tag in featureTags" 
@@ -208,7 +208,7 @@ const addToCartButtonText = computed(() => {
           class="product-card-feature-tags bg-gray-200 text-gray-700 text-xs sm:text-sm px-2 sm:px-3 py-1 sm:py-1.5 rounded-full font-medium">
           {{ tag }}
         </span>
-      </div>
+      </div> -->
       
       <!-- Pricing Section -->
       <div class="mb-4 sm:mb-2">

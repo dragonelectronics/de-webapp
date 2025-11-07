@@ -187,7 +187,7 @@ export default defineNuxtConfig({
           openByDefault: true
         }
       ],
-      WOO_NUXT_SEO: [
+      WOO_NUXT_SEO: (process.env.WOO_NUXT_SEO && process.env.WOO_NUXT_SEO !== '') ? JSON.parse(process.env.WOO_NUXT_SEO) : [
         { provider: 'whatsapp', url: 'https://whatsapp.com/channel/0029VajHx7Y5K3zUufPRUW1u' },
         { provider: 'facebook', url: 'https://www.facebook.com/dragonelectronics/' },
         { provider: 'instagram', url: 'https://www.instagram.com/dragonelectronics/' },

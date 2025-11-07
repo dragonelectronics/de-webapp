@@ -77,7 +77,7 @@ const closeCareDropdown = () => {
       <NuxtLink class="hover:text-primary transition-colors" to="/shop?onSale=true">{{ $t('messages.shop.onSale') }}</NuxtLink>
       <NuxtLink class="hover:text-primary transition-colors" to="/shop?newArrivals=true">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
     </div>
-    <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/contact">{{ $t('messages.general.aboutUs') }}</NuxtLink>
+    <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/about">{{ $t('messages.general.aboutUs') }}</NuxtLink>
     <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/contact">{{ $t('messages.general.contact') }}</NuxtLink>
     
     <!-- Powered by Care Dropdown (Desktop) -->

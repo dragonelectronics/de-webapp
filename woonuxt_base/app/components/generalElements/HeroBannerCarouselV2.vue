@@ -7,7 +7,7 @@
           <div class="swiper carousel-v2 rounded-t-[60px] overflow-hidden" ref="swiperContainer">
             <div class="swiper-wrapper">
               <!-- Slide 1: September Pick -->
-              <div class="swiper-slide relative
+              <div class="swiper-slide relative">
                 <!-- Gradient Background -->
                 <div class="absolute inset-0 bg-gradient-to-br from-orange-500 via-pink-500 to-purple-600"></div>
                 
@@ -134,7 +134,7 @@
             @click="handleServiceClick"
           >
             <div class="text-center">
-              <img style ="transform: scale(1.1);" src="/images/banners/OURPROMISETHESERVICE.png" alt="Our Promise - The Service" class="w-full h-full object-cover">
+              <img style="transform: scale(1.1);" src="/images/banners/OURPROMISETHESERVICE.png" alt="Our Promise - The Service" class="w-full h-full object-cover">
             </div>
           </div>
         </div>

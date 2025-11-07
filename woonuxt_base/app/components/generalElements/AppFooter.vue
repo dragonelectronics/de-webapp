@@ -64,7 +64,7 @@ const { wishlistLink } = useAuth();
         <div class="copywrite flex flex-col md:flex-row w-full items-center justify-between py-4">
           <p class="text-xs text-gray-400 text-center md:text-left">
             <a href="https://woonuxt.com" target="_blank" class="hover:text-white transition-colors">Dragon Electronics 2025 V2</a>
-            <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Web Developer" target="_blank" class="hover:text-white transition-colors">.</a>
+            <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Senior Full Stack Developer" target="_blank" class="hover:text-white transition-colors">.</a>
           </p>
           <div class="flex items-center gap-8 mt-2 md:mt-0">
             <div class="flex gap-4">

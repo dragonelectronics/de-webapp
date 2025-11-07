@@ -24,14 +24,25 @@
               v-model.number="additionalMeters"
               type="number"
               min="0"
-              max="15"
+              :max="maxAdditionalMeters"
               step="1"
               class="w-24 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
             />
-            <span class="text-sm text-gray-600">additional meters</span>
+            <span class="text-sm text-gray-600">
+              additional meters
+              <span v-if="installationFee?.max_installation_distance" class="text-xs text-gray-500">
+                (max {{ maxAdditionalMeters }}m)
+              </span>
+            </span>
           </div>
           <p class="text-xs text-gray-500 mt-1">
             First 3 meters included in base fee. Enter only additional meters required.
+            <span v-if="installationFee?.max_installation_distance" class="font-medium">
+              Maximum total distance: {{ installationFee.max_installation_distance }}m
+            </span>
+          </p>
+          <p v-if="additionalMeters > maxAdditionalMeters" class="text-xs text-red-600 mt-1 font-medium">
+            ⚠ Maximum additional distance is {{ maxAdditionalMeters }}m
           </p>
         </div>
 
@@ -62,6 +73,7 @@ interface InstallationFee {
   base_fee: number;
   additional_cost: number;
   description?: string;
+  max_installation_distance?: number; // Max installation distance in meters
 }
 
 interface Props {
@@ -75,6 +87,12 @@ const emit = defineEmits<{
 
 const includeInstallation = ref(false);
 const additionalMeters = ref(0); // User inputs only additional meters beyond 3m
+
+// Calculate max additional meters (subtracting the 3m base)
+const maxAdditionalMeters = computed(() => {
+  if (!props.installationFee?.max_installation_distance) return 15; // Default fallback
+  return Math.max(0, props.installationFee.max_installation_distance - 3);
+});
 
 const additionalCost = computed(() => {
   if (!props.installationFee) return 0;
@@ -97,6 +115,16 @@ const formatPrice = (price: number) => {
   }
   return `Rs ${price.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 };
+
+// Watch for additionalMeters and cap it if it exceeds max
+watch(additionalMeters, (newValue) => {
+  if (newValue > maxAdditionalMeters.value) {
+    additionalMeters.value = maxAdditionalMeters.value;
+  }
+  if (newValue < 0) {
+    additionalMeters.value = 0;
+  }
+});
 
 // Watch for changes and emit the event
 watch([includeInstallation, totalInstallationFee, totalMeters], ([include, fee, meterCount]) => {

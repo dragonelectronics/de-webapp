@@ -8,7 +8,21 @@ export function useHelpers() {
   const isShowingMobileMenu = useState<boolean>('isShowingMobileMenu', () => false);
   const wooNuxtVersionInfo: string = pkg.version || '0.0.0';
   const productsPerPage: number = 12;
-  const wooNuxtSEO = Array.isArray(runtimeConfig.public?.WOO_NUXT_SEO) ? runtimeConfig.public?.WOO_NUXT_SEO : [];
+  
+  // Default social media links (fallback if not in config)
+  const defaultSocialLinks = [
+    { provider: 'whatsapp', url: 'https://whatsapp.com/channel/0029VajHx7Y5K3zUufPRUW1u' },
+    { provider: 'facebook', url: 'https://www.facebook.com/dragonelectronics/' },
+    { provider: 'instagram', url: 'https://www.instagram.com/dragonelectronics/' },
+    { provider: 'youtube', url: 'https://www.youtube.com/channel/UCAUu85Ly7gJCzPQwv2cyupw' },
+    { provider: 'tiktok', url: 'https://www.tiktok.com/@dragonelectronics?is_from_webapp=1&sender_device=pc' },
+    { provider: 'linkedin', url: 'https://www.linkedin.com/company/dragonelectronics' },
+  ];
+  
+  // Handle woonuxt-settings module overriding with empty string
+  const configSEO = runtimeConfig.public?.WOO_NUXT_SEO;
+  const wooNuxtSEO = (Array.isArray(configSEO) && configSEO.length > 0) ? configSEO : defaultSocialLinks;
+  
   const frontEndUrl = runtimeConfig.public?.FRONT_END_URL?.replace(/\/$/, '') || null;
   const isDev: boolean = process.env.NODE_ENV === 'development';
   const FALLBACK_IMG = '/images/placeholder.jpg';
