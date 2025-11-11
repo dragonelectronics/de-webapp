@@ -5,6 +5,13 @@ fragment ProductCategories on Product {
       slug
       name
       count
+      parent {
+        node {
+          databaseId
+          slug
+          name
+        }
+      }
     }
   }
 }

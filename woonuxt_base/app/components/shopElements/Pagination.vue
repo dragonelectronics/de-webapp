@@ -44,16 +44,8 @@ const visiblePages = computed(() => {
 
 // Determine the correct base URL based on current route
 const getBaseUrl = () => {
-  const routeName = route.name;
-  
-  // If we're on a category page, use category URL structure
-  if (routeName === 'product-category-page' || routeName === 'product-category-page-pager') {
-    const categorySlug = route.params.categorySlug;
-    return `/shop/${categorySlug}/page`;
-  }
-  
-  // Default to shop page URL structure
-  return '/shop/page';
+  const categorySlug = route.params.categorySlug;
+  return `/${categorySlug}/page`;
 };
 
 const prevSrc = (pageNumber: number) => {

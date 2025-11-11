@@ -19,10 +19,11 @@
               class="w-full flex-shrink-0 flex justify-center"
             >
               <div class="flex gap-3 md:gap-4 lg:gap-6 justify-center px-2">
-                <div 
+                <NuxtLink 
                   v-for="(category, index) in slide" 
                   :key="index"
-                  class="bg-white rounded-lg shadow-sm p-2 md:p-3 lg:p-4 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 w-24 sm:w-32 md:w-40 lg:w-48"
+                  :to="category.slug"
+                  class="bg-white rounded-lg shadow-sm p-2 md:p-3 lg:p-4 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 w-24 sm:w-32 md:w-40 lg:w-48 block"
                 >
                   <div class="aspect-square mb-2 md:mb-3 lg:mb-4 overflow-hidden rounded-lg">
                     <img 
@@ -34,7 +35,7 @@
                   <h3 class="text-center font-medium text-gray-900 text-xs sm:text-sm md:text-base">
                     {{ category.title }}
                   </h3>
-                </div>
+                </NuxtLink>
               </div>
             </div>
           </div>
@@ -85,47 +86,57 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 
-// Category data with images from the attached folder
+// Category data with images and slugs
 const categories = [
   {
     title: "TV",
-    image: "/images/categories/plpselect-oledtvs-v3.avif"
+    image: "/images/categories/plpselect-oledtvs-v3.avif",
+    slug: "/tv"
   },
   {
     title: "Refrigerator", 
-    image: "/images/categories/plpselect-refrigerators.avif"
+    image: "/images/categories/plpselect-refrigerators.avif",
+    slug: "/refrigerator-freezer"
   },
   {
     title: "Laundry",
-    image: "/images/categories/plpselect-laundry.avif"
+    image: "/images/categories/plpselect-laundry.avif",
+    slug: "/washing-machine-dryer"
   },
   {
     title: "Dishwasher",
-    image: "/images/categories/plpselect-dishwashers.avif"
+    image: "/images/categories/plpselect-dishwashers.avif",
+    slug: "/dishwashers"
   },
   {
     title: "Vacuum Cleaner",
-    image: "/images/categories/plpselect-vacuums.avif"
+    image: "/images/categories/plpselect-vacuums.avif",
+    slug: "/vacuum-cleaner"
   },
   {
     title: "Monitor",
-    image: "/images/categories/plpselect-monitors.avif"
+    image: "/images/categories/plpselect-monitors.avif",
+    slug: "/monitors"
   },
   {
     title: "Air Conditioner",
-    image: "/images/categories/category-seclector-LW1024RSMX.avif"
+    image: "/images/categories/category-seclector-LW1024RSMX.avif",
+    slug: "/menu-aircon"
   },
   {
     title: "Cooking",
-    image: "/images/categories/plpselect-cooking.avif"
+    image: "/images/categories/plpselect-cooking.avif",
+    slug: "/cooker"
   },
   {
     title: "Laptop",
-    image: "/images/categories/plpselect-laptops.avif"
+    image: "/images/categories/plpselect-laptops.avif",
+    slug: "/laptops"
   },
   {
     title: "Soundbar",
-    image: "/images/categories/plpselect-soundbars.avif" // Using soundbars image for earbuds as placeholder
+    image: "/images/categories/plpselect-soundbars.avif",
+    slug: "/audio"
   },
 ];
 

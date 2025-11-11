@@ -4,14 +4,32 @@ const { generateCategoryUrl } = useHelpers();
 const { product } = defineProps<{ product: Product }>();
 
 const primaryCategory = computed(() => product.productCategories?.nodes[0]);
-const format = computed(() => [
-  { name: 'Shop', slug: '/shop' },
-  {
-    name: primaryCategory.value?.name,
-    slug: generateCategoryUrl(primaryCategory.value?.slug || ''),
-  },
-  { name: product.name },
-]);
+
+// Build breadcrumb hierarchy: parent > child > product
+const format = computed(() => {
+  const breadcrumbs: Array<{ name: string; slug?: string }> = [];
+  
+  if (primaryCategory.value) {
+    // If category has a parent, add parent first
+    if (primaryCategory.value.parent?.node) {
+      breadcrumbs.push({
+        name: primaryCategory.value.parent.node.name,
+        slug: generateCategoryUrl(primaryCategory.value.parent.node.slug),
+      });
+    }
+    
+    // Add the primary category
+    breadcrumbs.push({
+      name: primaryCategory.value.name,
+      slug: generateCategoryUrl(primaryCategory.value.slug || ''),
+    });
+  }
+  
+  // Add product name
+  breadcrumbs.push({ name: product.name });
+  
+  return breadcrumbs;
+});
 </script>
 
 <template>

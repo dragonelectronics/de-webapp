@@ -8,60 +8,20 @@
             <div class="swiper-wrapper">
               <!-- Slide 1: September Pick -->
               <div class="swiper-slide relative">
-                <!-- Gradient Background -->
-                <div class="absolute inset-0 bg-gradient-to-br from-orange-500 via-pink-500 to-purple-600"></div>
-                
-                <div class="relative z-10 h-full flex flex-col justify-center p-8 lg:p-12">
-                  <div class="space-y-6">
-                    <h2 class="text-5xl lg:text-6xl font-bold leading-tight text-white">
-                      SEPTEMBER <span class="font-outline-2">PICK</span>
-                    </h2>
-                    
-                    <p class="text-lg text-white/90 max-w-md">
-                      Promo valid until 06 Oct or while stock lasts
-                    </p>
-                  </div>
-                </div>
+                <!-- Background Image -->
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/dualcoolb1.avif')"></div>
               </div>
 
               <!-- Slide 2: Air Conditioner Promo -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/Airconbanner.png')"></div>
-                <div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div>
-                
-                <div class="relative z-10 h-full flex flex-col justify-center p-8 lg:p-12">
-                  <div class="space-y-6">
-                    <h2 class="text-4xl lg:text-5xl font-bold leading-tight text-white drop-shadow-lg">
-                      Cool Comfort
-                      <span class="text-accent block">All Season Long</span>
-                    </h2>
-                    
-                    <p class="text-lg text-white/90 max-w-md drop-shadow-md">
-                      Experience energy-efficient cooling with LG's advanced air conditioning technology
-                    </p>
-                  </div>
-                </div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/LGtowerb2.avif')"></div>
               </div>
 
               <!-- Slide 3: WhatsApp Support -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/banners/whatsappUScrt.png')"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                
-                <div class="relative z-10 h-full flex flex-col justify-center p-8 lg:p-12">
-                  <div class="space-y-6">
-                    <h2 class="text-4xl lg:text-5xl font-bold leading-tight text-white drop-shadow-lg">
-                      Connect With Us
-                      <span class="text-green-400 block">On WhatsApp</span>
-                    </h2>
-                    
-                    <p class="text-lg text-white/90 max-w-md drop-shadow-md">
-                      Get instant support and product information through our WhatsApp service
-                    </p>
-                  </div>
-                </div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/Npick3.avif')"></div>
               </div>
             </div>
           </div>
@@ -116,7 +76,7 @@
           <!-- Top: Banner Component with LG xboom -->
           <div class="flex-1">
             <Banner
-              image-src="/images/banners/Asset1-8(2).png"
+              image-src="/images/hero/xboomwilliam.avif"
               alt="LG xboom Stage 301 - Now Available"
               button-text="Shop Now"
               content-position="left"
@@ -134,7 +94,7 @@
             @click="handleServiceClick"
           >
             <div class="text-center">
-              <img style="transform: scale(1.1);" src="/images/banners/OURPROMISETHESERVICE.png" alt="Our Promise - The Service" class="w-full h-full object-cover">
+              <img style="transform: scale(1.1);" src="/images/hero/whatsappbanner.avif" alt="Our Promise - The Service" class="w-full h-full object-cover">
             </div>
           </div>
         </div>

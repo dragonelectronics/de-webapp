@@ -164,13 +164,17 @@ export default defineNuxtConfig({
         pages.push({ name, path, file: resolve(`./app/pages/${file}`) })
       }
 
-      addPage('product-page-pager', '/shop/page/:pageNumber', 'products.vue')
-      addPage('product-category-page-pager', '/shop/:categorySlug/page/:pageNumber', 'product-category/[slug].vue')
-      addPage('product-page', '/shop/:categorySlug/:productSlug', 'product/[slug].vue')
-      addPage('product-category-page', '/shop/:categorySlug', 'product-category/[slug].vue')
-      addPage('shop', '/shop', 'products.vue')
+      // Static routes FIRST (higher priority)
       addPage('order-received', '/checkout/order-received/:orderId', 'order-summary.vue')
       addPage('order-summary', '/order-summary/:orderId', 'order-summary.vue')
+      addPage('categories', '/shop', 'categories.vue') // /shop now shows category browser
+
+      // Dynamic routes LAST (lower priority - catch-all)
+      // Hierarchical routes (3 segments) must come before 2-segment routes
+      addPage('product-category-page-pager', '/:categorySlug/page/:pageNumber', 'product-category/[slug].vue')
+      addPage('product-page-hierarchical', '/:parentSlug/:childSlug/:productSlug', 'product/[slug].vue')
+      addPage('product-page', '/:categorySlug/:productSlug', 'product/[slug].vue')
+      addPage('product-category-page', '/:categorySlug', 'product-category/[slug].vue')
     },
   },
 

@@ -1,70 +1,96 @@
 <template>
   <div class="mb-6">
-    <h3 class="text-lg font-semibold mb-4">Hire Purchase Options</h3>
-    <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
-      <div class="space-y-4">
-        <!-- Deposit Percentage Selection -->
-        <div>
-          <label for="deposit-percent" class="block text-sm font-medium text-gray-700 mb-2">
-            Deposit Percentage
-          </label>
-          <select
-            id="deposit-percent"
-            v-model="selectedDepositPercent"
-            @change="calculatePayments"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent">
-            <option v-for="option in depositOptions" :key="option.value" :value="option.value">
-              {{ option.label }}
-            </option>
-          </select>
-        </div>
+    <div 
+      @click="isExpanded = !isExpanded"
+      class="flex items-center justify-between cursor-pointer mb-4 hover:opacity-70 transition-opacity">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <h3 class="text-lg font-semibold">Hire Purchase Calculator</h3>
+      </div>
+      <svg 
+        :class="['w-5 h-5 transition-transform duration-300', { 'rotate-180': isExpanded }]"
+        fill="none" 
+        stroke="currentColor" 
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+    
+    <Transition
+      name="collapse"
+      @enter="onEnter"
+      @after-enter="onAfterEnter"
+      @leave="onLeave"
+      @after-leave="onAfterLeave">
+      <div v-show="isExpanded" class="overflow-hidden">
+        <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
+          <div class="space-y-4">
+            <!-- Deposit Percentage Selection -->
+            <div>
+              <label for="deposit-percent" class="block text-sm font-medium text-gray-700 mb-2">
+                Deposit Percentage
+              </label>
+              <select
+                id="deposit-percent"
+                v-model="selectedDepositPercent"
+                @change="calculatePayments"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent">
+                <option v-for="option in depositOptions" :key="option.value" :value="option.value">
+                  {{ option.label }}
+                </option>
+              </select>
+            </div>
 
-        <!-- Installment Period Selection -->
-        <div>
-          <label for="installment-period" class="block text-sm font-medium text-gray-700 mb-2">
-            Payment Period
-          </label>
-          <select
-            id="installment-period"
-            v-model="selectedPeriod"
-            @change="calculatePayments"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent">
-            <option v-for="option in periodOptions" :key="option.months" :value="option.rate">
-              {{ option.label }}
-            </option>
-          </select>
-        </div>
+            <!-- Installment Period Selection -->
+            <div>
+              <label for="installment-period" class="block text-sm font-medium text-gray-700 mb-2">
+                Payment Period
+              </label>
+              <select
+                id="installment-period"
+                v-model="selectedPeriod"
+                @change="calculatePayments"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent">
+                <option v-for="option in periodOptions" :key="option.months" :value="option.rate">
+                  {{ option.label }}
+                </option>
+              </select>
+            </div>
 
-        <!-- Payment Breakdown -->
-        <div class="bg-white p-4 rounded border">
-          <h4 class="font-medium mb-3">Payment Breakdown:</h4>
-          <div class="space-y-2">
-            <div class="flex justify-between items-center pb-2 border-b">
-              <span class="text-sm text-gray-600">Total Price:</span>
-              <span class="font-semibold">{{ formatPrice(totalPrice) }}</span>
+            <!-- Payment Breakdown -->
+            <div class="bg-white p-4 rounded border">
+              <h4 class="font-medium mb-3">Payment Breakdown:</h4>
+              <div class="space-y-2">
+                <div class="flex justify-between items-center pb-2 border-b">
+                  <span class="text-sm text-gray-600">Total Price:</span>
+                  <span class="font-semibold">{{ formatPrice(totalPrice) }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600">Deposit ({{ (selectedDepositPercent * 100).toFixed(0) }}%):</span>
+                  <span class="font-semibold text-accent">{{ formatPrice(calculatedDeposit) }}</span>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t">
+                  <span class="text-sm text-gray-600">Monthly Payment:</span>
+                  <span class="font-semibold text-lg text-accent">{{ formatPrice(monthlyPayment) }}</span>
+                </div>
+                <div class="flex justify-between items-center text-xs text-gray-500">
+                  <span>Total Amount Payable:</span>
+                  <span>{{ formatPrice(totalPayable) }}</span>
+                </div>
+              </div>
             </div>
-            <div class="flex justify-between items-center">
-              <span class="text-sm text-gray-600">Deposit ({{ (selectedDepositPercent * 100).toFixed(0) }}%):</span>
-              <span class="font-semibold text-accent">{{ formatPrice(calculatedDeposit) }}</span>
-            </div>
-            <div class="flex justify-between items-center pt-2 border-t">
-              <span class="text-sm text-gray-600">Monthly Payment:</span>
-              <span class="font-semibold text-lg text-accent">{{ formatPrice(monthlyPayment) }}</span>
-            </div>
-            <div class="flex justify-between items-center text-xs text-gray-500">
-              <span>Total Amount Payable:</span>
-              <span>{{ formatPrice(totalPayable) }}</span>
+
+            <!-- Additional Info -->
+            <div class="text-xs text-gray-500 mt-2">
+              <p>*APR as from 15% | Subject to approval by Rogers Capital</p>
+              <p>* Terms and conditions apply</p>
             </div>
           </div>
         </div>
-
-        <!-- Additional Info -->
-        <div class="text-xs text-gray-500 mt-2">
-          <p>*APR as from 15% | Subject to approval by Rogers Capital</p>
-          <p>* Terms and conditions apply</p>
-        </div>
       </div>
-    </div>
+    </Transition>
   </div>
 </template>
 
@@ -95,6 +121,8 @@ const periodOptions = [
   { months: 30, rate: 0.044, label: '30 Months' },
   { months: 36, rate: 0.038, label: '36 Months' },
 ];
+
+const isExpanded = ref(true); // Start expanded by default
 
 const selectedDepositPercent = ref(0.1); // Default 10%
 const selectedPeriod = ref(0.095); // Default 12 months
@@ -139,6 +167,35 @@ const formatPrice = (price: number) => {
 watch(() => props.totalPrice, () => {
   calculatePayments();
 }, { immediate: true });
+
+// Transition handlers for smooth collapse/expand
+const onEnter = (el: Element) => {
+  const element = el as HTMLElement;
+  element.style.height = '0';
+  element.style.transition = 'height 0.3s ease';
+  requestAnimationFrame(() => {
+    element.style.height = element.scrollHeight + 'px';
+  });
+};
+
+const onAfterEnter = (el: Element) => {
+  const element = el as HTMLElement;
+  element.style.height = 'auto';
+};
+
+const onLeave = (el: Element) => {
+  const element = el as HTMLElement;
+  element.style.height = element.scrollHeight + 'px';
+  element.style.transition = 'height 0.3s ease';
+  requestAnimationFrame(() => {
+    element.style.height = '0';
+  });
+};
+
+const onAfterLeave = (el: Element) => {
+  const element = el as HTMLElement;
+  element.style.height = 'auto';
+};
 </script>
 
 <style scoped>

@@ -5,10 +5,14 @@ const { storeSettings } = useAppConfig();
 const route = useRoute();
 const slug = route.params.categorySlug;
 
-console.log('Category page - slug:', slug, 'route name:', route.name);
-
 const { data } = await useAsyncGql('getProducts', { slug });
 const productsInCategory = (data.value?.products?.nodes || []) as Product[];
+
+// Get category info for SEO
+const categoryInfo = productsInCategory[0]?.productCategories?.nodes?.find(
+  (cat) => cat.slug === slug
+);
+
 setProducts(productsInCategory);
 
 onMounted(() => {
@@ -24,8 +28,14 @@ watch(
 );
 
 useHead({
-  title: 'Products',
-  meta: [{ id: 'description', name: 'description', content: 'Products' }],
+  title: `${categoryInfo?.name || 'Products'}`,
+  meta: [
+    { 
+      id: 'description', 
+      name: 'description', 
+      content: `Shop ${categoryInfo?.name || 'products'} - ${productsInCategory.length} items available` 
+    }
+  ],
 });
 </script>
 

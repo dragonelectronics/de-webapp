@@ -52,7 +52,7 @@ useSeoMeta({
 <template>
   <main>
     <div class="container mx-auto w-full mt-8 md:mt-0">
- <img src="/images/banners/OPTSSEPPICKV2.png" alt="FAQ Image" class="h-full object-cover flex justify-center items-center">
+ <img src="/images/banners/OPTSSEPPICKV2.png" alt="FAQ Image" class="mt-6 h-full object-cover flex justify-center items-center">
   </div>
   <HeroBannerCarouselV2 />
 
@@ -105,30 +105,31 @@ useSeoMeta({
       
       <!-- Promo Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+
+        <PromoCard
+          image-src="/images/callout-cards/aristonhobpromo.avif"
+          heading="Save up to 40% on select LG monitors"
+          button-text="Shop Now"
+          link="/products"
+        />
+        
+        <PromoCard
+          image-src="/images/callout-cards/magicremotefeatures.avif"
+          heading="Save up to 40% on select LG monitors"
+          button-text="Shop Now"
+          link="/products"
+        />
+        
+        <PromoCard
+          image-src="/images/callout-cards/wearehiring.avif"
+          heading="Save up to 40% on select ultra-large 2025 LG TVs"
+          button-text="Shop Now"
+          link="/products"
+        />
+
         <PromoCard
           image-src="/images/callout-cards/CARE&MAINTENACE.avif"
           heading="Save 30-56% on select home appliances"
-          button-text="Shop Now"
-          link="/products"
-        />
-        
-        <PromoCard
-          image-src="/images/callout-cards/STAGE301.avif"
-          heading="Save up to 40% on select LG monitors"
-          button-text="Shop Now"
-          link="/products"
-        />
-        
-        <PromoCard
-          image-src="/images/callout-cards/MINILED.avif"
-          heading="Save up to 40% on select LG monitors"
-          button-text="Shop Now"
-          link="/products"
-        />
-        
-        <PromoCard
-          image-src="/images/callout-cards/CARE&MAINTENACE.avif"
-          heading="Save up to 40% on select ultra-large 2025 LG TVs"
           button-text="Shop Now"
           link="/products"
         />

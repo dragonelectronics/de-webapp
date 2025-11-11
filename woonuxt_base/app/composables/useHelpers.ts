@@ -141,25 +141,33 @@ export function useHelpers() {
   };
 
   /**
-   * Generates a product URL with the new structure: shop/category/product-slug
+   * Generates a product URL with hierarchical structure: parent-category/child-category/product-slug
    * @param {Product} product - The product object
    * @returns {string} The formatted product URL
    */
   function generateProductUrl(product: Product): string {
     const primaryCategory = product.productCategories?.nodes[0];
-    const categorySlug = primaryCategory?.slug || 'uncategorized';
     const productSlug = product.slug;
     
-    return `/shop/${categorySlug}/${productSlug}`;
+    // If category has a parent, use parent/child/product structure
+    if (primaryCategory?.parent?.node) {
+      const parentSlug = primaryCategory.parent.node.slug;
+      const childSlug = primaryCategory.slug;
+      return `/${parentSlug}/${childSlug}/${productSlug}`;
+    }
+    
+    // If no parent, use category/product structure
+    const categorySlug = primaryCategory?.slug || 'uncategorized';
+    return `/${categorySlug}/${productSlug}`;
   }
 
   /**
-   * Generates a category URL with the new structure: shop/category-slug
+   * Generates a category URL with the new structure: category-slug
    * @param {string} categorySlug - The category slug
    * @returns {string} The formatted category URL
    */
   function generateCategoryUrl(categorySlug: string): string {
-    return `/shop/${categorySlug}`;
+    return `/${categorySlug}`;
   }
 
   /**

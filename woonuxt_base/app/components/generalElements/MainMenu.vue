@@ -45,37 +45,27 @@ const closeCareDropdown = () => {
   <nav class="font-inter">
     <!-- Shop Dropdown (Desktop) -->
     <div class="relative hidden lg:block" @mouseleave="closeShopDropdown">
-      <div class="flex items-center gap-1">
-        <NuxtLink 
-          to="/shop"
-          class="hover:text-primary transition-colors font-bold text-black"
+      <button 
+        @click="toggleShopDropdown"
+        @mouseenter="openShopDropdown"
+        class="flex items-center gap-1 hover:text-primary transition-colors font-bold text-black"
+      >
+        {{ $t('messages.shop.shop') }}
+        <svg 
+          class="w-4 h-4 transition-transform duration-200" 
+          :class="{ 'rotate-180': isShop2DropdownOpen }"
+          fill="none" 
+          stroke="currentColor" 
+          viewBox="0 0 24 24"
         >
-          {{ $t('messages.shop.shop') }}
-        </NuxtLink>
-        <button 
-          @click="toggleShopDropdown"
-          @mouseenter="openShopDropdown"
-          class="hover:text-primary transition-colors"
-        >
-          <svg 
-            class="w-4 h-4 transition-transform duration-200" 
-            :class="{ 'rotate-180': isShop2DropdownOpen }"
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-      </div>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
     </div>
     
-    <!-- Shop Links (Mobile) -->
+    <!-- Shop Links (Mobile) - /shop now shows categories -->
     <div class="lg:hidden">
-      <NuxtLink class="hover:text-primary transition-colors" to="/shop">{{ $t('messages.general.allProducts') }}</NuxtLink>
-      <NuxtLink class="hover:text-primary transition-colors" to="/categories">{{ $t('messages.shop.category', 2) }}</NuxtLink>
-      <NuxtLink class="hover:text-primary transition-colors" to="/shop?onSale=true">{{ $t('messages.shop.onSale') }}</NuxtLink>
-      <NuxtLink class="hover:text-primary transition-colors" to="/shop?newArrivals=true">{{ $t('messages.shop.newArrivals') }}</NuxtLink>
+      <NuxtLink class="hover:text-primary transition-colors" to="/shop">{{ $t('messages.shop.category', 2) }}</NuxtLink>
     </div>
     <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/about">{{ $t('messages.general.aboutUs') }}</NuxtLink>
     <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/contact">{{ $t('messages.general.contact') }}</NuxtLink>

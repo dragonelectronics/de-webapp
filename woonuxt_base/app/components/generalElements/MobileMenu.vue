@@ -13,7 +13,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
         <!-- Left Column -->
         <div class="space-y-3">
           <NuxtLink
-            to="shop/built-in-appliance"
+            to="/built-in-appliance"
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -26,7 +26,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink
-            to="/shop/tv"
+            to="/tv"
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -37,7 +37,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink
-            to="shop/washing-machine-dryer"
+            to="/washing-machine-dryer"
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -48,7 +48,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink
-            to="shop/refrigerator-freezer"
+            to="/refrigerator-freezer"
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -59,7 +59,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink
-            to="shop/menu-aircon"
+            to="/menu-aircon"
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -70,7 +70,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink 
-            to="shop/kitchen-hood" 
+            to="/kitchen-hood" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -81,7 +81,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink 
-            to="shop/audio" 
+            to="/audio" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -97,7 +97,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
         <!-- Right Column -->
         <div class="space-y-3">
           <NuxtLink 
-            to="shop/microwave" 
+            to="/microwave" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -114,7 +114,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink 
-            to="shop/vacuum-cleaner" 
+            to="/vacuum-cleaner" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -125,7 +125,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink 
-            to="shop/dishwashers" 
+            to="/dishwashers" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -136,7 +136,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink 
-            to="shop/cooker" 
+            to="/cooker" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -156,7 +156,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink 
-            to="shop/styler-5-2kg-clothing-care-made-in-korea" 
+            to="/styler-5-2kg-clothing-care-made-in-korea" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -180,7 +180,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink 
-            to="shop/electric-fan" 
+            to="/electric-fan" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
@@ -191,7 +191,7 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
           </NuxtLink>
 
           <NuxtLink 
-            to="shop/small-kitchen-appliances" 
+            to="/small-kitchen-appliances" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
