@@ -232,6 +232,9 @@ const productModel = computed(() => {
   return modelMeta?.value || null;
 });
 
+// Extract product documents (owner manual & energy certificate) from metaData
+const productDocuments = ref<any>(null);
+
 // Product extensions (accessories and installation fees)
 const productExtensions = ref<any>(null);
 const selectedAccessories = ref<any[]>([]);
@@ -313,6 +316,44 @@ onMounted(async () => {
       console.error('Failed to extract product extensions:', error);
     } finally {
       isLoadingExtensions.value = false;
+    }
+  }
+
+  // 2b. Extract product documents from metaData
+  if (product.value?.metaData) {
+    try {
+      const ownerManualUrl = product.value.metaData.find((m: any) => m.key === '_owner_manual_external_url')?.value;
+      const energyCertId = product.value.metaData.find((m: any) => m.key === '_energy_certificate_attachment_id')?.value;
+      
+      const documents: any = {};
+      
+      // Add owner manual if exists
+      if (ownerManualUrl) {
+        documents.ownerManual = {
+          url: ownerManualUrl
+        };
+      }
+      
+      // Fetch energy certificate if attachment ID exists
+      if (energyCertId) {
+        try {
+          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: energyCertId });
+          if (mediaData.value?.mediaItem?.sourceUrl) {
+            documents.energyCertificate = {
+              url: mediaData.value.mediaItem.sourceUrl
+            };
+          }
+        } catch (error) {
+          console.error('Failed to fetch energy certificate:', error);
+        }
+      }
+      
+      // Only set if we have at least one document
+      if (Object.keys(documents).length > 0) {
+        productDocuments.value = documents;
+      }
+    } catch (error) {
+      console.error('Failed to extract product documents:', error);
     }
   }
 
@@ -495,6 +536,13 @@ onMounted(async () => {
                 v-if="totalPrice >= 5000"
                 :total-price="totalPrice"
                 :is-e-o-l-product="isEOLProduct"
+                class="mb-6 md:mb-8"
+              />
+
+              <!-- Product Resources -->
+              <ProductResources
+                v-if="productDocuments"
+                :resources="productDocuments"
                 class="mb-6 md:mb-8"
               />
               
