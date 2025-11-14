@@ -4,6 +4,7 @@ const { storeSettings } = useAppConfig();
 const { addToWishlist, removeFromWishlist, isInList } = useWishlist();
 const { addToCart, isUpdatingCart } = useCart();
 const { generateProductUrl } = useHelpers();
+const { isAirConditioner } = useProductExtensions();
 const props = defineProps({
   node: { type: Object as PropType<Product>, required: true },
   index: { type: Number, default: 1 },
@@ -110,6 +111,10 @@ const addToCartButtonText = computed(() => {
   if (isAddingToCart.value) return 'Adding...';
   return 'Add to Cart';
 });
+
+// AC Calculator Modal
+const showACCalculator = ref(false);
+const isAircon = computed(() => isAirConditioner(props.node));
 </script>
 
 <template>
@@ -182,6 +187,16 @@ const addToCartButtonText = computed(() => {
           </div>
         </div>
       </div>
+
+      <!-- AC Calculator CTA (Air Conditioners only) -->
+      <button
+        v-if="isAircon"
+        @click="showACCalculator = true"
+        type="button"
+        class="text-primary hover:text-primary-dark font-medium text-sm underline transition-colors duration-200 mb-3 text-left"
+      >
+        Is This AC Right for Me?
+      </button>
       
       <!-- Action Buttons -->
       <div class="flex gap-2">
@@ -204,5 +219,13 @@ const addToCartButtonText = computed(() => {
          </button>
       </div>
     </div>
+
+    <!-- AC Room Calculator Modal -->
+    <ACRoomCalculatorModal
+      v-if="isAircon"
+      :model-open="showACCalculator"
+      :current-product="node"
+      @close="showACCalculator = false"
+    />
   </div>
 </template>
