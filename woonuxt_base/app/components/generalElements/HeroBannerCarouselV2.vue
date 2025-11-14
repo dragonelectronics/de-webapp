@@ -88,13 +88,19 @@
             />
           </div>
 
-          <!-- Bottom: Static Image/Banner -->
+          <!-- Bottom: WhatsApp Banner -->
           <div 
-            class="mx-4 flex-1 relative rounded-[60px] overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 bg-gradient-to-br from-pink-600 via-pink-500 to-red-500 flex items-center justify-center"
+            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 flex items-center justify-center rounded-[3rem] bg-[#25D366] px-6 py-8"
             @click="handleServiceClick"
           >
-            <div class="text-center">
-              <img style="transform: scale(1.1);" src="/images/hero/whatsappbanner.avif" alt="Our Promise - The Service" class="w-full h-full object-cover">
+            <div class="text-center w-full">
+              <h3 class="text-white font-bold text-xl md:text-4xl mb-6 leading-tight">
+                Our Customer Relationship Team is<br>available for live chat
+              </h3>
+              <button class="bg-white rounded-xl px-6 py-3 flex items-center justify-center gap-3 mx-auto hover:bg-gray-50 transition-colors duration-200">
+                <Icon name="ion:logo-whatsapp" size="24" class="text-[#25D366]" />
+                <span class="text-[#25D366] font-bold text-lg">Whatsapp us</span>
+              </button>
             </div>
           </div>
         </div>

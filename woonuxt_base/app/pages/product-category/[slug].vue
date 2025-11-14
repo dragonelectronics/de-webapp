@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const { setProducts, updateProductList } = useProducts();
 const { isQueryEmpty } = useHelpers();
-const { storeSettings } = useAppConfig();
+const appConfig = useAppConfig() as any;
+const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrderByDropdown: true };
 const route = useRoute();
 const slug = route.params.categorySlug;
 
@@ -42,13 +43,13 @@ useHead({
 <template>
   <div class="w-[90%] mx-auto" v-if="productsInCategory.length">
     <div class="flex items-start gap-16">
-      <Filters v-if="storeSettings.showFilters" :hide-categories="true" class="hidden xl:block" />
+      <Filters v-if="storeSettings?.showFilters" :hide-categories="true" class="hidden xl:block" />
 
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between w-full gap-4 mt-8 md:gap-8">
-          <ShowFilterTrigger v-if="storeSettings.showFilters" class="xl:hidden" />
+          <ShowFilterTrigger v-if="storeSettings?.showFilters" class="xl:hidden" />
           <ProductResultCount class="flex-1" />
-          <OrderByDropdown class="hidden md:inline-flex" v-if="storeSettings.showOrderByDropdown" />
+          <OrderByDropdown class="hidden md:inline-flex" v-if="storeSettings?.showOrderByDropdown" />
         </div>
         <ProductGrid card-type="alternate" />
       </div>

@@ -110,7 +110,7 @@ const toggleCareDropdown = () => {
         v-if="isShopDropdownOpen" 
         @mouseenter="openShopDropdown"
         @mouseleave="closeShopDropdown"
-        class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-1/2"
+        class="mt-1 bg-zinc-200 fixed top-20 left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-1/2"
       >
         <div class="p-6">
           <div class="grid grid-cols-2 gap-8">

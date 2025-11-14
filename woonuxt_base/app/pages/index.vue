@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { ProductsOrderByEnum } from '#woo';
 const { siteName, description, shortDescription, siteImage } = useAppConfig();
 
 const { data, error: categoriesError } = await useAsyncGql('getProductCategories', { first: 6 });
@@ -9,35 +8,52 @@ if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
 }
 
-// Fetch products for the carousels
-const { data: featuredData } = await useAsyncGql('getProducts', { featured: true, limit: 8, orderby: 'RATING' });
-const featuredProducts = computed(() => featuredData.value?.products?.nodes);
 
-const { data: washingMachineData } = await useAsyncGql('getProducts', { slug: ['washing-machine-dryer'], first: 8, orderby: 'DATE' });
-const washingMachineProducts = computed(() => washingMachineData.value?.products?.nodes);
+// Fetch brands from GraphQL
+const { data: brandsData } = await useAsyncGql('getProductBrands');
+const allBrands = brandsData.value?.productBrands?.nodes || [];
 
-const { data: vacuumData } = await useAsyncGql('getProducts', { slug: ['vacuum-cleaner'], first: 8, orderby: 'DATE' });
-const vacuumProducts = computed(() => vacuumData.value?.products?.nodes);
+// Map brand names (with variations) to their logos
+const brandLogoMap: Record<string, string> = {
+  'LG': '/images/brand_logos/LG_logo.avif',
+  'Ariston': '/images/brand_logos/Ariston_logo.avif',
+  'Ufesa': '/images/brand_logos/Ufesa_logo.avif',
+  'Turbo Air': '/images/brand_logos/Turboair_logo.avif',
+  'TurboAir': '/images/brand_logos/Turboair_logo.avif',
+  'Turboair': '/images/brand_logos/Turboair_logo.avif'
+};
 
-// Brands data
-const brands = [
-  {
-    name: 'LG',
-    logo: '/images/brand_logos/LG_logo.avif'
-  },
-  {
-    name: 'Ariston',
-    logo: '/images/brand_logos/Ariston_logo.avif'
-  },
-  {
-    name: 'Ufesa',
-    logo: '/images/brand_logos/Ufesa_logo.avif'
-  },
-  {
-    name: 'Turbo Air',
-    logo: '/images/brand_logos/Turboair_logo.avif'
-  }
-];
+// Helper function to normalize brand names for matching (remove spaces, lowercase)
+const normalizeBrandName = (name: string): string => {
+  return name.replace(/\s+/g, '').toLowerCase();
+};
+
+// Match fetched brands with hardcoded logos
+const brands = computed(() => {
+  const matchedBrands = new Map();
+  
+  Object.keys(brandLogoMap).forEach(brandName => {
+    // Try exact match first
+    let brand = allBrands.find((b: any) => b.name === brandName);
+    
+    // If no exact match, try case-insensitive and space-insensitive match
+    if (!brand) {
+      const normalizedBrandName = normalizeBrandName(brandName);
+      brand = allBrands.find((b: any) => normalizeBrandName(b.name) === normalizedBrandName);
+    }
+    
+    // Only add if brand found and not already added (deduplicate by slug)
+    if (brand && !matchedBrands.has(brand.slug)) {
+      matchedBrands.set(brand.slug, {
+        name: brand.name,
+        slug: brand.slug,
+        logo: brandLogoMap[brandName]
+      });
+    }
+  });
+  
+  return Array.from(matchedBrands.values());
+});
 
 useSeoMeta({
   title: `Home`,
@@ -67,9 +83,10 @@ useSeoMeta({
       
       <!-- Brands Grid -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto">
-        <div 
+        <NuxtLink
           v-for="brand in brands" 
           :key="brand.name"
+          :to="`/brand/${brand.slug}`"
           class="bg-stone-50 rounded-lg shadow-sm p-6 md:p-8 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 flex items-center justify-center"
         >
           <img 
@@ -77,26 +94,33 @@ useSeoMeta({
             :alt="brand.name"
             class="w-full h-20 md:h-24 object-contain"
           />
-        </div>
+        </NuxtLink>
       </div>
     </div>
   </section>
 
     <Banner 
-      image-src="/images/banners/Airconbanner.avif"
-      alt="60 Years Anniversary Banner"
+      image-src="/images/banners/SolardomBannerDesktop.avif"
+      alt="SolarDom Banner"
       class="rounded-[140px]"
     />
     <section class="py-16 container gap-y-4">
-      <ProductCarousel
-        v-if="featuredProducts"
-        :products="featuredProducts"
+      <!-- <ProductCarousel
+        featured
+        :limit="8"
+        orderby="RATING"
         card-type="alternate"
-      />
+      /> -->
+<ProductCarousel
+  category-slug="microwave"
+  :first="8"
+  orderby="DATE"
+  card-type="alternate"
+/>
     </section>
 
   <!-- Promotional Deals Section -->
-  <section class="py-8 md:py-16 bg-gray-50">
+  <section class="container mb-8">
     <div class="container mx-auto px-4">
       <div class="text-center mb-8 md:mb-12">
         <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 text-gray-900">Special Offers</h2>
@@ -136,26 +160,27 @@ useSeoMeta({
       </div>
     </div>
   </section>
-<!-- 
-    <Banner 
-  image-src="/images/banners/2025_Vacuum-Cleaners-NEW-CordZero_MB_D_1600x600.avif"
-  heading="Powerful everyday cleaning with the NEW CordZero™ 3"
-  paragraph="Go beyond routine cleaning with the new, powerful LG CordZero™ Q3 Cordless Stick Vacuum - featuring AUto Multi-Surface Dettect Dual Floor Max™ Lite Nozzle and 5-Step Filtration."
-  button-text="Shop Now"
-  content-position="left"
-  verticalAlign="center"
-  text-color="light"
-  button-variant="accent"
-  @button-click="() => navigateTo('/shop')"
-/> -->
-    
-      <section class="container gap-y-4">
-    <ProductCarousel
-        v-if="vacuumProducts"
-        :products="vacuumProducts"
+    <!-- Category Carousels -->
+    <section class="container gap-y-4">
+      <ProductCarousel
+        category-slug="vacuum-cleaner"
+        :first="8"
+        orderby="DATE"
         card-type="alternate"
       />
-      </section>
+    </section>
+    
+    <!-- Add more carousels easily - just copy the section above and change the category-slug! -->
+    <!-- Example for microwave:
+    <section class="container gap-y-4">
+      <ProductCarousel
+        category-slug="microwave"
+        :first="8"
+        orderby="DATE"
+        card-type="alternate"
+      />
+    </section>
+    -->
 
         </main>
 </template>

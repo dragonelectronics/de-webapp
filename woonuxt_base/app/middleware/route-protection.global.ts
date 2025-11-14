@@ -1,6 +1,7 @@
 // List of protected slugs that should never be treated as categories
 const protectedSlugs = [
   'about',
+  'brand',
   'categories', 
   'checkout',
   'contact',

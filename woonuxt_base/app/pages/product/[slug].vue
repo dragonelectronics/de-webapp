@@ -590,7 +590,7 @@ onMounted(async () => {
         </div>
         
         <!-- Related Products - Mobile optimized -->
-        <div class="my-16 md:my-32" v-if="categorySlugs.length && storeSettings.showRelatedProducts">
+        <div class="my-16 md:my-32" v-if="categorySlugs.length && storeSettings.showRelatedProducts && (isLoadingRelatedProducts || relatedProducts.length > 0)">
           <div class="mb-4 text-lg md:text-xl font-semibold">{{ $t('messages.shop.youMayLike') }}</div>
           <ClientOnly>
             <!-- Loading state -->
@@ -604,11 +604,6 @@ onMounted(async () => {
               :products="relatedProducts"
               card-type="alternate"
             />
-            
-            <!-- No related products found -->
-            <div v-else class="text-center text-gray-500 py-8">
-              No related products found.
-            </div>
             
             <template #fallback>
               <div class="h-64 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">

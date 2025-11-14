@@ -53,6 +53,7 @@ const { wishlistLink } = useAuth();
         </div>
       </div>
       <div class="w-3/7 lg:w-auto">
+        <div class="mb-1 font-semibold text-white invisible">{{ $t('messages.general.customerService') }}</div>
         <div class="text-sm text-gray-300">
           <NuxtLink to="/my-account/?tab=orders" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.orderHistory') }}</NuxtLink>
           <NuxtLink :to="wishlistLink" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.wishlist') }}</NuxtLink>

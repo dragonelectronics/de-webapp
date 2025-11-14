@@ -1,7 +1,13 @@
 <script setup lang="ts">
-
 interface Props {
+  // Products - if provided, use these directly (no fetching)
   products?: any[];
+  // Fetching options - if products not provided, fetch using these
+  categorySlug?: string | string[];
+  featured?: boolean;
+  first?: number;
+  limit?: number;
+  orderby?: string;
   // Card type
   cardType?: 'default' | 'alternate';
   // Carousel settings
@@ -22,6 +28,9 @@ const props = withDefaults(defineProps<Props>(), {
   autoplay: false,
   loop: false,
   cardType: 'default',
+  first: 8,
+  limit: 8,
+  orderby: 'DATE',
   breakpoints: () => ({
     320: {
       slidesPerView: 1,
@@ -41,7 +50,30 @@ const props = withDefaults(defineProps<Props>(), {
 const swiperContainer = ref<HTMLElement>();
 const swiper = ref<any>(null);
 const swiperId = ref<string>('');
-const carouselProducts = computed(() => props.products || []);
+
+// Fetch products if not provided via props
+const fetchedProducts = ref<any[]>([]);
+
+// Only fetch if products are not provided
+if (!props.products && (props.featured || props.categorySlug)) {
+  const queryParams: any = {
+    orderby: props.orderby || 'DATE'
+  };
+
+  if (props.featured) {
+    queryParams.featured = true;
+    queryParams.limit = props.limit || 8;
+  } else if (props.categorySlug) {
+    queryParams.slug = Array.isArray(props.categorySlug) ? props.categorySlug : [props.categorySlug];
+    queryParams.first = props.first || 8;
+  }
+
+  const { data } = await useAsyncGql('getProducts', queryParams);
+  fetchedProducts.value = data.value?.products?.nodes || [];
+}
+
+// Use provided products or fetched products
+const carouselProducts = computed(() => props.products || fetchedProducts.value);
 const nextButton = ref<HTMLElement>();
 const prevButton = ref<HTMLElement>();
 const paginationEl = ref<HTMLElement>();

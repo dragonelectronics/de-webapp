@@ -238,7 +238,7 @@ const addToCartButtonText = computed(() => {
           <!-- Savings and crossed out price on the right -->
           <div class="flex flex-col gap-0 pt-1">
             <span class="text-green-600 font-semibold text-sm sm:text-base leading-tight">
-              Save Rs {{ savings.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+              Discount Rs {{ savings.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
             </span>
             <span class="text-gray-500 line-through text-sm sm:text-base leading-tight">
               <span style="font-weight: 600;">Rs</span><span class="font-semibold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>

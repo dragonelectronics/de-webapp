@@ -6,6 +6,7 @@ const { isFiltersActive, setCategoryTerms, getSelectedCategories } = useFilterin
 const { removeBodyClass } = useHelpers();
 const runtimeConfig = useRuntimeConfig();
 const { storeSettings } = useAppConfig();
+const { allProducts } = useProducts();
 
 // hide-categories prop is used to hide the category filter on the product category page
 const { hideCategories } = defineProps({ hideCategories: { type: Boolean, default: false } });
@@ -21,11 +22,46 @@ const terms = data.value?.terms?.nodes || [];
 // Get brands directly from productBrands query
 const { data: brandsData } = await useAsyncGql('getProductBrands');
 const availableBrands = computed(() => {
-  return brandsData.value?.productBrands?.nodes?.map((brand: any) => ({
+  const allBrands = brandsData.value?.productBrands?.nodes?.map((brand: any) => ({
     name: brand.name,
     slug: brand.slug,
     count: brand.count
   })) || [];
+  
+  // On category pages, filter brands to only show those with products in current category
+  if (hideCategories && currentCategorySlug && allProducts?.length > 0) {
+    // Get unique brands from products in current category (use allProducts for accurate counts)
+    const brandsInCategory = new Map<string, { name: string; slug: string; count: number }>();
+    
+    allProducts.forEach((product: Product) => {
+      const brandTerm = product.terms?.nodes?.find((term: any) => 
+        term.taxonomyName === 'product_brand' || term.taxonomyName === '_product_brand'
+      );
+      
+      if (brandTerm) {
+        const existing = brandsInCategory.get(brandTerm.slug);
+        if (existing) {
+          existing.count++;
+        } else {
+          // Find brand info from all brands
+          const brandInfo = allBrands.find(b => b.slug === brandTerm.slug);
+          if (brandInfo) {
+            brandsInCategory.set(brandTerm.slug, {
+              name: brandInfo.name,
+              slug: brandTerm.slug,
+              count: 1
+            });
+          }
+        }
+      }
+    });
+    
+    // Return only brands that have products in this category, with correct counts
+    return Array.from(brandsInCategory.values());
+  }
+  
+  // On main shop page, show all brands
+  return allBrands;
 });
 
 // Filter out the product category terms
@@ -35,6 +71,22 @@ const productCategoryTerms = terms.filter((term) => term.taxonomyName === 'produ
 if (productCategoryTerms.length > 0) {
   setCategoryTerms(productCategoryTerms);
 }
+
+// Get current category from route (for category pages)
+const route = useRoute();
+const currentCategorySlug = route.params.categorySlug as string;
+
+// Get child categories of current category (when on category page)
+const childCategories = computed(() => {
+  if (!hideCategories || !currentCategorySlug) return [];
+  
+  // Find current category in terms
+  const currentCategory = productCategoryTerms.find(term => term.slug === currentCategorySlug);
+  if (!currentCategory) return [];
+  
+  // Return children of current category
+  return currentCategory.children?.nodes || [];
+});
 
 // Step 3: Use runtime config attributes for proper filtering
 const globalProductAttributes = (runtimeConfig?.public?.GLOBAL_PRODUCT_ATTRIBUTES as WooNuxtFilter[]) || [];
@@ -88,7 +140,8 @@ const filteredAttributes = computed(() => {
       <OnSaleFilter />
       <PriceFilter />
       <CategoryFilter v-if="!hideCategories" :terms="productCategoryTerms" />
-      <div v-if="availableBrands.length > 0" class="pt-4">
+      <CategoryFilter v-if="hideCategories && childCategories.length > 0" :terms="childCategories" label="Subcategories" />
+      <div v-if="availableBrands.length > 1" class="pt-4">
         <BrandFilter :brands="availableBrands" />
       </div>
       <div v-for="attribute in filteredAttributes" :key="attribute.slug">
