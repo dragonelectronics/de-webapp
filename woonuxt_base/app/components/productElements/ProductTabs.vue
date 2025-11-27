@@ -2,7 +2,8 @@
 const { product } = defineProps({
   product: { type: Object as PropType<Product>, required: true },
 });
-const { storeSettings } = useAppConfig();
+const appConfig = useAppConfig() as any;
+const storeSettings = appConfig?.storeSettings ?? {};
 
 const show = ref(0); // 0 for description, 1 for reviews
 </script>

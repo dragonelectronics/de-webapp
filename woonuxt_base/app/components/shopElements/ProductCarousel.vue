@@ -157,7 +157,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div v-if="carouselProducts && carouselProducts.length" class="product-carousel-container">
+  <div v-if="carouselProducts && carouselProducts.length" class="container product-carousel-container">
     <div ref="swiperContainer" class="swiper">
       <div class="swiper-wrapper">
         <div 

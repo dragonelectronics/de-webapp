@@ -201,7 +201,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
     <!-- Product Details Section -->
     <div class="p-4 sm:p-6 pt-3">
       <!-- Model Number -->
-      <p v-if="modelNumber" class="text-sm sm:text-sm text-gray-700 font-light uppercase tracking-wide">
+      <p v-if="modelNumber" class="text-gray-700 font-light uppercase tracking-wide" style="font-size: 0.7rem;">
         Model {{ modelNumber }}
       </p>
       
@@ -217,48 +217,80 @@ const isAircon = computed(() => isAirConditioner(props.node));
       
       <!-- Pricing Section -->
       <div class="mb-4 sm:mb-2">
-        <!-- PROMO label for sale items -->
-        <div class="mb-[-6px]">
-          <span :class="[
-            'text-xl sm:text-xl font-bold uppercase tracking-wide',
-            node.salePrice ? '' : 'text-gray-700'
-          ]"
-          :style="node.salePrice ? 'color: #FE0000;' : ''">
-            {{ node.salePrice ? 'PROMO' : 'RETAIL PRICE' }}
-          </span>
+        <!-- Price layout for SALE items - Three column design -->
+        <div v-if="node.salePrice">
+          <!-- Labels Row -->
+          <div class="flex items-center gap-0 mb-0.5">
+            <div class="flex-1 text-center">
+              <span class="font-semibold text-gray-700 uppercase tracking-wide" style="font-size: 0.75rem;">
+                Retail Price
+              </span>
+            </div>
+            <div class="w-px h-4 bg-gray-300"></div>
+            <div class="flex-1 text-center">
+              <span class="font-semibold uppercase tracking-wide" style="color: #FE0000; font-size: 0.75rem;">
+                Discount
+              </span>
+            </div>
+            <div class="w-px h-4 bg-gray-300"></div>
+            <div class="flex-1 text-center">
+              <span class="font-semibold uppercase tracking-wide" style="color: #FE0000; font-size: 0.75rem;">
+                Promo Price
+              </span>
+            </div>
+          </div>
+          
+          <!-- Prices Row -->
+          <div class="flex items-center gap-0 mb-1">
+            <div class="flex-1 text-center">
+              <span class="text-gray-500 leading-none" style="text-decoration: line-through; text-decoration-thickness: 1px; font-size: 1.2rem;">
+                <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+              </span>
+            </div>
+            <div class="w-px h-6 bg-gray-300"></div>
+            <div class="flex-1 text-center">
+              <span class="leading-none font-bold" style="color: #FE0000; font-size: 1.2rem;">
+                Rs {{ savings.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+              </span>
+            </div>
+            <div class="w-px h-6 bg-gray-300"></div>
+            <div class="flex-1 text-center">
+              <span class="leading-none" style="color: #FE0000; font-size: 1.2rem;">
+                <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawSalePrice ? parseFloat(node.rawSalePrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+              </span>
+            </div>
+          </div>
+          
+          <!-- VAT INC note -->
+          <!-- <div class="text-center mt-1">
+            <span class="text-xs sm:text-xs text-gray-600 font-medium uppercase tracking-wide">
+              All prices are VAT included
+            </span>
+          </div> -->
         </div>
         
-        <!-- Price layout for SALE items -->
-        <div v-if="node.salePrice" class="flex items-center gap-2 sm:gap-3 mb-1">
-          <!-- Main sale price with VAT INC underneath -->
-          <div class="flex flex-col">
-            <span style="color: #FE0000;" class="product-card-price text-3xl sm:text-[2.5rem] leading-none">
-              <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawSalePrice ? parseFloat(node.rawSalePrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
-            </span>
-            <span class="text-xs sm:text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[5px] -mb-[5px]">
-              VAT INC
+        <!-- Regular price layout (no sale) - Simple display with matching height -->
+        <div v-else class="flex flex-col">
+          <!-- Label -->
+          <div class="mb-0.5">
+            <span class="font-semibold text-gray-700 uppercase tracking-wide" style="font-size: 0.75rem;">
+              Retail Price
             </span>
           </div>
           
-          <!-- Savings and crossed out price on the right -->
-          <div class="flex flex-col gap-0 pt-1">
-            <span class="text-green-600 font-semibold text-sm sm:text-base leading-tight">
-              Discount Rs {{ savings.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
-            </span>
-            <span class="text-gray-500 line-through text-sm sm:text-base leading-tight">
-              <span style="font-weight: 600;">Rs</span><span class="font-semibold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+          <!-- Price -->
+          <div class="mb-1">
+            <span class="product-card-price text-gray-800 leading-none" style="font-size: 1.2rem;">
+              <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
             </span>
           </div>
-        </div>
-        
-        <!-- Regular price layout (no sale) -->
-        <div v-else class="mb-1 flex flex-col">
-          <span class="product-card-price text-3xl sm:text-[2.5rem] text-gray-800 leading-none">
-            <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
-          </span>
-          <span class="text-xs sm:text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[5px] -mb-[5px] max-w-[48%]">
-            VAT INC
-          </span>
+          
+          <!-- VAT INC note -->
+          <!-- <div class="mt-1">
+            <span class="text-xs sm:text-xs text-gray-600 font-medium uppercase tracking-wide">
+              All prices are VAT included
+            </span>
+          </div> -->
         </div>
       </div>
 

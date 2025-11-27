@@ -1,4 +1,6 @@
 <script setup>
+import { onClickOutside } from '@vueuse/core';
+
 const { 
   getSearchQuery, 
   setSearchQuery, 
@@ -10,10 +12,17 @@ const {
 } = useSearching();
 
 const { t } = useI18n();
+const { generateProductUrl } = useHelpers();
 
 const searchQuery = ref(getSearchQuery());
 const inputRef = ref(null);
 const suggestionsRef = ref(null);
+const searchContainerRef = ref(null);
+
+// Close suggestions when clicking outside
+onClickOutside(searchContainerRef, () => {
+  showSuggestions.value = false;
+});
 
 const reset = () => {
   clearSearchQuery();
@@ -56,7 +65,7 @@ watch(getSearchQuery, (value) => {
 </script>
 
 <template>
-  <div class="relative flex-1">
+  <div ref="searchContainerRef" class="relative flex-1">
     <form @submit.prevent="onSubmit" class="relative flex items-center w-full">
       <input
         ref="inputRef"
@@ -99,11 +108,12 @@ watch(getSearchQuery, (value) => {
 
         <!-- Results -->
         <div v-else-if="suggestions.length > 0" class="py-1">
-          <div
+          <NuxtLink
             v-for="suggestion in suggestions.slice(0, 4)"
             :key="suggestion.id"
+            :to="generateProductUrl(suggestion)"
             class="px-4 py-3 cursor-pointer hover:bg-gray-50 flex items-center gap-3 transition-colors"
-            @click="selectSuggestion(suggestion)"
+            @click="showSuggestions = false"
           >
             <!-- Product Image -->
             <div class="flex-shrink-0 w-10 h-10 bg-gray-100 rounded overflow-hidden">
@@ -131,7 +141,7 @@ watch(getSearchQuery, (value) => {
 
             <!-- Arrow Icon -->
             <Icon name="ion:arrow-up-outline" size="16" class="text-gray-400 transform rotate-45" />
-          </div>
+          </NuxtLink>
         </div>
 
         <!-- No Results -->

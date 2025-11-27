@@ -12,6 +12,7 @@ query getProductsForSearch($first: Int = 100, $search: String) {
         sourceUrl
         altText
       }
+      ...ProductCategories
       ... on SimpleProduct {
         price
         regularPrice

@@ -61,20 +61,24 @@ const { wishlistLink } = useAuth();
         </div>
       </div>
     </div>
-    <div class="container border-t border-gray-700 flex items-center justify-center mb-4">
-        <div class="copywrite flex flex-col md:flex-row w-full items-center justify-between py-4">
-          <p class="text-xs text-gray-400 text-center md:text-left">
-            <a href="https://woonuxt.com" target="_blank" class="hover:text-white transition-colors">Dragon Electronics 2025 V2</a>
-            <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Senior Full Stack Developer" target="_blank" class="hover:text-white transition-colors">.</a>
-          </p>
-          <div class="flex items-center gap-8 mt-2 md:mt-0">
-            <div class="flex gap-4">
-              <NuxtLink to="/terms-and-conditions" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors">
-                Terms &amp; Conditions
-              </NuxtLink>
-              <NuxtLink to="/terms-and-conditions#confidentiality-and-data-protection" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors">
-                Privacy Policy
-              </NuxtLink>
+    <div class="container border-t border-gray-700 flex items-center justify-center mb-2">
+        <div class="copywrite flex flex-col w-full py-4">
+          <p class="text-xs text-gray-400 text-center mb-4 md:hidden">All prices are VAT included</p>
+          <div class="flex items-center justify-between w-full">
+            <p class="text-xs text-gray-400">
+              <a href="https://woonuxt.com" target="_blank" class="hover:text-white transition-colors">Dragon Electronics 2025 V2</a>
+              <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Senior Full Stack Developer" target="_blank" class="hover:text-white transition-colors">.</a>
+            </p>
+            <p class="text-xs text-gray-400 text-center hidden md:block">All prices are VAT included</p>
+            <div class="flex items-center gap-8">
+              <div class="flex gap-4">
+                <NuxtLink to="/terms-and-conditions" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors">
+                  Terms &amp; Conditions
+                </NuxtLink>
+                <NuxtLink to="/terms-and-conditions#confidentiality-and-data-protection" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors">
+                  Privacy Policy
+                </NuxtLink>
+              </div>
             </div>
           </div>
         </div>

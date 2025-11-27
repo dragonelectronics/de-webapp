@@ -20,7 +20,8 @@ const brandLogoMap: Record<string, string> = {
   'Ufesa': '/images/brand_logos/Ufesa_logo.avif',
   'Turbo Air': '/images/brand_logos/Turboair_logo.avif',
   'TurboAir': '/images/brand_logos/Turboair_logo.avif',
-  'Turboair': '/images/brand_logos/Turboair_logo.avif'
+  'Turboair': '/images/brand_logos/Turboair_logo.avif',
+  'DE FAN': '/images/brand_logos/DE_FAN_LOGO.avif'
 };
 
 // Helper function to normalize brand names for matching (remove spaces, lowercase)
@@ -82,7 +83,7 @@ useSeoMeta({
       </div>
       
       <!-- Brands Grid -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto">
         <NuxtLink
           v-for="brand in brands" 
           :key="brand.name"

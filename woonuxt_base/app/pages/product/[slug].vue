@@ -4,7 +4,8 @@ import '~/assets/css/single-product-table.css';
 
 const route = useRoute();
 const runtimeConfig = useRuntimeConfig();
-const { storeSettings } = useAppConfig() as any;
+const appConfig = useAppConfig() as any;
+const storeSettings = appConfig?.storeSettings ?? {};
 // Safe import of useHelpers with fallback
 let helpers;
 try {
@@ -423,6 +424,15 @@ onMounted(async () => {
         <div class="flex flex-col md:flex-row items-center gap-4">
           <!-- Price layout matching ProductCardAlternate -->
           <div class="flex items-start gap-2 md:gap-3">
+                <!-- Savings and crossed out price (only for sale items) -->
+                <div v-if="type.salePrice && type.regularPrice" style="font-size: 1.2em;" class="flex flex-col gap-0 pt-0.5">
+              <span class="text-green-600 font-semibold leading-tight">
+              Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+              </span>
+              <span class="text-right text-gray-500 line-through leading-tight">
+                <span style="font-weight: 600;">Rs</span><span class="font-semibold">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+              </span>
+            </div>
             <!-- Main price with VAT INC underneath -->
             <div class="flex flex-col">
               <span 
@@ -437,15 +447,7 @@ onMounted(async () => {
               </span>
             </div>
             
-            <!-- Savings and crossed out price (only for sale items) -->
-            <div v-if="type.salePrice && type.regularPrice" class="flex flex-col gap-0 pt-0.5">
-              <span class="text-green-600 font-semibold text-sm leading-tight">
-                Save Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
-              </span>
-              <span class="text-gray-500 line-through text-sm leading-tight">
-                <span style="font-weight: 600;">Rs</span><span class="font-semibold">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
-              </span>
-            </div>
+        
           </div>
            <button 
              v-if="isVariableProduct || isSimpleProduct"
