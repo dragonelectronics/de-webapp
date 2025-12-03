@@ -13,25 +13,48 @@
 export default defineEventHandler(async (event) => {
   const url = event.node.req.url || '';
   
-  // Only handle WordPress uploads path
-  if (!url.startsWith('/wp-content/uploads/')) {
-    return; // Let Nuxt handle other routes
-  }
-
   const runtimeConfig = useRuntimeConfig();
-  
-  // Get WordPress backend URL from environment or default to staging
-  // Update this when moving to .com domain
   const wordpressBackend = process.env.WORDPRESS_BACKEND_URL || 
                           runtimeConfig.public?.WORDPRESS_URL || 
                           'https://be.dragonelectronics.net';
+  const backendUrl = wordpressBackend.replace(/\/$/, ''); // Remove trailing slash
+
+  let imagePath = '';
+  
+  // Handle direct /wp-content/uploads/ requests
+  if (url.startsWith('/wp-content/uploads/')) {
+    imagePath = url;
+  } 
+  // Handle IPX requests with full WordPress URLs embedded
+  // Pattern: /_ipx/w_1280&q_80/https://be.dragonelectronics.net/wp-content/uploads/...
+  else if (url.includes('/_ipx/') && url.includes(backendUrl)) {
+    // Extract the WordPress URL from the IPX path
+    // IPX encodes URLs, so we need to decode and extract
+    try {
+      // Find the backend URL in the path and extract everything after it
+      const backendIndex = url.indexOf(backendUrl);
+      if (backendIndex !== -1) {
+        const urlPart = url.substring(backendIndex + backendUrl.length);
+        // Extract the path (everything up to query params or end)
+        const pathMatch = urlPart.match(/^(\/wp-content\/uploads\/[^&?]+)/);
+        if (pathMatch && pathMatch[1]) {
+          imagePath = pathMatch[1];
+        } else {
+          return; // Can't extract path, let Nuxt handle it
+        }
+      } else {
+        return; // Backend URL not found in path
+      }
+    } catch (e) {
+      return; // Error parsing, let Nuxt handle it
+    }
+  } else {
+    return; // Not a WordPress image request
+  }
 
   try {
-    // Build the full URL to WordPress backend
-    const backendUrl = `${wordpressBackend}${url}`;
-    
     // Fetch the image from WordPress backend
-    const response = await fetch(backendUrl, {
+    const response = await fetch(fullBackendUrl, {
       headers: {
         'User-Agent': 'Nuxt-Image-Proxy/1.0',
         // Forward any relevant headers
@@ -58,7 +81,7 @@ export default defineEventHandler(async (event) => {
     
     // Get content type from response or infer from file extension
     const contentType = response.headers.get('content-type') || 
-                        getContentTypeFromUrl(url);
+                        getContentTypeFromUrl(imagePath);
 
     // Set appropriate headers
     setHeader(event, 'Content-Type', contentType);
