@@ -6,7 +6,7 @@ const faviconUrl = '/logo2white.png';
 <template>
   <NuxtLink to="/" class="inline-flex items-center gap-2">
     <div class="flex items-center gap-2 text-lg font-bold">
-      <img :src="faviconUrl" alt="Logo" class="object-contain h-auto w-[250px]" />
+      <img :src="faviconUrl" alt="Logo" class="object-contain h-auto w-[385px]" />
     </div>
   </NuxtLink>
 </template>

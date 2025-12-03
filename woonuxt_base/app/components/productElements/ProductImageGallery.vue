@@ -45,7 +45,6 @@ const imgWidth = 640;
     <NuxtImg
       class="rounded-xl object-contain w-full min-w-[350px]"
       :width="imgWidth"
-      :height="imgWidth"
       :alt="imageToShow.altText || node.name"
       :title="imageToShow.title || node.name"
       :src="imageToShow.sourceUrl || FALLBACK_IMG"

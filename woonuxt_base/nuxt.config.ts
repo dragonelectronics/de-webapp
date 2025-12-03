@@ -92,7 +92,7 @@ export default defineNuxtConfig({
         modifiers: {
           format: 'webp',
           quality: 85,
-          fit: 'cover'
+          fit: 'contain'
         }
       },
       thumbnail: {
@@ -182,6 +182,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
+      WORDPRESS_URL: process.env.WORDPRESS_URL || 'https://be.dragonelectronics.net',
       CURRENCY_SYMBOL: process.env.CURRENCY_SYMBOL || 'Rs.',
       MAX_PRICE: process.env.MAX_PRICE || 100000,
       GLOBAL_PRODUCT_ATTRIBUTES: [

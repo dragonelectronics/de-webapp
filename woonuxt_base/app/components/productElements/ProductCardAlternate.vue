@@ -301,7 +301,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
         type="button"
         class="text-primary hover:text-primary-dark font-medium text-sm underline transition-colors duration-200 mb-3 text-left"
       >
-        Is This AC Right for Me?
+        Choose the Right AirCon
       </button>
       
       <!-- Action Buttons -->

@@ -74,21 +74,6 @@
         <!-- Right Side - Callout Cards (50% width) -->
         <div class="w-full lg:w-1/2 flex flex-col gap-6">
           <!-- Top: Banner Component with LG xboom -->
-          <div class="flex-1">
-            <Banner
-              image-src="/images/hero/xboomwilliam.avif"
-              alt="LG xboom Stage 301 - Now Available"
-              button-text="Shop Now"
-              content-position="left"
-              content-alignment="left"
-              verticalAlign="bottom"
-              text-color="light"
-              button-variant="accent"
-              @button-click="handleXboomClick"
-            />
-          </div>
-
-          <!-- Bottom: WhatsApp Banner -->
           <div 
             class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 flex items-center justify-center rounded-[3rem] bg-[#25D366] px-6 py-8"
             @click="handleServiceClick"
@@ -102,6 +87,22 @@
                 <span class="text-[#25D366] font-bold text-lg">Whatsapp us</span>
               </button>
             </div>
+          </div>
+  
+
+          <!-- Bottom: WhatsApp Banner -->
+          <div class="flex-1">
+            <Banner
+              image-src="/images/hero/xboomwilliam.avif"
+              alt="LG xboom Stage 301 - Now Available"
+              button-text="Shop Now"
+              content-position="left"
+              content-alignment="left"
+              verticalAlign="bottom"
+              text-color="light"
+              button-variant="accent"
+              @button-click="handleXboomClick"
+            />
           </div>
         </div>
       </div>

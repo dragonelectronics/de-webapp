@@ -114,8 +114,8 @@ const { generateProductUrl } = useHelpers();
           <div class="overflow-y-auto max-h-[90vh]">
             <!-- Header -->
             <div class="bg-primary text-white p-6">
-              <h2 class="text-2xl font-bold mb-2">Is This AC Right for Me?</h2>
-              <p class="text-sm opacity-90">Calculate the perfect BTU capacity for your room</p>
+              <h2 class="text-2xl font-bold mb-2">Choose the Right Air Conditionner</h2>
+              <p class="text-sm opacity-90">Calculate the perfect cooling capacity required for my room</p>
             </div>
 
             <!-- Step 1: Input Form -->
@@ -211,7 +211,7 @@ const { generateProductUrl } = useHelpers();
                   type="submit"
                   class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200"
                 >
-                  Calculate Recommended BTU
+                  Calculate Recommended Cooling Capacity
                 </button>
               </form>
             </div>
@@ -263,8 +263,19 @@ const { generateProductUrl } = useHelpers();
                           <div class="flex-1 min-w-0">
                             <h4 class="font-semibold text-gray-900 mb-1 line-clamp-2">{{ product.name }}</h4>
                             <p class="text-sm text-gray-600 mb-2">{{ formatBTU(acCombination.units[0].btu) }}</p>
-                            <p class="text-lg font-bold text-primary">
-                              {{ product.salePrice || product.regularPrice }}
+                            <div class="flex items-center gap-2 flex-wrap">
+                              <p class="text-lg font-bold" :class="product.salePrice ? 'text-primary' : 'text-gray-800'">
+                                {{ product.salePrice || product.regularPrice }}
+                              </p>
+                              <span 
+                                v-if="product.salePrice" 
+                                class="text-xs font-semibold bg-primary text-white px-2 py-0.5 rounded"
+                              >
+                                Promo
+                              </span>
+                            </div>
+                            <p v-if="product.salePrice && product.regularPrice" class="text-xs text-gray-500 line-through mt-1">
+                              {{ product.regularPrice }}
                             </p>
                           </div>
 
@@ -329,8 +340,19 @@ const { generateProductUrl } = useHelpers();
                               <!-- Product Info -->
                               <div class="flex-1 min-w-0">
                                 <h4 class="font-semibold text-gray-900 text-sm line-clamp-2">{{ product.name }}</h4>
-                                <p class="text-sm font-bold text-primary mt-1">
-                                  {{ product.salePrice || product.regularPrice }} <span class="text-xs font-normal text-gray-600">each</span>
+                                <div class="flex items-center gap-2 flex-wrap mt-1">
+                                  <p class="text-sm font-bold" :class="product.salePrice ? 'text-primary' : 'text-gray-800'">
+                                    {{ product.salePrice || product.regularPrice }}
+                                  </p>
+                                  <span 
+                                    v-if="product.salePrice" 
+                                    class="text-xs font-semibold bg-primary text-white px-1.5 py-0.5 rounded"
+                                  >
+                                    Promo
+                                  </span>
+                                </div>
+                                <p v-if="product.salePrice && product.regularPrice" class="text-xs text-gray-500 line-through mt-0.5">
+                                  {{ product.regularPrice }}
                                 </p>
                               </div>
 

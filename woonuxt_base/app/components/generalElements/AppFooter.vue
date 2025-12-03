@@ -5,7 +5,7 @@ const { wishlistLink } = useAuth();
 
 <template>
   <footer class="bg-black text-gray-200 order-last">
-    <div class="container flex flex-wrap justify-between gap-12 mt-24 mb-12 md:gap-24">
+    <div class="container flex flex-wrap justify-between gap-12 mt-12 mb-12 md:gap-24">
       <div class="mr-auto">
         <LogoV2 />
         <WebsiteShortDescription />
@@ -17,7 +17,7 @@ const { wishlistLink } = useAuth();
         <div class="mb-1 font-semibold text-white">Shop with Dragon Electronics</div>
         <div class="text-sm text-gray-300">
           <a class="py-1.5 block hover:text-white transition-colors" href="/">TV</a>
-          <a href="/" class="py-1.5 block hover:text-white transition-colors">Built-in Appliances</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Built-in Appliance</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Refrigerator</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Washing Machine</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Air Conditioner</a>
