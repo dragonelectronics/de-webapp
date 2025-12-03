@@ -38,6 +38,7 @@ if (!data.value?.product) {
 const product = ref<Product>(data?.value?.product);
 const quantity = ref<number>(1);
 const activeVariation = ref<Variation | null>(null);
+const activeTab = ref<number>(0); // 0 for features, 1 for specs
 const variation = ref<VariationAttribute[]>([]);
 const indexOfTypeAny = computed<number[]>(() => checkForVariationTypeOfAny(product.value));
 const attrValues = ref();
@@ -231,6 +232,30 @@ const productModel = computed(() => {
   
   const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
   return modelMeta?.value || null;
+});
+
+// Extract full specs HTML blocks from WooCommerce meta data
+// BTUfull, warranty, dimension, weight all contain ready-to-render HTML
+const productSpecsHtml = computed(() => {
+  const metaData = product.value?.metaData;
+  if (!metaData) return {
+    btu: null,
+    warranty: null,
+    dimension: null,
+    weight: null
+  };
+
+  const btuMeta = metaData.find((meta: any) => meta.key === 'BTUfull');
+  const warrantyMeta = metaData.find((meta: any) => meta.key === 'warranty');
+  const dimensionMeta = metaData.find((meta: any) => meta.key === 'dimension');
+  const weightMeta = metaData.find((meta: any) => meta.key === 'weight');
+
+  return {
+    btu: btuMeta?.value || null,
+    warranty: warrantyMeta?.value || null,
+    dimension: dimensionMeta?.value || null,
+    weight: weightMeta?.value || null
+  };
 });
 
 // Extract product documents (owner manual & energy certificate) from metaData
@@ -502,8 +527,64 @@ onMounted(async () => {
               </div>
             </div>
 
-            <!-- Product Description - Mobile optimized -->
-            <div class="mb-6 md:mb-8 font-light prose text-sm md:text-base" v-html="product.shortDescription || product.description" />
+            <!-- Product Description with Features and Specs Tabs - Mobile optimized -->
+            <div class="mb-6 md:mb-8">
+              <nav class="border-b flex gap-4 md:gap-8 tabs-inline">
+                <button type="button" :class="activeTab === 0 ? 'active' : ''" @click.prevent="activeTab = 0">Features</button>
+                <button type="button" :class="activeTab === 1 ? 'active' : ''" @click.prevent="activeTab = 1">Specs</button>
+              </nav>
+              
+              <div class="tab-contents-inline">
+                <!-- Features tab - shows short description -->
+                <div
+                  v-if="activeTab === 0"
+                  class="font-light prose text-sm md:text-base mt-4"
+                  v-html="product.shortDescription || product.description"
+                />
+                
+                <!-- Specs tab - renders labeled HTML blocks for BTU, Dimensions, Warranty, Weight -->
+                <div
+                  v-if="activeTab === 1 && (productSpecsHtml.btu || productSpecsHtml.dimension || productSpecsHtml.warranty || productSpecsHtml.weight)"
+                  class="font-light prose text-sm md:text-base mt-4 space-y-6"
+                >
+                  <!-- BTU specs -->
+                  <div v-if="productSpecsHtml.btu" class="pt-2 border-t border-gray-200">
+                    <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
+                      <Icon name="ph:thermometer-simple-light" class="w-5 h-5 text-accent" />
+                      <span>BTU Specs</span>
+                    </div>
+                    <div v-html="productSpecsHtml.btu" />
+                  </div>
+
+                  <!-- Dimension specs -->
+                  <div v-if="productSpecsHtml.dimension" class="pt-2 border-t border-gray-200">
+                    <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
+                      <Icon name="ph:ruler-light" class="w-5 h-5 text-accent" />
+                      <span>Dimensions</span>
+                    </div>
+                    <div v-html="productSpecsHtml.dimension" />
+                  </div>
+
+                  <!-- Warranty specs -->
+                  <div v-if="productSpecsHtml.warranty" class="pt-2 border-t border-gray-200">
+                    <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
+                      <Icon name="ph:shield-check-light" class="w-5 h-5 text-accent" />
+                      <span>Warranty</span>
+                    </div>
+                    <div v-html="productSpecsHtml.warranty" />
+                  </div>
+
+                  <!-- Weight specs -->
+                  <div v-if="productSpecsHtml.weight" class="pt-2 border-t border-gray-200">
+                    <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
+                      <Icon name="ph:scales-light" class="w-5 h-5 text-accent" />
+                      <span>Weight</span>
+                    </div>
+                    <div v-html="productSpecsHtml.weight" />
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <hr class="my-4 md:my-6" />
 
@@ -628,7 +709,19 @@ input[type='number']::-webkit-inner-spin-button {
   opacity: 1;
 }
 
+.tabs-inline button {
+  @apply border-transparent border-b-2 text-base md:text-lg pb-3 md:pb-4;
+  margin-bottom: -1px;
+  transition: all 0.2s ease;
+}
 
+.tabs-inline button.active {
+  @apply border-primary text-primary;
+}
+
+.tab-contents-inline {
+  min-height: 100px;
+}
 </style>
 
 
