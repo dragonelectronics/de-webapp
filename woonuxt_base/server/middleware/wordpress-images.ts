@@ -14,9 +14,9 @@ export default defineEventHandler(async (event) => {
   const url = event.node.req.url || '';
   
   const runtimeConfig = useRuntimeConfig();
-  const wordpressBackend = process.env.WORDPRESS_BACKEND_URL || 
+  const wordpressBackend = (process.env.WORDPRESS_BACKEND_URL || 
                           runtimeConfig.public?.WORDPRESS_URL || 
-                          'https://be.dragonelectronics.net';
+                          'https://be.dragonelectronics.net') as string;
   const backendUrl = wordpressBackend.replace(/\/$/, ''); // Remove trailing slash
 
   let imagePath = '';
@@ -28,14 +28,16 @@ export default defineEventHandler(async (event) => {
   // Handle IPX requests with full WordPress URLs embedded
   // Pattern: /_ipx/w_1280&q_80/https://be.dragonelectronics.net/wp-content/uploads/...
   else if (url.includes('/_ipx/') && url.includes(backendUrl)) {
-    // Extract the WordPress URL from the IPX path
-    // IPX encodes URLs, so we need to decode and extract
     try {
-      // Find the backend URL in the path and extract everything after it
-      const backendIndex = url.indexOf(backendUrl);
+      // Decode the URL in case IPX encoded it
+      const decodedUrl = decodeURIComponent(url);
+      
+      // Find the backend URL in the path
+      const backendIndex = decodedUrl.indexOf(backendUrl);
       if (backendIndex !== -1) {
-        const urlPart = url.substring(backendIndex + backendUrl.length);
-        // Extract the path (everything up to query params or end)
+        // Extract everything after the backend URL
+        const urlPart = decodedUrl.substring(backendIndex + backendUrl.length);
+        // Extract the path (everything up to &, ?, or end of string)
         const pathMatch = urlPart.match(/^(\/wp-content\/uploads\/[^&?]+)/);
         if (pathMatch && pathMatch[1]) {
           imagePath = pathMatch[1];
@@ -53,6 +55,9 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
+    // Build the full URL to WordPress backend
+    const fullBackendUrl = `${backendUrl}${imagePath}`;
+    
     // Fetch the image from WordPress backend
     const response = await fetch(fullBackendUrl, {
       headers: {

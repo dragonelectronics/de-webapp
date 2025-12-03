@@ -91,8 +91,7 @@ export default defineNuxtConfig({
       product: {
         modifiers: {
           format: 'webp',
-          quality: 85,
-          fit: 'contain'
+          quality: 85
         }
       },
       thumbnail: {
