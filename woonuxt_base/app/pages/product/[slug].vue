@@ -392,15 +392,28 @@ onMounted(async () => {
   if (product.value?.metaData) {
     try {
       const ownerManualUrl = product.value.metaData.find((m: any) => m.key === '_owner_manual_external_url')?.value;
+      const ownerManualId = product.value.metaData.find((m: any) => m.key === '_owner_manual_attachment_id')?.value;
       const energyCertId = product.value.metaData.find((m: any) => m.key === '_energy_certificate_attachment_id')?.value;
       
       const documents: any = {};
       
-      // Add owner manual if exists
+      // Handle owner manual - check for external URL first, then uploaded attachment
       if (ownerManualUrl) {
         documents.ownerManual = {
           url: ownerManualUrl
         };
+      } else if (ownerManualId) {
+        // Fetch owner manual if attachment ID exists
+        try {
+          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: ownerManualId });
+          if (mediaData.value?.mediaItem?.sourceUrl) {
+            documents.ownerManual = {
+              url: mediaData.value.mediaItem.sourceUrl
+            };
+          }
+        } catch (error) {
+          console.error('Failed to fetch owner manual:', error);
+        }
       }
       
       // Fetch energy certificate if attachment ID exists
