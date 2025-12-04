@@ -406,9 +406,14 @@ onMounted(async () => {
         // Fetch owner manual if attachment ID exists
         try {
           const { data: mediaData } = await useAsyncGql('getMediaItem', { id: ownerManualId });
-          if (mediaData.value?.mediaItem?.sourceUrl) {
+
+          const manualUrl =
+            mediaData.value?.mediaItem?.mediaItemUrl ||
+            mediaData.value?.mediaItem?.sourceUrl;
+
+          if (manualUrl) {
             documents.ownerManual = {
-              url: mediaData.value.mediaItem.sourceUrl
+              url: manualUrl
             };
           }
         } catch (error) {
