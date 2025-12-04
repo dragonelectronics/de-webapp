@@ -258,6 +258,49 @@ const productSpecsHtml = computed(() => {
   };
 });
 
+// Build ordered specs sections so we can style the first one differently
+const specsSections = computed(() => {
+  const sections: Array<{ key: string; label: string; icon: string; html: string }> = [];
+
+  if (productSpecsHtml.value.btu) {
+    sections.push({
+      key: 'btu',
+      label: 'BTU Specs',
+      icon: 'ph:thermometer-simple-light',
+      html: productSpecsHtml.value.btu as string,
+    });
+  }
+
+  if (productSpecsHtml.value.dimension) {
+    sections.push({
+      key: 'dimension',
+      label: 'Dimensions',
+      icon: 'ph:ruler-light',
+      html: productSpecsHtml.value.dimension as string,
+    });
+  }
+
+  if (productSpecsHtml.value.warranty) {
+    sections.push({
+      key: 'warranty',
+      label: 'Warranty',
+      icon: 'ph:shield-check-light',
+      html: productSpecsHtml.value.warranty as string,
+    });
+  }
+
+  if (productSpecsHtml.value.weight) {
+    sections.push({
+      key: 'weight',
+      label: 'Weight',
+      icon: 'ph:scales-light',
+      html: productSpecsHtml.value.weight as string,
+    });
+  }
+
+  return sections;
+});
+
 // Extract product documents (owner manual & energy certificate) from metaData
 const productDocuments = ref<any>(null);
 
@@ -542,45 +585,23 @@ onMounted(async () => {
                   v-html="product.shortDescription || product.description"
                 />
                 
-                <!-- Specs tab - renders labeled HTML blocks for BTU, Dimensions, Warranty, Weight -->
+                <!-- Specs tab - labeled HTML blocks; first visible section has no separator -->
                 <div
-                  v-if="activeTab === 1 && (productSpecsHtml.btu || productSpecsHtml.dimension || productSpecsHtml.warranty || productSpecsHtml.weight)"
+                  v-if="activeTab === 1 && specsSections.length"
                   class="font-light prose text-sm md:text-base mt-4 space-y-6"
                 >
-                  <!-- BTU specs -->
-                  <div v-if="productSpecsHtml.btu" class="pt-2 border-t border-gray-200">
+                  <div
+                    v-for="(section, index) in specsSections"
+                    :key="section.key"
+                    :class="[
+                      index === 0 ? 'pt-1' : 'pt-2 border-t border-gray-200'
+                    ]"
+                  >
                     <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
-                      <Icon name="ph:thermometer-simple-light" class="w-5 h-5 text-accent" />
-                      <span>BTU Specs</span>
+                      <Icon :name="section.icon" class="w-5 h-5 text-accent" />
+                      <span>{{ section.label }}</span>
                     </div>
-                    <div v-html="productSpecsHtml.btu" />
-                  </div>
-
-                  <!-- Dimension specs -->
-                  <div v-if="productSpecsHtml.dimension" class="pt-2 border-t border-gray-200">
-                    <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
-                      <Icon name="ph:ruler-light" class="w-5 h-5 text-accent" />
-                      <span>Dimensions</span>
-                    </div>
-                    <div v-html="productSpecsHtml.dimension" />
-                  </div>
-
-                  <!-- Warranty specs -->
-                  <div v-if="productSpecsHtml.warranty" class="pt-2 border-t border-gray-200">
-                    <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
-                      <Icon name="ph:shield-check-light" class="w-5 h-5 text-accent" />
-                      <span>Warranty</span>
-                    </div>
-                    <div v-html="productSpecsHtml.warranty" />
-                  </div>
-
-                  <!-- Weight specs -->
-                  <div v-if="productSpecsHtml.weight" class="pt-2 border-t border-gray-200">
-                    <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
-                      <Icon name="ph:scales-light" class="w-5 h-5 text-accent" />
-                      <span>Weight</span>
-                    </div>
-                    <div v-html="productSpecsHtml.weight" />
+                    <div v-html="section.html" />
                   </div>
                 </div>
               </div>

@@ -28,7 +28,7 @@ export const useCommunicationTags = () => {
 
     if (noStockUntil?.value === 'yes' && noStockUntilDate?.value) {
       tags.push({
-        label: `No stock until ${formatDate(noStockUntilDate.value)}`,
+        label: `Arrival on or about ${formatDate(noStockUntilDate.value)}`,
         class: 'no-stock-until'
       });
     }
