@@ -99,33 +99,6 @@ const login = async (userInfo: UserInfo) => {
   if (success) {
     errorMessage.value = '';
     message.value = t('messages.account.loggingIn');
-    
-    // Wait for viewer to be set (cart refresh is async)
-    const { viewer } = useAuth();
-    let attempts = 0;
-    const maxAttempts = 30; // 3 seconds max (30 * 100ms)
-    
-    const checkAndNavigate = setInterval(() => {
-      attempts++;
-      
-      // If viewer is set or we've waited long enough
-      if (viewer.value || attempts >= maxAttempts) {
-        clearInterval(checkAndNavigate);
-        
-        console.log('🚀 Navigating after login. Viewer:', viewer.value ? 'set' : 'not set', 'Path:', route.path);
-        
-        // If already on my-account, do a hard reload to ensure state updates
-        if (route.path === '/my-account') {
-          console.log('🔄 Already on my-account, reloading page...');
-          // Use window.location for a hard reload to ensure state is fresh
-          window.location.href = '/my-account';
-        } else {
-          // Navigate to my-account using window.location for reliability
-          console.log('📍 Navigating to /my-account');
-          window.location.href = '/my-account';
-        }
-      }
-    }, 100);
   }
 };
 

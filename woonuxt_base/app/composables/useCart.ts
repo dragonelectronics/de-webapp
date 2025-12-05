@@ -32,20 +32,7 @@ export function useCart() {
       return true; // Cart was successfully refreshed
     } catch (error: any) {
       logGQLError(error);
-      
-      // Only clear cookies if it's an authentication error (401/403)
-      // Don't clear cookies for network errors or other issues, as this would
-      // clear the auth token and cause login issues
-      const errorMessage = error?.gqlErrors?.[0]?.message || error?.message || '';
-      const isAuthError = error?.status === 401 || error?.status === 403 || 
-                         errorMessage.includes('authentication') || 
-                         errorMessage.includes('unauthorized') ||
-                         errorMessage.includes('forbidden');
-      
-      if (isAuthError) {
-        clearAllCookies();
-      }
-      
+      clearAllCookies();
       resetInitialState();
       return false; // Cart was not successfully refreshed
     } finally {
