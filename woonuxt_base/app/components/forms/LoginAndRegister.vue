@@ -100,11 +100,29 @@ const login = async (userInfo: UserInfo) => {
     errorMessage.value = '';
     message.value = t('messages.account.loggingIn');
     
-    // Navigate immediately - the my-account page will handle loading viewer data
-    // This prevents getting stuck if refreshCart fails in production
-    setTimeout(() => {
-      router.push('/my-account');
-    }, 500); // Small delay to show the "Logging you in..." message
+    // Wait for viewer to be set (cart refresh is async)
+    const { viewer } = useAuth();
+    let attempts = 0;
+    const maxAttempts = 30; // 3 seconds max (30 * 100ms)
+    
+    const checkAndNavigate = setInterval(() => {
+      attempts++;
+      
+      // If viewer is set or we've waited long enough
+      if (viewer.value || attempts >= maxAttempts) {
+        clearInterval(checkAndNavigate);
+        
+        // Navigate to my-account
+        if (route.path !== '/my-account') {
+          router.push('/my-account');
+        } else {
+          // Already on my-account - force refresh by navigating away and back
+          router.replace('/').then(() => {
+            router.replace('/my-account');
+          });
+        }
+      }
+    }, 100);
   }
 };
 

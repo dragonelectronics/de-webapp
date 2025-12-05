@@ -77,3 +77,4 @@ For production, add the environment variable to your hosting platform:
 - **Docker**: Add to `docker.env` or docker-compose environment
 - **Server**: Add to system environment variables or `.env` file
 
+

@@ -176,3 +176,4 @@ If you need help with:
 - Store location updates
 
 All files are ready to use! Just configure email sending when ready.
+
