@@ -26,26 +26,24 @@ export const useAuth = () => {
     try {
       const { login } = await GqlLogin(credentials);
       if (login?.user && login?.authToken) {
+        // Set the auth token first - this is critical
         useGqlToken(login.authToken);
         
-        // Refresh cart to get viewer data
-        try {
-          await refreshCart();
-        } catch (refreshError: any) {
-          // Log but don't fail login if refreshCart fails
-          console.warn('Cart refresh failed after login:', refreshError);
-          // Still return success since login itself succeeded
-        }
+        // Try to refresh cart, but don't fail login if it fails
+        // The next page will handle loading viewer data
+        refreshCart().catch((refreshError: any) => {
+          // Log but don't fail login - navigation will happen anyway
+          console.warn('Cart refresh failed after login (non-critical):', refreshError?.message || refreshError);
+          // Don't clear cookies here - we want to keep the auth token
+        });
         
-        // Verify viewer was populated (important for production)
-        if (viewer.value === null) {
-          // Try one more time to refresh cart
-          try {
-            await refreshCart();
-          } catch (retryError: any) {
-            console.warn('Cart refresh retry failed:', retryError);
-          }
-        }
+        // Return success immediately - don't wait for refreshCart
+        // This prevents getting stuck if refreshCart fails in production
+        isPending.value = false;
+        return {
+          success: true,
+          error: null,
+        };
       } else {
         isPending.value = false;
         return {
@@ -53,12 +51,6 @@ export const useAuth = () => {
           error: 'Login failed: Invalid response from server',
         };
       }
-
-      isPending.value = false;
-      return {
-        success: true,
-        error: null,
-      };
     } catch (error: any) {
       logGQLError(error);
       isPending.value = false;
