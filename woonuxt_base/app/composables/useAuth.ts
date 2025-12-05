@@ -28,14 +28,29 @@ export const useAuth = () => {
       if (login?.user && login?.authToken) {
         // Set the auth token first - this is critical
         useGqlToken(login.authToken);
+        console.log('✅ Auth token set successfully');
         
         // Try to refresh cart, but don't fail login if it fails
         // The next page will handle loading viewer data
-        refreshCart().catch((refreshError: any) => {
-          // Log but don't fail login - navigation will happen anyway
-          console.warn('Cart refresh failed after login (non-critical):', refreshError?.message || refreshError);
-          // Don't clear cookies here - we want to keep the auth token
-        });
+        refreshCart()
+          .then((success) => {
+            if (success) {
+              console.log('✅ Cart refreshed successfully after login');
+            } else {
+              console.warn('⚠️ Cart refresh returned false after login');
+            }
+          })
+          .catch((refreshError: any) => {
+            // Log detailed error for debugging
+            console.error('❌ Cart refresh failed after login:', {
+              message: refreshError?.message,
+              gqlErrors: refreshError?.gqlErrors,
+              status: refreshError?.status,
+              response: refreshError?.response,
+              stack: refreshError?.stack
+            });
+            // Don't clear cookies here - we want to keep the auth token
+          });
         
         // Return success immediately - don't wait for refreshCart
         // This prevents getting stuck if refreshCart fails in production
@@ -46,6 +61,7 @@ export const useAuth = () => {
         };
       } else {
         isPending.value = false;
+        console.error('❌ Login failed: Invalid response - no user or authToken');
         return {
           success: false,
           error: 'Login failed: Invalid response from server',
@@ -54,6 +70,11 @@ export const useAuth = () => {
     } catch (error: any) {
       logGQLError(error);
       isPending.value = false;
+      console.error('❌ Login error:', {
+        message: error?.message,
+        gqlErrors: error?.gqlErrors,
+        status: error?.status
+      });
 
       return {
         success: false,

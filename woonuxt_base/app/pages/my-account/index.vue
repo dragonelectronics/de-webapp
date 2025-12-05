@@ -1,10 +1,67 @@
 <script lang="ts" setup>
 const { logoutUser, viewer, avatar, isPending } = useAuth();
-const { cart } = useCart();
+const { cart, refreshCart } = useCart();
 const route = useRoute();
 
 const activeTab = computed(() => route.query.tab || 'my-details');
-const showLoader = computed(() => !cart.value && !viewer.value);
+const isLoading = ref(true);
+const loadTimeout = ref<NodeJS.Timeout | null>(null);
+
+// Show loader only for a reasonable time, then show login form if no viewer
+const showLoader = computed(() => {
+  // If we have viewer, don't show loader
+  if (viewer.value) return false;
+  // If we're still loading and haven't timed out, show loader
+  if (isLoading.value) return true;
+  // Otherwise, show login form
+  return false;
+});
+
+// Explicitly try to load viewer data when page mounts
+// This ensures data loads even if refreshCart failed during login
+onMounted(async () => {
+  // Set a timeout to stop showing loader after 10 seconds
+  loadTimeout.value = setTimeout(() => {
+    isLoading.value = false;
+    console.warn('⏱️ Loader timeout reached - showing login form');
+  }, 10000);
+
+  // If we don't have viewer data, try to refresh cart
+  if (!viewer.value) {
+    console.log('🔄 Loading viewer data on my-account page...');
+    try {
+      const success = await refreshCart();
+      if (success && viewer.value) {
+        console.log('✅ Viewer data loaded successfully');
+        isLoading.value = false;
+        if (loadTimeout.value) clearTimeout(loadTimeout.value);
+      } else {
+        console.warn('⚠️ refreshCart returned false or viewer still null');
+        isLoading.value = false;
+        if (loadTimeout.value) clearTimeout(loadTimeout.value);
+      }
+    } catch (error: any) {
+      console.error('❌ Failed to load viewer data on my-account page:', {
+        message: error?.message,
+        gqlErrors: error?.gqlErrors,
+        status: error?.status,
+        response: error?.response
+      });
+      isLoading.value = false;
+      if (loadTimeout.value) clearTimeout(loadTimeout.value);
+    }
+  } else {
+    console.log('✅ Viewer data already available');
+    isLoading.value = false;
+    if (loadTimeout.value) clearTimeout(loadTimeout.value);
+  }
+});
+
+onUnmounted(() => {
+  if (loadTimeout.value) {
+    clearTimeout(loadTimeout.value);
+  }
+});
 
 useSeoMeta({
   title: `My Account`,
