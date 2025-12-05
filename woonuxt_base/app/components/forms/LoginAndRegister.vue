@@ -112,14 +112,17 @@ const login = async (userInfo: UserInfo) => {
       if (viewer.value || attempts >= maxAttempts) {
         clearInterval(checkAndNavigate);
         
-        // Navigate to my-account
-        if (route.path !== '/my-account') {
-          router.push('/my-account');
+        console.log('🚀 Navigating after login. Viewer:', viewer.value ? 'set' : 'not set', 'Path:', route.path);
+        
+        // If already on my-account, do a hard reload to ensure state updates
+        if (route.path === '/my-account') {
+          console.log('🔄 Already on my-account, reloading page...');
+          // Use window.location for a hard reload to ensure state is fresh
+          window.location.href = '/my-account';
         } else {
-          // Already on my-account - force refresh by navigating away and back
-          router.replace('/').then(() => {
-            router.replace('/my-account');
-          });
+          // Navigate to my-account using window.location for reliability
+          console.log('📍 Navigating to /my-account');
+          window.location.href = '/my-account';
         }
       }
     }, 100);
