@@ -27,6 +27,7 @@
     "@vueuse/nuxt": "^11.1.0",
     "graphql": "^16.9.0",
     "graphql-tag": "^2.12.6",
+    "mapbox-gl": "^3.17.0",
     "nuxt": "^3.13.2",
     "nuxt-graphql-client": "^0.2.36",
     "pinia": "^2.2.4",

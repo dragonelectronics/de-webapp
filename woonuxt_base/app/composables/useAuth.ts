@@ -27,7 +27,31 @@ export const useAuth = () => {
       const { login } = await GqlLogin(credentials);
       if (login?.user && login?.authToken) {
         useGqlToken(login.authToken);
-        await refreshCart();
+        
+        // Refresh cart to get viewer data
+        try {
+          await refreshCart();
+        } catch (refreshError: any) {
+          // Log but don't fail login if refreshCart fails
+          console.warn('Cart refresh failed after login:', refreshError);
+          // Still return success since login itself succeeded
+        }
+        
+        // Verify viewer was populated (important for production)
+        if (viewer.value === null) {
+          // Try one more time to refresh cart
+          try {
+            await refreshCart();
+          } catch (retryError: any) {
+            console.warn('Cart refresh retry failed:', retryError);
+          }
+        }
+      } else {
+        isPending.value = false;
+        return {
+          success: false,
+          error: 'Login failed: Invalid response from server',
+        };
       }
 
       isPending.value = false;
@@ -41,7 +65,7 @@ export const useAuth = () => {
 
       return {
         success: false,
-        error: error?.gqlErrors?.[0]?.message,
+        error: error?.gqlErrors?.[0]?.message || error?.message || 'Login failed. Please try again.',
       };
     }
   };

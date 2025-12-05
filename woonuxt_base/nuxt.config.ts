@@ -180,8 +180,12 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    // Private keys (only available on server-side)
+    CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'support@dragonelectronics.net',
     public: {
       WORDPRESS_URL: process.env.WORDPRESS_URL || 'https://be.dragonelectronics.net',
+      CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'support@dragonelectronics.net',
+      MAPBOX_TOKEN: process.env.MAPBOX_TOKEN || '',
       CURRENCY_SYMBOL: process.env.CURRENCY_SYMBOL || 'Rs.',
       MAX_PRICE: process.env.MAX_PRICE || 100000,
       GLOBAL_PRODUCT_ATTRIBUTES: [
