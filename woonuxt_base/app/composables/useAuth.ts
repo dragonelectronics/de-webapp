@@ -27,7 +27,18 @@ export const useAuth = () => {
       const { login } = await GqlLogin(credentials);
       if (login?.user && login?.authToken) {
         useGqlToken(login.authToken);
-        await refreshCart();
+        
+        // Refresh cart and check if it succeeded
+        const cartRefreshed = await refreshCart();
+        
+        // Check if viewer was actually set (meaning auth worked)
+        if (!cartRefreshed || viewer.value === null) {
+          isPending.value = false;
+          return {
+            success: false,
+            error: 'Login succeeded but could not load your account. Please try again.',
+          };
+        }
       }
 
       isPending.value = false;
