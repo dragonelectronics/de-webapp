@@ -6,11 +6,11 @@ export default defineNuxtConfig({
     viteNode: true
   },
   devtools: { enabled: true },
-  
+
   // Development speed optimizations
   dev: process.env.NODE_ENV === 'development',
   ssr: true, // Keep SSR for production but optimize dev
-  
+
   future: {
     compatibilityVersion: 4,
   },
@@ -143,7 +143,7 @@ export default defineNuxtConfig({
     clients: {
       default: {
         host: process.env.GQL_HOST || 'http://localhost:8080/graphql',
-        corsOptions: { mode: 'cors', credentials: 'omit' },
+        corsOptions: { mode: 'cors', credentials: 'include' },
         headers: {
           'Origin': process.env.APP_HOST || 'http://localhost:3000',
           'Content-Type': 'application/json'

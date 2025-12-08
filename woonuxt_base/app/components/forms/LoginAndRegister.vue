@@ -99,9 +99,6 @@ const login = async (userInfo: UserInfo) => {
   if (success) {
     errorMessage.value = '';
     message.value = t('messages.account.loggingIn');
-    // Force a reload to ensure all states (headers, cookies, viewer) are fresh and synced
-    // This resolves potential race conditions between initStore and loginUser
-    window.location.reload();
   }
 };
 
