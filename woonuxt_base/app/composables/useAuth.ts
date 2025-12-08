@@ -25,7 +25,7 @@ export const useAuth = () => {
 
     try {
       const { login } = await GqlLogin(credentials);
-      
+
       // Check if login actually succeeded
       if (!login?.user || !login?.authToken) {
         isPending.value = false;
@@ -34,15 +34,15 @@ export const useAuth = () => {
           error: 'Login failed: Invalid response from server.',
         };
       }
-      
+
       useGqlToken(login.authToken);
-      
+
       // Small delay to ensure token is set before next request
-      await new Promise(resolve => setTimeout(resolve, 100));
-      
+      await new Promise(resolve => setTimeout(resolve, 500));
+
       // Refresh cart and check if it succeeded
       const cartRefreshed = await refreshCart();
-      
+
       // Check if viewer was actually set (meaning auth worked)
       if (!cartRefreshed || viewer.value === null) {
         isPending.value = false;

@@ -8,7 +8,7 @@ export function useHelpers() {
   const isShowingMobileMenu = useState<boolean>('isShowingMobileMenu', () => false);
   const wooNuxtVersionInfo: string = pkg.version || '0.0.0';
   const productsPerPage: number = 12;
-  
+
   // Default social media links (fallback if not in config)
   const defaultSocialLinks = [
     { provider: 'whatsapp', url: 'https://whatsapp.com/channel/0029VajHx7Y5K3zUufPRUW1u' },
@@ -18,11 +18,11 @@ export function useHelpers() {
     { provider: 'tiktok', url: 'https://www.tiktok.com/@dragonelectronics?is_from_webapp=1&sender_device=pc' },
     { provider: 'linkedin', url: 'https://www.linkedin.com/company/dragonelectronics' },
   ];
-  
+
   // Handle woonuxt-settings module overriding with empty string
   const configSEO = runtimeConfig.public?.WOO_NUXT_SEO;
   const wooNuxtSEO = (Array.isArray(configSEO) && configSEO.length > 0) ? configSEO : defaultSocialLinks;
-  
+
   const frontEndUrl = runtimeConfig.public?.FRONT_END_URL?.replace(/\/$/, '') || null;
   const isDev: boolean = process.env.NODE_ENV === 'development';
   const FALLBACK_IMG = '/images/placeholder.jpg';
@@ -67,7 +67,11 @@ export function useHelpers() {
     for (const cookie of cookies) {
       const eqPos = cookie.indexOf('=');
       const name = eqPos > -1 ? cookie.substring(0, eqPos) : cookie;
-      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      // Clear cookie for all possible paths and domains
+      const domain = getDomain(window.location.href);
+      document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+      document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=${domain}`;
+      document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.${domain}`;
     }
   }
 
@@ -148,14 +152,14 @@ export function useHelpers() {
   function generateProductUrl(product: Product): string {
     const primaryCategory = product.productCategories?.nodes[0];
     const productSlug = product.slug;
-    
+
     // If category has a parent, use parent/child/product structure
     if (primaryCategory?.parent?.node) {
       const parentSlug = primaryCategory.parent.node.slug;
       const childSlug = primaryCategory.slug;
       return `/${parentSlug}/${childSlug}/${productSlug}`;
     }
-    
+
     // If no parent, use category/product structure
     const categorySlug = primaryCategory?.slug || 'uncategorized';
     return `/${categorySlug}/${productSlug}`;
