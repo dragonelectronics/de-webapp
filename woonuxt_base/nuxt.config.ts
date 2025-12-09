@@ -139,18 +139,7 @@ export default defineNuxtConfig({
     }
   },
 
-  'graphql-client': {
-    clients: {
-      default: {
-        host: process.env.GQL_HOST || 'http://localhost:8080/graphql',
-        corsOptions: { mode: 'cors', credentials: 'include' },
-        headers: {
-          'Origin': process.env.APP_HOST || 'http://localhost:3000',
-          'Content-Type': 'application/json'
-        },
-      },
-    },
-  },
+  // graphql-client config moved to runtimeConfig
 
   alias: {
     '#constants': resolve('./app/constants'),
@@ -183,6 +172,21 @@ export default defineNuxtConfig({
     // Private keys (only available on server-side)
     CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'support@dragonelectronics.net',
     public: {
+      'graphql-client': {
+        clients: {
+          default: {
+            host: process.env.GQL_HOST || 'http://localhost:8080/graphql',
+            headers: {
+              'Origin': process.env.APP_HOST || 'http://localhost:3000',
+              'Content-Type': 'application/json'
+            },
+            fetchOptions: {
+              mode: 'cors',
+              credentials: 'include',
+            },
+          },
+        },
+      },
       WORDPRESS_URL: process.env.WORDPRESS_URL || 'https://be.dragonelectronics.net',
       CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'support@dragonelectronics.net',
       MAPBOX_TOKEN: process.env.MAPBOX_TOKEN || '',
