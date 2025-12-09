@@ -32,7 +32,17 @@ export function useCart() {
       return true; // Cart was successfully refreshed
     } catch (error: any) {
       logGQLError(error);
-      clearAllCookies();
+      
+      // Only clear cookies for actual authentication errors, not configuration issues
+      const errorMessage = error?.gqlErrors?.[0]?.message || '';
+      const authErrors = ['Invalid session token', 'Session expired', 'Unauthorized'];
+      const isAuthError = authErrors.some(authError => errorMessage?.includes(authError));
+      
+      // Don't clear cookies for issuer mismatch - that's a config issue
+      if (isAuthError && !errorMessage?.includes('iss do not match')) {
+        clearAllCookies();
+      }
+      
       resetInitialState();
       return false; // Cart was not successfully refreshed
     } finally {

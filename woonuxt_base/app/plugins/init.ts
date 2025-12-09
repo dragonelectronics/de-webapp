@@ -78,8 +78,17 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         const errorMessage = err?.gqlErrors?.[0]?.message;
         console.warn('GraphQL error detected:', errorMessage);
         
-        // Handle session token errors by attempting refresh
-        const sessionErrors = ['Invalid session token', 'The iss do not match with this server', 'Session expired'];
+        // Handle JWT issuer mismatch - this is a configuration issue, not an auth failure
+        // Don't clear cookies for this as the user just logged in successfully
+        if (errorMessage?.includes('The iss do not match with this server')) {
+          console.error('JWT issuer mismatch detected. This is a server configuration issue.');
+          console.error('The token issuer does not match the allowed domains. Please check WordPress JWT issuer settings.');
+          // Don't clear cookies - this is a config issue, not an auth failure
+          return;
+        }
+        
+        // Handle actual session token errors (invalid or expired tokens)
+        const sessionErrors = ['Invalid session token', 'Session expired'];
         if (sessionErrors.some(error => errorMessage?.includes(error))) {
           console.log('Attempting to refresh session token...');
           
