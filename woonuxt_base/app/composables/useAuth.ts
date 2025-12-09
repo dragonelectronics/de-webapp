@@ -106,16 +106,23 @@ export const useAuth = () => {
   const logoutUser = async (): Promise<{ success: boolean; error: any }> => {
     isPending.value = true;
     try {
-      // Clear local state and cookies since logout mutation is not available
-      await refreshCart();
+      // Call the logout mutation to clear the session on the backend
+      await GqlLogout();
+
+      // Clear local state and cookies
       clearAllCookies();
       customer.value = { billing: {}, shipping: {} };
+      updateViewer(null);
+
+      // Refresh cart to get guest cart
+      await refreshCart();
+
       return { success: true, error: null };
     } catch (error: any) {
       logGQLError(error);
       return { success: false, error };
     } finally {
-      updateViewer(null);
+      isPending.value = false;
       if (router.currentRoute.value.path === '/my-account' && viewer.value === null) {
         router.push('/my-account');
       } else {
