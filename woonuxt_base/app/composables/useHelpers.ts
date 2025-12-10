@@ -69,9 +69,15 @@ export function useHelpers() {
       const name = eqPos > -1 ? cookie.substring(0, eqPos) : cookie;
       // Clear cookie for all possible paths and domains
       const domain = getDomain(window.location.href);
+      
+      // Always clear with path only (works for same-origin cookies)
       document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
-      document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=${domain}`;
-      document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.${domain}`;
+      
+      // Only set domain attribute if we have a valid domain
+      if (domain && domain.length > 0) {
+        document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=${domain}`;
+        document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.${domain}`;
+      }
     }
   }
 
