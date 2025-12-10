@@ -83,28 +83,27 @@ export const useAuth = () => {
       }
 
       useGqlToken(response.login.authToken);
-      console.log('OAuth token set, waiting before refreshCart...');
 
-      // Small delay to ensure token is set before next request
+      // Set WooCommerce session token if available (same as normal login)
+      // This is required for WooCommerce to identify the user
+      const sessionToken = response.login?.sessionToken || response.login?.customer?.sessionToken;
+      if (sessionToken) {
+        useGqlHeaders({ 'woocommerce-session': `Session ${sessionToken}` });
+        const newToken = useCookie('woocommerce-session');
+        newToken.value = sessionToken;
+      }
+
+      // Small delay to ensure tokens are set before next request
       await new Promise(resolve => setTimeout(resolve, 500));
 
       // Refresh cart and check if it succeeded
       const cartRefreshed = await refreshCart();
-      console.log('refreshCart completed. cartRefreshed:', cartRefreshed, 'viewer:', viewer.value);
 
       // Check if viewer was actually set (meaning auth worked)
-      if (!cartRefreshed) {
+      if (!cartRefreshed || viewer.value === null) {
         return {
           success: false,
-          error: 'Login succeeded but failed to refresh cart. Please try again.',
-        };
-      }
-
-      if (viewer.value === null) {
-        console.error('Viewer is null after refreshCart. This indicates the backend is not recognizing the auth token.');
-        return {
-          success: false,
-          error: 'Login succeeded but could not load your account. The authentication token may not be valid. Please try logging in again.',
+          error: 'Login succeeded but could not load your account. Please try again.',
         };
       }
 

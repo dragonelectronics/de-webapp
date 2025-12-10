@@ -3,5 +3,14 @@ mutation loginWithProvider($input: LoginInput!) {
     authToken
     refreshToken
     authTokenExpiration
+    # The following fields are available if WPGraphQL for WooCommerce is installed.
+    sessionToken
+    customer {
+      databaseId
+      username
+      firstName
+      lastName
+      sessionToken
+    }
   }
 }
