@@ -76,8 +76,15 @@ export const useAuth = () => {
       const response = await GqlLoginWithProvider({ input });
       if (response.login?.authToken) {
         useGqlToken(response.login.authToken);
-        await refreshCart();
-        if (viewer.value === null) {
+
+        // Small delay to ensure token is set before next request
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        // Refresh cart and check if it succeeded
+        const cartRefreshed = await refreshCart();
+
+        // Check if viewer was actually set (meaning auth worked)
+        if (!cartRefreshed || viewer.value === null) {
           return {
             success: false,
             error:
