@@ -9,11 +9,19 @@ const { storeSettings } = useAppConfig();
 const { provider, code, state } = route.query as { provider?: string; code?: string; state?: string };
 if (code && state && provider) {
   loginWithProvider(state, code, provider.toUpperCase())
-    .then(() => {
-      router.replace({ query: {} });
+    .then((result) => {
+      if (result.success) {
+        // Immediately redirect to clean URL, removing OAuth query params
+        router.replace('/my-account');
+      } else {
+        console.error('Login failed:', result.error);
+        // Redirect to login page with error state
+        router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
+      }
     })
     .catch((error) => {
       console.error('Login failed:', error);
+      router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
     });
 }
 

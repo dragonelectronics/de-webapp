@@ -13,9 +13,11 @@ const state = route.query.state as string;
 const error = route.query.error as string;
 
 if (code && state && provider && !error) {
-  router.push({ name: 'my-account', query: { ...route.query, provider } });
+  // Redirect to my-account with OAuth params - LoginProviders component will handle the login
+  router.replace({ name: 'my-account', query: { ...route.query, provider } });
 } else {
-  router.push('/my-account');
+  // No OAuth params or error - redirect to clean my-account page
+  router.replace('/my-account');
 }
 </script>
 
