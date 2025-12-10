@@ -6,11 +6,12 @@ const route = useRoute();
 const router = useRouter();
 const { storeSettings } = useAppConfig();
 
-const { provider, code, state } = route.query as { provider?: string; code?: string; state?: string };
-
 // Handle OAuth callback - detect provider if missing
+const isProcessing = ref(false);
 const processOAuthCallback = () => {
-  if (!code || !state) return;
+  const { provider, code, state } = route.query as { provider?: string; code?: string; state?: string };
+  
+  if (!code || !state || isProcessing.value) return;
   
   let detectedProvider = provider;
   
@@ -25,33 +26,37 @@ const processOAuthCallback = () => {
   }
   
   if (detectedProvider) {
+    isProcessing.value = true;
+    console.log('Processing OAuth login with provider:', detectedProvider);
     loginWithProvider(state, code, detectedProvider.toUpperCase())
       .then((result) => {
+        isProcessing.value = false;
         if (result.success) {
+          console.log('OAuth login successful, redirecting...');
           router.replace('/my-account');
         } else {
-          console.error('Login failed:', result.error);
+          console.error('OAuth login failed:', result.error);
           router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
         }
       })
       .catch((error) => {
-        console.error('Login failed:', error);
+        isProcessing.value = false;
+        console.error('OAuth login error:', error);
         router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
       });
+  } else if (code && state) {
+    console.warn('OAuth callback received but provider not detected. loginClients:', loginClients.value);
   }
 };
 
-// Process immediately if we have all params, or wait for loginClients to load
-if (code && state && provider) {
-  processOAuthCallback();
-} else if (code && state) {
-  // Wait for loginClients to load before processing
-  watch(loginClients, () => {
-    if (loginClients.value?.length) {
-      processOAuthCallback();
-    }
-  }, { immediate: true });
-}
+// Watch for route query changes and loginClients loading
+watch([() => route.query, loginClients], ([query, clients]) => {
+  const { provider: queryProvider, code: queryCode, state: queryState } = query as { provider?: string; code?: string; state?: string };
+  
+  if (queryCode && queryState && (queryProvider || (clients as LoginClient[])?.length)) {
+    processOAuthCallback();
+  }
+}, { immediate: true });
 
 const providerIcons = {
   FACEBOOK: 'ion:logo-facebook',
