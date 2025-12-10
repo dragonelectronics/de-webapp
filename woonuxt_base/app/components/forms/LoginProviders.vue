@@ -7,22 +7,50 @@ const router = useRouter();
 const { storeSettings } = useAppConfig();
 
 const { provider, code, state } = route.query as { provider?: string; code?: string; state?: string };
-if (code && state && provider) {
-  loginWithProvider(state, code, provider.toUpperCase())
-    .then((result) => {
-      if (result.success) {
-        // Immediately redirect to clean URL, removing OAuth query params
-        router.replace('/my-account');
-      } else {
-        console.error('Login failed:', result.error);
-        // Redirect to login page with error state
+
+// Handle OAuth callback - detect provider if missing
+const processOAuthCallback = () => {
+  if (!code || !state) return;
+  
+  let detectedProvider = provider;
+  
+  // If provider is missing, try to detect from available login clients
+  if (!detectedProvider && loginClients.value?.length) {
+    const googleClient = loginClients.value.find((client: LoginClient) => 
+      client.provider === LoginProviderEnum.GOOGLE
+    );
+    if (googleClient) {
+      detectedProvider = 'GOOGLE';
+    }
+  }
+  
+  if (detectedProvider) {
+    loginWithProvider(state, code, detectedProvider.toUpperCase())
+      .then((result) => {
+        if (result.success) {
+          router.replace('/my-account');
+        } else {
+          console.error('Login failed:', result.error);
+          router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
+        }
+      })
+      .catch((error) => {
+        console.error('Login failed:', error);
         router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
-      }
-    })
-    .catch((error) => {
-      console.error('Login failed:', error);
-      router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
-    });
+      });
+  }
+};
+
+// Process immediately if we have all params, or wait for loginClients to load
+if (code && state && provider) {
+  processOAuthCallback();
+} else if (code && state) {
+  // Wait for loginClients to load before processing
+  watch(loginClients, () => {
+    if (loginClients.value?.length) {
+      processOAuthCallback();
+    }
+  }, { immediate: true });
 }
 
 const providerIcons = {

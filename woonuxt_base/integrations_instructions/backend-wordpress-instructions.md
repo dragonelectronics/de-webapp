@@ -63,7 +63,15 @@ WooCommerce → Settings → Payments → Rogers Capital → Update credentials 
 ## Fix OAuth Session Collision (Admin Logout Issue)
 
 ### Problem
-When a user successfully logs in via Google OAuth on the frontend (`staging.dragonelectronics.net`), the WordPress admin on the backend (`be.dragonelectronics.net`) gets logged out. This happens because WordPress/WPGraphQL Social Login is setting authentication cookies with a domain scope that affects both subdomains.
+**Multiple symptoms indicating cookie domain collision:**
+1. When a user logs in via Google OAuth on the frontend (`staging.dragonelectronics.net`), the WordPress admin on the backend (`be.dragonelectronics.net`) gets logged out
+2. When you login to WordPress backend, refreshing the frontend shows you as logged in on the frontend
+3. When you logout on the frontend, it also logs you out of the backend
+
+**Root Cause**: Cookies are being set with a shared domain scope (`.dragonelectronics.net`) that makes them accessible across ALL subdomains. This causes:
+- Backend WordPress cookies being readable by frontend
+- Frontend logout clearing backend cookies (and vice versa)
+- Session state bleeding between frontend and backend domains
 
 ### Solution: Configure Cookie Domain and Path
 
@@ -168,8 +176,16 @@ define('ADMIN_COOKIE_PATH', '/wp-admin');
 define('PLUGINS_COOKIE_PATH', '/wp-content/plugins');
 ```
 
+### Frontend Fix Applied
+The frontend `clearAllCookies()` function has been fixed to:
+- Only clear cookies for the current domain (e.g., `staging.dragonelectronics.net`)
+- **NOT** clear cookies with root domain (e.g., `.dragonelectronics.net`) which would affect all subdomains
+- Prevent frontend logout from affecting backend sessions
+
 ### Notes
 - The leading dot (`.dragonelectronics.net`) makes cookies available to all subdomains
 - Without the dot (`be.dragonelectronics.net`), cookies are restricted to that specific subdomain
 - Frontend OAuth sessions should NOT set cookies on the backend domain
+- Backend WordPress admin sessions should NOT be accessible to frontend
 - Consider using token-based authentication instead of cookies for API requests
+- **CRITICAL**: Both backend AND frontend must be configured correctly - backend to restrict cookie domain, frontend to not clear cross-domain cookies

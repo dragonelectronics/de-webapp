@@ -60,24 +60,27 @@ export function useHelpers() {
   };
 
   /**
-   * Clears all cookies.
+   * Clears all cookies for the current domain only.
+   * IMPORTANT: Only clears cookies accessible to the current origin to prevent
+   * cross-subdomain cookie clearing (e.g., frontend clearing backend cookies).
    */
   function clearAllCookies(): void {
     const cookies = document.cookie.split(';');
+    const currentHostname = window.location.hostname;
+    
     for (const cookie of cookies) {
       const eqPos = cookie.indexOf('=');
       const name = eqPos > -1 ? cookie.substring(0, eqPos) : cookie;
-      // Clear cookie for all possible paths and domains
-      const domain = getDomain(window.location.href);
+      const cookieName = name.trim();
       
-      // Always clear with path only (works for same-origin cookies)
-      document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+      // Only clear cookies for the current hostname (same-origin)
+      // This prevents clearing cookies from other subdomains (e.g., backend)
+      // Clear with various path combinations for the current domain only
+      document.cookie = `${cookieName}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+      document.cookie = `${cookieName}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=${currentHostname}`;
       
-      // Only set domain attribute if we have a valid domain
-      if (domain && domain.length > 0) {
-        document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=${domain}`;
-        document.cookie = `${name.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.${domain}`;
-      }
+      // DO NOT clear with root domain (e.g., .dragonelectronics.net) as that would
+      // affect all subdomains and cause session collisions between frontend and backend
     }
   }
 
