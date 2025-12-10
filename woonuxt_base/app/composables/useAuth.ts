@@ -74,23 +74,38 @@ export const useAuth = () => {
     try {
       const input: LoginInput = { oauthResponse: { state, code }, provider };
       const response = await GqlLoginWithProvider({ input });
-      if (response.login?.authToken) {
-        useGqlToken(response.login.authToken);
+      
+      if (!response.login?.authToken) {
+        return {
+          success: false,
+          error: 'Login failed: No authentication token received from server.',
+        };
+      }
 
-        // Small delay to ensure token is set before next request
-        await new Promise(resolve => setTimeout(resolve, 500));
+      useGqlToken(response.login.authToken);
+      console.log('OAuth token set, waiting before refreshCart...');
 
-        // Refresh cart and check if it succeeded
-        const cartRefreshed = await refreshCart();
+      // Small delay to ensure token is set before next request
+      await new Promise(resolve => setTimeout(resolve, 500));
 
-        // Check if viewer was actually set (meaning auth worked)
-        if (!cartRefreshed || viewer.value === null) {
-          return {
-            success: false,
-            error:
-              'Your credentials are correct, but there was an error logging in. This is most likely due to an SSL error. Please try again later. If the problem persists, please contact support.',
-          };
-        }
+      // Refresh cart and check if it succeeded
+      const cartRefreshed = await refreshCart();
+      console.log('refreshCart completed. cartRefreshed:', cartRefreshed, 'viewer:', viewer.value);
+
+      // Check if viewer was actually set (meaning auth worked)
+      if (!cartRefreshed) {
+        return {
+          success: false,
+          error: 'Login succeeded but failed to refresh cart. Please try again.',
+        };
+      }
+
+      if (viewer.value === null) {
+        console.error('Viewer is null after refreshCart. This indicates the backend is not recognizing the auth token.');
+        return {
+          success: false,
+          error: 'Login succeeded but could not load your account. The authentication token may not be valid. Please try logging in again.',
+        };
       }
 
       return {
@@ -99,10 +114,11 @@ export const useAuth = () => {
       };
     } catch (error: any) {
       logGQLError(error);
+      console.error('OAuth login error:', error);
 
       return {
         success: false,
-        error: error?.gqlErrors?.[0]?.message,
+        error: error?.gqlErrors?.[0]?.message || 'An unexpected error occurred during login.',
       };
     } finally {
       isPending.value = false;
