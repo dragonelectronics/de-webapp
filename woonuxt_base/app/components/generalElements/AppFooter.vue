@@ -10,7 +10,6 @@ const { wishlistLink } = useAuth();
         <LogoV2 />
         <WebsiteShortDescription />
         <SocialIcons class="mt-8" />
-        <LangSwitcher class="mt-8" />
         
       </div>
       <div class="w-3/7 lg:w-auto">

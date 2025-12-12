@@ -174,7 +174,7 @@ const isMapInitialized = ref(false)
 const isLoading = ref(false)
 const error = ref('')
 const selectedStore = ref<Store | null>(null)
-const showTokenInput = ref(!envToken) // Only show input if token not in .env
+const showTokenInput = computed(() => !envToken || envToken.trim() === '') // Only show input if token not in .env
 
 // Initialize map function
 const initializeMap = () => {
@@ -278,11 +278,13 @@ const initializeMap = () => {
 
 // Auto-initialize map if token is available from .env
 onMounted(() => {
-  if (envToken && mapContainer.value) {
+  if (envToken && envToken.trim() && mapContainer.value) {
     // Small delay to ensure DOM is ready
     nextTick(() => {
       initializeMap()
     })
+  } else if (process.dev) {
+    console.warn('Mapbox token not found. Make sure MAPBOX_TOKEN is set in .env file and dev server is restarted.')
   }
 })
 
