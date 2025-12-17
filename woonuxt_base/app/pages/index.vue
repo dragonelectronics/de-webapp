@@ -168,6 +168,7 @@ useSeoMeta({
         :first="8"
         orderby="DATE"
         card-type="alternate"
+        :slidesPerView="4"
       />
     </section>
     

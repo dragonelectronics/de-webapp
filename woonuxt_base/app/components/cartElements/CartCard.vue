@@ -1,7 +1,7 @@
 <script setup>
 const { updateItemQuantity } = useCart();
 const { addToWishlist } = useWishlist();
-const { FALLBACK_IMG } = useHelpers();
+const { FALLBACK_IMG, generateProductUrl } = useHelpers();
 const { storeSettings } = useAppConfig();
 
 const { item } = defineProps({
@@ -9,7 +9,7 @@ const { item } = defineProps({
 });
 
 const productType = computed(() => (item.variation ? item.variation?.node : item.product?.node));
-const productSlug = computed(() => `/product/${decodeURIComponent(item.product.node.slug)}`);
+const productSlug = computed(() => generateProductUrl(item.product.node));
 const isLowStock = computed(() => (productType.value.stockQuantity ? productType.value.lowStockAmount >= productType.value.stockQuantity : false));
 const imgScr = computed(() => productType.value.image?.cartSourceUrl || productType.value.image?.sourceUrl || item.product.image?.sourceUrl || FALLBACK_IMG);
 const regularPrice = computed(() => parseFloat(productType.value.rawRegularPrice));
@@ -51,7 +51,7 @@ const moveToWishList = () => {
         </div>
         <ProductPrice class="mt-1 text-xs" :sale-price="productType.salePrice" :regular-price="productType.regularPrice" />
       </div>
-      <div class="inline-flex gap-2 flex-col items-end">
+      <div class="inline-flex gap-2 flex-col items-end self-start">
         <QuantityInput :item />
         <div class="text-xs text-gray-400 group-hover:text-gray-700 flex leading-none items-center">
           <button v-if="storeSettings.showMoveToWishlist" class="mr-2 pr-2 border-r" @click="moveToWishList" type="button">Move to Wishlist</button>

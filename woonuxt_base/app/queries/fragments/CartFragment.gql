@@ -34,6 +34,7 @@ fragment Cart on Cart {
           sku
           databaseId
           type
+          ...ProductCategories
           ...SimpleProduct
           ...VariableProduct
           ...ExternalProduct
