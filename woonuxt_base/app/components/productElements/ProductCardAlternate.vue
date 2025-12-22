@@ -196,12 +196,23 @@ const isAircon = computed(() => isAirConditioner(props.node));
           placeholder
           placeholder-class="blur-xl" />
       </NuxtLink>
+      
+      <!-- AC Calculator CTA (Air Conditioners only) -->
+      <button
+        v-if="isAircon"
+        @click.stop="showACCalculator = true"
+        type="button"
+        class="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-primary hover:text-primary-dark font-medium text-sm underline transition-colors duration-200 bg-gray-100 px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 whitespace-nowrap"
+      >
+        <Icon name="ion:calculator-outline" size="16" class="text-primary flex-shrink-0" />
+        <span>Choose the Right AirCon</span>
+      </button>
     </div>
 
     <!-- Product Details Section -->
     <div class="p-4 sm:p-6 pt-3">
       <!-- Model Number -->
-      <p v-if="modelNumber" class="text-gray-700 font-light uppercase tracking-wide" style="font-size: 0.7rem;">
+      <p v-if="modelNumber" class="text-gray-700 font-light uppercase tracking-wide text-center mb-2" style="font-size: 0.7rem;">
         Model {{ modelNumber }}
       </p>
       
@@ -294,16 +305,6 @@ const isAircon = computed(() => isAirConditioner(props.node));
         </div>
       </div>
 
-      <!-- AC Calculator CTA (Air Conditioners only) -->
-      <button
-        v-if="isAircon"
-        @click="showACCalculator = true"
-        type="button"
-        class="text-primary hover:text-primary-dark font-medium text-sm underline transition-colors duration-200 mb-3 text-left"
-      >
-        Choose the Right AirCon
-      </button>
-      
       <!-- Action Buttons -->
       <div class="flex gap-2 sm:gap-3">
         <button 

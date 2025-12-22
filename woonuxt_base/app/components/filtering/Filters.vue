@@ -151,6 +151,8 @@ const filteredAttributes = computed(() => {
       <LazyStarRatingFilter v-if="storeSettings.showReviews" />
       <ResetFiltersButton v-if="isFiltersActive" />
     </div>
+    <!-- Category Banners Below Filters (shown in both desktop sidebar and mobile overlay) -->
+    <CategoryBanners position="below-sidebar" />
   </aside>
   <div class="fixed inset-0 z-50 hidden bg-black opacity-25 filter-overlay" @click="removeBodyClass('show-filters')"></div>
 </template>
@@ -166,15 +168,13 @@ const filteredAttributes = computed(() => {
 #filters {
   @apply w-[280px];
 
-  /* Large Desktop (1600px+): Make filters sticky sidebar */
+  /* Large Desktop (1600px+): Non-sticky sidebar - scrolls with content */
   @media (min-width: 1600px) {
-    @apply sticky top-4 h-fit max-h-[calc(100vh-2rem)] overflow-y-auto pr-4 bg-white/95 backdrop-blur-sm;
+    @apply pr-4;
     
     /* Add subtle border for visual separation */
     border-right: 1px solid #e5e7eb;
     padding-right: 1rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
   }
 
   /* Price slider styling - use exact same color as scrollbars */
