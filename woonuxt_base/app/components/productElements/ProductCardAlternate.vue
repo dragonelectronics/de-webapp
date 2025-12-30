@@ -212,7 +212,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
     <!-- Product Details Section -->
     <div class="p-4 sm:p-6 pt-3">
       <!-- Model Number -->
-      <p v-if="modelNumber" class="text-gray-700 font-light uppercase tracking-wide text-center mb-2" style="font-size: 0.7rem;">
+      <p v-if="modelNumber" class="text-gray-700 font-bold uppercase tracking-wide text-center mb-2" style="font-size: 0.7rem;">
         Model {{ modelNumber }}
       </p>
       
