@@ -2,8 +2,15 @@
 const { getOrderQuery, setOrderQuery } = await useSorting();
 const { storeSettings } = useAppConfig();
 const selectedOrder = ref(getOrderQuery());
-const orderby = ref(selectedOrder.value.orderBy || 'date');
-const order = ref(selectedOrder.value.order);
+const orderby = ref(selectedOrder.value.orderBy || 'price');
+const order = ref(selectedOrder.value.order || 'ASC');
+
+// Initialize default sorting if no query parameters exist
+onMounted(() => {
+  if (!selectedOrder.value.orderBy && !selectedOrder.value.order) {
+    setOrderQuery(orderby.value, order.value);
+  }
+});
 
 // Update the URL when the checkbox is changed
 watch([orderby, order], () => {

@@ -30,8 +30,8 @@ export function useSorting() {
 
     if (!orderQuery.orderBy && !orderQuery.order) return products;
 
-    const orderby: string = orderQuery.orderBy || 'date';
-    const order: string = orderQuery.order || 'DESC';
+    const orderby: string = orderQuery.orderBy || 'price';
+    const order: string = orderQuery.order || 'ASC';
 
     return products.sort((a: Product, b: Product) => {
       // Format values for sorting
