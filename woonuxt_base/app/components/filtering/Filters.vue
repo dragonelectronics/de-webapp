@@ -38,7 +38,7 @@ const availableBrands = computed(() => {
         term.taxonomyName === 'product_brand' || term.taxonomyName === '_product_brand'
       );
       
-      if (brandTerm) {
+      if (brandTerm && brandTerm.slug) {
         const existing = brandsInCategory.get(brandTerm.slug);
         if (existing) {
           existing.count++;
@@ -81,11 +81,12 @@ const childCategories = computed(() => {
   if (!hideCategories || !currentCategorySlug) return [];
   
   // Find current category in terms
-  const currentCategory = productCategoryTerms.find(term => term.slug === currentCategorySlug);
+  const currentCategory = productCategoryTerms.find(term => term.slug === currentCategorySlug) as any;
   if (!currentCategory) return [];
   
-  // Return children of current category
-  return currentCategory.children?.nodes || [];
+  // Return children of current category, filtering out empty ones
+  const children = (currentCategory as any).children?.nodes || [];
+  return children.filter((child: any) => child.count && child.count > 0);
 });
 
 // Step 3: Use runtime config attributes for proper filtering

@@ -32,9 +32,10 @@ const allTermsAreChildren = computed(() => {
 const subcategories = computed(() => {
   if (!selectedMainCategory.value) return [];
   
-  // Find the selected main category and return its children
+  // Find the selected main category and return its children, filtering out empty ones
   const mainCat = props.terms.find(term => term.slug === selectedMainCategory.value);
-  return mainCat?.children?.nodes || [];
+  const children = mainCat?.children?.nodes || [];
+  return children.filter(child => child.count && child.count > 0);
 });
 
 // Watch for changes in selected terms to update main category selection
