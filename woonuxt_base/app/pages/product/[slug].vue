@@ -624,9 +624,6 @@ onMounted(async () => {
                 </div>
               </div>
             </div>
-
-            <hr class="my-4 md:my-6" />
-
             <!-- Product Form - Mobile optimized -->
             <form @submit.prevent="handleAddToCartForm">
               <AttributeSelections
