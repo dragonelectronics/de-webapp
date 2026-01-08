@@ -28,10 +28,10 @@ export default defineAppConfig({
   // Key: category slug, Value: array of subcategory names in desired order
   categorySubcategorySort: {
     'tv': [
-      'OLED 4K',
-      'QNED evo MiniLED Ai',
+      'UHD 4K',
       'QNED 4K',
-      'UHD 4K'
+      'QNED evo MiniLED Ai',
+      'OLED 4K'
     ]
   },
 });
