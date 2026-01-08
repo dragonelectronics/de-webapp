@@ -24,4 +24,14 @@ export default defineAppConfig({
     saleBadge: 'percent', // 'percent', 'onSale' or 'hidden'
     socialLoginsDisplay: 'buttons', // 'buttons' or 'icons'
   },
+  // Custom sort order for subcategories per category
+  // Key: category slug, Value: array of subcategory names in desired order
+  categorySubcategorySort: {
+    'tv': [
+      'OLED 4K',
+      'QNED evo MiniLED Ai',
+      'QNED 4K',
+      'UHD 4K'
+    ]
+  },
 });

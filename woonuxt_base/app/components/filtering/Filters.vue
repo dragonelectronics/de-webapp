@@ -5,7 +5,8 @@ import ResetFiltersButton from './ResetFiltersButton.vue';
 const { isFiltersActive, setCategoryTerms, getSelectedCategories } = useFiltering();
 const { removeBodyClass } = useHelpers();
 const runtimeConfig = useRuntimeConfig();
-const { storeSettings } = useAppConfig();
+const appConfig = useAppConfig() as any;
+const { storeSettings } = appConfig;
 const { allProducts } = useProducts();
 
 // hide-categories prop is used to hide the category filter on the product category page
@@ -86,7 +87,38 @@ const childCategories = computed(() => {
   
   // Return children of current category, filtering out empty ones
   const children = (currentCategory as any).children?.nodes || [];
-  return children.filter((child: any) => child.count && child.count > 0);
+  const filteredChildren = children.filter((child: any) => child.count && child.count > 0);
+  
+  // Apply custom sorting if configured for this category
+  const customSortOrder = (appConfig.categorySubcategorySort as Record<string, string[]>)?.[currentCategorySlug];
+  if (customSortOrder && customSortOrder.length > 0) {
+    // Create a map for quick lookup of sort order
+    const sortOrderMap = new Map<string, number>();
+    customSortOrder.forEach((name, index) => {
+      sortOrderMap.set(name.toLowerCase().trim(), index);
+    });
+    
+    // Sort children based on custom order
+    return filteredChildren.sort((a: any, b: any) => {
+      const aName = (a.name || '').toLowerCase().trim();
+      const bName = (b.name || '').toLowerCase().trim();
+      const aOrder = sortOrderMap.get(aName);
+      const bOrder = sortOrderMap.get(bName);
+      
+      // If both are in custom order, sort by their order
+      if (aOrder !== undefined && bOrder !== undefined) {
+        return aOrder - bOrder;
+      }
+      // If only one is in custom order, prioritize it
+      if (aOrder !== undefined) return -1;
+      if (bOrder !== undefined) return 1;
+      // If neither is in custom order, maintain original order (or sort alphabetically)
+      return 0;
+    });
+  }
+  
+  // No custom sort order, return as-is
+  return filteredChildren;
 });
 
 // Step 3: Use runtime config attributes for proper filtering
