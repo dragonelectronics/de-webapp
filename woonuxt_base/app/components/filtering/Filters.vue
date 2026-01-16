@@ -6,7 +6,7 @@ const { isFiltersActive, setCategoryTerms, getSelectedCategories } = useFilterin
 const { removeBodyClass } = useHelpers();
 const runtimeConfig = useRuntimeConfig();
 const appConfig = useAppConfig() as any;
-const { storeSettings } = appConfig;
+const storeSettings = appConfig?.storeSettings ?? {};
 const { allProducts } = useProducts();
 
 // hide-categories prop is used to hide the category filter on the product category page

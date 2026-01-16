@@ -41,6 +41,26 @@ const hasShippingMethods = computed(() => {
   );
 });
 
+// Filter payment gateways based on cart total
+const filteredPaymentGateways = computed(() => {
+  if (!paymentGateways.value?.nodes) return paymentGateways.value;
+  
+  const cartTotal = parseFloat(cart.value?.total?.replace(/[^\d.-]/g, '') || '0');
+  
+  // Filter out Rogers Capital if cart total is less than 1000
+  const filteredNodes = paymentGateways.value.nodes.filter((gateway) => {
+    if (gateway.id === 'rogers_capital' && cartTotal < 1000) {
+      return false;
+    }
+    return true;
+  });
+  
+  return {
+    ...paymentGateways.value,
+    nodes: filteredNodes
+  };
+});
+
 const getShippingRates = computed(() => {
   if (!cart.value?.availableShippingMethods?.[0]?.rates) return [];
   return cart.value.availableShippingMethods[0].rates.filter((rate) => rate !== null);
@@ -211,9 +231,9 @@ useSeoMeta({
           </div>
 
           <!-- Pay methods -->
-          <div v-if="paymentGateways?.nodes?.length" class="mt-2 col-span-full">
+          <div v-if="filteredPaymentGateways?.nodes?.length" class="mt-2 col-span-full">
             <h2 class="mb-4 text-xl font-semibold">{{ t('messages.billing.paymentOptions') }}</h2>
-            <PaymentOptions v-model="orderInput.paymentMethod" class="mb-4" :paymentGateways="paymentGateways" />
+            <PaymentOptions v-model="orderInput.paymentMethod" class="mb-4" :paymentGateways="filteredPaymentGateways" />
             <!-- DISABLED STRIPE ELEMENT FOR TESTING -->
             <!-- <StripeElement v-if="stripe" v-show="orderInput.paymentMethod?.id === 'stripe'" :stripe="stripe" @updateElement="handleStripeElement" /> -->
             

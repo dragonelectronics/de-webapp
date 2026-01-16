@@ -1,6 +1,7 @@
 <script setup>
 const { getOrderQuery, setOrderQuery } = await useSorting();
-const { storeSettings } = useAppConfig();
+const appConfig = useAppConfig();
+const storeSettings = appConfig?.storeSettings ?? {};
 const selectedOrder = ref(getOrderQuery());
 const orderby = ref(selectedOrder.value.orderBy || 'price');
 const order = ref(selectedOrder.value.order || 'ASC');
