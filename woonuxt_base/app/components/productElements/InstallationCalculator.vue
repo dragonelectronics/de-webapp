@@ -5,7 +5,7 @@
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
-      <h3 class="text-lg font-semibold">Installation Service</h3>
+      <h3 class="text-lg font-semibold">Installation Service by Dragon Electronics Team</h3>
     </div>
     <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
       <div>
@@ -17,7 +17,7 @@
             class="w-4 h-4 text-accent bg-gray-100 border-gray-300 rounded focus:ring-accent focus:ring-2"
           />
           <label for="include-installation" class="text-sm text-gray-900 cursor-pointer">
-            Include Professional Installation
+            Click to Include
           </label>
         </div>
       </div>
@@ -32,17 +32,17 @@
               min="0"
               :max="maxAdditionalMeters"
               step="1"
-              class="w-24 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+              class="w-15 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
             />
             <span class="text-sm text-gray-600">
               additional meters
               <span v-if="installationFee?.max_installation_distance" class="text-xs text-gray-500">
-                (max {{ maxAdditionalMeters }}m)
+                [max {{ maxAdditionalMeters }}m]
               </span>
             </span>
           </div>
           <p class="text-xs text-gray-500 mt-1">
-            First 3 meters included in base fee. Enter only additional meters required.
+            Enter only additional meters required. First 3 meters included in base fee. 
             <span v-if="installationFee?.max_installation_distance" class="font-medium">
               Maximum total distance: {{ installationFee.max_installation_distance }}m
             </span>
@@ -64,10 +64,19 @@
               <span>{{ formatPrice(additionalCost) }}</span>
             </div>
             <div class="flex justify-between font-semibold pt-2 border-t">
-              <span>Total Installation Fee:</span>
+              <span>Total Fee:</span>
               <span class="text-accent">{{ formatPrice(totalInstallationFee) }}</span>
             </div>
           </div>
+        </div>
+        
+        <!-- Site Survey Contact Info -->
+        <div class="mt-4 text-center text-sm text-gray-600">
+          <p>If you prefer site survey, call 
+            <a href="tel:52526721" class="font-semibold text-primary hover:text-primary-dark transition-colors">5252-6721</a> | 
+            <a href="tel:52526712" class="font-semibold text-primary hover:text-primary-dark transition-colors">5252-6712</a> | 
+            <a href="tel:52881888" class="font-semibold text-primary hover:text-primary-dark transition-colors">5288-1888</a>
+          </p>
         </div>
       </div>
     </div>

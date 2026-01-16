@@ -27,8 +27,9 @@ const isOnSale = computed(() => selectedTerms.value.length > 0);
       @click="toggleSale"
       :class="[
         'relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none',
-        isOnSale ? 'bg-primary' : 'bg-gray-600'
+        isOnSale ? 'bg-gray-600' : 'bg-gray-600'
       ]"
+      :style="isOnSale ? 'background-color: rgb(254, 0, 0);' : ''"
       :aria-pressed="isOnSale"
       aria-label="Toggle on-sale filter"
     >
@@ -42,6 +43,6 @@ const isOnSale = computed(() => selectedTerms.value.length > 0);
     </button>
     
     <!-- Label -->
-    <span class="text-sm font-medium text-gray-900">Promo Only</span>
+    <span class="text-sm font-bold" style="color: rgb(254, 0, 0);">Promo Only</span>
   </div>
 </template>

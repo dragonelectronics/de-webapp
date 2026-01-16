@@ -114,8 +114,8 @@ const { generateProductUrl } = useHelpers();
           <div class="overflow-y-auto max-h-[90vh]">
             <!-- Header -->
             <div class="bg-primary text-white p-6">
-              <h2 class="text-2xl font-bold mb-2">Choose the Right Air Conditionner</h2>
-              <p class="text-sm opacity-90">Calculate the perfect cooling capacity required for my room</p>
+              <h2 class="text-2xl font-bold mb-2">Choose the Right Air Conditioner</h2>
+              <p class="text-sm opacity-90">Calculate cooling capacity required for my room</p>
             </div>
 
             <!-- Step 1: Input Form -->
@@ -129,7 +129,7 @@ const { generateProductUrl } = useHelpers();
                     <!-- Length -->
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
-                        L <span class="text-gray-400">(m)</span>
+                        L <span class="text-gray-400">[m]</span>
                       </label>
                       <input
                         v-model.number="dimensions.length"
@@ -144,7 +144,7 @@ const { generateProductUrl } = useHelpers();
                     <!-- Width -->
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
-                        W <span class="text-gray-400">(m)</span>
+                        W <span class="text-gray-400">[m]</span>
                       </label>
                       <input
                         v-model.number="dimensions.width"
@@ -159,7 +159,7 @@ const { generateProductUrl } = useHelpers();
                     <!-- Height -->
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
-                        H <span class="text-gray-400">(m)</span>
+                        H <span class="text-gray-400">[m]</span>
                       </label>
                       <input
                         v-model.number="dimensions.height"
@@ -202,7 +202,7 @@ const { generateProductUrl } = useHelpers();
                 <!-- Disclaimer -->
                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
                   <p class="text-xs text-gray-600">
-                    * For multi-storeys & apartments, a survey should be done to verify accessibility for whether or not we can install outdoor unit.
+                    * For multi-storeys & apartments, a survey should be done to verify accessibility for whether or not we can install outdoor unit, and to comply with syndic cahier des charges.
                   </p>
                 </div>
 
@@ -220,7 +220,7 @@ const { generateProductUrl } = useHelpers();
             <div v-else-if="step === 'results'" class="p-6">
               <!-- BTU Result -->
               <div class="bg-primary text-white rounded-lg p-6 mb-6 text-center">
-                <p class="text-sm opacity-90 mb-2">Recommended BTU Capacity</p>
+                <p class="text-sm opacity-90 mb-2">Recommended Cooling Capacity</p>
                 <p class="text-4xl font-bold mb-1">{{ formatBTU(recommendation.requiredBTU) }}</p>
                 <p class="text-xs opacity-75">Based on {{ cubicMeters }} m³ room volume</p>
               </div>
@@ -371,7 +371,7 @@ const { generateProductUrl } = useHelpers();
                     <!-- Total BTU Summary -->
                     <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
                       <div class="flex justify-between items-center">
-                        <span class="font-semibold text-gray-700">Total Coverage:</span>
+                        <span class="font-semibold text-gray-700">Total:</span>
                         <span class="text-lg font-bold text-primary">{{ formatBTU(acCombination.totalBTU) }}</span>
                       </div>
                     </div>

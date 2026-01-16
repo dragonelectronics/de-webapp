@@ -16,7 +16,7 @@ const { wishlistLink } = useAuth();
         <div class="mb-1 font-semibold text-white">Shop with Dragon Electronics</div>
         <div class="text-sm text-gray-300">
           <a class="py-1.5 block hover:text-white transition-colors" href="/">TV</a>
-          <a href="/" class="py-1.5 block hover:text-white transition-colors">Built-in Appliance</a>
+          <a href="/" class="py-1.5 block hover:text-white transition-colors">Built-In Appliance</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Refrigerator</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Washing Machine</a>
           <a href="/" class="py-1.5 block hover:text-white transition-colors">Air Conditioner</a>

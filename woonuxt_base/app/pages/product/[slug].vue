@@ -40,6 +40,7 @@ const quantity = ref<number>(1);
 const activeVariation = ref<Variation | null>(null);
 const activeTab = ref<number>(0); // 0 for features, 1 for specs
 const variation = ref<VariationAttribute[]>([]);
+const showAllFeatures = ref<boolean>(false);
 const indexOfTypeAny = computed<number[]>(() => checkForVariationTypeOfAny(product.value));
 const attrValues = ref();
 const isSimpleProduct = computed<boolean>(() => product.value?.type === ProductTypesEnum.SIMPLE);
@@ -232,6 +233,41 @@ const productModel = computed(() => {
   
   const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
   return modelMeta?.value || null;
+});
+
+// Process features HTML to split into visible and hidden items
+const processedFeaturesHtml = computed(() => {
+  const html = product.value?.shortDescription || product.value?.description || '';
+  if (!html) return { visibleHtml: '', hiddenHtml: '', totalItems: 0, hasMore: false };
+  
+  // Extract list items using regex
+  const liRegex = /<li[^>]*>[\s\S]*?<\/li>/gi;
+  const listItems = html.match(liRegex) || [];
+  const totalItems = listItems.length;
+  
+  // If 4 or fewer items, return all as visible
+  if (totalItems <= 4) {
+    return { visibleHtml: html, hiddenHtml: '', totalItems, hasMore: false };
+  }
+  
+  // Split into visible (first 4) and hidden (rest)
+  const visibleItems = listItems.slice(0, 4);
+  const hiddenItems = listItems.slice(4);
+  
+  // Get the wrapper tags (ul or ol)
+  const wrapperMatch = html.match(/^<(ul|ol)([^>]*)>/i);
+  const wrapperTag = wrapperMatch ? wrapperMatch[1] : 'ul';
+  const wrapperAttrs = wrapperMatch ? wrapperMatch[2] : '';
+  
+  const visibleHtml = `<${wrapperTag}${wrapperAttrs}>${visibleItems.join('')}</${wrapperTag}>`;
+  const hiddenHtml = `<${wrapperTag}${wrapperAttrs}>${hiddenItems.join('')}</${wrapperTag}>`;
+  
+  return { 
+    visibleHtml, 
+    hiddenHtml, 
+    totalItems, 
+    hasMore: true 
+  };
 });
 
 // Extract full specs HTML blocks from WooCommerce meta data
@@ -501,7 +537,7 @@ onMounted(async () => {
             {{ type.name }}
             <LazyWPAdminLink :link="`/wp-admin/post.php?post=${product.databaseId}&action=edit`">Edit</LazyWPAdminLink>
           </h1>
-          <div v-if="productModel" class="text-sm text-gray-500 uppercase font-medium" style="line-height: 0.25rem;">
+          <div v-if="productModel" class="text-sm text-gray-500 uppercase font-bold" style="line-height: 0.25rem;">
             MODEL {{ productModel }}
           </div>
         </div>
@@ -591,17 +627,33 @@ onMounted(async () => {
             <!-- Product Description with Features and Specs Tabs - Mobile optimized -->
             <div class="mb-6 md:mb-8">
               <nav class="border-b flex gap-4 md:gap-8 tabs-inline">
-                <button type="button" :class="activeTab === 0 ? 'active' : ''" @click.prevent="activeTab = 0">Features</button>
+                <button type="button" :class="activeTab === 0 ? 'active' : ''" @click.prevent="activeTab = 0">Key Features</button>
                 <button type="button" :class="activeTab === 1 ? 'active' : ''" @click.prevent="activeTab = 1">Specs</button>
               </nav>
               
               <div class="tab-contents-inline">
                 <!-- Features tab - shows short description -->
-                <div
-                  v-if="activeTab === 0"
-                  class="font-light prose text-sm md:text-base mt-4"
-                  v-html="product.shortDescription || product.description"
-                />
+                <div v-if="activeTab === 0" class="mt-4">
+                  <div class="font-light prose text-sm md:text-base">
+                    <!-- Always visible items -->
+                    <div v-html="processedFeaturesHtml.visibleHtml" />
+                    
+                    <!-- Collapsible items with transition -->
+                    <Transition name="expand">
+                      <div v-if="showAllFeatures" v-html="processedFeaturesHtml.hiddenHtml" />
+                    </Transition>
+                  </div>
+                  
+                  <!-- Show More/Less Button -->
+                  <button
+                    v-if="processedFeaturesHtml.hasMore"
+                    @click="showAllFeatures = !showAllFeatures"
+                    class="mt-4 text-primary hover:text-primary-dark font-semibold text-sm flex items-center gap-1 transition-colors duration-200"
+                  >
+                    <span>{{ showAllFeatures ? 'Show Less' : `Show More (${processedFeaturesHtml.totalItems - 4} more)` }}</span>
+                    <Icon :name="showAllFeatures ? 'ion:chevron-up' : 'ion:chevron-down'" size="18" />
+                  </button>
+                </div>
                 
                 <!-- Specs tab - labeled HTML blocks; first visible section has no separator -->
                 <div
@@ -652,7 +704,7 @@ onMounted(async () => {
 
               <!-- Hire Purchase Calculator -->
               <HirePurchaseCalculator
-                v-if="totalPrice >= 5000"
+                v-if="totalPrice >= 1000"
                 :total-price="totalPrice"
                 :is-e-o-l-product="isEOLProduct"
                 class="mb-6 md:mb-8"
@@ -757,6 +809,34 @@ input[type='number']::-webkit-inner-spin-button {
 
 .tab-contents-inline {
   min-height: 100px;
+}
+
+/* Reduce margin on feature list containers */
+.tab-contents-inline .prose :deep(ul),
+.tab-contents-inline .prose :deep(ol) {
+  margin-bottom: 0.25em;
+  margin-top: 0.25em;
+}
+
+/* Smooth expand/collapse transition */
+.expand-enter-active,
+.expand-leave-active {
+  transition: all 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+.expand-enter-from,
+.expand-leave-to {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.expand-enter-to,
+.expand-leave-from {
+  max-height: 1000px;
+  opacity: 1;
+  transform: translateY(0);
 }
 </style>
 

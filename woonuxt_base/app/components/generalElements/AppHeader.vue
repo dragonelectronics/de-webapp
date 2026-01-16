@@ -114,54 +114,8 @@ const toggleCareDropdown = () => {
       >
         <div class="p-6">
           <div class="grid grid-cols-2 gap-8">
-            <!-- Left Column (Top 8 by popularity) -->
+            <!-- Left Column (Alphabetically sorted A-K) -->
             <div class="space-y-3">
-              <NuxtLink
-                to="/built-in-appliance"
-                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                @click="closeShopDropdown"
-              >
-                <div class="w-6 h-6 rounded flex items-center justify-center">
-                  <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="M20.5 9h-17M9 6h.125M6 6h.125M15 6h.125M17.5 6h.125m1.378 15.004H4.997a2 2 0 0 1-2-2.001V4.997a2 2 0 0 1 2-2h14.006a2 2 0 0 1 2 2v14.006a2 2 0 0 1-2 2ZM5.569 12H18.43v6.431H5.57z"></path>
-                </svg>
-                </div>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Built-In Appliance</span>
-              </NuxtLink>
-
-              <NuxtLink
-                to="/tv"
-                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                @click="closeShopDropdown"
-              >
-                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="M15.5 15h-7m-5.75 5.5V19a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v1.5M5.6 12h12.8c.56 0 .84 0 1.054-.109a1 1 0 0 0 .437-.437C20 11.24 20 10.96 20 10.4V3.6c0-.56 0-.84-.109-1.054a1 1 0 0 0-.437-.437C19.24 2 18.96 2 18.4 2H5.6c-.56 0-.84 0-1.054.109a1 1 0 0 0 .437.437C4 2.76 4 3.04 4 3.6v6.8c0 .56 0 .84.109 1.054a1 1 0 0 0 .437.437C4.76 12 5.04 12 5.6 12Z"></path>
-                </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">TV</span>
-              </NuxtLink>
-
-              <NuxtLink
-                to="/washing-machine-dryer"
-                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                @click="closeShopDropdown"
-              >
-                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="M20.78 8H3m13-2.5h2m-9.464 11a1.91 1.91 0 0 1 .584-2.536l.001-.001a1.91 1.91 0 0 1 2.193.037l1.372.999c.65.473 1.527.488 2.193.037l.001-.001a1.91 1.91 0 0 0 .584-2.536M5 21h13.779a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Zm9.828-9.328a4 4 0 1 1-5.657 5.656 4 4 0 0 1 5.657-5.656Z"></path>
-                </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Washer & Dryer</span>
-              </NuxtLink>
-
-              <NuxtLink
-                to="/refrigerator-freezer"
-                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                @click="closeShopDropdown"
-              >
-                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="M19 11.11H5.5M16 14v2m0-10v2m1.25 13H6.75a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2Z"></path>
-                </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Refrigerator</span>
-              </NuxtLink>
-
               <NuxtLink
                 to="/menu-aircon"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
@@ -171,17 +125,6 @@ const toggleCareDropdown = () => {
                   <path stroke-linecap="round" d="M18 13v-1a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v1m12-7h-2m-4 13.5V21m5.25-2.25L16.5 18m-9.75.75L7.5 18M19 13H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3Z"></path>
                 </svg>
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Air Conditioner & Dehumidifier</span>
-              </NuxtLink>
-
-              <NuxtLink 
-                to="/kitchen-hood" 
-                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                @click="closeShopDropdown"
-              >
-                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="M4 19.18v1m4.002-.173v.944m4.002-1.77v1m4.002-.117v.944m4.001-1.828v1m-2-6.676h-2.001m0-10.504v3.001l2.88 4.8M8.001 3v3.001l-2.879 4.8m3.381-4.797h7m4.003 10.001H4.501a1.5 1.5 0 0 1-1.5-1.5v-1.5a2 2 0 0 1 2-2.002h14.006a2 2 0 0 1 2 2.001v1.5a1.5 1.5 0 0 1-1.5 1.501Z"></path>
-                </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Kitchen Hood</span>
               </NuxtLink>
 
               <NuxtLink 
@@ -196,37 +139,18 @@ const toggleCareDropdown = () => {
                 </svg>
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Audio</span>
               </NuxtLink>
-            </div>
 
-            <!-- Right Column (Remaining 8) -->
-            <div class="space-y-3">
-              <NuxtLink 
-                to="/microwave" 
+              <NuxtLink
+                to="/built-in-appliance"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
-              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-  <path stroke-linecap="round" stroke-linejoin="round" d="
-    M1.2 5.44h21.54c.24 0 .44.2.44.44v11.41c0 .24-.2.44-.44.44H1.2a.44.44 0 0 1-.44-.44V5.88c0-.24.2-.44.44-.44Z 
-    M17.64 5.44v12.29
-    M19.04 8.81h2.85
-    M20.44 13a1.16 1.16 0 1 1 0 2.32 1.16 1.16 0 0 1 0-2.32Z
-    M3 7.68h12.4v7.63H3z
-  " />
-</svg>
-                
-              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Microwave Oven</span>
-              </NuxtLink>
-
-              <NuxtLink 
-                to="/vacuum-cleaner" 
-                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                @click="closeShopDropdown"
-              >
-                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="M19.753 22A2.25 2.25 0 0 0 22 19.75a2.25 2.25 0 0 0-2.247-2.25 2.25 2.25 0 0 0-2.247 2.25A2.25 2.25 0 0 0 19.753 22Zm0 0H10.09a1.574 1.574 0 0 1-1.573-1.575 4.72 4.72 0 0 1 4.719-4.725h5.168a1.8 1.8 0 0 1 1.798 1.8M8.966 19.3h3.146a1.8 1.8 0 0 0 1.798-1.8v-1.8m-.899-.45V4.897A2.894 2.894 0 0 0 9.878 2.01a2.894 2.894 0 0 0-2.616 2.432L4.472 22M2 22h4.045"></path>
+                <div class="w-6 h-6 rounded flex items-center justify-center">
+                  <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" d="M20.5 9h-17M9 6h.125M6 6h.125M15 6h.125M17.5 6h.125m1.378 15.004H4.997a2 2 0 0 1-2-2.001V4.997a2 2 0 0 1 2-2h14.006a2 2 0 0 1 2 2v14.006a2 2 0 0 1-2 2ZM5.569 12H18.43v6.431H5.57z"></path>
                 </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Vacuum Cleaner</span>
+                </div>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Built-In Appliance</span>
               </NuxtLink>
 
               <NuxtLink 
@@ -238,6 +162,17 @@ const toggleCareDropdown = () => {
                   <path stroke-linecap="round" d="M21.004 8.999H2.996M10 5.997h4.002m5.002 15.007H4.997a2 2 0 0 1-2-2.001V4.997a2 2 0 0 1 2-2h14.006a2 2 0 0 1 2 2v14.006a2 2 0 0 1-2 2Zm-6.52-8.763 1.438 1.924a2.4 2.4 0 0 1-1.918 3.838 2.4 2.4 0 0 1-1.92-3.838l1.44-1.924a.6.6 0 0 1 .96 0Z"></path>
                 </svg>
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Dishwasher</span>
+              </NuxtLink>
+
+              <NuxtLink 
+                to="/electric-fan" 
+                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="closeShopDropdown"
+              >
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9 2 .33.658c.113.228.17.342.235.441A2 2 0 0 0 11 3.986c.118.014.245.014.5.014s.382 0 .5-.014a2 2 0 0 0 1.435-.887c.065-.099.122-.213.236-.44L14 2m-2.5 11V4.5m0 8.5c-.465 0-.697 0-.89.038a2 2 0 0 0-1.572 1.572C9 14.803 9 15.035 9 15.5m2.5-2.5c.465 0 .697 0 .89.038a2 2 0 0 1 1.572 1.572c.038.193.038.675.038 1.14M10 18H4.2c-1.12 0-1.68 0-2.108-.218a2 2 0 0 1-.874-.874C1 16.48 1 15.92 1 14.8V14l8 1.75m4 .25h5.8c1.12 0 1.68 0 2.108.218a2 2 0 0 1 .874.874C22 17.52 22 18.88 22 20l-8-1.5V20c0 3-5 3-5 0v-1.5"></path>
+                </svg>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Fan</span>
               </NuxtLink>
 
               <NuxtLink 
@@ -258,6 +193,60 @@ const toggleCareDropdown = () => {
                   </g>
                 </svg>
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Free Standing Cooker</span>
+              </NuxtLink>
+
+              <NuxtLink 
+                to="/kitchen-hood" 
+                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="closeShopDropdown"
+              >
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" d="M4 19.18v1m4.002-.173v.944m4.002-1.77v1m4.002-.117v.944m4.001-1.828v1m-2-6.676h-2.001m0-10.504v3.001l2.88 4.8M8.001 3v3.001l-2.879 4.8m3.381-4.797h7m4.003 10.001H4.501a1.5 1.5 0 0 1-1.5-1.5v-1.5a2 2 0 0 1 2-2.002h14.006a2 2 0 0 1 2 2.001v1.5a1.5 1.5 0 0 1-1.5 1.501Z"></path>
+                </svg>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Kitchen Hood</span>
+              </NuxtLink>
+            </div>
+
+            <!-- Right Column (Alphabetically sorted M-W) -->
+            <div class="space-y-3">
+              <NuxtLink 
+                to="/microwave" 
+                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="closeShopDropdown"
+              >
+              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="
+    M1.2 5.44h21.54c.24 0 .44.2.44.44v11.41c0 .24-.2.44-.44.44H1.2a.44.44 0 0 1-.44-.44V5.88c0-.24.2-.44.44-.44Z 
+    M17.64 5.44v12.29
+    M19.04 8.81h2.85
+    M20.44 13a1.16 1.16 0 1 1 0 2.32 1.16 1.16 0 0 1 0-2.32Z
+    M3 7.68h12.4v7.63H3z
+  " />
+</svg>
+                
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Microwave Oven</span>
+              </NuxtLink>
+
+              <NuxtLink
+                to="/refrigerator-freezer"
+                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="closeShopDropdown"
+              >
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" d="M19 11.11H5.5M16 14v2m0-10v2m1.25 13H6.75a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2Z"></path>
+                </svg>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Refrigerator</span>
+              </NuxtLink>
+
+              <NuxtLink 
+                to="/small-kitchen-appliances" 
+                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="closeShopDropdown"
+              >
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" d="M16.47 11.36v2.548M3.053 7.56h17.894C21.53 7.56 22 7.11 22 6.554V5.025C22 2.802 20.115 2 17.79 2H6.21C3.886 2 2 2.802 2 5.025v1.53c0 .555.471 1.006 1.053 1.006Zm.706 0h3.038c.088 0 .16.068.16.152v11.535c0 .085.071.153.16.153h13.27c.089 0 .16.069.16.153v2.507a.157.157 0 0 1-.16.152H2.16A.157.157 0 0 1 2 22.06v-2.507c0-.084.072-.153.16-.153h1.279c.088 0 .16-.068.16-.153V7.713c0-.084.072-.152.16-.152ZM16.31 19.4c2.727 0 4.949-2.073 5.034-4.662.002-.084-.07-.153-.158-.153h-9.753a.154.154 0 0 0-.158.153c.085 2.589 2.306 4.662 5.035 4.662Zm-2.16-8.949h4.478c.088 0 .16-.068.16-.153V7.701a.157.157 0 0 0-.16-.153h-4.477a.157.157 0 0 0-.16.153v2.598c0 .085.072.153.16.153Z"></path>
+                </svg>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Small Appliance</span>
               </NuxtLink>
 
               <NuxtLink 
@@ -284,52 +273,38 @@ const toggleCareDropdown = () => {
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Steam Clothing Care</span>
               </NuxtLink>
 
-              <NuxtLink 
-                to="/electric-fan" 
+              <NuxtLink
+                to="/tv"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
                 <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="m9 2 .33.658c.113.228.17.342.235.441A2 2 0 0 0 11 3.986c.118.014.245.014.5.014s.382 0 .5-.014a2 2 0 0 0 1.435-.887c.065-.099.122-.213.236-.44L14 2m-2.5 11V4.5m0 8.5c-.465 0-.697 0-.89.038a2 2 0 0 0-1.572 1.572C9 14.803 9 15.035 9 15.5m2.5-2.5c.465 0 .697 0 .89.038a2 2 0 0 1 1.572 1.572c.038.193.038.675.038 1.14M10 18H4.2c-1.12 0-1.68 0-2.108-.218a2 2 0 0 1-.874-.874C1 16.48 1 15.92 1 14.8V14l8 1.75m4 .25h5.8c1.12 0 1.68 0 2.108.218a2 2 0 0 1 .874.874C22 17.52 22 18.88 22 20l-8-1.5V20c0 3-5 3-5 0v-1.5"></path>
+                  <path stroke-linecap="round" d="M15.5 15h-7m-5.75 5.5V19a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v1.5M5.6 12h12.8c.56 0 .84 0 1.054-.109a1 1 0 0 0 .437-.437C20 11.24 20 10.96 20 10.4V3.6c0-.56 0-.84-.109-1.054a1 1 0 0 0-.437-.437C19.24 2 18.96 2 18.4 2H5.6c-.56 0-.84 0-1.054.109a1 1 0 0 0 .437.437C4 2.76 4 3.04 4 3.6v6.8c0 .56 0 .84.109 1.054a1 1 0 0 0 .437.437C4.76 12 5.04 12 5.6 12Z"></path>
                 </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Fan</span>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">TV</span>
               </NuxtLink>
 
               <NuxtLink 
-                to="/small-kitchen-appliances" 
+                to="/vacuum-cleaner" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
                 <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="M16.47 11.36v2.548M3.053 7.56h17.894C21.53 7.56 22 7.11 22 6.554V5.025C22 2.802 20.115 2 17.79 2H6.21C3.886 2 2 2.802 2 5.025v1.53c0 .555.471 1.006 1.053 1.006Zm.706 0h3.038c.088 0 .16.068.16.152v11.535c0 .085.071.153.16.153h13.27c.089 0 .16.069.16.153v2.507a.157.157 0 0 1-.16.152H2.16A.157.157 0 0 1 2 22.06v-2.507c0-.084.072-.153.16-.153h1.279c.088 0 .16-.068.16-.153V7.713c0-.084.072-.152.16-.152ZM16.31 19.4c2.727 0 4.949-2.073 5.034-4.662.002-.084-.07-.153-.158-.153h-9.753a.154.154 0 0 0-.158.153c.085 2.589 2.306 4.662 5.035 4.662Zm-2.16-8.949h4.478c.088 0 .16-.068.16-.153V7.701a.157.157 0 0 0-.16-.153h-4.477a.157.157 0 0 0-.16.153v2.598c0 .085.072.153.16.153Z"></path>
+                  <path stroke-linecap="round" d="M19.753 22A2.25 2.25 0 0 0 22 19.75a2.25 2.25 0 0 0-2.247-2.25 2.25 2.25 0 0 0-2.247 2.25A2.25 2.25 0 0 0 19.753 22Zm0 0H10.09a1.574 1.574 0 0 1-1.573-1.575 4.72 4.72 0 0 1 4.719-4.725h5.168a1.8 1.8 0 0 1 1.798 1.8M8.966 19.3h3.146a1.8 1.8 0 0 0 1.798-1.8v-1.8m-.899-.45V4.897A2.894 2.894 0 0 0 9.878 2.01a2.894 2.894 0 0 0-2.616 2.432L4.472 22M2 22h4.045"></path>
                 </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Small Appliance</span>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Vacuum Cleaner</span>
               </NuxtLink>
-              <!-- <NuxtLink 
-                to="/menu-pc" 
+
+              <NuxtLink
+                to="/washing-machine-dryer"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >
                 <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" d="m7.217 5.39 10.465-1.22C19.98 3.902 22 5.68 22 7.973c0 2.291-2.02 4.07-4.318 3.802l-10.465-1.22m0-5.166v5.167m0-5.167L3.145 4.045A.868.868 0 0 0 2 4.862v6.221a.868.868 0 0 0 1.145.817l4.072-1.344m6.957.86 4.348.431v6.745c0 .778-.637 1.408-1.422 1.408a1.42 1.42 0 0 1-1.4-1.156z"></path>
+                  <path stroke-linecap="round" d="M20.78 8H3m13-2.5h2m-9.464 11a1.91 1.91 0 0 1 .584-2.536l.001-.001a1.91 1.91 0 0 1 2.193.037l1.372.999c.65.473 1.527.488 2.193.037l.001-.001a1.91 1.91 0 0 0 .584-2.536M5 21h13.779a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Zm9.828-9.328a4 4 0 1 1-5.657 5.656 4 4 0 0 1 5.657-5.656Z"></path>
                 </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Personal Care</span>
-              </NuxtLink> -->
-
-              <!-- <NuxtLink 
-                to="/menu-iron" 
-                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                @click="closeShopDropdown"
-              >
-                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 300 300" stroke="currentColor" stroke-width="60">
-                  <g transform="translate(0.000000,300.000000) scale(0.100000,-0.100000)">
-                    <path d="M2714 2455 c-7 -18 -1 -65 16 -126 15 -53 9 -88 -24 -126 -23 -27 -25 -27 -44 -10 -30 27 -54 18 -119 -41 l-58 -54 -505 1 c-415 1 -521 -1 -595 -14 -358 -62 -680 -274 -918 -606 -83 -117 -192 -331 -237 -466 -33 -102 -34 -103 -65 -103 -49 0 -55 -14 -55 -121 0 -75 4 -101 16 -113 14 -14 143 -16 1273 -16 990 0 1261 3 1273 13 13 10 17 38 20 152 3 118 7 146 25 180 26 49 55 76 111 104 24 12 45 28 48 35 8 21 -123 692 -146 743 -11 26 -28 55 -37 65 -16 17 -14 21 25 61 40 41 53 79 32 92 -6 4 0 19 16 38 36 42 54 88 54 134 -1 39 -29 158 -43 181 -11 17 -56 15 -63 -3z m-72 -362 c18 -16 18 -17 -3 -39 -20 -22 -23 -22 -46 -7 l-24 16 22 23 c27 29 27 29 51 7z m-146 -90 c67 -23 146 -102 167 -168 27 -84 130 -649 118 -653 -5 -2 -28 -17 -51 -33 -54 -39 -97 -109 -111 -181 l-12 -58 -1158 0 c-1038 0 -1159 2 -1159 15 0 24 68 201 106 278 185 367 486 645 822 757 159 53 219 58 748 59 425 1 486 -1 530 -16z m112 -1215 l-3 -43 -1205 0 -1205 0 -3 43 -3 42 1211 0 1211 0 -3 -42z"/>
-                    <path d="M1668 1820 c-220 -27 -421 -175 -509 -377 -33 -75 -39 -104 -28 -124 9 -18 36 -19 724 -19 l714 0 20 26 c12 15 21 37 21 49 0 13 -20 110 -45 216 -32 135 -52 200 -66 214 -19 19 -34 20 -392 21 -204 1 -402 -2 -439 -6z m817 -247 c21 -93 40 -174 43 -180 3 -10 -40 -13 -197 -13 l-201 0 0 90 c0 78 -2 91 -19 100 -11 6 -87 10 -175 10 -187 0 -186 1 -186 -122 l0 -78 -260 0 c-172 0 -260 3 -260 10 0 29 57 117 115 179 43 46 88 81 134 105 121 63 133 65 572 65 l395 1 39 -167z m-437 -135 l3 -58 -106 0 -105 0 0 60 0 61 103 -3 102 -3 3 -57z"/>
-                    <path d="M1130 1100 c-8 -14 -8 -26 0 -40 10 -19 21 -20 380 -20 322 0 371 2 384 16 19 18 19 20 6 45 -10 18 -25 19 -385 19 -364 0 -375 -1 -385 -20z"/>
-                  </g>
-                </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Iron</span>
-              </NuxtLink> -->
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Washer & Dryer</span>
+              </NuxtLink>
             </div>
           </div>
         </div>

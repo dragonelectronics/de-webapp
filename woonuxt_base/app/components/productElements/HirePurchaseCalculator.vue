@@ -30,7 +30,7 @@
             <!-- Deposit Percentage Selection -->
             <div>
               <label for="deposit-percent" class="block text-sm font-medium text-gray-700 mb-2">
-                Deposit Percentage
+                Percentage Deposit
               </label>
               <select
                 id="deposit-percent"
@@ -53,7 +53,7 @@
                 v-model="selectedPeriod"
                 @change="calculatePayments"
                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent">
-                <option v-for="option in periodOptions" :key="option.months" :value="option.rate">
+                <option v-for="option in availablePeriodOptions" :key="option.months" :value="option.rate">
                   {{ option.label }}
                 </option>
               </select>
@@ -68,16 +68,16 @@
                   <span class="font-semibold">{{ formatPrice(totalPrice) }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                  <span class="text-sm text-gray-600">Deposit ({{ (selectedDepositPercent * 100).toFixed(0) }}%):</span>
+                  <span class="text-sm text-gray-600">Deposit [{{ (selectedDepositPercent * 100).toFixed(0) }}%]:</span>
                   <span class="font-semibold text-accent">{{ formatPrice(calculatedDeposit) }}</span>
                 </div>
                 <div class="flex justify-between items-center pt-2 border-t">
                   <span class="text-sm text-gray-600">Monthly Payment:</span>
                   <span class="font-semibold text-lg text-accent">{{ formatPrice(monthlyPayment) }}</span>
                 </div>
-                <div class="flex justify-between items-center text-xs text-gray-500">
-                  <span>Total Amount Payable:</span>
-                  <span>{{ formatPrice(totalPayable) }}</span>
+                <div class="flex justify-between items-center pt-2 border-t">
+                  <span class="text-sm font-bold text-gray-900">Total Amount Payable:</span>
+                  <span class="text-lg font-bold text-gray-900">{{ formatPrice(totalPayable) }}</span>
                 </div>
               </div>
             </div>
@@ -120,6 +120,7 @@ const periodOptions = [
   { months: 24, rate: 0.053, label: '24 Months' },
   { months: 30, rate: 0.044, label: '30 Months' },
   { months: 36, rate: 0.038, label: '36 Months' },
+  { months: 48, rate: 0.030, label: '48 Months' },
 ];
 
 const isExpanded = ref(true); // Start expanded by default
@@ -130,6 +131,26 @@ const selectedPeriod = ref(0.095); // Default 12 months
 const calculatedDeposit = ref(0);
 const monthlyPayment = ref(0);
 const totalPayable = ref(0);
+
+// Filter period options based on minimum monthly payment of Rs 100
+const availablePeriodOptions = computed(() => {
+  const price = props.totalPrice;
+  const percent = selectedDepositPercent.value;
+  
+  // Calculate deposit
+  let deposit = Math.round(price * percent);
+  if (props.isEOLProduct && percent === 0.1) {
+    deposit = Math.round(deposit / 10) * 10;
+  }
+  
+  const remainingAmount = price - deposit;
+  
+  // Filter options where monthly payment >= 100
+  return periodOptions.filter(option => {
+    const monthly = Math.round(remainingAmount * option.rate);
+    return monthly >= 100;
+  });
+});
 
 // Calculate payments based on selected options
 const calculatePayments = () => {
@@ -163,8 +184,18 @@ const formatPrice = (price: number) => {
   return `Rs ${price.toLocaleString()}`;
 };
 
-// Calculate on mount and when totalPrice changes
-watch(() => props.totalPrice, () => {
+// Watch for deposit changes and ensure selected period is valid
+watch([selectedDepositPercent, () => props.totalPrice], () => {
+  // Check if current selected period is still available
+  const isCurrentPeriodAvailable = availablePeriodOptions.value.some(
+    option => option.rate === selectedPeriod.value
+  );
+  
+  // If not available, select the first available option
+  if (!isCurrentPeriodAvailable && availablePeriodOptions.value.length > 0) {
+    selectedPeriod.value = availablePeriodOptions.value[0].rate;
+  }
+  
   calculatePayments();
 }, { immediate: true });
 

@@ -150,7 +150,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
 </script>
 
 <template>
-  <div class="relative group rounded-3xl bg-white overflow-hidden shadow-lg hover:shadow-lg transition-all duration-300">
+  <div class="relative group rounded-3xl bg-white overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 cursor-pointer">
     <!-- Product Title and Badges -->
     <div class="p-4 sm:p-6 pb-2">
       <div class="flex items-start justify-between gap-3 mb-3">
@@ -205,7 +205,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
         class="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-primary hover:text-primary-dark font-medium text-sm underline transition-colors duration-200 bg-gray-100 px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 whitespace-nowrap"
       >
         <Icon name="ion:calculator-outline" size="16" class="text-primary flex-shrink-0" />
-        <span>Choose the Right AirCon</span>
+        <span>Choose the Right AC</span>
       </button>
     </div>
 

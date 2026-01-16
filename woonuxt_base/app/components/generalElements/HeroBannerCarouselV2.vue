@@ -133,7 +133,7 @@ const startProgressAnimation = () => {
   slideProgress.value = [0, 0, 0]
   
   // Start progress animation for current slide
-  const slideDuration = 5000 // 5 seconds
+  const slideDuration = 7000 // 5 seconds
   const updateInterval = 50 // Update every 50ms for smooth animation
   const progressIncrement = (updateInterval / slideDuration) * 100
   
