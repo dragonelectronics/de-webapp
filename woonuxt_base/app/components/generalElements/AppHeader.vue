@@ -124,7 +124,7 @@ const toggleCareDropdown = () => {
                 <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                   <path stroke-linecap="round" d="M18 13v-1a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v1m12-7h-2m-4 13.5V21m5.25-2.25L16.5 18m-9.75.75L7.5 18M19 13H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3Z"></path>
                 </svg>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Air Conditioner & Dehumidifier</span>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Air Conditioner</span>
               </NuxtLink>
 
               <NuxtLink 
@@ -151,6 +151,23 @@ const toggleCareDropdown = () => {
                 </svg>
                 </div>
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Built-In Appliance</span>
+              </NuxtLink>
+
+              <NuxtLink 
+                to="/dehumidifier" 
+                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="closeShopDropdown"
+              >
+              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 64 64" stroke="currentColor" stroke-width="3px">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M44.65,4h-25.3c-2.76,0-5,2.24-5,5v44c0,2.76,2.24,5,5,5h25.3c2.76,0,5-2.24,5-5V9c0-2.76-2.24-5-5-5Z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M49.65,10.38c0,2.76-2.24,5-5,5h-25.3c-2.76,0-5-2.24-5-5"/>
+              <path stroke-linecap="round" stroke-miterlimit="10" d="M20,8.1h24"/>
+              <path stroke-linecap="round" stroke-miterlimit="10" d="M22,11.61h20"/>
+              <path stroke-linecap="round" stroke-miterlimit="10" d="M19.35,58v2"/>
+              <path stroke-linecap="round" stroke-miterlimit="10" d="M44.65,58v2"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M39.8,40.07c0,4.25-3.49,7.68-7.8,7.68s-7.8-3.44-7.8-7.68c0-6.2,4.4-11.95,7.8-15.32,3.65,3.59,7.8,9.07,7.8,15.32Z"/>
+              </svg>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Dehumidifier</span>
               </NuxtLink>
 
               <NuxtLink 
@@ -304,6 +321,17 @@ const toggleCareDropdown = () => {
                   <path stroke-linecap="round" d="M20.78 8H3m13-2.5h2m-9.464 11a1.91 1.91 0 0 1 .584-2.536l.001-.001a1.91 1.91 0 0 1 2.193.037l1.372.999c.65.473 1.527.488 2.193.037l.001-.001a1.91 1.91 0 0 0 .584-2.536M5 21h13.779a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Zm9.828-9.328a4 4 0 1 1-5.657 5.656 4 4 0 0 1 5.657-5.656Z"></path>
                 </svg>
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Washer & Dryer</span>
+              </NuxtLink>
+
+              <NuxtLink 
+                to="/coming-soon" 
+                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="closeShopDropdown"
+              >
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Coming Soon</span>
               </NuxtLink>
             </div>
           </div>
