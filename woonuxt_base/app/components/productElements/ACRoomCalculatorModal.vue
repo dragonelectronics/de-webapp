@@ -79,8 +79,8 @@ const handleClose = () => {
 
 // Format BTU for display
 const formatBTU = (btu: number) => {
-  if (!btu || btu === 0) return '0 BTU/Hr';
-  return `${btu.toLocaleString()} BTU/Hr`;
+  if (!btu || btu === 0) return '0 BTU|Hr';
+  return `${btu.toLocaleString()} BTU|Hr`;
 };
 
 // Generate product URL helper
@@ -202,7 +202,7 @@ const { generateProductUrl } = useHelpers();
                 <!-- Disclaimer -->
                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
                   <p class="text-xs text-gray-600">
-                    * For multi-storeys & apartments, a survey should be done to verify accessibility for whether or not we can install outdoor unit, and to comply with syndic cahier des charges.
+                    * For multi-storeys & apartments, a survey should be done to assess accessibility & confirm whether installation of outdoor unit is possible in compliance with the syndic's cahier des charges
                   </p>
                 </div>
 
