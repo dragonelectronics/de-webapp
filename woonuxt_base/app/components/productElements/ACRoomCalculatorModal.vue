@@ -202,8 +202,7 @@ const { generateProductUrl } = useHelpers();
                 <!-- Disclaimer -->
                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
                   <p class="text-xs text-gray-600">
-                    * For multi-storeys & apartments, a survey should be done to assess accessibility & confirm whether installation of outdoor unit is possible in compliance with the syndic's cahier des charges
-                  </p>
+                    For multi-storeys & apartments, we recommend a survey to assess site conditions and accessibility, to determine whether or not the installation of the Outdoor Unit is in compliance with syndic Terms of Reference [aka "Cahier des Charges"]                  </p>
                 </div>
 
                 <!-- Calculate Button -->

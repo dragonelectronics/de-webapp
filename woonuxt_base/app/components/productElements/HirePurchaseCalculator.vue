@@ -123,7 +123,7 @@ const periodOptions = [
   { months: 48, rate: 0.030, label: '48 Months' },
 ];
 
-const isExpanded = ref(true); // Start expanded by default
+const isExpanded = ref(false); // Start collapsed by default
 
 const selectedDepositPercent = ref(0.1); // Default 10%
 const selectedPeriod = ref(0.095); // Default 12 months

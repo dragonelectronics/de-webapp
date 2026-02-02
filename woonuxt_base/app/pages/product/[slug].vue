@@ -301,7 +301,7 @@ const specsSections = computed(() => {
   if (productSpecsHtml.value.btu) {
     sections.push({
       key: 'btu',
-      label: 'BTU Specs',
+      label: 'BTU Capacity',
       icon: 'ph:thermometer-simple-light',
       html: productSpecsHtml.value.btu as string,
     });
@@ -310,7 +310,7 @@ const specsSections = computed(() => {
   if (productSpecsHtml.value.dimension) {
     sections.push({
       key: 'dimension',
-      label: 'Dimensions',
+      label: 'Dimensions | Weight',
       icon: 'ph:ruler-light',
       html: productSpecsHtml.value.dimension as string,
     });
@@ -545,15 +545,15 @@ onMounted(async () => {
         <!-- Pricing and Add to Cart - Stacked on mobile, side by side on desktop -->
         <div class="flex flex-col md:flex-row items-center gap-4">
           <!-- Price layout matching ProductCardAlternate -->
-          <div class="flex items-start gap-2 md:gap-3">
+          <div class="flex items-center gap-2 md:gap-3">
                 <!-- Savings and crossed out price (only for sale items) -->
                 <div v-if="type.salePrice && type.regularPrice" style="font-size: 1.2em;" class="flex flex-col gap-0 pt-0.5">
               <span class="text-green-600 font-semibold leading-tight">
               Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
-              <span class="text-right text-gray-500 line-through leading-tight">
-                <span style="font-weight: 600;">Rs</span><span class="font-semibold">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
-              </span>
+              <span class="text-right text-gray-500 font-semibold leading-tight whitespace-nowrap">Retail Price <span style="font-weight: 600;" class="line-through">Rs</span> <span class="font-semibold line-through">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+            </span>
+                
             </div>
             <!-- Main price with VAT INC underneath -->
             <div class="flex flex-col">
@@ -564,9 +564,9 @@ onMounted(async () => {
                 ]">
                 <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</span>
               </span>
-              <span class="text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[2px]">
+              <!-- <span class="text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[2px]">
                 VAT INC
-              </span>
+              </span> -->
             </div>
             
         
@@ -575,10 +575,10 @@ onMounted(async () => {
              v-if="isVariableProduct || isSimpleProduct"
              type="button"
              @click="handleAddToCartSticky"
-             class="rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center min-w-[150px] p-2.5 gap-4 items-center justify-center focus:outline-none w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200" 
+             class="rounded-full bg-accent hover:bg-accent-dark text-white flex items-center justify-center aspect-square w-12 h-12 md:w-14 md:h-14 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 active:scale-95 hover:scale-105 shadow-md hover:shadow-lg relative" 
              :disabled="disabledAddToCart || isAddingToCartSticky">
-             <span>{{ addToCartButtonTextSticky }}</span>
-             <LoadingIcon v-if="isAddingToCartSticky" stroke="4" size="12" color="#fff" />
+             <Icon v-if="!isAddingToCartSticky" name="mdi:cart-plus" size="24" class="md:w-7 md:h-7" />
+             <LoadingIcon v-if="isAddingToCartSticky" stroke="4" size="20" color="#fff" class="absolute" />
            </button>
         </div>
       </div>
@@ -664,7 +664,7 @@ onMounted(async () => {
                     v-for="(section, index) in specsSections"
                     :key="section.key"
                     :class="[
-                      index === 0 ? 'pt-1' : 'pt-2 border-t border-gray-200'
+                      index === 0 ? 'pt-1' : 'pt-2'
                     ]"
                   >
                     <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">

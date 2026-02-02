@@ -35,7 +35,7 @@ const categoryTitle = computed(() => {
     <span class="font-normal">{{ (page - 1) * productsPerPage + 1 + ' ' }}</span>
     <span>{{ $t('messages.shop.productResultCount.to') + ' ' }}</span>
     <span class="font-normal">{{ Math.min(page * productsPerPage, products.length) + ' ' }}</span>
-    (<span>{{ $t('messages.shop.productResultCount.of') }}</span> <span class="font-normal">{{ products.length }} {{ products.length === 1 ? 'Model' : 'Models' }}</span
+    (<span>total</span> <span class="font-normal">{{ products.length }} {{ products.length === 1 ? 'Model' : 'Models' }}</span
     >)
   </div>
 </template>
