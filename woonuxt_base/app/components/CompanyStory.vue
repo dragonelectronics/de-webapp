@@ -242,10 +242,6 @@ const sidebarContent = ref(null)
 const yearRefs = ref([])
 const sidebarOffset = ref(0)
 
-// #region agent log
-fetch('http://127.0.0.1:7242/ingest/6d390f08-6ca8-4343-b967-ac5dffc71be2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'CompanyStory.vue:244',message:'Initial state on script load',data:{showSidebar:showSidebar.value},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H1'})}).catch(()=>{});
-// #endregion
-
 // Get unique years for sidebar
 const uniqueYears = computed(() => {
   return [...new Set(milestones.value.map(m => m.year))]
@@ -319,14 +315,8 @@ const setupFirstItemObserver = () => {
   firstItemObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        // #region agent log
-        fetch('http://127.0.0.1:7242/ingest/6d390f08-6ca8-4343-b967-ac5dffc71be2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'CompanyStory.vue:323',message:'firstItemObserver fired',data:{isIntersecting:entry.isIntersecting,boundingTop:entry.boundingClientRect.top,currentShowSidebar:showSidebar.value,scrollY:window.scrollY},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H1'})}).catch(()=>{});
-        // #endregion
         // Show sidebar if first item is in viewport OR has been scrolled past
         showSidebar.value = entry.isIntersecting || entry.boundingClientRect.top < 0
-        // #region agent log
-        fetch('http://127.0.0.1:7242/ingest/6d390f08-6ca8-4343-b967-ac5dffc71be2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'CompanyStory.vue:328',message:'firstItemObserver set showSidebar',data:{newShowSidebar:showSidebar.value,calculation:`${entry.isIntersecting} || ${entry.boundingClientRect.top < 0}`},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H1'})}).catch(()=>{});
-        // #endregion
       })
     },
     {
@@ -345,21 +335,12 @@ const setupClosingObserver = () => {
   closingObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        // #region agent log
-        fetch('http://127.0.0.1:7242/ingest/6d390f08-6ca8-4343-b967-ac5dffc71be2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'CompanyStory.vue:349',message:'closingObserver fired',data:{isIntersecting:entry.isIntersecting,intersectionRatio:entry.intersectionRatio,currentShowSidebar:showSidebar.value,scrollY:window.scrollY,boundingTop:entry.boundingClientRect.top},timestamp:Date.now(),sessionId:'debug-session',runId:'post-fix',hypothesisId:'H2,H4,H5'})}).catch(()=>{});
-        // #endregion
         if (entry.isIntersecting) {
           showSidebar.value = false
-          // #region agent log
-          fetch('http://127.0.0.1:7242/ingest/6d390f08-6ca8-4343-b967-ac5dffc71be2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'CompanyStory.vue:355',message:'closingObserver hiding sidebar',data:{newShowSidebar:showSidebar.value},timestamp:Date.now(),sessionId:'debug-session',runId:'post-fix',hypothesisId:'H4'})}).catch(()=>{});
-          // #endregion
         } else if (entry.boundingClientRect.top < window.innerHeight) {
           // Only re-enable sidebar if closing section has exited viewport going UP (scrolling back up)
           // Don't enable on initial page load when closing section is far below
           showSidebar.value = true
-          // #region agent log
-          fetch('http://127.0.0.1:7242/ingest/6d390f08-6ca8-4343-b967-ac5dffc71be2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'CompanyStory.vue:364',message:'closingObserver showing sidebar (scrolled back up)',data:{newShowSidebar:showSidebar.value,boundingTop:entry.boundingClientRect.top,innerHeight:window.innerHeight},timestamp:Date.now(),sessionId:'debug-session',runId:'post-fix',hypothesisId:'H2'})}).catch(()=>{});
-          // #endregion
         }
       })
     },
@@ -393,17 +374,11 @@ const isYearPassed = (year) => {
 }
 
 onMounted(async () => {
-  // #region agent log
-  fetch('http://127.0.0.1:7242/ingest/6d390f08-6ca8-4343-b967-ac5dffc71be2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'CompanyStory.vue:387',message:'onMounted start',data:{showSidebar:showSidebar.value,scrollY:window.scrollY},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H3'})}).catch(()=>{});
-  // #endregion
   await nextTick()
   setupObserver()
   
   // Wait for refs to be populated
   setTimeout(() => {
-    // #region agent log
-    fetch('http://127.0.0.1:7242/ingest/6d390f08-6ca8-4343-b967-ac5dffc71be2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'CompanyStory.vue:395',message:'Setting up observers after timeout',data:{showSidebar:showSidebar.value,scrollY:window.scrollY},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H3'})}).catch(()=>{});
-    // #endregion
     setupFirstItemObserver()
     setupClosingObserver()
     updateSidebarScroll()

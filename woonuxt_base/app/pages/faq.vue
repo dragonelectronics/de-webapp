@@ -44,6 +44,18 @@ useHead({
                 All FAQs
               </a>
               <a
+                href="#why-choose-us"
+                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
+              >
+                Why Choose Us?
+              </a>
+              <a
+                href="#after-sales"
+                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
+              >
+                After Sales Support
+              </a>
+              <a
                 href="#delivery"
                 class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
               >
@@ -53,7 +65,7 @@ useHead({
                 href="#orders"
                 class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
               >
-                Orders
+                Orders & Payments
               </a>
               <a
                 href="#returns"
@@ -73,6 +85,30 @@ useHead({
               >
                 Customer Support
               </a>
+              <a
+                href="#urgent-repairs"
+                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
+              >
+                Urgent Repairs
+              </a>
+              <a
+                href="#business"
+                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
+              >
+                Business & Corporate
+              </a>
+              <a
+                href="#hours"
+                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
+              >
+                Operating Hours
+              </a>
+              <a
+                href="#careers"
+                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
+              >
+                Careers & Opportunities
+              </a>
             </nav>
           </div>
         </div>
@@ -90,38 +126,91 @@ useHead({
 
           <!-- Category-specific FAQs -->
           <div class="space-y-12">
+            <section id="why-choose-us">
+              <FAQ
+                title="Why Choose Us?"
+                category="Why Choose Us?"
+                :show-search="false"
+              />
+            </section>
+
+            <section id="after-sales">
+              <FAQ
+                title="After Sales Support"
+                category="After Sales Support"
+                :show-search="false"
+              />
+            </section>
+
             <section id="delivery">
               <FAQ
                 title="Delivery & Shipping"
-                :max-items="3"
+                category="Delivery & Shipping"
+                :show-search="false"
               />
             </section>
 
             <section id="orders">
               <FAQ
-                title="Orders & Tracking"
-                :max-items="2"
+                title="Orders & Payments"
+                category="Orders & Payments"
+                :show-search="false"
               />
             </section>
 
             <section id="returns">
               <FAQ
                 title="Returns & Exchanges"
-                :max-items="2"
+                category="Returns & Exchanges"
+                :show-search="false"
               />
             </section>
 
             <section id="warranty">
               <FAQ
-                title="Warranty Information"
-                :max-items="2"
+                title="Warranty"
+                category="Warranty"
+                :show-search="false"
               />
             </section>
 
             <section id="support">
               <FAQ
                 title="Customer Support"
-                :max-items="2"
+                category="Customer Support"
+                :show-search="false"
+              />
+            </section>
+
+            <section id="urgent-repairs">
+              <FAQ
+                title="Urgent Repairs"
+                category="Urgent Repairs"
+                :show-search="false"
+              />
+            </section>
+
+            <section id="business">
+              <FAQ
+                title="Business & Corporate"
+                category="Business & Corporate"
+                :show-search="false"
+              />
+            </section>
+
+            <section id="hours">
+              <FAQ
+                title="Operating Hours"
+                category="Operating Hours"
+                :show-search="false"
+              />
+            </section>
+
+            <section id="careers">
+              <FAQ
+                title="Careers & Opportunities"
+                category="Careers & Opportunities"
+                :show-search="false"
               />
             </section>
           </div>
@@ -144,14 +233,14 @@ useHead({
               to="/contact"
               class="inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors"
             >
-              Contact Support
+              Contact Us
             </NuxtLink>
-            <a
-              href="tel:1-800-DRAGON-1"
+            <NuxtLink
+              to="/store-locator"
               class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
             >
-              Call 1-800-DRAGON-1
-            </a>
+              Find a Store
+            </NuxtLink>
           </div>
         </div>
       </div>

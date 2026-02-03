@@ -13,66 +13,145 @@ const props = withDefaults(defineProps<{
   maxItems?: number;
   showCategories?: boolean;
   showSearch?: boolean;
+  category?: string;
 }>(), {
   title: 'Frequently Asked Questions',
   maxItems: undefined,
   showCategories: false,
   showSearch: true,
+  category: undefined,
 });
 
 // FAQ state
 const openItems = ref<Set<string>>(new Set());
 const searchQuery = ref('');
 
-// Placeholder FAQ data
+// FAQ data
 const faqData = ref<FAQItem[]>([
+  // Why Choose Us?
   {
     id: '1',
-    question: 'What are your delivery options?',
-    answer: 'We offer standard delivery (3-5 business days), express delivery (1-2 business days), and same-day delivery for orders placed before 12 PM in select areas.',
-    category: 'Delivery & Shipping'
+    question: 'The Dragon Electronics difference',
+    answer: 'At Dragon Electronics, we care for our customers and believe that every purchase is part of an emotional journey. We have a readily available Customer Relationship Team to assist you with any query. Our dedicated service centre team is born ready to assist you with your spare parts needs. Got a broken-down appliance? No worries, our after-sales support team is within the reach of one phone call, and we always aim for fast repairs.',
+    category: 'Why Choose Us?'
   },
   {
     id: '2',
-    question: 'How can I track my order?',
-    answer: 'Once your order is shipped, you will receive a tracking number via email. You can also track your order by logging into your account and viewing your order history.',
-    category: 'Orders'
+    question: 'Are you an authorised distributor of the brands you sell?',
+    answer: 'Yes. We are the sole authorised representative of LG, Ariston, TurboAir, and Ufesa in Mauritius. All our products are 100% genuine and sourced directly from the manufacturers.',
+    category: 'Why Choose Us?'
   },
   {
     id: '3',
-    question: 'What is your return policy?',
-    answer: 'We offer a 30-day return policy for most items. Products must be in their original condition and packaging. Some items like personalized products may not be eligible for return.',
-    category: 'Returns'
+    question: 'Do you carry spare parts?',
+    answer: 'Yes. We maintain 99% spare parts availability to ensure fast repair times and minimal inconvenience for our customers.',
+    category: 'Why Choose Us?'
   },
+  // After Sales Support
   {
     id: '4',
-    question: 'Do you offer warranty on products?',
-    answer: 'Yes, most of our products come with manufacturer warranties ranging from 1-5 years depending on the product. Extended warranty options are also available for purchase.',
-    category: 'Warranty'
+    question: 'Where is your service centre located?',
+    answer: 'Our Service Centre is based at our head office, Dragon House. Please visit our <a href="/contact">Contact page</a> for the exact location and directions.',
+    category: 'After Sales Support'
   },
   {
     id: '5',
-    question: 'How do I contact customer support?',
-    answer: 'You can reach our customer support team through our contact page, email at support@dragonelectronics.com, or by calling our hotline at 1-800-DRAGON-1 during business hours.',
-    category: 'Support'
+    question: 'How long do repairs usually take?',
+    answer: 'Repair times vary depending on the complexity of the issue and parts availability. Please <a href="/contact">contact our service centre</a> for an estimated timeline for your specific repair.',
+    category: 'After Sales Support'
   },
+  // Delivery and Shipping
   {
     id: '6',
-    question: 'Are there any installation services available?',
-    answer: 'Yes, we offer professional installation services for major appliances and electronics. Installation fees vary by product and are calculated at checkout.',
-    category: 'Services'
+    question: 'Do you install appliances after delivery?',
+    answer: 'Yes, we offer professional installation services for appliances. Installation options and fees will be communicated during the purchase process.',
+    category: 'Delivery & Shipping'
   },
+  // Orders and Payments
   {
     id: '7',
-    question: 'Do you price match competitors?',
-    answer: 'We offer a price match guarantee on identical items from authorized retailers. Bring proof of the lower price, and we\'ll match it plus give you an additional 10% discount.',
-    category: 'Pricing'
+    question: 'What are the accepted payment methods?',
+    answer: 'We accept various payment methods both online and in-store. Please <a href="/contact">contact us</a> or visit any of our <a href="/store-locator">showrooms</a> for detailed payment options available.',
+    category: 'Orders & Payments'
   },
+  // Returns and Exchanges
   {
     id: '8',
-    question: 'What payment methods do you accept?',
-    answer: 'We accept all major credit cards, debit cards, PayPal, Apple Pay, Google Pay, and financing through our partners. We also accept cash for in-store purchases.',
-    category: 'Payment'
+    question: 'What is your returns policy?',
+    answer: 'We have a comprehensive returns policy in place. Please <a href="/contact">contact our Customer Relationship Team</a> for specific details regarding returns and exchanges.',
+    category: 'Returns & Exchanges'
+  },
+  // Warranty
+  {
+    id: '9',
+    question: 'Do your products come with a warranty?',
+    answer: 'Absolutely. All products are covered by an official manufacturer\'s warranty, honoured locally through our certified service centre. Warranty periods vary by product category.',
+    category: 'Warranty'
+  },
+  // Customer Support
+  {
+    id: '10',
+    question: 'How can I contact you?',
+    answer: 'You can reach us through our <a href="/contact">Contact Us page</a>, by phone, email, or by visiting any of our <a href="/store-locator">showrooms</a> across Mauritius.',
+    category: 'Customer Support'
+  },
+  {
+    id: '11',
+    question: 'Where are your stores located?',
+    answer: 'We operate multiple showrooms across Mauritius. Visit our <a href="/store-locator">Store Locator page</a> to find the nearest location.',
+    category: 'Customer Support'
+  },
+  {
+    id: '12',
+    question: 'Can I get advice before purchasing a product?',
+    answer: 'Of course. We have a Customer Relationship Team to help you choose the right product for your needs. Feel free to <a href="/contact">contact us</a> for personalised recommendations.',
+    category: 'Customer Support'
+  },
+  // Urgent Repairs
+  {
+    id: '13',
+    question: 'I need an urgent repair. What should I do?',
+    answer: '<a href="/contact">Contact our service centre</a> directly for urgent repair requests. We will do our best to accommodate emergency situations, subject to technician availability and parts stock.',
+    category: 'Urgent Repairs'
+  },
+  // Business and Corporate
+  {
+    id: '14',
+    question: 'Why work with us?',
+    answer: 'You can trust us to complete your projects according to expectations. We have a proven track record of delivering quality appliance and electronics solutions for businesses.',
+    category: 'Business & Corporate'
+  },
+  {
+    id: '15',
+    question: 'Do you offer solutions for businesses and corporate clients?',
+    answer: 'Yes. We provide tailored appliance and electronics solutions for B2B projects across Mauritius.',
+    category: 'Business & Corporate'
+  },
+  {
+    id: '16',
+    question: 'Do you provide dedicated after-sales support for corporate clients?',
+    answer: 'Yes. Corporate clients benefit from access to genuine spare parts, and ongoing technical support through our service centre.',
+    category: 'Business & Corporate'
+  },
+  {
+    id: '17',
+    question: 'Who should I contact for business enquiries?',
+    answer: 'For business and corporate enquiries, please <a href="/contact">contact our B2B team</a> via phone, email or the website contact form.',
+    category: 'Business & Corporate'
+  },
+  // Operating Hours
+  {
+    id: '18',
+    question: 'What are your operating hours?',
+    answer: 'Operating hours vary by location. Please visit our <a href="/contact">Contact page</a> or <a href="/store-locator">Store Locator</a> for specific hours for each showroom, service centre, and warehouse.',
+    category: 'Operating Hours'
+  },
+  // Careers and Opportunities
+  {
+    id: '19',
+    question: 'Are you ready to be part of Dragon Electronics\' team?',
+    answer: 'We\'re always looking for talented individuals to join our team. Please visit our <a href="/careers">Careers page</a> or <a href="/contact">contact our HR department</a> for current opportunities.',
+    category: 'Careers & Opportunities'
   }
 ]);
 
@@ -85,6 +164,11 @@ const categories = computed(() => {
 const filteredFAQs = computed(() => {
   let items = faqData.value;
 
+  // Filter by category prop (for section-specific FAQs)
+  if (props.category) {
+    items = items.filter(item => item.category === props.category);
+  }
+
   // Filter by search query
   if (searchQuery.value.trim()) {
     const query = searchQuery.value.toLowerCase();
@@ -94,7 +178,7 @@ const filteredFAQs = computed(() => {
     );
   }
 
-  // Filter by category if showCategories is true and a category is selected
+  // Filter by selected category if showCategories is true and a category is selected
   if (props.showCategories && selectedCategory.value) {
     items = items.filter(item => item.category === selectedCategory.value);
   }
@@ -220,12 +304,7 @@ const selectCategory = (category: string) => {
             :id="`faq-answer-${item.id}`"
             class="px-6 pb-6 w-full"
           >
-            <div class="text-gray-700 leading-relaxed pl-4 border-l-4 border-primary/20">
-              {{ item.answer }}
-            </div>
-            <div v-if="item.category" class="mt-3 text-sm text-gray-500">
-              Category: {{ item.category }}
-            </div>
+            <div class="text-gray-700 leading-relaxed pl-4 border-l-4 border-primary/20 faq-answer" v-html="item.answer"></div>
           </div>
         </Transition>
       </div>
@@ -258,6 +337,11 @@ const selectCategory = (category: string) => {
 <style scoped lang="postcss">
 .faq-section {
   @apply max-w-4xl mx-auto;
+}
+
+/* Links in FAQ answers */
+.faq-answer :deep(a) {
+  @apply text-primary hover:text-primary-dark font-medium underline;
 }
 
 /* Custom scrollbar for webkit browsers */
