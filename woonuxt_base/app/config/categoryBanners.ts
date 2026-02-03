@@ -95,7 +95,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
       alt: 'Fan Warranty Information'
     }
   ],
-  'small-kitchen-appliances': [
+  'small-appliance': [
     {
       type: 'warranty',
       position: 'below-sidebar',

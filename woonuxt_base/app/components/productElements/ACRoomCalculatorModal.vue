@@ -83,6 +83,15 @@ const formatBTU = (btu: number) => {
   return `${btu.toLocaleString()} BTU|Hr`;
 };
 
+// Extract product model from WooCommerce meta data
+const getProductModel = (product: any) => {
+  const metaData = product?.metaData;
+  if (!metaData) return null;
+  
+  const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
+  return modelMeta?.value || null;
+};
+
 // Generate product URL helper
 const { generateProductUrl } = useHelpers();
 </script>
@@ -261,7 +270,7 @@ const { generateProductUrl } = useHelpers();
                           <!-- Product Info -->
                           <div class="flex-1 min-w-0">
                             <h4 class="font-semibold text-gray-900 mb-1 line-clamp-2">{{ product.name }}</h4>
-                            <p class="text-sm text-gray-600 mb-2">{{ formatBTU(acCombination.units[0].btu) }}</p>
+                            <p v-if="getProductModel(product)" class="text-xs text-gray-500 uppercase font-bold mb-2">MODEL {{ getProductModel(product) }}</p>
                             <div class="flex items-center gap-2 flex-wrap">
                               <p class="text-lg font-bold" :class="product.salePrice ? 'text-primary' : 'text-gray-800'">
                                 {{ product.salePrice || product.regularPrice }}
@@ -339,6 +348,7 @@ const { generateProductUrl } = useHelpers();
                               <!-- Product Info -->
                               <div class="flex-1 min-w-0">
                                 <h4 class="font-semibold text-gray-900 text-sm line-clamp-2">{{ product.name }}</h4>
+                                <p v-if="getProductModel(product)" class="text-xs text-gray-500 uppercase font-bold">MODEL {{ getProductModel(product) }}</p>
                                 <div class="flex items-center gap-2 flex-wrap mt-1">
                                   <p class="text-sm font-bold" :class="product.salePrice ? 'text-primary' : 'text-gray-800'">
                                     {{ product.salePrice || product.regularPrice }}

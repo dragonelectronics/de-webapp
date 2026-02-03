@@ -16,7 +16,7 @@
                 
                   <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-white drop-shadow-lg">
                     Elevate the game with up to 40% off TVs 
-                    <span class="text-accent">Save up to Rs20,000</span>
+                    <span class="text-accent">Save up to Rs 20,000</span>
                   </h1>
                 </div>
                 

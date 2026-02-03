@@ -206,9 +206,9 @@ export function useHelpers() {
    */
   const formatPrice = (price: string): string => {
     const runtimeConfig = useRuntimeConfig();
-    const currencySymbol = runtimeConfig?.public?.CURRENCY_SYMBOL || 'Rs.';
+    const currencySymbol = runtimeConfig?.public?.CURRENCY_SYMBOL || 'Rs';
     const numericPrice = parseFloat(price);
-    return `${currencySymbol}${numericPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `${currencySymbol} ${numericPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   };
 
   /**

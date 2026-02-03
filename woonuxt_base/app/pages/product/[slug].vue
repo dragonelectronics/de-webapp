@@ -520,7 +520,7 @@ onMounted(async () => {
     <!-- New Sticky Title Bar - Hidden on mobile/tablet, visible on desktop (1024px+) -->
     <ClientOnly>
       <div 
-          class="hidden lg:flex flex-col md:flex-row justify-between mb-4 mx-4 md:mx-auto"
+          class="hidden lg:flex flex-col md:flex-row md:items-center justify-between mb-4 mx-4 md:mx-auto"
           style="
             background-color: #f5f5f5;
             padding: 22px;
@@ -551,18 +551,17 @@ onMounted(async () => {
               <span class="text-green-600 font-semibold leading-tight">
               Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
-              <span class="text-right text-gray-500 font-semibold leading-tight whitespace-nowrap">Retail Price <span style="font-weight: 600;" class="line-through">Rs</span> <span class="font-semibold line-through">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+              <span class="text-right text-gray-500 font-semibold leading-tight whitespace-nowrap">Retail Price <span style="font-weight: 600;" class="line-through">Rs </span><span class="font-semibold line-through">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
             </span>
                 
             </div>
             <!-- Main price with VAT INC underneath -->
             <div class="flex flex-col">
+              <span v-if="type.salePrice" class="text-2xl font-semibold uppercase tracking-wide" style="color: #ff0000;">Promo</span>
               <span 
-                :class="[
-                  'text-2xl md:text-3xl leading-none',
-                  type.salePrice ? 'text-accent' : 'text-gray-800'
-                ]">
-                <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</span>
+                class="text-2xl md:text-3xl leading-none"
+                :style="{ color: type.salePrice ? '#ff0000' : '#1f2937' }">
+                <span style="font-weight: 600;">Rs </span><span class="font-bold">{{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</span>
               </span>
               <!-- <span class="text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[2px]">
                 VAT INC

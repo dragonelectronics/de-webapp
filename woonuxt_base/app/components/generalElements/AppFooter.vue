@@ -28,8 +28,8 @@ const { wishlistLink } = useAuth();
       <div class="w-3/7 lg:w-auto">
         <div class="text-sm text-gray-300">
           <a href="/microwave" class="py-1.5 block hover:text-white transition-colors">Microwave Oven</a>
-          <a href="/refrigerator-freezer" class="py-1.5 block hover:text-white transition-colors">Refrigerator</a>
-          <a href="/small-kitchen-appliances" class="py-1.5 block hover:text-white transition-colors">Small Appliance</a>
+          <a href="/refrigerator-freezer" class="py-1.5 block hover:text-white transition-colors">Refrigerator & Freezer</a>
+          <a href="/small-appliance" class="py-1.5 block hover:text-white transition-colors">Small Appliance</a>
           <a href="/styler-5-2kg-clothing-care-made-in-korea" class="py-1.5 block hover:text-white transition-colors">Steam Clothing Care</a>
           <a href="/tv" class="py-1.5 block hover:text-white transition-colors">TV</a>
           <a href="/vacuum-cleaner" class="py-1.5 block hover:text-white transition-colors">Vacuum Cleaner</a>
@@ -59,13 +59,13 @@ const { wishlistLink } = useAuth();
     </div>
     <div class="container border-t border-gray-700 flex items-center justify-center mb-2">
         <div class="copywrite flex flex-col w-full py-4">
-          <p class="text-xs text-gray-400 text-center mb-4 md:hidden">All prices are VAT included</p>
+          <p class="text-xs text-gray-400 text-center mb-4 md:hidden">All prices include VAT</p>
           <div class="flex items-center justify-between w-full">
             <p class="text-xs text-gray-400">
               <a href="https://woonuxt.com" target="_blank" class="hover:text-white transition-colors">Dragon Electronics 2025 V2</a>
               <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Senior Full Stack Developer" target="_blank" class="hover:text-white transition-colors">.</a>
             </p>
-            <p class="text-xs text-gray-400 text-center hidden md:block">All prices are VAT included</p>
+            <p class="text-xs text-gray-400 text-center hidden md:block">All prices include VAT</p>
             <div class="flex items-center gap-8">
               <div class="flex gap-4">
                 <NuxtLink to="/terms-and-conditions" class="text-xs text-gray-400 hover:text-white hover:underline transition-colors">

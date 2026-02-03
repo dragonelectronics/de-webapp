@@ -255,7 +255,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
           <div class="flex items-center gap-0 mb-1">
             <div class="flex-1 text-center">
               <span class="text-gray-500 leading-none" style="text-decoration: line-through; text-decoration-thickness: 1px; font-size: 1.2rem;">
-                <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+                <span style="font-weight: 600;">Rs </span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
               </span>
             </div>
             <div class="w-px h-6 bg-gray-300"></div>
@@ -267,7 +267,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
             <div class="w-px h-6 bg-gray-300"></div>
             <div class="flex-1 text-center">
               <span class="leading-none" style="color: #FE0000; font-size: 1.2rem;">
-                <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawSalePrice ? parseFloat(node.rawSalePrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+                <span style="font-weight: 600;">Rs </span><span class="font-bold">{{ node.rawSalePrice ? parseFloat(node.rawSalePrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
               </span>
             </div>
           </div>
@@ -292,7 +292,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
           <!-- Price -->
           <div class="mb-1">
             <span class="product-card-price text-gray-800 leading-none" style="font-size: 1.2rem;">
-              <span style="font-weight: 600;">Rs</span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+              <span style="font-weight: 600;">Rs </span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
             </span>
           </div>
           

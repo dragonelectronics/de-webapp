@@ -1,6 +1,7 @@
 fragment SimpleProduct on SimpleProduct {
   name
   slug
+  sku
   price
   rawPrice: price(format: RAW)
   date

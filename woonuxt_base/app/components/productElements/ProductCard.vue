@@ -183,7 +183,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
             <span v-if="node.salePrice && node.regularPrice" class="text-xs sm:text-sm text-gray-500 line-through">
               {{ node.regularPrice }}
             </span>
-            Save Rs{{ savings.toFixed(0) }}
+            Save Rs {{ savings.toFixed(0) }}
           </div>
         </div>
       </div>

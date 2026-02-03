@@ -64,7 +64,7 @@
               <h4 class="font-medium mb-3">Payment Breakdown:</h4>
               <div class="space-y-2">
                 <div class="flex justify-between items-center pb-2 border-b">
-                  <span class="text-sm text-gray-600">Total Price:</span>
+                  <span class="text-sm text-gray-600">Price:</span>
                   <span class="font-semibold">{{ formatPrice(totalPrice) }}</span>
                 </div>
                 <div class="flex justify-between items-center">
@@ -72,11 +72,15 @@
                   <span class="font-semibold text-accent">{{ formatPrice(calculatedDeposit) }}</span>
                 </div>
                 <div class="flex justify-between items-center pt-2 border-t">
-                  <span class="text-sm text-gray-600">Monthly Payment:</span>
+                  <span class="text-sm text-gray-600">Monthly Instalment:</span>
                   <span class="font-semibold text-lg text-accent">{{ formatPrice(monthlyPayment) }}</span>
                 </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600">Charges:</span>
+                  <span class="font-semibold text-gray-700">{{ formatPrice(totalCharges) }}</span>
+                </div>
                 <div class="flex justify-between items-center pt-2 border-t">
-                  <span class="text-sm font-bold text-gray-900">Total Amount Payable:</span>
+                  <span class="text-sm font-bold text-gray-900">Total Credit Price:</span>
                   <span class="text-lg font-bold text-gray-900">{{ formatPrice(totalPayable) }}</span>
                 </div>
               </div>
@@ -106,6 +110,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 // Deposit percentage options
 const depositOptions = [
+  { value: 0, label: 'Zero Deposit' },
   { value: 0.1, label: '10% Deposit' },
   { value: 0.2, label: '20% Deposit' },
   { value: 0.3, label: '30% Deposit' },
@@ -125,12 +130,13 @@ const periodOptions = [
 
 const isExpanded = ref(false); // Start collapsed by default
 
-const selectedDepositPercent = ref(0.1); // Default 10%
-const selectedPeriod = ref(0.095); // Default 12 months
+const selectedDepositPercent = ref(0); // Default Zero Deposit
+const selectedPeriod = ref(0.030); // Default 48 months
 
 const calculatedDeposit = ref(0);
 const monthlyPayment = ref(0);
 const totalPayable = ref(0);
+const totalCharges = ref(0);
 
 // Filter period options based on minimum monthly payment of Rs 100
 const availablePeriodOptions = computed(() => {
@@ -177,6 +183,9 @@ const calculatePayments = () => {
   const selectedPeriodOption = periodOptions.find(opt => opt.rate === period);
   const numberOfMonths = selectedPeriodOption?.months || 12;
   totalPayable.value = deposit + (monthly * numberOfMonths);
+  
+  // Calculate total charges/interest (total payable - original price)
+  totalCharges.value = totalPayable.value - price;
 };
 
 // Format price for display

@@ -6,7 +6,7 @@ const { brands } = defineProps({
 });
 
 const selectedBrands = ref(getFilter('brand') || []);
-const isOpen = ref(false);
+const isOpen = ref(true);
 
 watch(isFiltersActive, () => {
   // uncheck all checkboxes when filters are cleared

@@ -147,11 +147,11 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
             <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
               <path stroke-linecap="round" d="M19 11.11H5.5M16 14v2m0-10v2m1.25 13H6.75a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2Z"></path>
             </svg>
-            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Refrigerator</span>
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Refrigerator & Freezer</span>
           </NuxtLink>
 
           <NuxtLink 
-            to="/small-kitchen-appliances" 
+            to="/small-appliance" 
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >

@@ -56,7 +56,7 @@ const formatPrice = (rawPrice) => {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2
   }).format(maxPrice);
-  return `Rs${formattedNumber}`;
+  return `Rs ${formattedNumber}`;
 };
 
 watch(getSearchQuery, (value) => {

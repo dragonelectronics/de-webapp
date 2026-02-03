@@ -17,46 +17,24 @@
             class="w-4 h-4 text-accent bg-gray-100 border-gray-300 rounded focus:ring-accent focus:ring-2"
           />
           <label for="include-installation" class="text-sm text-gray-900 cursor-pointer">
-            Click to Include
+            Click to Include Installation
           </label>
         </div>
       </div>
 
       <div v-if="includeInstallation" class="space-y-4">
-        <div>
-          <div class="flex items-center space-x-2">
-            <input
-              id="cable-meters"
-              v-model.number="additionalMeters"
-              type="number"
-              min="0"
-              :max="maxAdditionalMeters"
-              step="1"
-              class="w-15 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-            />
-            <span class="text-sm text-gray-600">
-              additional meters
-              <span v-if="installationFee?.max_installation_distance" class="text-xs text-gray-500">
-                [max {{ maxAdditionalMeters }}m]
-              </span>
-            </span>
-          </div>
-          <p class="text-xs text-gray-500 mt-1">
-            Enter only additional meters required. First 3 meters included in base fee. 
-            <span v-if="installationFee?.max_installation_distance" class="font-medium">
-              Maximum total distance: {{ installationFee.max_installation_distance }}m
-            </span>
-          </p>
-          <p v-if="additionalMeters > maxAdditionalMeters" class="text-xs text-red-600 mt-1 font-medium">
-            ⚠ Maximum additional distance is {{ maxAdditionalMeters }}m
+        <!-- Disclaimer -->
+        <div class="text-center">
+          <p class="text-xs text-gray-600">
+            [Include Installation Materials | Exclude Electrical Power Installation & Core Drill]
           </p>
         </div>
-
+        
         <div class="bg-white p-3 rounded border">
           <h4 class="font-medium mb-2">Installation Fee Breakdown:</h4>
           <div class="space-y-1 text-sm">
             <div class="flex justify-between">
-              <span>Base installation fee:</span>
+              <span>Base installation fee [up to 3M Back to Back]:</span>
               <span>{{ formatPrice(installationFee.base_fee) }}</span>
             </div>
             <div v-if="additionalMeters > 0" class="flex justify-between">
@@ -69,6 +47,36 @@
             </div>
           </div>
         </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <input
+              id="cable-meters"
+              v-model.number="additionalMeters"
+              type="number"
+              min="0"
+              :max="maxAdditionalMeters"
+              step="1"
+              class="w-15 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+            />
+            <span class="text-sm text-gray-600">
+              additional meter
+              <span v-if="installationFee?.max_installation_distance" class="text-xs text-gray-500">
+                [max {{ maxAdditionalMeters }}M]
+              </span>
+            </span>
+          </div>
+          <p class="text-xs text-gray-500 mt-1">
+            Enter only additional meters required. 
+            <span v-if="installationFee?.max_installation_distance" class="font-medium">
+              Maximum total distance: {{ installationFee.max_installation_distance }}M
+            </span>
+          </p>
+          <p v-if="additionalMeters > maxAdditionalMeters" class="text-xs text-red-600 mt-1 font-medium">
+            ⚠ Maximum additional distance is {{ maxAdditionalMeters }}M
+          </p>
+        </div>
+
+     
         
         <!-- Site Survey Contact Info -->
         <div class="mt-4 text-center text-sm text-gray-600">
@@ -76,13 +84,6 @@
             <a href="tel:52526721" class="font-semibold text-primary hover:text-primary-dark transition-colors">5252-6721</a> | 
             <a href="tel:52526712" class="font-semibold text-primary hover:text-primary-dark transition-colors">5252-6712</a> | 
             <a href="tel:52881888" class="font-semibold text-primary hover:text-primary-dark transition-colors">5288-1888</a>
-          </p>
-        </div>
-        
-        <!-- Disclaimer -->
-        <div class="mt-4 text-center">
-          <p class="text-xs text-gray-600">
-            [Include Installation Materials | Exclude Electrical Power Installation & Core Drill]
           </p>
         </div>
       </div>
