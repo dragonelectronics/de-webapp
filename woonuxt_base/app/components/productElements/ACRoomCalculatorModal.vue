@@ -94,6 +94,21 @@ const getProductModel = (product: any) => {
 
 // Generate product URL helper
 const { generateProductUrl } = useHelpers();
+
+// Format price from raw value with Rs prefix
+const formatPrice = (product: any) => {
+  const rawPrice = product.rawSalePrice || product.rawRegularPrice;
+  if (!rawPrice) return '';
+  const num = parseFloat(rawPrice);
+  return `Rs ${num.toLocaleString()}`;
+};
+
+// Format regular price specifically
+const formatRegularPrice = (product: any) => {
+  if (!product.rawRegularPrice) return '';
+  const num = parseFloat(product.rawRegularPrice);
+  return `Rs ${num.toLocaleString()}`;
+};
 </script>
 
 <template>
@@ -272,9 +287,10 @@ const { generateProductUrl } = useHelpers();
                             <h4 class="font-semibold text-gray-900 mb-1 line-clamp-2">{{ product.name }}</h4>
                             <p v-if="getProductModel(product)" class="text-xs text-gray-500 uppercase font-bold mb-2">MODEL {{ getProductModel(product) }}</p>
                             <div class="flex items-center gap-2 flex-wrap">
-                              <p class="text-lg font-bold" :class="product.salePrice ? 'text-primary' : 'text-gray-800'">
-                                {{ product.salePrice || product.regularPrice }}
-                              </p>
+                              <p 
+                                class="text-lg font-bold" 
+                                :class="product.salePrice ? 'text-primary' : 'text-gray-800'"
+                              >{{ formatPrice(product) }}</p>
                               <span 
                                 v-if="product.salePrice" 
                                 class="text-xs font-semibold bg-primary text-white px-2 py-0.5 rounded"
@@ -282,9 +298,10 @@ const { generateProductUrl } = useHelpers();
                                 Promo
                               </span>
                             </div>
-                            <p v-if="product.salePrice && product.regularPrice" class="text-xs text-gray-500 line-through mt-1">
-                              {{ product.regularPrice }}
-                            </p>
+                            <p 
+                              v-if="product.salePrice && product.regularPrice" 
+                              class="text-xs text-gray-500 line-through mt-1"
+                            >{{ formatRegularPrice(product) }}</p>
                           </div>
 
                           <!-- Arrow -->
@@ -350,9 +367,10 @@ const { generateProductUrl } = useHelpers();
                                 <h4 class="font-semibold text-gray-900 text-sm line-clamp-2">{{ product.name }}</h4>
                                 <p v-if="getProductModel(product)" class="text-xs text-gray-500 uppercase font-bold">MODEL {{ getProductModel(product) }}</p>
                                 <div class="flex items-center gap-2 flex-wrap mt-1">
-                                  <p class="text-sm font-bold" :class="product.salePrice ? 'text-primary' : 'text-gray-800'">
-                                    {{ product.salePrice || product.regularPrice }}
-                                  </p>
+                                  <p 
+                                    class="text-sm font-bold" 
+                                    :class="product.salePrice ? 'text-primary' : 'text-gray-800'"
+                                  >{{ formatPrice(product) }}</p>
                                   <span 
                                     v-if="product.salePrice" 
                                     class="text-xs font-semibold bg-primary text-white px-1.5 py-0.5 rounded"
@@ -360,9 +378,10 @@ const { generateProductUrl } = useHelpers();
                                     Promo
                                   </span>
                                 </div>
-                                <p v-if="product.salePrice && product.regularPrice" class="text-xs text-gray-500 line-through mt-0.5">
-                                  {{ product.regularPrice }}
-                                </p>
+                                <p 
+                                  v-if="product.salePrice && product.regularPrice" 
+                                  class="text-xs text-gray-500 line-through mt-0.5"
+                                >{{ formatRegularPrice(product) }}</p>
                               </div>
 
                               <!-- Arrow -->
