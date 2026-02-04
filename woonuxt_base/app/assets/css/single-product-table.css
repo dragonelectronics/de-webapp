@@ -32,7 +32,7 @@
   .warranty .table tbody td,
   .warranty .table tbody th {
     padding: 7px 14px;
-    text-align: center;
+    text-align: left;
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     color: #222;
   }
@@ -41,7 +41,7 @@
   .warranty .table tbody th[scope="col"] {
     background-color: rgba(255, 255, 255, 0.35);
     font-weight: 600;
-    text-align: center;
+    text-align: left;
     border-right: 1px solid rgba(255, 255, 255, 0.3);
   }
   
