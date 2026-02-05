@@ -73,8 +73,15 @@
 
         <!-- Right Side - Callout Cards (50% width) -->
         <div class="w-full lg:w-1/2 flex flex-col gap-6">
-          <!-- Top: Banner Component with LG xboom -->
+          <!-- Top: Rogers Capital Banner -->
           <div 
+            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 rounded-[3rem] bg-cover bg-center bg-no-repeat"
+            style="background-image: url('/images/hero/ROGERS_CAPITAL_02.webp')"
+          >
+          </div>
+  
+          <!-- WhatsApp Banner (commented out) -->
+          <!-- <div 
             class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 flex items-center justify-center rounded-[3rem] bg-[#25D366] px-6 py-8"
             @click="handleServiceClick"
           >
@@ -87,8 +94,7 @@
                 <span class="text-[#25D366] font-bold text-lg">Whatsapp us</span>
               </button>
             </div>
-          </div>
-  
+          </div> -->
 
           <!-- Bottom: WhatsApp Banner -->
           <div class="flex-1">
