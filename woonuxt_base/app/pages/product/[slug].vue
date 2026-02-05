@@ -92,6 +92,31 @@ const stockStatus = computed(() => {
   return type.value?.stockStatus || StockStatusEnum.OUT_OF_STOCK;
 });
 
+// Format date helper for arrival date
+const formatArrivalDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
+  return date.toLocaleDateString('en-US', options);
+};
+
+// Computed for arrival date from meta tag
+const arrivalDate = computed(() => {
+  if (!product.value?.metaData) return null;
+  const noStockUntil = product.value.metaData.find((m: any) => m.key === '_no_stock_until');
+  const noStockUntilDate = product.value.metaData.find((m: any) => m.key === '_no_stock_until_date');
+  if (noStockUntil?.value === 'yes' && noStockUntilDate?.value) {
+    return formatArrivalDate(noStockUntilDate.value);
+  }
+  return null;
+});
+
+// Computed for "Last on Display" meta tag
+const isLastOnDisplay = computed(() => {
+  if (!product.value?.metaData) return false;
+  const lastOnDisplay = product.value.metaData.find((m: any) => m.key === '_last_on_display');
+  return lastOnDisplay?.value === 'yes';
+});
+
 const disabledAddToCart = computed(() => {
   const isOutOfStock = stockStatus.value === StockStatusEnum.OUT_OF_STOCK;
   const isInvalidType = !type.value;
@@ -715,6 +740,40 @@ onMounted(async () => {
                 :resources="productDocuments"
                 class="mb-6 md:mb-8"
               />
+
+              <!-- Stock Status with dot indicator -->
+              <div class="flex items-center gap-2 mb-4 text-sm font-medium">
+                <!-- Last on Display overrides normal stock status -->
+                <template v-if="isLastOnDisplay">
+                  <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                  <span class="text-violet-600">Last on Display</span>
+                </template>
+                <!-- Normal stock status -->
+                <template v-else>
+                  <span 
+                    class="w-2.5 h-2.5 rounded-full"
+                    :class="{
+                      'bg-green-500': stockStatus === StockStatusEnum.IN_STOCK,
+                      'bg-red-500': stockStatus === StockStatusEnum.OUT_OF_STOCK,
+                      'bg-yellow-500': stockStatus === StockStatusEnum.ON_BACKORDER
+                    }"
+                  ></span>
+                  <span 
+                    :class="{
+                      'text-green-600': stockStatus === StockStatusEnum.IN_STOCK,
+                      'text-red-600': stockStatus === StockStatusEnum.OUT_OF_STOCK,
+                      'text-yellow-600': stockStatus === StockStatusEnum.ON_BACKORDER
+                    }"
+                  >
+                    <template v-if="stockStatus === StockStatusEnum.IN_STOCK">{{ $t('messages.shop.inStock') }}</template>
+                    <template v-else-if="stockStatus === StockStatusEnum.OUT_OF_STOCK">
+                      {{ $t('messages.shop.outOfStock') }}
+                      <span v-if="arrivalDate" class="text-gray-600"> - Arrival on or about {{ arrivalDate }}</span>
+                    </template>
+                    <template v-else-if="stockStatus === StockStatusEnum.ON_BACKORDER">{{ $t('messages.shop.onBackorder') }}</template>
+                  </span>
+                </template>
+              </div>
               
               <!-- Mobile: Fixed bottom bar, Desktop: Static -->
               <div

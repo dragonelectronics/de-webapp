@@ -48,4 +48,5 @@ const tags = computed(() => getCommunicationTags(props.metaData));
 .communication-tag--sold { background-color: #4b5563; color: #ffffff; }
 .communication-tag--shop-pickup { background-color: #2563eb; color: #ffffff; }
 .communication-tag--no-stock-until { background-color: #f97316; color: #ffffff; }
+.communication-tag--last-on-display { background-color: #8b5cf6; color: #ffffff; }
 </style> 
