@@ -75,7 +75,7 @@
         <div class="w-full lg:w-1/2 flex flex-col gap-6">
           <!-- Top: Rogers Capital Banner -->
           <div 
-            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 rounded-[3rem] bg-cover bg-center bg-no-repeat"
+            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#233870] min-h-[200px] md:min-h-[250px] lg:min-h-[280px]"
             style="background-image: url('/images/hero/ROGERS_CAPITAL_02.webp')"
           >
           </div>
