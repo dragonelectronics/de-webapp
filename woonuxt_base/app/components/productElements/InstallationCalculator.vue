@@ -38,7 +38,7 @@
               <span>{{ formatPrice(installationFee.base_fee) }}</span>
             </div>
             <div v-if="additionalMeters > 0" class="flex justify-between">
-              <span>Additional {{ additionalMeters }}m @ {{ formatPrice(installationFee.additional_cost) }}/m:</span>
+              <span>Additional {{ additionalMeters }}M @ {{ formatPrice(installationFee.additional_cost) }}/M:</span>
               <span>{{ formatPrice(additionalCost) }}</span>
             </div>
             <div class="flex justify-between font-semibold pt-2 border-t">

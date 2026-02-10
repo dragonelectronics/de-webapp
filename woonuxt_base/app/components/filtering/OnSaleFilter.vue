@@ -43,6 +43,6 @@ const isOnSale = computed(() => selectedTerms.value.length > 0);
     </button>
     
     <!-- Label -->
-    <span class="text-sm font-bold" style="color: rgb(254, 0, 0);">PROMO ONLY</span>
+    <span class="text-sm font-bold" style="color: rgb(254, 0, 0); letter-spacing: 0.75px;">PROMO ONLY</span>
   </div>
 </template>

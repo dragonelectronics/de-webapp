@@ -18,33 +18,40 @@ export interface BTURecommendation {
 }
 
 export function useACCalculator() {
+  const METRES_TO_FEET = 3.28084;
+
+  /**
+   * Convert metres to feet, limited to 2 decimal places
+   */
+  function metresToFeet(m: number): number {
+    return parseFloat((m * METRES_TO_FEET).toFixed(2));
+  }
+
   /**
    * Calculate required BTU for a room
-   * Formula: volume × 241.67 BTU per m³
-   * Then apply 10% multipliers for environmental factors
+   * Formula: L(ft) × W(ft) × H(ft) × 7
+   * If room facing sunset: add 12%
+   * If iron roof: add 12%
    */
   function calculateBTU(dimensions: RoomDimensions): BTURecommendation {
     const { length, width, height, facingSunset, ironRoof } = dimensions;
-    
-    // Calculate cubic meters (room volume)
-    const cubicMeters = length * width * height;
-    
-    // Base factor calibrated for ~11600 BTU on 48 m³
-    const factor = 241.67; // BTU per m³
-    let btu = cubicMeters * factor;
-    
-    // Apply 10% multipliers
-    if (facingSunset) btu *= 1.1;
-    if (ironRoof) btu *= 1.1;
-    
-    // Round to nearest whole number
+
+    const lengthFt = metresToFeet(length);
+    const widthFt = metresToFeet(width);
+    const heightFt = metresToFeet(height);
+
+    let btu = lengthFt * widthFt * heightFt * 7;
+
+    if (facingSunset) btu *= 1.12;
+    if (ironRoof) btu *= 1.12;
+
     const requiredBTU = Math.round(btu);
-    
-    // Calculate effective multiplier for display
+
+    const cubicMeters = length * width * height;
     let multiplier = 1.0;
-    if (facingSunset) multiplier *= 1.1;
-    if (ironRoof) multiplier *= 1.1;
-    
+    if (facingSunset) multiplier *= 1.12;
+    if (ironRoof) multiplier *= 1.12;
+
     return {
       requiredBTU,
       cubicMeters,
@@ -119,19 +126,20 @@ export function useACCalculator() {
 
     if (availableBTUs.length === 0) return null;
 
-    // Check if a single unit is sufficient
-    for (const btu of availableBTUs) {
-      if (requiredBTU <= btu) {
-        return {
-          isSingleUnit: true,
-          totalBTU: btu,
-          units: [{
-            products: productsByBTU.get(btu)!,
-            count: 1,
-            btu: btu
-          }]
-        };
-      }
+    // Check if a single unit is sufficient - find the smallest BTU that meets requirement
+    const suitableBTUs = availableBTUs.filter(btu => btu >= requiredBTU);
+    if (suitableBTUs.length > 0) {
+      // Get the smallest suitable BTU (most efficient match)
+      const bestBTU = Math.min(...suitableBTUs);
+      return {
+        isSingleUnit: true,
+        totalBTU: bestBTU,
+        units: [{
+          products: productsByBTU.get(bestBTU)!,
+          count: 1,
+          btu: bestBTU
+        }]
+      };
     }
 
     // Need multiple units - find best combination

@@ -235,6 +235,43 @@ const handleSubmit = async () => {
 
     <main class="container mx-auto px-4 py-8">
 
+       <!-- Why Work With Us -->
+       <section class="mb-12">
+        <div class="bg-primary/5 rounded-lg border border-primary/10 p-6 md:p-8">
+          <h2 class="text-xl font-bold mb-6 text-center">Why Work at Dragon Electronics?</h2>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="text-center">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Icon name="ion:people" class="w-6 h-6 text-primary" />
+              </div>
+              <h3 class="font-medium mb-1">Great Team</h3>
+              <p class="text-sm text-gray-500">Work with passionate professionals who share your drive.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Icon name="ion:trending-up" class="w-6 h-6 text-primary" />
+              </div>
+              <h3 class="font-medium mb-1">Career Growth</h3>
+              <p class="text-sm text-gray-500">Opportunities to learn and advance within the company.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Icon name="ion:gift" class="w-6 h-6 text-primary" />
+              </div>
+              <h3 class="font-medium mb-1">Staff Benefits</h3>
+              <p class="text-sm text-gray-500">Competitive salary and employee discounts on products.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Icon name="ion:shield-checkmark" class="w-6 h-6 text-primary" />
+              </div>
+              <h3 class="font-medium mb-1">Job Security</h3>
+              <p class="text-sm text-gray-500">Stable employment with an established company since 1995.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Available Positions -->
       <section class="mb-12">
         <h2 class="text-2xl font-bold mb-6">Available Positions</h2>
@@ -434,43 +471,6 @@ const handleSubmit = async () => {
                   period, please consider your application unsuccessful for this particular role.
                 </p>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Why Work With Us -->
-      <section class="mb-12">
-        <div class="bg-primary/5 rounded-lg border border-primary/10 p-6 md:p-8">
-          <h2 class="text-xl font-bold mb-6 text-center">Why Work at Dragon Electronics?</h2>
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="text-center">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Icon name="ion:people" class="w-6 h-6 text-primary" />
-              </div>
-              <h3 class="font-medium mb-1">Great Team</h3>
-              <p class="text-sm text-gray-500">Work with passionate professionals who share your drive.</p>
-            </div>
-            <div class="text-center">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Icon name="ion:trending-up" class="w-6 h-6 text-primary" />
-              </div>
-              <h3 class="font-medium mb-1">Career Growth</h3>
-              <p class="text-sm text-gray-500">Opportunities to learn and advance within the company.</p>
-            </div>
-            <div class="text-center">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Icon name="ion:gift" class="w-6 h-6 text-primary" />
-              </div>
-              <h3 class="font-medium mb-1">Staff Benefits</h3>
-              <p class="text-sm text-gray-500">Competitive salary and employee discounts on products.</p>
-            </div>
-            <div class="text-center">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Icon name="ion:shield-checkmark" class="w-6 h-6 text-primary" />
-              </div>
-              <h3 class="font-medium mb-1">Job Security</h3>
-              <p class="text-sm text-gray-500">Stable employment with an established company since 1995.</p>
             </div>
           </div>
         </div>

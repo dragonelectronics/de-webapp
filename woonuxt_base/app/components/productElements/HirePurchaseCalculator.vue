@@ -114,6 +114,11 @@ const depositOptions = [
   { value: 0.1, label: '10% Deposit' },
   { value: 0.2, label: '20% Deposit' },
   { value: 0.3, label: '30% Deposit' },
+  { value: 0.4, label: '40% Deposit' },
+  { value: 0.5, label: '50% Deposit' },
+  { value: 0.6, label: '60% Deposit' },
+  { value: 0.7, label: '70% Deposit' },
+  { value: 0.75, label: '75% Deposit' },
 ];
 
 // Period options with their corresponding monthly rate multipliers
