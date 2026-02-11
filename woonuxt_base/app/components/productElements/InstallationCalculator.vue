@@ -17,7 +17,7 @@
             class="w-4 h-4 text-accent bg-gray-100 border-gray-300 rounded focus:ring-accent focus:ring-2"
           />
           <label for="include-installation" class="text-sm text-gray-900 cursor-pointer">
-            Click to Include Installation
+            Click to Include Installation Fee
           </label>
         </div>
       </div>
@@ -26,7 +26,11 @@
         <!-- Disclaimer -->
         <div class="text-center">
           <p class="text-xs text-gray-600">
-            [Include Installation Materials | Exclude Electrical Power Installation & Core Drill]
+            [<button 
+              @click="showMaterialsModal = true" 
+              class="text-primary hover:text-primary-dark underline font-medium transition-colors"
+              type="button"
+            >View Installation Materials</button> | Exclude Electrical Power Installation, Core Drill & Slab]
           </p>
         </div>
         
@@ -88,6 +92,43 @@
         </div>
       </div>
     </div>
+
+    <!-- Installation Materials Modal -->
+    <Teleport to="body">
+      <Transition name="fade">
+        <div
+          v-if="showMaterialsModal"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
+          @click="showMaterialsModal = false"
+        >
+          <div
+            class="relative max-w-4xl w-full bg-white rounded-lg shadow-2xl overflow-hidden"
+            @click.stop
+          >
+            <!-- Close button -->
+            <button
+              @click="showMaterialsModal = false"
+              class="absolute top-4 right-4 z-10 p-2 bg-white/90 hover:bg-white rounded-full shadow-lg transition-colors"
+              type="button"
+            >
+              <Icon name="ion:close" size="24" class="text-gray-700" />
+            </button>
+
+            <!-- Modal content -->
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-4 text-gray-900">Installation Materials</h3>
+              <div class="overflow-auto max-h-[70vh]">
+                <img
+                  src="/images/productPage/ForAC/Installation Materials.png"
+                  alt="Installation Materials"
+                  class="w-full h-auto rounded-lg"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
@@ -110,6 +151,7 @@ const emit = defineEmits<{
 
 const includeInstallation = ref(false);
 const additionalMeters = ref(0); // User inputs only additional meters beyond 3m
+const showMaterialsModal = ref(false);
 
 // Calculate max additional meters (subtracting the 3m base)
 const maxAdditionalMeters = computed(() => {
@@ -154,3 +196,15 @@ watch([includeInstallation, totalInstallationFee, totalMeters], ([include, fee, 
   emit('installation-changed', include ? fee : 0, include ? meterCount : 0);
 }, { immediate: true });
 </script>
+
+<style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>

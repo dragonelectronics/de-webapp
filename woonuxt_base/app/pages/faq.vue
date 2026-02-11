@@ -21,7 +21,7 @@ useHead({
             Frequently Asked Questions
           </h1>
           <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-            Find quick answers to common questions about our products, services, and policies.
+            Find quick answers to common question about our product, service, and policy.
           </p>
         </div>
       </div>
@@ -65,13 +65,13 @@ useHead({
                 href="#orders"
                 class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
               >
-                Orders & Payments
+                Order & Payment
               </a>
               <a
                 href="#returns"
                 class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
               >
-                Returns & Exchanges
+                Return & Exchange
               </a>
               <a
                 href="#warranty"
@@ -89,7 +89,7 @@ useHead({
                 href="#urgent-repairs"
                 class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
               >
-                Urgent Repairs
+                Urgent Repair
               </a>
               <a
                 href="#business"
@@ -107,7 +107,7 @@ useHead({
                 href="#careers"
                 class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
               >
-                Careers & Opportunities
+                Career & Opportunity
               </a>
             </nav>
           </div>
@@ -152,16 +152,16 @@ useHead({
 
             <section id="orders">
               <FAQ
-                title="Orders & Payments"
-                category="Orders & Payments"
+                title="Order & Payment"
+                category="Order & Payment"
                 :show-search="false"
               />
             </section>
 
             <section id="returns">
               <FAQ
-                title="Returns & Exchanges"
-                category="Returns & Exchanges"
+                title="Return & Exchange"
+                category="Return & Exchange"
                 :show-search="false"
               />
             </section>
@@ -184,8 +184,8 @@ useHead({
 
             <section id="urgent-repairs">
               <FAQ
-                title="Urgent Repairs"
-                category="Urgent Repairs"
+                title="Urgent Repair"
+                category="Urgent Repair"
                 :show-search="false"
               />
             </section>
@@ -208,8 +208,8 @@ useHead({
 
             <section id="careers">
               <FAQ
-                title="Careers & Opportunities"
-                category="Careers & Opportunities"
+                title="Career & Opportunity"
+                category="Career & Opportunity"
                 :show-search="false"
               />
             </section>
@@ -222,11 +222,14 @@ useHead({
     <div class="bg-white border-t">
       <div class="container py-12">
         <div class="max-w-3xl mx-auto text-center">
+          <p class="text-gray-600 mb-2">
+            Can't find what you're looking for?
+          </p>
           <h2 class="text-2xl font-bold text-gray-900 mb-4">
-            Still have questions?
+            Contact our Customer Relationship Team
           </h2>
           <p class="text-gray-600 mb-6">
-            Our customer support team is here to help you with any questions or concerns.
+            We're here to help you with any question or concern.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <NuxtLink

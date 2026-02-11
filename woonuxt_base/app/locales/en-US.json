@@ -79,7 +79,7 @@
       "emptyCart": "Your cart is empty",
       "availability": "Availability",
       "inStock": "In Stock",
-      "outOfStock": "Out of Stock",
+      "outOfStock": "No Stock",
       "onBackorder": "On Backorder",
       "sku": "SKU",
       "price": "Price",

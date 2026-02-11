@@ -56,7 +56,7 @@ const faqData = ref<FAQItem[]>([
   },
   {
     id: '5',
-    question: 'How long do repairs usually take?',
+    question: 'How long does a repair usually take?',
     answer: 'Repair times vary depending on the complexity of the issue and parts availability. Please <a href="/contact">contact our service centre</a> for an estimated timeline for your specific repair.',
     category: 'After Sales Support'
   },
@@ -67,19 +67,19 @@ const faqData = ref<FAQItem[]>([
     answer: 'Yes, we offer professional installation services for appliances. Installation options and fees will be communicated during the purchase process.',
     category: 'Delivery & Shipping'
   },
-  // Orders and Payments
+  // Order and Payment
   {
     id: '7',
-    question: 'What are the accepted payment methods?',
+    question: 'What payment method do you accept?',
     answer: 'We accept various payment methods both online and in-store. Please <a href="/contact">contact us</a> or visit any of our <a href="/store-locator">showrooms</a> for detailed payment options available.',
-    category: 'Orders & Payments'
+    category: 'Order & Payment'
   },
-  // Returns and Exchanges
+  // Return and Exchange
   {
     id: '8',
-    question: 'What is your returns policy?',
+    question: 'What is your return policy?',
     answer: 'We have a comprehensive returns policy in place. Please <a href="/contact">contact our Customer Relationship Team</a> for specific details regarding returns and exchanges.',
-    category: 'Returns & Exchanges'
+    category: 'Return & Exchange'
   },
   // Warranty
   {
@@ -104,15 +104,15 @@ const faqData = ref<FAQItem[]>([
   {
     id: '12',
     question: 'Can I get advice before purchasing a product?',
-    answer: 'Of course. We have a Customer Relationship Team to help you choose the right product for your needs. Feel free to <a href="/contact">contact us</a> for personalised recommendations.',
+    answer: 'Of course. We have a Customer Relationship Team to help you choose the right product for your needs. Feel free to <a href="/contact">contact us</a> for a personalised recommendation.',
     category: 'Customer Support'
   },
-  // Urgent Repairs
+  // Urgent Repair
   {
     id: '13',
     question: 'I need an urgent repair. What should I do?',
     answer: '<a href="/contact">Contact our service centre</a> directly for urgent repair requests. We will do our best to accommodate emergency situations, subject to technician availability and parts stock.',
-    category: 'Urgent Repairs'
+    category: 'Urgent Repair'
   },
   // Business and Corporate
   {
@@ -146,12 +146,12 @@ const faqData = ref<FAQItem[]>([
     answer: 'Operating hours vary by location. Please visit our <a href="/contact">Contact page</a> or <a href="/store-locator">Store Locator</a> for specific hours for each showroom, service centre, and warehouse.',
     category: 'Operating Hours'
   },
-  // Careers and Opportunities
+  // Career and Opportunity
   {
     id: '19',
     question: 'Are you ready to be part of Dragon Electronics\' team?',
     answer: 'We\'re always looking for talented individuals to join our team. Please visit our <a href="/careers">Careers page</a> or <a href="/contact">contact our HR department</a> for current opportunities.',
-    category: 'Careers & Opportunities'
+    category: 'Career & Opportunity'
   }
 ]);
 
@@ -322,15 +322,6 @@ const selectCategory = (category: string) => {
       </button>
     </div>
 
-    <!-- Footer message -->
-    <div v-if="filteredFAQs.length > 0" class="px-6 py-6 bg-gray-50 rounded-b-lg">
-      <p class="text-sm text-gray-600 text-center">
-        Can't find what you're looking for?
-        <NuxtLink to="/contact" class="text-primary hover:text-primary-dark font-medium">
-          Contact our customer relationship team
-        </NuxtLink>
-      </p>
-    </div>
   </div>
 </template>
 

@@ -344,9 +344,10 @@ const specsSections = computed(() => {
   if (productSpecsHtml.value.warranty) {
     sections.push({
       key: 'warranty',
-      label: 'Warranty',
+      label: 'Warranty Period',
       icon: 'ph:shield-check-light',
       html: productSpecsHtml.value.warranty as string,
+      showLink: true, // Show T&C link for warranty section
     });
   }
 
@@ -573,7 +574,7 @@ onMounted(async () => {
           <div class="flex items-center gap-2 md:gap-3">
                 <!-- Savings and crossed out price (only for sale items) -->
                 <div v-if="type.salePrice && type.regularPrice" style="font-size: 1.2em;" class="flex flex-col gap-0 pt-0.5">
-              <span class="text-green-600 font-semibold leading-tight">
+              <span style="color: rgb(255, 0, 0)" class="font-semibold leading-tight">
               Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
               <span class="text-right text-gray-500 font-semibold leading-tight whitespace-nowrap">Retail Price <span style="font-weight: 600;" class="line-through">Rs </span><span class="font-semibold line-through">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
@@ -696,6 +697,16 @@ onMounted(async () => {
                       <span>{{ section.label }}</span>
                     </div>
                     <div v-html="section.html" />
+                    
+                    <!-- Warranty T&C link -->
+                    <NuxtLink
+                      v-if="section.showLink"
+                      to="/terms-and-conditions#warranty"
+                      class="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-primary mt-2 transition-colors"
+                    >
+                      <Icon name="ion:document-text-outline" size="14" />
+                      <span>View Warranty Terms & Conditions</span>
+                    </NuxtLink>
                   </div>
                 </div>
               </div>

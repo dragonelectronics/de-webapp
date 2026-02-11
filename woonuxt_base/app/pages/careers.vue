@@ -17,7 +17,7 @@ const jobPositions = [
     title: 'Sales Consultant',
     location: 'Multiple Locations',
     type: 'Full-time',
-    description: 'Join our sales team and help customers find the perfect LG products for their homes.',
+    description: 'Join our sales team and help customers find the perfect LG products for their homes',
     requirements: [
       'Minimum SC/HSC qualification',
       'Excellent communication skills in English and French',
@@ -31,7 +31,7 @@ const jobPositions = [
     title: 'Service Technician',
     location: 'Roche Bois Service Centre',
     type: 'Full-time',
-    description: 'Diagnose and repair LG appliances and electronics at our service centre.',
+    description: 'Diagnose and repair LG appliances and electronics at our service centre',
     requirements: [
       'Technical diploma in Electronics or related field',
       'Minimum 2 years experience in appliance repair',
@@ -45,7 +45,7 @@ const jobPositions = [
     title: 'Warehouse Assistant',
     location: 'Roche Bois Warehouse',
     type: 'Full-time',
-    description: 'Manage inventory, handle stock, and ensure efficient warehouse operations.',
+    description: 'Manage inventory, handle stock, and ensure efficient warehouse operations',
     requirements: [
       'SC qualification minimum',
       'Physical fitness for lifting and moving stock',
@@ -108,12 +108,12 @@ const handleFileSelect = (event: Event) => {
   for (const file of newFiles) {
     // Check file size
     if (file.size > MAX_FILE_SIZE) {
-      submitError.value = `File "${file.name}" exceeds 10MB limit.`
+      submitError.value = `File "${file.name}" exceeds 10MB limit`
       return
     }
     // Check file type
     if (!ALLOWED_TYPES.includes(file.type)) {
-      submitError.value = `File "${file.name}" is not a supported format. Please upload PDF, DOC, DOCX, JPG, or PNG files.`
+      submitError.value = `File "${file.name}" is not a supported format. Please upload PDF, DOC, DOCX, JPG, or PNG files`
       return
     }
   }
@@ -153,7 +153,7 @@ const fileToBase64 = (file: File): Promise<string> => {
 // Form submit handler
 const handleSubmit = async () => {
   if (!isFormValid.value) {
-    submitError.value = 'Please fill in all required fields and upload your CV.'
+    submitError.value = 'Please fill in all required fields and upload your CV'
     return
   }
 
@@ -187,7 +187,7 @@ const handleSubmit = async () => {
       }
     })
 
-    submitMessage.value = 'Thank you for your application! We will review your CV and contact you if your profile matches our requirements.'
+    submitMessage.value = 'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
     
     // Reset form
     form.fullName = ''
@@ -201,7 +201,7 @@ const handleSubmit = async () => {
       submitMessage.value = ''
     }, 8000)
   } catch (error: any) {
-    submitError.value = error?.data?.message || error?.message || 'Failed to submit application. Please try again later.'
+    submitError.value = error?.data?.message || error?.message || 'Failed to submit application. Please try again later'
   } finally {
     isSubmitting.value = false
   }
@@ -227,7 +227,7 @@ const handleSubmit = async () => {
           <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Join Our Team</h1>
           <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90">
             Be part of the Dragon Electronics family. We're looking for passionate individuals 
-            to help us deliver exceptional service across Mauritius.
+            to help us deliver exceptional service across Mauritius
           </p>
         </div>
       </div>
@@ -245,28 +245,28 @@ const handleSubmit = async () => {
                 <Icon name="ion:people" class="w-6 h-6 text-primary" />
               </div>
               <h3 class="font-medium mb-1">Great Team</h3>
-              <p class="text-sm text-gray-500">Work with passionate professionals who share your drive.</p>
+              <p class="text-sm text-gray-500">Work with passionate professionals who share your drive</p>
             </div>
             <div class="text-center">
               <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
                 <Icon name="ion:trending-up" class="w-6 h-6 text-primary" />
               </div>
               <h3 class="font-medium mb-1">Career Growth</h3>
-              <p class="text-sm text-gray-500">Opportunities to learn and advance within the company.</p>
+              <p class="text-sm text-gray-500">Opportunities to learn and advance within the company</p>
             </div>
             <div class="text-center">
               <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
                 <Icon name="ion:gift" class="w-6 h-6 text-primary" />
               </div>
               <h3 class="font-medium mb-1">Staff Benefits</h3>
-              <p class="text-sm text-gray-500">Competitive salary and employee discounts on products.</p>
+              <p class="text-sm text-gray-500">Competitive salary and employee discounts on products</p>
             </div>
             <div class="text-center">
               <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
                 <Icon name="ion:shield-checkmark" class="w-6 h-6 text-primary" />
               </div>
               <h3 class="font-medium mb-1">Job Security</h3>
-              <p class="text-sm text-gray-500">Stable employment with an established company since 1995.</p>
+              <p class="text-sm text-gray-500">Stable employment with an established company since 1995</p>
             </div>
           </div>
         </div>
@@ -314,7 +314,7 @@ const handleSubmit = async () => {
           <div class="bg-white rounded-lg border shadow-sm">
             <div class="p-6 border-b">
               <h2 class="text-xl font-semibold">Apply Now</h2>
-              <p class="text-sm text-gray-500 mt-1">Fill out the form below to submit your application.</p>
+              <p class="text-sm text-gray-500 mt-1">Fill in the form below to submit your application</p>
             </div>
             <div class="p-6">
               <form @submit.prevent="handleSubmit" class="space-y-5">
@@ -379,7 +379,7 @@ const handleSubmit = async () => {
                     </option>
                   </select>
                   <p v-if="form.position === 'general'" class="text-xs text-gray-500 mt-1">
-                    We'll keep your CV on file and contact you when a suitable position opens.
+                    We'll keep your CV on file and contact you when a suitable position opens
                   </p>
                 </div>
 
@@ -468,7 +468,7 @@ const handleSubmit = async () => {
                   By submitting this application, you consent to Dragon Electronics storing and processing 
                   your personal information for recruitment purposes. We will review all applications and 
                   contact shortlisted candidates within 2-3 weeks. If you do not hear from us within this 
-                  period, please consider your application unsuccessful for this particular role.
+                  period, please consider your application unsuccessful for this particular role
                 </p>
               </div>
             </div>

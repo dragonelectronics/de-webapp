@@ -30,7 +30,7 @@
         type="button"
         class="w-full flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 transition-colors group"
       >
-        <div class="text-sm font-medium text-gray-900">Energy Certificate</div>
+        <div class="text-sm font-medium text-gray-900">Energy Efficiency Certificate</div>
         <div class="flex-shrink-0">
           <svg class="w-5 h-5 text-gray-400 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
