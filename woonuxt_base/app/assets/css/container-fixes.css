@@ -1,0 +1,15 @@
+/* Fix container margins for 1024px to 1280px screens */
+@media (min-width: 1024px) and (max-width: 1280px) {
+    .container {
+        max-width: 100%;
+    }
+    
+    /* Product card adjustments for this screen range */
+    .product-card-feature-tags {
+        font-size: 0.8rem !important;
+    }
+    
+    .product-card-price {
+        font-size: 2rem !important;
+    }
+} 

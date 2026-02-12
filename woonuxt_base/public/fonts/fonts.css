@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'LG EI Headline';
-  src: url('/fonts/LG EI_Headline Semibold.otf') format('opentype');
+  src: url('/fonts/LG_EI_Headline_Semibold.otf') format('opentype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -23,19 +23,3 @@
   font-style: normal;
   font-display: swap;
 }
-
-/* Fix container margins for 1024px to 1280px screens */
-@media (min-width: 1024px) and (max-width: 1280px) {
-    .container {
-        max-width: 100%;
-    }
-    
-    /* Product card adjustments for this screen range */
-    .product-card-feature-tags {
-        font-size: 0.8rem !important;
-    }
-    
-    .product-card-price {
-        font-size: 2rem !important;
-    }
-} 
