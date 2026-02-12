@@ -17,9 +17,27 @@ interface InstallationFee {
   max_installation_distance?: number;
 }
 
+interface FlatInstallationFee {
+  name: string;
+  price: number;
+  description?: string;
+}
+
+interface DeliveryOption {
+  floor: string;
+  price: number;
+}
+
+interface DeliveryOptions {
+  firstFloor?: DeliveryOption;
+  secondFloor?: DeliveryOption;
+}
+
 interface ProductExtensions {
   product_accessories?: ProductAccessory[];
   installation_fee?: InstallationFee;
+  flat_installation_fee?: FlatInstallationFee;
+  delivery_options?: DeliveryOptions;
 }
 
 export function useProductExtensions() {
@@ -40,11 +58,15 @@ export function useProductExtensions() {
 
     let productAccessories: ProductAccessory[] = [];
     let installationFee: InstallationFee | undefined = undefined;
+    let flatInstallationFee: FlatInstallationFee | undefined = undefined;
+    let deliveryOptions: DeliveryOptions | undefined = undefined;
 
     // Extract data from metaData
     let baseFee = null;
     let additionalCost = null;
     let maxDistance = null;
+    let firstFloorFee = null;
+    let secondFloorFee = null;
 
     product.metaData.forEach((meta: any) => {
       if ((meta.key === 'product_accessories' || meta.key === '_product_accessories') && meta.value) {
@@ -88,6 +110,73 @@ export function useProductExtensions() {
           console.error('Failed to parse installation_fee:', error);
         }
       }
+
+      // Handle flat installation fee (for TV, Kitchen Hood, etc.)
+      // Check for category-specific installation fees
+      if (meta.key === '_tv_installation_fee' && meta.value) {
+        const fee = parseFloat(meta.value) || 0;
+        if (fee > 0) {
+          flatInstallationFee = {
+            name: 'TV Installation',
+            price: fee,
+            description: 'Professional TV installation service'
+          };
+        }
+      }
+
+      if (meta.key === '_kitchen_hood_installation_fee' && meta.value) {
+        const fee = parseFloat(meta.value) || 0;
+        if (fee > 0) {
+          flatInstallationFee = {
+            name: 'Kitchen Hood Installation',
+            price: fee,
+            description: 'Professional kitchen hood installation service'
+          };
+        }
+      }
+
+      if (meta.key === '_refrigerator_installation_fee' && meta.value) {
+        const fee = parseFloat(meta.value) || 0;
+        if (fee > 0) {
+          flatInstallationFee = {
+            name: 'Refrigerator Installation',
+            price: fee,
+            description: 'Professional refrigerator installation service'
+          };
+        }
+      }
+
+      if (meta.key === '_washing_machine_installation_fee' && meta.value) {
+        const fee = parseFloat(meta.value) || 0;
+        if (fee > 0) {
+          flatInstallationFee = {
+            name: 'Washing Machine Installation',
+            price: fee,
+            description: 'Professional washing machine installation service'
+          };
+        }
+      }
+
+      // Also check for generic flat_installation_fee (fallback)
+      if ((meta.key === '_flat_installation_fee' || meta.key === 'flat_installation_fee') && meta.value) {
+        try {
+          const feeData = typeof meta.value === 'string' ? JSON.parse(meta.value) : meta.value;
+          if (feeData && typeof feeData === 'object') {
+            flatInstallationFee = feeData;
+          }
+        } catch (error) {
+          console.error('Failed to parse flat_installation_fee:', error);
+        }
+      }
+
+      // Handle delivery fees
+      if (meta.key === '_delivery_fee_1st_floor' && meta.value) {
+        firstFloorFee = parseFloat(meta.value) || 0;
+      }
+
+      if (meta.key === '_delivery_fee_2nd_floor' && meta.value) {
+        secondFloorFee = parseFloat(meta.value) || 0;
+      }
     });
 
     // If we have separate base fee and additional cost, combine them
@@ -99,9 +188,22 @@ export function useProductExtensions() {
       };
     }
 
+    // Build delivery options if we have floor fees
+    if (firstFloorFee !== null || secondFloorFee !== null) {
+      deliveryOptions = {};
+      if (firstFloorFee !== null) {
+        deliveryOptions.firstFloor = { floor: '1st Floor', price: firstFloorFee };
+      }
+      if (secondFloorFee !== null) {
+        deliveryOptions.secondFloor = { floor: '2nd Floor', price: secondFloorFee };
+      }
+    }
+
     return {
       product_accessories: productAccessories,
       installation_fee: installationFee,
+      flat_installation_fee: flatInstallationFee,
+      delivery_options: deliveryOptions,
     };
   }
 
@@ -116,6 +218,68 @@ export function useProductExtensions() {
     return product.productCategories.nodes.some((category: any) => 
       category.slug === 'menu-aircon' || category.slug === 'air-conditioner'
     );
+  }
+
+  /**
+   * Check if a product requires flat-fee installation and delivery options
+   * Categories: TV, Kitchen Hood, Refrigerator, Washing Machine
+   * @param product - The product object with categories
+   * @returns boolean indicating if it requires delivery options
+   */
+  function requiresDeliveryOptions(product: any): boolean {
+    if (!product?.productCategories?.nodes) return false;
+    
+    const deliveryCategories = [
+      'tv',
+      'television',
+      'kitchen-hood',
+      'refrigerator-freezer',
+      'refrigerator',
+      'freezer',
+      'washing-machine-dryer',
+      'washing-machine',
+      'dryer'
+    ];
+    
+    return product.productCategories.nodes.some((category: any) => 
+      deliveryCategories.includes(category.slug)
+    );
+  }
+
+  /**
+   * Get the primary category slug for a product
+   * Used for conditional logic in components
+   * @param product - The product object with categories
+   * @returns string category slug or empty string
+   */
+  function getProductCategorySlug(product: any): string {
+    if (!product?.productCategories?.nodes || product.productCategories.nodes.length === 0) {
+      return '';
+    }
+    
+    // Priority order for category detection
+    const categoryPriority = [
+      'tv',
+      'television',
+      'kitchen-hood',
+      'refrigerator-freezer',
+      'refrigerator',
+      'washing-machine-dryer',
+      'washing-machine',
+      'menu-aircon',
+      'air-conditioner'
+    ];
+    
+    // Find first matching priority category
+    for (const prioritySlug of categoryPriority) {
+      const found = product.productCategories.nodes.find((cat: any) => 
+        cat.slug === prioritySlug
+      );
+      if (found) return found.slug;
+    }
+    
+    // If no priority match, return first category
+    return product.productCategories.nodes[0].slug;
   }
 
   /**
@@ -195,6 +359,8 @@ export function useProductExtensions() {
   return {
     extractProductExtensions,
     isAirConditioner,
+    requiresDeliveryOptions,
+    getProductCategorySlug,
     calculateInstallationFee,
     addInstallationFeeToCart,
     getStoredInstallationFee,

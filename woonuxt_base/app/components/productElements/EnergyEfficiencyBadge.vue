@@ -49,7 +49,8 @@ const iconPath = computed(() => {
     'C': 'EnergyC.png',
     'D': 'EnergyD.png',
     'E': 'EnergyE.png',
-    'F': 'EnergyF.png'
+    'F': 'EnergyF.png',
+    'G': 'EnergyG.png'
   };
   
   return iconMap[rating] || null;

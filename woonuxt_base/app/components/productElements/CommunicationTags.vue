@@ -40,13 +40,13 @@ const tags = computed(() => getCommunicationTags(props.metaData));
   letter-spacing: 0.5px;
 }
 
-.communication-tag--new-arrival { background-color: #19c265; color:rgb(0, 0, 0) }
-.communication-tag--limited-stock { background-color: #fbff00; color:rgb(0, 0, 0) }
-.communication-tag--best-seller { background-color: #666666; }
-.communication-tag--trending { background-color: #666666; }
-.communication-tag--no-stock { background-color: #ff4444; color: #fbff00; }
-.communication-tag--sold { background-color: #4b5563; color: #ffffff; }
-.communication-tag--shop-pickup { background-color: #2563eb; color: #ffffff; }
-.communication-tag--no-stock-until { background-color: #f97316; color: #ffffff; }
-.communication-tag--last-on-display { background-color: #8b5cf6; color: #ffffff; }
+.communication-tag--new-arrival { background-color: #22c55e; color: #ffffff; }
+.communication-tag--limited-stock { background-color: #fbbf24; color: #dc2626; }
+.communication-tag--best-seller { background-color: #666666; color: #ffffff; }
+.communication-tag--trending { background-color: #666666; color: #ffffff; }
+.communication-tag--no-stock { background-color: #fbbf24; color: #dc2626; }
+.communication-tag--sold { background-color: #6b7280; color: #dc2626; }
+.communication-tag--shop-pickup { background-color: #f97316; color: #ffffff; }
+.communication-tag--no-stock-until { background-color: #fbbf24; color: #dc2626; }
+.communication-tag--last-on-display { background-color: #dc2626; color: #ffffff; }
 </style> 

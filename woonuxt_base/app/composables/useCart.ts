@@ -87,8 +87,14 @@ export function useCart() {
     }
   }
 
-  // add an item to the cart with accessories and installation fee
-  async function addToCartWithAccessories(productId: number, quantity: number, accessories: Array<{name: string, price: number}> = [], installationFee?: {name: string, price: number}): Promise<void> {
+  // add an item to the cart with accessories, installation fee, and delivery fee
+  async function addToCartWithAccessories(
+    productId: number, 
+    quantity: number, 
+    accessories: Array<{name: string, price: number}> = [], 
+    installationFee?: {name: string, price: number},
+    deliveryFee?: {floor: string, price: number}
+  ): Promise<void> {
     const input: any = {
       productId,
       quantity
@@ -102,6 +108,11 @@ export function useCart() {
     // Only add installation fee if it exists
     if (installationFee) {
       input.installationFee = installationFee;
+    }
+
+    // Only add delivery fee if it exists
+    if (deliveryFee) {
+      input.deliveryFee = deliveryFee;
     }
 
     await addToCart(input);

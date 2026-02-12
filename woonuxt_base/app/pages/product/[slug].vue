@@ -22,7 +22,9 @@ const { arraysEqual, formatArray, checkForVariationTypeOfAny } = helpers;
 const { addToCart, addToCartWithAccessories, isUpdatingCart } = useCart();
 const { 
   extractProductExtensions, 
-  isAirConditioner, 
+  isAirConditioner,
+  requiresDeliveryOptions,
+  getProductCategorySlug,
   calculateInstallationFee 
 } = useProductExtensions();
 const { t } = useI18n();
@@ -136,29 +138,49 @@ const handleAddToCartSticky = async () => {
   addedToCartSticky.value = false;
   
   try {
-    // Check if we have accessories or installation fees
+    // Check if we have accessories or installation fees or delivery
     const hasAccessories = selectedAccessories.value.length > 0;
-    const hasInstallationFee = installationFeeAmount.value > 0;
+    const hasAirconInstallation = installationFeeAmount.value > 0;
+    const hasFlatInstallation = deliveryInstallationFee.value > 0;
+    const hasDelivery = deliveryFeeAmount.value > 0;
     
-    if (hasAccessories || hasInstallationFee) {
+    if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery) {
       // Prepare accessories data for GraphQL
       const accessoriesForCart = selectedAccessories.value.map(acc => ({
         name: acc.name,
         price: acc.price
       }));
       
-      // Prepare installation fee data for GraphQL (backend expects name and price)
-      const installationFeeForCart = hasInstallationFee ? {
-        name: `Installation Service (${installationMeters.value}m cable)`,
-        price: installationFeeAmount.value
+      // Prepare installation fee data for GraphQL
+      let installationFeeForCart = undefined;
+      
+      if (hasAirconInstallation) {
+        // Aircon: meter-based installation (server calculates)
+        installationFeeForCart = {
+          name: `Installation Fee (${installationMeters.value}m)`,
+          price: 0 // Server calculates based on meters in name
+        };
+      } else if (hasFlatInstallation) {
+        // TV/Kitchen Hood/etc: flat-fee installation
+        installationFeeForCart = {
+          name: deliveryInstallationName.value,
+          price: deliveryInstallationFee.value
+        };
+      }
+      
+      // Prepare delivery fee data for GraphQL
+      const deliveryFeeForCart = hasDelivery ? {
+        floor: deliveryFloor.value,
+        price: deliveryFeeAmount.value
       } : undefined;
       
-      // Add main product with accessories and installation fee to cart
+      // Add main product with accessories, installation fee, and delivery to cart
       await addToCartWithAccessories(
         type.value.databaseId, 
         quantity.value, 
         accessoriesForCart,
-        installationFeeForCart
+        installationFeeForCart,
+        deliveryFeeForCart
       );
     } else {
       // Use regular addToCart for products without accessories or installation fees
@@ -199,29 +221,49 @@ const handleAddToCartForm = async () => {
   addedToCartForm.value = false;
   
   try {
-    // Check if we have accessories or installation fees
+    // Check if we have accessories or installation fees or delivery
     const hasAccessories = selectedAccessories.value.length > 0;
-    const hasInstallationFee = installationFeeAmount.value > 0;
+    const hasAirconInstallation = installationFeeAmount.value > 0;
+    const hasFlatInstallation = deliveryInstallationFee.value > 0;
+    const hasDelivery = deliveryFeeAmount.value > 0;
     
-    if (hasAccessories || hasInstallationFee) {
+    if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery) {
       // Prepare accessories data for GraphQL
       const accessoriesForCart = selectedAccessories.value.map(acc => ({
         name: acc.name,
         price: acc.price
       }));
       
-      // Prepare installation fee data for GraphQL (backend expects name and price)
-      const installationFeeForCart = hasInstallationFee ? {
-        name: `Installation Service (${installationMeters.value}m cable)`,
-        price: installationFeeAmount.value
+      // Prepare installation fee data for GraphQL
+      let installationFeeForCart = undefined;
+      
+      if (hasAirconInstallation) {
+        // Aircon: meter-based installation (server calculates)
+        installationFeeForCart = {
+          name: `Installation Fee (${installationMeters.value}m)`,
+          price: 0 // Server calculates based on meters in name
+        };
+      } else if (hasFlatInstallation) {
+        // TV/Kitchen Hood/etc: flat-fee installation
+        installationFeeForCart = {
+          name: deliveryInstallationName.value,
+          price: deliveryInstallationFee.value
+        };
+      }
+      
+      // Prepare delivery fee data for GraphQL
+      const deliveryFeeForCart = hasDelivery ? {
+        floor: deliveryFloor.value,
+        price: deliveryFeeAmount.value
       } : undefined;
       
-      // Add main product with accessories and installation fee to cart
+      // Add main product with accessories, installation fee, and delivery to cart
       await addToCartWithAccessories(
         type.value.databaseId, 
         quantity.value, 
         accessoriesForCart,
-        installationFeeForCart
+        installationFeeForCart,
+        deliveryFeeForCart
       );
     } else {
       // Use regular addToCart for products without accessories or installation fees
@@ -373,9 +415,26 @@ const installationFeeAmount = ref(0);
 const installationMeters = ref(0);
 const isLoadingExtensions = ref(false);
 
+// Delivery options state
+const deliveryInstallationFee = ref(0);
+const deliveryInstallationName = ref('');
+const deliveryFloor = ref('Ground Floor');
+const deliveryFeeAmount = ref(0);
+
 // Check if this is an air conditioner product
 const showInstallationCalculator = computed(() => {
   return isAirConditioner(product.value) && productExtensions.value?.installation_fee;
+});
+
+// Check if this product requires delivery options (TV, Kitchen Hood, Refrigerator, Washing Machine)
+const showDeliveryOptions = computed(() => {
+  return requiresDeliveryOptions(product.value) && 
+         (productExtensions.value?.flat_installation_fee || productExtensions.value?.delivery_options);
+});
+
+// Get product category slug for conditional logic
+const productCategorySlug = computed(() => {
+  return getProductCategorySlug(product.value);
 });
 
 // Check if this is an EOL (End of Life) product - Mobile or Laptop
@@ -399,10 +458,18 @@ const handleAccessoriesChange = (accessories: any[]) => {
   selectedAccessories.value = accessories;
 };
 
-// Handle installation fee change
+// Handle installation fee change (for aircon)
 const handleInstallationChange = (fee: number, meters: number) => {
   installationFeeAmount.value = fee;
   installationMeters.value = meters;
+};
+
+// Handle delivery options change (for TV, Kitchen Hood, etc.)
+const handleDeliveryChange = (installFee: number, installName: string, floor: string, delivFee: number) => {
+  deliveryInstallationFee.value = installFee;
+  deliveryInstallationName.value = installName;
+  deliveryFloor.value = floor;
+  deliveryFeeAmount.value = delivFee;
 };
 
 // Calculate total price including accessories and installation fee
@@ -410,7 +477,9 @@ const totalPrice = computed(() => {
   const basePrice = parseFloat((type.value?.salePrice || type.value?.regularPrice || '0').replace(/[^0-9.]/g, ''));
   const accessoriesTotal = selectedAccessories.value.reduce((sum, acc) => sum + acc.price, 0);
   const installationTotal = installationFeeAmount.value || 0;
-  return basePrice + accessoriesTotal + installationTotal;
+  const deliveryInstallTotal = deliveryInstallationFee.value || 0;
+  const deliveryTotal = deliveryFeeAmount.value || 0;
+  return basePrice + accessoriesTotal + installationTotal + deliveryInstallTotal + deliveryTotal;
 });
 
 // Format total price for display
@@ -734,6 +803,17 @@ onMounted(async () => {
                 v-if="showInstallationCalculator"
                 :installation-fee="productExtensions.installation_fee"
                 @installation-changed="handleInstallationChange"
+                class="mb-6 md:mb-8"
+              />
+
+              <!-- Delivery Options for TV, Kitchen Hood, Refrigerator, Washing Machine -->
+              <DeliveryOptions
+                v-if="showDeliveryOptions"
+                :installation-fee="productExtensions.flat_installation_fee"
+                :delivery-options="productExtensions.delivery_options"
+                :selected-accessories="selectedAccessories"
+                :product-category="productCategorySlug"
+                @delivery-changed="handleDeliveryChange"
                 class="mb-6 md:mb-8"
               />
 
