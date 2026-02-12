@@ -35,7 +35,7 @@
         </div>
       </div>
     </div>
-    <div v-if="totalAccessoriesPrice > 0" class="mt-3 pt-3 border-t">
+    <div v-if="selectedAccessories.length > 1" class="mt-3 pt-3 border-t">
       <div class="flex justify-between items-center font-semibold">
         <span>Accessories Total:</span>
         <span class="text-accent">{{ formatPrice(totalAccessoriesPrice) }}</span>

@@ -55,7 +55,7 @@ export default defineNuxtConfig({
   image: {
     // Enable automatic image optimization
     quality: 80,
-    format: ['webp', 'avif', 'jpeg'],
+    format: ['webp', 'avif'],
     screens: {
       xs: 320,
       sm: 640,
