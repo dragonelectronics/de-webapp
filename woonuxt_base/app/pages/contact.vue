@@ -189,9 +189,9 @@ const handleSubmit = async () => {
                 <Icon name="ion:location" class="w-5 h-5 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <h4 class="font-semibold">Location</h4>
-                  <p class="text-gray-500">Ground Floor Dragon House</p>
-                  <p class="text-gray-500">Pump Road, Roche Bois</p>
-                  <p class="text-gray-500">Mauritius 11601</p>
+                  <a href="https://maps.app.goo.gl/FA47qg9sPMsQzNbX7" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-primary transition-colors block">
+                    Ground Floor Dragon House<br>Pump Road, Roche Bois<br>Mauritius 11601
+                  </a>
                 </div>
               </div>
               
@@ -241,9 +241,9 @@ const handleSubmit = async () => {
                 <Icon name="ion:location" class="w-5 h-5 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <h4 class="font-semibold">Location</h4>
-                  <p class="text-gray-500">Ground Floor Dragon House</p>
-                  <p class="text-gray-500">Pump Road, Roche Bois</p>
-                  <p class="text-gray-500">Mauritius 11601</p>
+                  <a href="https://goo.gl/maps/pwhwHk69NBZ488qg8" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-primary transition-colors block">
+                    Ground Floor Dragon House<br>Pump Road, Roche Bois<br>Mauritius 11601
+                  </a>
                 </div>
               </div>
             </div>

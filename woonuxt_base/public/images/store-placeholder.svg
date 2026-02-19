@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120" fill="none">
+  <rect width="240" height="120" fill="#f3f4f6"/>
+  <path d="M120 45l-30 22v28h60V67L120 45z" stroke="#d1d5db" stroke-width="2" fill="none"/>
+  <circle cx="120" cy="55" r="8" stroke="#d1d5db" stroke-width="2" fill="none"/>
+  <text x="120" y="105" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="system-ui,sans-serif">Store photo</text>
+</svg>

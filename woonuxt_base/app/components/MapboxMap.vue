@@ -55,23 +55,6 @@
       </div>
     </div>
     
-    <!-- Selected Store Card -->
-    <div 
-      v-if="selectedStore" 
-      class="absolute top-4 left-4 w-80 z-10 bg-white rounded-lg shadow-lg border"
-    >
-      <div class="p-4">
-        <h3 class="font-semibold text-lg">{{ selectedStore.name }}</h3>
-        <p class="text-sm text-gray-500 mt-1">{{ selectedStore.address }}</p>
-        <p class="text-sm font-medium text-primary mt-2">{{ selectedStore.phone }}</p>
-        <button 
-          @click="selectedStore = null"
-          class="mt-3 px-3 py-1 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
-        >
-          Close
-        </button>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -91,70 +74,79 @@ const props = withDefaults(defineProps<Props>(), {
 const runtimeConfig = useRuntimeConfig()
 const envToken = runtimeConfig.public?.MAPBOX_TOKEN || ''
 
-// Store locations data
+// Store locations data (Dragon Electronics – 9 shops, no Mahebourg)
 const stores = [
   {
     id: 1,
-    name: "LG Store Port Louis",
-    address: "Caudan Waterfront, Port Louis",
-    phone: "+230 211 8888",
-    coordinates: [57.5012, -20.1609] as [number, number]
+    name: "Bagatelle Mall",
+    address: "Bagatelle Mall, Moka",
+    phone: "+230 468-8928",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Bagatelle+Mall+Mauritius",
+    coordinates: [57.4890, -20.2180] as [number, number]
   },
   {
     id: 2,
-    name: "LG Store Quatre Bornes",
-    address: "Orchard Centre, Quatre Bornes",
-    phone: "+230 424 7777",
-    coordinates: [57.4794, -20.2658] as [number, number]
-  },
-  {
-    id: 3,
-    name: "LG Store Rose Hill",
-    address: "Rose Hill Plaza, Rose Hill",
-    phone: "+230 454 6666",
-    coordinates: [57.4967, -20.2033] as [number, number]
-  },
-  {
-    id: 4,
-    name: "LG Store Curepipe",
-    address: "Curepipe Market Fair, Curepipe",
-    phone: "+230 676 5555",
+    name: "Curepipe Arcade Salaffa",
+    address: "Arcade Salaffa, Curepipe",
+    phone: "+230 676-1302",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Curepipe+Arcade+Salaffa+Mauritius",
     coordinates: [57.5167, -20.3167] as [number, number]
   },
   {
+    id: 3,
+    name: "Coeur de Ville Flacq",
+    address: "Coeur de Ville, Flacq",
+    phone: "+230 413-0822",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Coeur+de+Ville+Flacq+Mauritius",
+    coordinates: [57.7167, -20.2000] as [number, number]
+  },
+  {
+    id: 4,
+    name: "Grand Baie La Croisette",
+    address: "La Croisette, Grand Baie",
+    phone: "+230 269-6180",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Baie+La+Croisette+Mauritius",
+    coordinates: [57.5831, -20.0106] as [number, number]
+  },
+  {
     id: 5,
-    name: "LG Store Phoenix",
-    address: "Phoenix Mall, Phoenix",
-    phone: "+230 698 4444",
+    name: "Phoenix Le Valentina",
+    address: "Le Valentina, Phoenix",
+    phone: "+230 606-5609",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Le+Valentina+Phoenix+Mauritius",
     coordinates: [57.4942, -20.2975] as [number, number]
   },
   {
     id: 6,
-    name: "LG Store Grand Baie",
-    address: "Grand Bay Plaza, Grand Baie",
-    phone: "+230 263 3333",
-    coordinates: [57.5831, -20.0106] as [number, number]
+    name: "Port Louis La Chaussée",
+    address: "La Chaussée, Port Louis",
+    phone: "+230 212-1820",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=La+Chaussee+Port+Louis+Mauritius",
+    coordinates: [57.5012, -20.1609] as [number, number]
   },
   {
     id: 7,
-    name: "LG Store Mahebourg",
-    address: "Blue Bay Shopping Centre, Mahebourg",
-    phone: "+230 631 2222",
-    coordinates: [57.7000, -20.4081] as [number, number]
-  },
-  {
-    id: 8,
-    name: "LG Store Tamarin",
-    address: "Tamarin Square, Tamarin",
-    phone: "+230 483 1111",
+    name: "Rivière Noire Ruisseau Créole",
+    address: "Ruisseau Créole, Rivière Noire",
+    phone: "+230 484-0406",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Ruisseau+Creole+Riviere+Noire+Mauritius",
     coordinates: [57.3694, -20.3256] as [number, number]
   },
   {
+    id: 8,
+    name: "Roche Bois",
+    address: "Dragon House, Pump Road, Roche Bois",
+    phone: "+230 241-3127",
+    mapUrl: "https://maps.app.goo.gl/FA47qg9sPMsQzNbX7",
+    coordinates: [57.5020, -20.1610] as [number, number]
+  },
+  {
     id: 9,
-    name: "LG Store Flacq",
-    address: "Flacq Shopping Mall, Centre de Flacq",
-    phone: "+230 413 9999",
-    coordinates: [57.7167, -20.2000] as [number, number]
+    name: "Tribeca Mall",
+    address: "Trianon Tribeca Mall, Moka",
+    phone: "+230 471-3049",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Tribeca+Mall+Trianon+Mauritius",
+    coordinates: [57.4880, -20.2280] as [number, number]
   }
 ]
 
@@ -163,6 +155,9 @@ interface Store {
   name: string
   address: string
   phone: string
+  mapUrl?: string
+  /** Optional store photo; omit to use placeholder */
+  imageUrl?: string
   coordinates: [number, number]
 }
 
@@ -173,7 +168,6 @@ const mapboxToken = ref(envToken) // Initialize with token from .env if availabl
 const isMapInitialized = ref(false)
 const isLoading = ref(false)
 const error = ref('')
-const selectedStore = ref<Store | null>(null)
 const showTokenInput = computed(() => !envToken || envToken.trim() === '') // Only show input if token not in .env
 
 // Initialize map function
@@ -241,9 +235,8 @@ const initializeMap = () => {
           .setLngLat(store.coordinates)
           .addTo(map.value!)
 
-        // Add click event to marker
+        // Click: only flyTo; popup shows on marker (no left box, same on mobile)
         markerElement.addEventListener('click', () => {
-          selectedStore.value = store
           map.value?.flyTo({
             center: store.coordinates,
             zoom: 12,
@@ -251,12 +244,18 @@ const initializeMap = () => {
           })
         })
 
-        // Create popup
+        // Popup on icon: placeholder image + store details
+        const storeImage = store.imageUrl || '/images/store-placeholder.svg'
+        const mapLink = store.mapUrl
+          ? `<a href="${store.mapUrl}" target="_blank" rel="noopener noreferrer" class="mapbox-popup-directions">Directions</a>`
+          : ''
         const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(
-          `<div class="p-3">
-            <h3 class="font-semibold text-sm">${store.name}</h3>
-            <p class="text-xs text-gray-600 mt-1">${store.address}</p>
-            <p class="text-xs text-primary font-medium mt-1">${store.phone}</p>
+          `<div class="mapbox-store-popup">
+            <img src="${storeImage}" alt="" class="mapbox-store-popup-img" />
+            <h3 class="mapbox-store-popup-name">${store.name}</h3>
+            <p class="mapbox-store-popup-address">${store.address}</p>
+            <p class="mapbox-store-popup-phone">${store.phone}</p>
+            ${mapLink}
           </div>`
         )
 
@@ -328,6 +327,51 @@ onUnmounted(() => {
 .mapboxgl-popup-close-button:hover {
   opacity: 1 !important;
   background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Store popup content (on icon): image + details */
+.mapbox-store-popup {
+  padding: 0;
+  min-width: 200px;
+  max-width: 240px;
+}
+.mapbox-store-popup-img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px 6px 0 0;
+  background: #f3f4f6;
+}
+.mapbox-store-popup-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0;
+  padding: 10px 12px 2px;
+}
+.mapbox-store-popup-address {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin: 0;
+  padding: 0 12px;
+}
+.mapbox-store-popup-phone {
+  font-size: 0.75rem;
+  color: #c40653;
+  font-weight: 500;
+  margin: 0;
+  padding: 2px 12px 6px;
+}
+.mapbox-popup-directions {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #c40653;
+  padding: 0 12px 10px;
+  text-decoration: none;
+}
+.mapbox-popup-directions:hover {
+  text-decoration: underline;
 }
 
 /* Mapbox attribution styling - make it less prominent */

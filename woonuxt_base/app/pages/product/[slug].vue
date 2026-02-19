@@ -377,7 +377,7 @@ const specsSections = computed(() => {
   if (productSpecsHtml.value.dimension) {
     sections.push({
       key: 'dimension',
-      label: 'Dimensions & More',
+      label: 'Dimensions',
       icon: 'ph:ruler-light',
       html: productSpecsHtml.value.dimension as string,
     });
@@ -522,21 +522,21 @@ onMounted(async () => {
   // 2b. Extract product documents from metaData
   if (product.value?.metaData) {
     try {
-      const ownerManualUrl = product.value.metaData.find((m: any) => m.key === '_owner_manual_external_url')?.value;
-      const ownerManualId = product.value.metaData.find((m: any) => m.key === '_owner_manual_attachment_id')?.value;
-      const energyCertId = product.value.metaData.find((m: any) => m.key === '_energy_certificate_attachment_id')?.value;
+      // Debug: Log all metaData keys
+      console.log('Available metaData keys:', product.value.metaData.map((m: any) => m.key));
+      
+      const ownerManualSource = product.value.metaData.find((m: any) => m.key === '_owner_manual_source')?.value;
+      const energyLabelSource = product.value.metaData.find((m: any) => m.key === '_energy_label_source')?.value;
+      const energyLabelExternalUrl = product.value.metaData.find((m: any) => m.key === '_energy_label_external_url')?.value;
+      
+      console.log('Document sources found:', { ownerManualSource, energyLabelSource, energyLabelExternalUrl });
       
       const documents: any = {};
       
-      // Handle owner manual - check for external URL first, then uploaded attachment
-      if (ownerManualUrl) {
-        documents.ownerManual = {
-          url: ownerManualUrl
-        };
-      } else if (ownerManualId) {
-        // Fetch owner manual if attachment ID exists
+      // Handle owner manual - fetch if attachment ID exists
+      if (ownerManualSource) {
         try {
-          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: ownerManualId });
+          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: ownerManualSource });
 
           const manualUrl =
             mediaData.value?.mediaItem?.mediaItemUrl ||
@@ -552,19 +552,25 @@ onMounted(async () => {
         }
       }
       
-      // Fetch energy certificate if attachment ID exists
-      if (energyCertId) {
+      // Handle energy label - check for external URL first, then uploaded attachment
+      if (energyLabelExternalUrl) {
+        documents.energyEfficiencyLabel = {
+          url: energyLabelExternalUrl
+        };
+      } else if (energyLabelSource) {
         try {
-          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: energyCertId });
+          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: energyLabelSource });
           if (mediaData.value?.mediaItem?.sourceUrl) {
-            documents.energyCertificate = {
+            documents.energyEfficiencyLabel = {
               url: mediaData.value.mediaItem.sourceUrl
             };
           }
         } catch (error) {
-          console.error('Failed to fetch energy certificate:', error);
+          console.error('Failed to fetch energy efficiency label:', error);
         }
       }
+      
+      console.log('Final documents object:', documents);
       
       // Only set if we have at least one document
       if (Object.keys(documents).length > 0) {
