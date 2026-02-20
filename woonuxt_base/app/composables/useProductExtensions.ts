@@ -111,19 +111,7 @@ export function useProductExtensions() {
         }
       }
 
-      // Handle flat installation fee (for TV, Kitchen Hood, etc.)
-      // Check for category-specific installation fees
-      if (meta.key === '_tv_installation_fee' && meta.value) {
-        const fee = parseFloat(meta.value) || 0;
-        if (fee > 0) {
-          flatInstallationFee = {
-            name: 'TV Installation',
-            price: fee,
-            description: 'Professional TV installation service'
-          };
-        }
-      }
-
+      // Handle flat installation fee for Kitchen Hood, Refrigerator, Washing Machine (TV removed - now in accessories)
       if (meta.key === '_kitchen_hood_installation_fee' && meta.value) {
         const fee = parseFloat(meta.value) || 0;
         if (fee > 0) {
@@ -157,7 +145,7 @@ export function useProductExtensions() {
         }
       }
 
-      // Also check for generic flat_installation_fee (fallback)
+      // Generic flat_installation_fee fallback (JSON object)
       if ((meta.key === '_flat_installation_fee' || meta.key === 'flat_installation_fee') && meta.value) {
         try {
           const feeData = typeof meta.value === 'string' ? JSON.parse(meta.value) : meta.value;
@@ -169,13 +157,15 @@ export function useProductExtensions() {
         }
       }
 
-      // Handle delivery fees
-      if (meta.key === '_delivery_fee_1st_floor' && meta.value) {
-        firstFloorFee = parseFloat(meta.value) || 0;
+      // Handle delivery fees (include option when key exists, even if value is 0 so it shows as FREE)
+      if (meta.key === '_delivery_fee_1st_floor') {
+        const val = parseFloat(meta.value);
+        firstFloorFee = Number.isNaN(val) ? 0 : val;
       }
 
-      if (meta.key === '_delivery_fee_2nd_floor' && meta.value) {
-        secondFloorFee = parseFloat(meta.value) || 0;
+      if (meta.key === '_delivery_fee_2nd_floor') {
+        const val = parseFloat(meta.value);
+        secondFloorFee = Number.isNaN(val) ? 0 : val;
       }
     });
 
@@ -226,24 +216,18 @@ export function useProductExtensions() {
    * @param product - The product object with categories
    * @returns boolean indicating if it requires delivery options
    */
+  /**
+   * Delivery options are shown for all categories except small-appliance.
+   */
   function requiresDeliveryOptions(product: any): boolean {
-    if (!product?.productCategories?.nodes) return false;
+    if (!product?.productCategories?.nodes?.length) return false;
     
-    const deliveryCategories = [
-      'tv',
-      'television',
-      'kitchen-hood',
-      'refrigerator-freezer',
-      'refrigerator',
-      'freezer',
-      'washing-machine-dryer',
-      'washing-machine',
-      'dryer'
-    ];
-    
-    return product.productCategories.nodes.some((category: any) => 
-      deliveryCategories.includes(category.slug)
+    const excludeSlugs = ['small-appliance', 'small-appliances'];
+    const isExcluded = product.productCategories.nodes.some((category: any) =>
+      excludeSlugs.includes(category.slug)
     );
+    
+    return !isExcluded;
   }
 
   /**

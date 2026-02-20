@@ -1,6 +1,6 @@
 <template>
   <div>
-    <!-- Installation Section (TV only) -->
+    <!-- Professional Installation (Kitchen Hood, Refrigerator, Washing Machine - flat fee) -->
     <div v-if="installationFee" class="mb-6">
       <div class="flex items-center gap-2 mb-4">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -9,7 +9,6 @@
         </svg>
         <h3 class="text-lg font-semibold">Professional Installation Service by Dragon Electronics</h3>
       </div>
-      
       <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-2">
@@ -17,96 +16,92 @@
               id="include-installation-flat"
               v-model="includeInstallation"
               type="checkbox"
-              :disabled="isTVWithoutWallBracket"
-              class="w-4 h-4 text-accent bg-gray-100 border-gray-300 rounded focus:ring-accent focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              class="w-4 h-4 text-accent bg-gray-100 border-gray-300 rounded focus:ring-accent focus:ring-2"
             />
-            <label 
-              for="include-installation-flat" 
-              class="text-sm text-gray-900 cursor-pointer"
-              :class="{ 'opacity-50': isTVWithoutWallBracket }"
-            >
+            <label for="include-installation-flat" class="text-sm text-gray-900 cursor-pointer">
               Click to Include Installation Fee
             </label>
           </div>
           <span class="font-semibold text-accent">{{ formatPrice(installationFee.price) }}</span>
         </div>
-        
-        <!-- TV Wall Bracket Warning -->
-        <p v-if="isTVWithoutWallBracket" class="text-xs text-orange-600 mt-2">
-          ⚠ Please select a Wall Bracket accessory to enable installation service
-        </p>
       </div>
     </div>
 
-    <!-- Delivery Section -->
-    <div v-if="deliveryOptions" class="mb-6">
+    <!-- Delivery Section (hidden when user opted for installation on aircon/kitchen hood, or TV wall bracket + installation in accessories) -->
+    <div v-if="deliveryOptions && showDeliverySection" class="mb-6">
       <div class="flex items-center gap-2 mb-4">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
         </svg>
         <h3 class="text-lg font-semibold">Delivery Options</h3>
       </div>
-      
-      <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
-        <h4 class="font-medium mb-3 text-sm">Select Delivery Floor <span class="text-xs text-gray-500">(MAX 2nd Floor)</span></h4>
-        
-        <div class="space-y-2">
-          <!-- Ground Floor (Free) -->
-          <label class="flex items-center justify-between p-3 rounded bg-white hover:bg-gray-50 cursor-pointer transition-colors">
-            <div class="flex items-center space-x-3">
-              <input
-                v-model="selectedFloor"
-                type="radio"
-                name="delivery-floor"
-                value="Ground Floor"
-                class="w-4 h-4 text-accent focus:ring-accent focus:ring-2"
-              />
-              <span class="text-sm text-gray-900">Ground Floor</span>
-            </div>
-            <span class="text-sm font-semibold text-green-600">FREE</span>
-          </label>
+    
+    <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">              
+      <div class="space-y-2">
+        <!-- Ground Floor (Free) -->
+        <label class="flex items-center justify-between p-3 rounded bg-white hover:bg-gray-50 cursor-pointer transition-colors">
+          <div class="flex items-center space-x-3">
+            <input
+              v-model="selectedFloor"
+              type="radio"
+              name="delivery-floor"
+              value="Ground Floor"
+              class="w-4 h-4 text-accent focus:ring-accent focus:ring-2"
+            />
+            <span class="text-sm text-gray-900">Ground Floor</span>
+          </div>
+          <span class="text-sm font-semibold text-green-600">FREE</span>
+        </label>
 
-          <!-- 1st Floor -->
-          <label 
-            v-if="deliveryOptions.firstFloor"
-            class="flex items-center justify-between p-3 rounded bg-white hover:bg-gray-50 cursor-pointer transition-colors"
-          >
-            <div class="flex items-center space-x-3">
-              <input
-                v-model="selectedFloor"
-                type="radio"
-                name="delivery-floor"
-                value="1st Floor"
-                class="w-4 h-4 text-accent focus:ring-accent focus:ring-2"
-              />
-              <span class="text-sm text-gray-900">1st Floor</span>
-            </div>
-            <span class="text-sm font-semibold text-accent">{{ formatPrice(deliveryOptions.firstFloor.price) }}</span>
-          </label>
+        <!-- 1st Floor -->
+        <label 
+          v-if="deliveryOptions.firstFloor"
+          class="flex items-center justify-between p-3 rounded bg-white hover:bg-gray-50 cursor-pointer transition-colors"
+        >
+          <div class="flex items-center space-x-3">
+            <input
+              v-model="selectedFloor"
+              type="radio"
+              name="delivery-floor"
+              value="1st Floor"
+              class="w-4 h-4 text-accent focus:ring-accent focus:ring-2"
+            />
+            <span class="text-sm text-gray-900">1st Floor</span>
+          </div>
+          <span class="text-sm font-semibold" :class="deliveryOptions.firstFloor.price === 0 ? 'text-green-600' : 'text-accent'">
+            {{ deliveryOptions.firstFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.firstFloor.price) }}
+          </span>
+        </label>
 
-          <!-- 2nd Floor -->
-          <label 
-            v-if="deliveryOptions.secondFloor"
-            class="flex items-center justify-between p-3 rounded bg-white hover:bg-gray-50 cursor-pointer transition-colors"
-          >
-            <div class="flex items-center space-x-3">
-              <input
-                v-model="selectedFloor"
-                type="radio"
-                name="delivery-floor"
-                value="2nd Floor"
-                class="w-4 h-4 text-accent focus:ring-accent focus:ring-2"
-              />
-              <span class="text-sm text-gray-900">2nd Floor</span>
-            </div>
-            <span class="text-sm font-semibold text-accent">{{ formatPrice(deliveryOptions.secondFloor.price) }}</span>
-          </label>
-        </div>
-
-        <p class="text-xs text-gray-500 mt-3">
-          * Above 2nd Floor please contact +230 5288-1888
-        </p>
+        <!-- 2nd Floor -->
+        <label 
+          v-if="deliveryOptions.secondFloor"
+          class="flex items-center justify-between p-3 rounded bg-white hover:bg-gray-50 cursor-pointer transition-colors"
+        >
+          <div class="flex items-center space-x-3">
+            <input
+              v-model="selectedFloor"
+              type="radio"
+              name="delivery-floor"
+              value="2nd Floor"
+              class="w-4 h-4 text-accent focus:ring-accent focus:ring-2"
+            />
+            <span class="text-sm text-gray-900">2nd Floor</span>
+          </div>
+          <span class="text-sm font-semibold" :class="deliveryOptions.secondFloor.price === 0 ? 'text-green-600' : 'text-accent'">
+            {{ deliveryOptions.secondFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.secondFloor.price) }}
+          </span>
+        </label>
       </div>
+
+      <p class="text-xs text-gray-500 mt-3">
+        * Above 2nd Floor please contact +230 5288-1888
+      </p>
+      <p class="text-xs text-gray-500 mt-1">
+        Please ensure clear and safe access from the delivery vehicle to your installation area. Refunds are not available where access is restricted or unsuitable for delivery or installation.
+      </p>
+     
+    </div>
     </div>
   </div>
 </template>
@@ -131,13 +126,12 @@ interface DeliveryOptions {
 interface Props {
   installationFee?: InstallationFee | null;
   deliveryOptions?: DeliveryOptions | null;
-  selectedAccessories?: any[]; // For TV wall bracket detection
-  productCategory?: string; // Category slug for conditional logic
+  /** When false, the delivery floor section is hidden (e.g. user opted for installation on aircon/kitchen hood) */
+  showDeliverySection?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  selectedAccessories: () => [],
-  productCategory: ''
+  showDeliverySection: true
 });
 
 const emit = defineEmits<{
@@ -145,44 +139,13 @@ const emit = defineEmits<{
 }>();
 
 const includeInstallation = ref(false);
-const selectedFloor = ref<string>('Ground Floor'); // Default to ground floor
+const selectedFloor = ref<string>('Ground Floor');
 
-// Check if this is a TV product
-const isTVProduct = computed(() => {
-  return props.productCategory === 'tv' || props.productCategory === 'television';
-});
-
-// Check if wall bracket is selected (using regex for flexibility)
-const hasWallBracketSelected = computed(() => {
-  if (!props.selectedAccessories || props.selectedAccessories.length === 0) return false;
-  
-  const wallBracketPattern = /wall\s*(bracket|mount|mounting)/i;
-  return props.selectedAccessories.some(acc => 
-    wallBracketPattern.test(acc.name)
-  );
-});
-
-// For TV products, installation should only be available if wall bracket is selected
-const isTVWithoutWallBracket = computed(() => {
-  return isTVProduct.value && !hasWallBracketSelected.value;
-});
-
-// Disable installation checkbox if it's a TV without wall bracket
-watch(isTVWithoutWallBracket, (isDisabled) => {
-  if (isDisabled && includeInstallation.value) {
-    includeInstallation.value = false;
-  }
-});
-
-// No longer needed - we show sections independently
-
-// Calculate installation fee
 const installationFeeAmount = computed(() => {
   if (!includeInstallation.value || !props.installationFee) return 0;
   return props.installationFee.price;
 });
 
-// Calculate delivery fee
 const deliveryFeeAmount = computed(() => {
   if (selectedFloor.value === 'Ground Floor') return 0;
   
@@ -197,12 +160,6 @@ const deliveryFeeAmount = computed(() => {
   return 0;
 });
 
-// Total fee
-const totalFee = computed(() => {
-  return installationFeeAmount.value + deliveryFeeAmount.value;
-});
-
-// Format price using MUR currency
 const formatPrice = (price: number) => {
   if (isNaN(price) || price === null || price === undefined) {
     return 'Rs 0';
@@ -210,22 +167,10 @@ const formatPrice = (price: number) => {
   return `Rs ${price.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 };
 
-// Watch for changes and emit the event
-watch([includeInstallation, installationFeeAmount, selectedFloor, deliveryFeeAmount], 
-  ([include, installFee, floor, delivFee]) => {
-    const installationName = include && props.installationFee 
-      ? props.installationFee.name 
-      : '';
-    
-    emit('delivery-changed', 
-      include ? installFee : 0, 
-      installationName,
-      floor,
-      delivFee
-    );
-  }, 
-  { immediate: true }
-);
+watch([includeInstallation, installationFeeAmount, selectedFloor, deliveryFeeAmount], ([include, installFee, floor, delivFee]) => {
+  const installationName = include && props.installationFee ? props.installationFee.name : '';
+  emit('delivery-changed', include ? (installFee as number) : 0, installationName, floor as string, delivFee as number);
+}, { immediate: true });
 </script>
 
 <style scoped>

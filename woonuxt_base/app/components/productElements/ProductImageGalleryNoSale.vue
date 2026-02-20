@@ -1,14 +1,15 @@
 <template>
   <div>
-    <NuxtImg
-      class="rounded-xl object-contain w-full min-w-[350px]"
-      :width="imgWidth"
-      :alt="imageToShow.altText || node.name"
-      :title="imageToShow.title || node.name"
-      :src="imageToShow.sourceUrl || FALLBACK_IMG"
-      fetchpriority="high"
-      placeholder
-      placeholder-class="blur-xl" />
+    <!-- Fixed aspect-ratio container prevents layout jump when switching gallery images. Native img to avoid NuxtImg proxy/placeholder grey overlay. -->
+    <div class="aspect-square w-full rounded-xl overflow-hidden">
+      <img
+        class="rounded-xl object-contain w-full h-full"
+        :src="imageToShow.sourceUrl || FALLBACK_IMG"
+        :alt="imageToShow.altText || node.name"
+        :title="imageToShow.title || node.name"
+        fetchpriority="high"
+        loading="eager" />
+    </div>
     <div v-if="gallery.nodes.length" class="my-4 max-w-full">
       <div class="flex items-center gap-3">
         <!-- Left arrow -->
@@ -41,18 +42,15 @@
               :key="galleryImg.databaseId"
               class="gallery-slide"
             >
-              <NuxtImg
-                class="cursor-pointer rounded-xl transition-all duration-200 swiper-lazy"
+              <img
+                class="cursor-pointer rounded-xl transition-all duration-200 swiper-lazy object-cover w-full h-full"
                 :class="imageToShow.databaseId === galleryImg.databaseId ? 'border-2 border-accent' : 'border-2 border-transparent'"
-                :width="160"
-                :height="160"
-                :data-src="galleryImg.sourceUrl"
                 :src="galleryImg.sourceUrl"
                 :alt="galleryImg.altText || node.name"
                 :title="galleryImg.title || node.name"
-                placeholder
-                placeholder-class="blur-xl"
                 loading="lazy"
+                width="160"
+                height="160"
                 @click="changeImage(galleryImg)" />
               <div class="swiper-lazy-preloader"></div>
             </SwiperSlide>
@@ -109,7 +107,6 @@ watch(
   },
 );
 
-const imgWidth = 640;
 </script>
 
 <style scoped>

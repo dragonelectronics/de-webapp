@@ -142,7 +142,7 @@ const handleAddToCartSticky = async () => {
     const hasAccessories = selectedAccessories.value.length > 0;
     const hasAirconInstallation = installationFeeAmount.value > 0;
     const hasFlatInstallation = deliveryInstallationFee.value > 0;
-    const hasDelivery = deliveryFeeAmount.value > 0;
+    const hasDelivery = deliveryFeeAmount.value > 0 && !hideDeliverySection.value;
     
     if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery) {
       // Prepare accessories data for GraphQL
@@ -153,37 +153,32 @@ const handleAddToCartSticky = async () => {
       
       // Prepare installation fee data for GraphQL
       let installationFeeForCart = undefined;
-      
       if (hasAirconInstallation) {
-        // Aircon: meter-based installation (server calculates)
         installationFeeForCart = {
           name: `Installation Fee (${installationMeters.value}m)`,
           price: 0 // Server calculates based on meters in name
         };
       } else if (hasFlatInstallation) {
-        // TV/Kitchen Hood/etc: flat-fee installation
         installationFeeForCart = {
           name: deliveryInstallationName.value,
           price: deliveryInstallationFee.value
         };
       }
       
-      // Prepare delivery fee data for GraphQL
+      // Prepare delivery fee data for GraphQL (not sent when delivery section is hidden)
       const deliveryFeeForCart = hasDelivery ? {
         floor: deliveryFloor.value,
         price: deliveryFeeAmount.value
       } : undefined;
       
-      // Add main product with accessories, installation fee, and delivery to cart
       await addToCartWithAccessories(
-        type.value.databaseId, 
-        quantity.value, 
+        type.value.databaseId,
+        quantity.value,
         accessoriesForCart,
         installationFeeForCart,
         deliveryFeeForCart
       );
     } else {
-      // Use regular addToCart for products without accessories or installation fees
       await addToCart({
         productId: type.value.databaseId,
         quantity: quantity.value
@@ -225,7 +220,7 @@ const handleAddToCartForm = async () => {
     const hasAccessories = selectedAccessories.value.length > 0;
     const hasAirconInstallation = installationFeeAmount.value > 0;
     const hasFlatInstallation = deliveryInstallationFee.value > 0;
-    const hasDelivery = deliveryFeeAmount.value > 0;
+    const hasDelivery = deliveryFeeAmount.value > 0 && !hideDeliverySection.value;
     
     if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery) {
       // Prepare accessories data for GraphQL
@@ -236,37 +231,32 @@ const handleAddToCartForm = async () => {
       
       // Prepare installation fee data for GraphQL
       let installationFeeForCart = undefined;
-      
       if (hasAirconInstallation) {
-        // Aircon: meter-based installation (server calculates)
         installationFeeForCart = {
           name: `Installation Fee (${installationMeters.value}m)`,
           price: 0 // Server calculates based on meters in name
         };
       } else if (hasFlatInstallation) {
-        // TV/Kitchen Hood/etc: flat-fee installation
         installationFeeForCart = {
           name: deliveryInstallationName.value,
           price: deliveryInstallationFee.value
         };
       }
       
-      // Prepare delivery fee data for GraphQL
+      // Prepare delivery fee data for GraphQL (not sent when delivery section is hidden)
       const deliveryFeeForCart = hasDelivery ? {
         floor: deliveryFloor.value,
         price: deliveryFeeAmount.value
       } : undefined;
       
-      // Add main product with accessories, installation fee, and delivery to cart
       await addToCartWithAccessories(
-        type.value.databaseId, 
-        quantity.value, 
+        type.value.databaseId,
+        quantity.value,
         accessoriesForCart,
         installationFeeForCart,
         deliveryFeeForCart
       );
     } else {
-      // Use regular addToCart for products without accessories or installation fees
       await addToCart({
         productId: type.value.databaseId,
         quantity: quantity.value
@@ -415,7 +405,7 @@ const installationFeeAmount = ref(0);
 const installationMeters = ref(0);
 const isLoadingExtensions = ref(false);
 
-// Delivery options state
+// Delivery options state (includes flat installation for kitchen hood, refrigerator, washing machine)
 const deliveryInstallationFee = ref(0);
 const deliveryInstallationName = ref('');
 const deliveryFloor = ref('Ground Floor');
@@ -426,15 +416,30 @@ const showInstallationCalculator = computed(() => {
   return isAirConditioner(product.value) && productExtensions.value?.installation_fee;
 });
 
-// Check if this product requires delivery options (TV, Kitchen Hood, Refrigerator, Washing Machine)
-const showDeliveryOptions = computed(() => {
-  return requiresDeliveryOptions(product.value) && 
-         (productExtensions.value?.flat_installation_fee || productExtensions.value?.delivery_options);
+// Hide delivery floor section when user opted for installation (aircon or kitchen hood)
+const hideDeliverySection = computed(() => {
+  const isAircon = isAirConditioner(product.value);
+  const isKitchenHood = getProductCategorySlug(product.value) === 'kitchen-hood';
+  const hasAirconInstallation = installationFeeAmount.value > 0;
+  const hasFlatInstallation = deliveryInstallationFee.value > 0;
+  return (isAircon && hasAirconInstallation) || (isKitchenHood && hasFlatInstallation);
 });
 
-// Get product category slug for conditional logic
-const productCategorySlug = computed(() => {
-  return getProductCategorySlug(product.value);
+// Hide entire delivery options when user has both "wall bracket" and "installation" in selected accessories (TV bundle)
+const hasWallBracketAndInstallationAccessories = computed(() => {
+  if (!selectedAccessories.value?.length) return false;
+  const wallBracketPattern = /wall\s*(bracket|mount|mounting)/i;
+  const installationPattern = /installation/i;
+  const hasWallBracket = selectedAccessories.value.some(acc => wallBracketPattern.test(acc.name));
+  const hasInstallation = selectedAccessories.value.some(acc => installationPattern.test(acc.name));
+  return hasWallBracket && hasInstallation;
+});
+
+// Check if this product requires delivery options and/or flat installation
+const showDeliveryOptions = computed(() => {
+  return requiresDeliveryOptions(product.value) &&
+         (productExtensions.value?.flat_installation_fee || productExtensions.value?.delivery_options) &&
+         !hasWallBracketAndInstallationAccessories.value;
 });
 
 // Check if this is an EOL (End of Life) product - Mobile or Laptop
@@ -464,7 +469,7 @@ const handleInstallationChange = (fee: number, meters: number) => {
   installationMeters.value = meters;
 };
 
-// Handle delivery options change (for TV, Kitchen Hood, etc.)
+// Handle delivery options change (includes flat installation for kitchen hood, refrigerator, washing machine)
 const handleDeliveryChange = (installFee: number, installName: string, floor: string, delivFee: number) => {
   deliveryInstallationFee.value = installFee;
   deliveryInstallationName.value = installName;
@@ -478,13 +483,22 @@ const totalPrice = computed(() => {
   const accessoriesTotal = selectedAccessories.value.reduce((sum, acc) => sum + acc.price, 0);
   const installationTotal = installationFeeAmount.value || 0;
   const deliveryInstallTotal = deliveryInstallationFee.value || 0;
-  const deliveryTotal = deliveryFeeAmount.value || 0;
+  const deliveryTotal = hideDeliverySection.value ? 0 : (deliveryFeeAmount.value || 0);
   return basePrice + accessoriesTotal + installationTotal + deliveryInstallTotal + deliveryTotal;
 });
 
 // Format total price for display
 const formattedTotalPrice = computed(() => {
   return `Rs ${totalPrice.value.toLocaleString()}`;
+});
+
+// Discount percentage (base product only, for display in title bar)
+const discountPercent = computed(() => {
+  if (!type.value?.salePrice || !type.value?.regularPrice) return null;
+  const regular = parseFloat(String(type.value.regularPrice).replace(/[^0-9.]/g, ''));
+  const sale = parseFloat(String(type.value.salePrice).replace(/[^0-9.]/g, ''));
+  if (regular <= 0) return null;
+  return Math.round((1 - sale / regular) * 100);
 });
 
 // Get category slugs for fetching related products from same category
@@ -649,6 +663,13 @@ onMounted(async () => {
           <div class="flex items-center gap-2 md:gap-3">
                 <!-- Savings and crossed out price (only for sale items) -->
                 <div v-if="type.salePrice && type.regularPrice" style="font-size: 1.2em;" class="flex flex-col gap-0 pt-0.5">
+              <span
+                v-if="discountPercent"
+                class="inline-block w-fit px-2 py-0.5 text-xs font-bold text-white rounded mb-0.5"
+                style="background-color: #ff0000;"
+              >
+                -{{ discountPercent }}%
+              </span>
               <span style="color: rgb(255, 0, 0)" class="font-semibold leading-tight">
               Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
@@ -817,8 +838,7 @@ onMounted(async () => {
                 v-if="showDeliveryOptions"
                 :installation-fee="productExtensions.flat_installation_fee"
                 :delivery-options="productExtensions.delivery_options"
-                :selected-accessories="selectedAccessories"
-                :product-category="productCategorySlug"
+                :show-delivery-section="!hideDeliverySection"
                 @delivery-changed="handleDeliveryChange"
                 class="mb-6 md:mb-8"
               />
