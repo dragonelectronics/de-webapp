@@ -536,52 +536,44 @@ onMounted(async () => {
   // 2b. Extract product documents from metaData
   if (product.value?.metaData) {
     try {
-      // Debug: Log all metaData keys
-      console.log('Available metaData keys:', product.value.metaData.map((m: any) => m.key));
+      // Debug: Log all metaData with values
+      console.log('All metaData:', product.value.metaData.filter((m: any) => m.value).map((m: any) => ({ key: m.key, value: m.value })));
       
+      // Owner manual
       const ownerManualSource = product.value.metaData.find((m: any) => m.key === '_owner_manual_source')?.value;
-      const energyLabelSource = product.value.metaData.find((m: any) => m.key === '_energy_label_source')?.value;
-      const energyLabelExternalUrl = product.value.metaData.find((m: any) => m.key === '_energy_label_external_url')?.value;
+      const ownerManualExternalUrl = product.value.metaData.find((m: any) => m.key === '_owner_manual_external_url')?.value;
       
-      console.log('Document sources found:', { ownerManualSource, energyLabelSource, energyLabelExternalUrl });
+      // Energy certificate (attachment ID)
+      const energyCertificateId = product.value.metaData.find((m: any) => m.key === '_energy_certificate_attachment_id')?.value;
+      
+      // Energy efficiency label (EEI_image_url)
+      const energyLabelUrl = product.value.metaData.find((m: any) => m.key === 'EEI_image_url')?.value;
+      
+      console.log('Document sources:', { ownerManualSource, ownerManualExternalUrl, energyCertificateId, energyLabelUrl });
       
       const documents: any = {};
       
-      // Handle owner manual - fetch if attachment ID exists
-      if (ownerManualSource) {
+      // Handle owner manual - external URL
+      if (ownerManualSource === 'external' && ownerManualExternalUrl) {
+        documents.ownerManual = { url: ownerManualExternalUrl };
+      }
+      
+      // Handle energy certificate - fetch from media library
+      if (energyCertificateId) {
         try {
-          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: ownerManualSource });
-
-          const manualUrl =
-            mediaData.value?.mediaItem?.mediaItemUrl ||
-            mediaData.value?.mediaItem?.sourceUrl;
-
-          if (manualUrl) {
-            documents.ownerManual = {
-              url: manualUrl
-            };
+          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: energyCertificateId });
+          const certUrl = mediaData.value?.mediaItem?.mediaItemUrl || mediaData.value?.mediaItem?.sourceUrl;
+          if (certUrl) {
+            documents.energyCertificate = { url: certUrl };
           }
         } catch (error) {
-          console.error('Failed to fetch owner manual:', error);
+          console.error('Failed to fetch energy certificate:', error);
         }
       }
       
-      // Handle energy label - check for external URL first, then uploaded attachment
-      if (energyLabelExternalUrl) {
-        documents.energyEfficiencyLabel = {
-          url: energyLabelExternalUrl
-        };
-      } else if (energyLabelSource) {
-        try {
-          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: energyLabelSource });
-          if (mediaData.value?.mediaItem?.sourceUrl) {
-            documents.energyEfficiencyLabel = {
-              url: mediaData.value.mediaItem.sourceUrl
-            };
-          }
-        } catch (error) {
-          console.error('Failed to fetch energy efficiency label:', error);
-        }
+      // Handle energy efficiency label - direct URL
+      if (energyLabelUrl) {
+        documents.energyEfficiencyLabel = { url: energyLabelUrl };
       }
       
       console.log('Final documents object:', documents);
