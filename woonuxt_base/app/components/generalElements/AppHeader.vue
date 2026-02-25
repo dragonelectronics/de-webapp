@@ -392,7 +392,7 @@ const toggleCareDropdown = () => {
 
             <!-- Option 3 -->
             <NuxtLink
-              to="#"
+              to="/service-request"
               class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
               @click="closeCareDropdown"
             >
