@@ -335,32 +335,59 @@ const productSpecsHtml = computed(() => {
     btu: null,
     warranty: null,
     dimension: null,
-    weight: null
+    weight: null,
+    refSpecs: null,
+    airflowLevel: null,
   };
 
   const btuMeta = metaData.find((meta: any) => meta.key === 'BTUfull');
   const warrantyMeta = metaData.find((meta: any) => meta.key === 'warranty');
   const dimensionMeta = metaData.find((meta: any) => meta.key === 'dimension');
   const weightMeta = metaData.find((meta: any) => meta.key === 'weight');
+  const refSpecsMeta = metaData.find((meta: any) => meta.key === '_ref_specs' || meta.key === 'ref_specs');
+  const airflowLevelMeta = metaData.find((meta: any) => meta.key === '_airflow_level' || meta.key === 'airflow_level');
 
   return {
     btu: btuMeta?.value || null,
     warranty: warrantyMeta?.value || null,
     dimension: dimensionMeta?.value || null,
-    weight: weightMeta?.value || null
+    weight: weightMeta?.value || null,
+    refSpecs: refSpecsMeta?.value || null,
+    airflowLevel: airflowLevelMeta?.value || null,
   };
 });
 
 // Build ordered specs sections so we can style the first one differently
 const specsSections = computed(() => {
-  const sections: Array<{ key: string; label: string; icon: string; html: string }> = [];
+  const sections: Array<{ key: string; label: string; icon: string; html: string; showLink?: boolean }> = [];
+  const categorySlug = getProductCategorySlug(product.value);
+  const isRefrigerator = ['refrigerator', 'refrigerator-freezer'].includes(categorySlug);
+  const isHood = categorySlug === 'kitchen-hood';
 
   if (productSpecsHtml.value.btu) {
     sections.push({
       key: 'btu',
       label: 'BTU Capacity',
-      icon: 'ph:thermometer-simple-light',
+      icon: 'ph:thermometer-simple',
       html: productSpecsHtml.value.btu as string,
+    });
+  }
+
+  if (isRefrigerator && productSpecsHtml.value.refSpecs) {
+    sections.push({
+      key: 'refSpecs',
+      label: 'Net Capacity',
+      icon: 'ph:drop',
+      html: productSpecsHtml.value.refSpecs as string,
+    });
+  }
+
+  if (isHood && productSpecsHtml.value.airflowLevel) {
+    sections.push({
+      key: 'airflowLevel',
+      label: 'Operating Level',
+      icon: 'ph:speaker-high',
+      html: productSpecsHtml.value.airflowLevel as string,
     });
   }
 
@@ -368,7 +395,7 @@ const specsSections = computed(() => {
     sections.push({
       key: 'dimension',
       label: 'Dimensions',
-      icon: 'ph:ruler-light',
+      icon: 'ph:ruler',
       html: productSpecsHtml.value.dimension as string,
     });
   }
@@ -377,9 +404,9 @@ const specsSections = computed(() => {
     sections.push({
       key: 'warranty',
       label: 'Warranty Period',
-      icon: 'ph:shield-check-light',
+      icon: 'ph:shield-check',
       html: productSpecsHtml.value.warranty as string,
-      showLink: true, // Show T&C link for warranty section
+      showLink: true,
     });
   }
 
@@ -387,7 +414,7 @@ const specsSections = computed(() => {
     sections.push({
       key: 'weight',
       label: 'Weight',
-      icon: 'ph:scales-light',
+      icon: 'ph:scales',
       html: productSpecsHtml.value.weight as string,
     });
   }

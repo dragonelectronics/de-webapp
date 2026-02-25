@@ -79,80 +79,90 @@ const stores = [
   {
     id: 1,
     name: "Bagatelle Mall",
+    markerLabel: "Bagatelle Mall Shop",
     address: "Bagatelle Mall, Moka",
     phone: "+230 468-8928",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Bagatelle+Mall+Mauritius",
-    coordinates: [57.4890, -20.2180] as [number, number]
+    coordinates: [57.4960, -20.2248] as [number, number]
   },
   {
     id: 2,
     name: "Curepipe Arcade Salaffa",
+    markerLabel: "Curepipe Shop",
     address: "Arcade Salaffa, Curepipe",
     phone: "+230 676-1302",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Curepipe+Arcade+Salaffa+Mauritius",
-    coordinates: [57.5167, -20.3167] as [number, number]
+    coordinates: [57.5233, -20.3162] as [number, number]
   },
   {
     id: 3,
     name: "Coeur de Ville Flacq",
+    markerLabel: "Coeur de Ville Flacq Shop",
     address: "Coeur de Ville, Flacq",
     phone: "+230 413-0822",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Coeur+de+Ville+Flacq+Mauritius",
-    coordinates: [57.7167, -20.2000] as [number, number]
+    coordinates: [57.7236, -20.1848] as [number, number]
   },
   {
     id: 4,
     name: "Grand Baie La Croisette",
+    markerLabel: "Grand Baie La Croisette Shop",
     address: "La Croisette, Grand Baie",
     phone: "+230 269-6180",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Baie+La+Croisette+Mauritius",
-    coordinates: [57.5831, -20.0106] as [number, number]
+    coordinates: [57.5792, -20.0222] as [number, number]
   },
   {
     id: 5,
     name: "Phoenix Le Valentina",
+    markerLabel: "Le Valentina Shop",
     address: "Le Valentina, Phoenix",
     phone: "+230 606-5609",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Le+Valentina+Phoenix+Mauritius",
-    coordinates: [57.4942, -20.2975] as [number, number]
+    coordinates: [57.4908, -20.2941] as [number, number]
   },
   {
     id: 6,
     name: "Port Louis La Chaussée",
+    markerLabel: "La Chaussée Shop",
     address: "La Chaussée, Port Louis",
     phone: "+230 212-1820",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=La+Chaussee+Port+Louis+Mauritius",
-    coordinates: [57.5012, -20.1609] as [number, number]
+    coordinates: [57.5012, -20.1636] as [number, number]
   },
   {
     id: 7,
     name: "Rivière Noire Ruisseau Créole",
+    markerLabel: "Ruisseau Créole Shop",
     address: "Ruisseau Créole, Rivière Noire",
     phone: "+230 484-0406",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Ruisseau+Creole+Riviere+Noire+Mauritius",
-    coordinates: [57.3694, -20.3256] as [number, number]
+    coordinates: [57.3681, -20.3419] as [number, number]
   },
   {
     id: 8,
     name: "Roche Bois",
+    markerLabel: "Roche Bois Shop",
     address: "Dragon House, Pump Road, Roche Bois",
     phone: "+230 241-3127",
     mapUrl: "https://maps.app.goo.gl/FA47qg9sPMsQzNbX7",
-    coordinates: [57.5020, -20.1610] as [number, number]
+    coordinates: [57.5017, -20.1438] as [number, number]
   },
   {
     id: 9,
     name: "Tribeca Mall",
+    markerLabel: "Trianon Tribeca Mall Shop",
     address: "Trianon Tribeca Mall, Moka",
     phone: "+230 471-3049",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Tribeca+Mall+Trianon+Mauritius",
-    coordinates: [57.4880, -20.2280] as [number, number]
+    coordinates: [57.4893, -20.2293] as [number, number]
   }
 ]
 
 interface Store {
   id: number
   name: string
+  markerLabel: string
   address: string
   phone: string
   mapUrl?: string
@@ -210,22 +220,30 @@ const initializeMap = () => {
 
       // Add store markers
       stores.forEach((store) => {
-        // Create custom marker element with favicon icon
         const markerElement = document.createElement('div')
         markerElement.className = 'cursor-pointer'
-        markerElement.style.width = '32px'
-        markerElement.style.height = '32px'
-        
-        // Create image element for favicon
+        markerElement.style.display = 'flex'
+        markerElement.style.alignItems = 'center'
+        markerElement.style.gap = '4px'
+        markerElement.style.whiteSpace = 'nowrap'
+
         const iconImg = document.createElement('img')
         iconImg.src = '/favicon/favicon-32x32.png'
         iconImg.alt = 'Store location'
-        iconImg.style.width = '100%'
-        iconImg.style.height = '100%'
+        iconImg.style.width = '32px'
+        iconImg.style.height = '32px'
         iconImg.style.objectFit = 'contain'
         iconImg.style.filter = 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
-        
+
+        const label = document.createElement('span')
+        label.textContent = store.markerLabel
+        label.style.fontSize = '11px'
+        label.style.fontWeight = '600'
+        label.style.color = '#b5005a'
+        label.style.textShadow = '0 1px 2px rgba(255,255,255,0.8)'
+
         markerElement.appendChild(iconImg)
+        markerElement.appendChild(label)
 
         // Add marker to map
         const marker = new mapboxgl.Marker({
