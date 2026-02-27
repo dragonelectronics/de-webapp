@@ -1,6 +1,8 @@
 ---
+description: 
 alwaysApply: true
 ---
+
 Terminal operations should always be for Windows terminal only. DO NOT SUGGEST LINUX COMMANDS.
 
 ALWAYS APPLY :
@@ -8,5 +10,3 @@ ALWAYS APPLY :
 2. IIFE
 3. Mobile First design approach
 4. KISS principle (Keep it Simple & Stupid)
- 
-

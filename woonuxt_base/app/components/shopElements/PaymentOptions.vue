@@ -12,10 +12,16 @@ const updatePaymentMethod = (value: any) => {
   emits('update:modelValue', value);
 };
 
-onMounted(() => {
-  // Emit first payment method
-  if (props.paymentGateways?.nodes.length) updatePaymentMethod(props.paymentGateways?.nodes[0]);
-});
+// Watch for when paymentGateways data arrives (handles both immediate and async/delayed loading)
+watch(
+  () => props.paymentGateways?.nodes,
+  (nodes) => {
+    if (nodes?.length && !activePaymentMethod.value?.id) {
+      updatePaymentMethod(nodes[0]);
+    }
+  },
+  { immediate: true }
+);
 </script>
 
 <template>

@@ -52,7 +52,14 @@ $order->update_meta_data('rcf_order_id', $api_response['order_id']);
 $order->save();
 ```
 
-### 4. Fix API Credentials
+### 4. Update RCF External API Endpoint
+Rogers Capital has updated their external API endpoint. Ensure the WP plugin calls:
+```
+POST https://helios-external-api.rcapfinance.mu/ecom/process
+```
+Update the hardcoded URL in the Rogers Capital WooCommerce plugin's `process_payment()` function wherever it makes the outbound API call to Rogers Capital.
+
+### 5. Fix API Credentials
 WooCommerce → Settings → Payments → Rogers Capital → Update credentials for staging environment.
 
 ## Test

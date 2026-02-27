@@ -47,9 +47,10 @@ const filteredPaymentGateways = computed(() => {
   
   const cartTotal = parseFloat(cart.value?.total?.replace(/[^\d.-]/g, '') || '0');
   
-  // Filter out Rogers Capital if cart total is less than 1000
+  // Only filter out Rogers Capital once we have a confirmed non-zero cart total below minimum.
+  // When cartTotal is 0 the cart data may not be loaded yet — don't filter prematurely.
   const filteredNodes = paymentGateways.value.nodes.filter((gateway) => {
-    if (gateway.id === 'rogers_capital' && cartTotal < 1000) {
+    if (gateway.id === 'rogers_capital' && cartTotal > 0 && cartTotal < 1000) {
       return false;
     }
     return true;

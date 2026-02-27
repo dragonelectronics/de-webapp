@@ -89,26 +89,24 @@ useSeoMeta({
     <LoadingIcon v-if="!isLoaded" class="flex-1" />
     <template v-else>
       <!-- Show guest order success page -->
-      <div v-if="errorMessage === 'guest_success'" class="w-full text-center">
-        <div class="mb-8">
-          <Icon name="ion:checkmark-circle" size="80" class="text-green-500 mx-auto mb-6" />
-          <h1 class="text-3xl font-bold mb-4 text-gray-800">{{ $t('messages.shop.orderReceived') }}</h1>
-          <p class="text-lg text-gray-600 mb-6">Thank you for shopping with us! You will receive an email confirmation shortly.</p>
-          <div class="bg-gray-50 rounded-lg p-4 mb-8 inline-block">
-            <p class="text-sm text-gray-500">Order #{{ params.orderId }}</p>
-          </div>
+      <div v-if="errorMessage === 'guest_success'" class="w-full flex flex-col items-center text-center">
+        <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-4">
+          <Icon name="ion:checkmark-circle" size="56" class="text-green-500" />
         </div>
-        <div class="space-y-4">
-          <NuxtLink
-            to="/"
-            class="inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold text-white rounded-lg shadow-md bg-accent hover:bg-accent-dark transition-colors">
-            <Icon name="ion:home-outline" />
-            Continue Shopping
-          </NuxtLink>
-          <div class="text-sm text-gray-500">
-            <p>Need help? <a href="/contact" class="text-accent hover:underline">Contact us</a></p>
-          </div>
-        </div>
+        <h1 class="text-2xl font-bold mb-1">Thank You for Your Purchase!</h1>
+        <p class="text-gray-500 text-sm mb-6">Order #{{ params.orderId }}</p>
+        <p class="text-sm text-gray-500 leading-relaxed max-w-md mb-6">
+          Please check your e-mail for more details or WhatsApp our Customer Relationship Team on
+          <span class="font-medium text-gray-700">5252-6721</span> |
+          <span class="font-medium text-gray-700">5252-6712</span> |
+          <span class="font-medium text-gray-700">5288-1888</span>
+        </p>
+        <NuxtLink
+          to="/"
+          class="inline-flex items-center gap-2 px-8 py-3 font-semibold text-white rounded-lg bg-primary hover:brightness-110 transition-all">
+          <Icon name="ion:bag-handle-outline" size="18" />
+          Continue Shopping
+        </NuxtLink>
       </div>
       
       <!-- Show actual error message -->
@@ -142,23 +140,16 @@ useSeoMeta({
           </div>
         </template>
         <template v-else-if="isCheckoutPage">
-          <div class="flex items-center justify-between w-full mb-2">
-            <h1 class="text-xl font-semibold">{{ $t('messages.shop.orderReceived') }}</h1>
-            <button
-              v-if="orderIsNotCompleted"
-              type="button"
-              class="inline-flex items-center justify-center p-2 bg-white border rounded-md"
-              title="Refresh order"
-              aria-label="Refresh order"
-              @click="refreshOrder">
-              <Icon name="ion:refresh-outline" />
-            </button>
+          <div class="flex flex-col items-center text-center w-full mb-4">
+            <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-4">
+              <Icon name="ion:checkmark-circle" size="56" class="text-green-500" />
+            </div>
+            <h1 class="text-2xl font-bold mb-1">Thank You for Your Purchase!</h1>
+            <p class="text-gray-500 text-sm">Order #{{ order.orderNumber }}</p>
           </div>
-          <p>{{ $t('messages.shop.orderThanks') }}</p>
         </template>
-        <hr class="my-8" />
-        
         <div v-if="!isGuest" class="flex-1 w-full">
+        <hr class="my-8" />
         <div class="flex items-start justify-between">
           <div class="w-[21%]">
             <div class="mb-2 text-xs text-gray-400 uppercase">{{ $t('messages.shop.order') }}</div>
@@ -247,7 +238,25 @@ useSeoMeta({
           </div>
         </div>
       </div>
-      <!-- Removed duplicate error display section -->
+
+        <!-- Contact info & continue shopping (checkout page only) -->
+        <template v-if="isCheckoutPage">
+          <hr class="my-8" />
+          <div class="flex flex-col items-center text-center gap-4">
+            <p class="text-sm text-gray-500 leading-relaxed max-w-md">
+              Please check your e-mail for more details or WhatsApp our Customer Relationship Team on
+              <span class="font-medium text-gray-700">5252-6721</span> |
+              <span class="font-medium text-gray-700">5252-6712</span> |
+              <span class="font-medium text-gray-700">5288-1888</span>
+            </p>
+            <NuxtLink
+              to="/"
+              class="inline-flex items-center gap-2 px-8 py-3 font-semibold text-white rounded-lg bg-primary hover:brightness-110 transition-all">
+              <Icon name="ion:bag-handle-outline" size="18" />
+              Continue Shopping
+            </NuxtLink>
+          </div>
+        </template>
       </div>
     </template>
   </div>

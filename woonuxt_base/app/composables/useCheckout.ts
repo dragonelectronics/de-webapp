@@ -63,7 +63,8 @@ export function useCheckout() {
   // Handle Rogers Capital redirect after order creation
   async function handleRogersCapitalRedirect(orderId: number): Promise<boolean> {
     try {
-      const backendUrl = 'http://localhost:8080';
+      const runtimeConfig = useRuntimeConfig();
+      const backendUrl = runtimeConfig.public.WORDPRESS_URL as string;
       const response = await $fetch(`${backendUrl}/wp-json/wc/v3/rogers-capital/redirect/${orderId}`);
       
       if (response.success && response.redirect_url) {
