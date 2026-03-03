@@ -315,7 +315,7 @@ const handleSubmit = async () => {
 <template>
   <div class="min-h-screen bg-white">
     <!-- Hero Section with Ken Burns Effect -->
-    <section class="relative h-[400px] md:h-[500px] overflow-hidden mb-12">
+    <section class="relative h-[400px] md:h-[600px] overflow-hidden mb-12">
       <!-- Background Image with Ken Burns Animation -->
       <div class="absolute inset-0 ken-burns">
         <img 
@@ -331,10 +331,10 @@ const handleSubmit = async () => {
       <!-- Content -->
       <div class="relative h-full flex items-center justify-center">
         <div class="container mx-auto px-4 text-center text-white">
-          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
+          <!-- <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
             Appliance Service Request
-          </h1>
-          <p class="text-lg md:text-xl max-w-2xl mx-auto mb-6 drop-shadow-md">
+          </h1> -->
+          <p class="text-lg md:text-xl max-w-2xl mx-auto mb-6 mt-10 drop-shadow-md">
             Need help with your appliance? Submit a service request and our expert technicians will assist you with repairs and maintenance.
           </p>
           <div class="inline-flex items-center gap-2 text-sm md:text-base bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">

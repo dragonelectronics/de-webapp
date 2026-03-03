@@ -113,11 +113,11 @@ const categories = [
     image: "/images/categories/plpselect-vacuums.avif",
     slug: "/vacuum-cleaner"
   },
-  {
-    title: "Monitor",
-    image: "/images/categories/plpselect-monitors.avif",
-    slug: "/monitors"
-  },
+  // {
+  //   title: "Monitor",
+  //   image: "/images/categories/plpselect-monitors.avif",
+  //   slug: "/monitors"
+  // },
   {
     title: "Air Conditioner",
     image: "/images/categories/category-seclector-LW1024RSMX.avif",

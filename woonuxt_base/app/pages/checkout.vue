@@ -4,13 +4,20 @@ import type { Stripe, StripeElements, CreateSourceData, StripeCardElement } from
 
 const { t } = useI18n();
 const { query } = useRoute();
-const { cart, isUpdatingCart, paymentGateways } = useCart();
+const { cart, isUpdatingCart, paymentGateways, refreshCart } = useCart();
 const { customer, viewer } = useAuth();
 const { orderInput, isProcessingOrder, processCheckout } = useCheckout();
 const rcfPhone = ref('');
 const isRCFValid = ref(false);
 const runtimeConfig = useRuntimeConfig();
 const stripeKey = typeof runtimeConfig.public?.STRIPE_PUBLISHABLE_KEY === 'string' ? runtimeConfig.public.STRIPE_PUBLISHABLE_KEY : null;
+
+// Ensure cart & payment gateways are loaded on checkout (handles client-side navigation)
+onMounted(async () => {
+  if (!paymentGateways.value?.nodes?.length) {
+    await refreshCart();
+  }
+});
 
 const buttonText = ref(isProcessingOrder.value ? t('messages.general.processing') : t('messages.shop.checkoutButton'));
 const isCheckoutDisabled = computed(() => {
