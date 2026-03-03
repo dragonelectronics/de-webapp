@@ -319,7 +319,7 @@ const handleSubmit = async () => {
       <!-- Background Image with Ken Burns Animation -->
       <div class="absolute inset-0 ken-burns">
         <img 
-          src="/images/hero/SC_photo.jpg" 
+          src="/images/hero/SC_Photo.jpg" 
           alt="Appliance Service" 
           class="w-full h-full object-cover"
         />
