@@ -112,6 +112,9 @@ const addToCartButtonText = computed(() => {
   return 'Add to Cart';
 });
 
+// Stock status check
+const isOutOfStock = computed(() => props.node.stockStatus === 'OUT_OF_STOCK');
+
 // AC Calculator Modal
 const showACCalculator = ref(false);
 const isAircon = computed(() => isAirConditioner(props.node));
@@ -201,6 +204,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
       <!-- Action Buttons -->
       <div class="flex gap-2">
         <button 
+          v-if="!isOutOfStock"
           type="button"
           :disabled="isAddingToCart"
           class="flex-1 bg-primary hover:bg-primary-dark text-white font-bold py-2 px-3 sm:px-4 rounded-lg transition-colors duration-200 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
@@ -208,6 +212,12 @@ const isAircon = computed(() => isAirConditioner(props.node));
           <span>{{ addToCartButtonText }}</span>
           <LoadingIcon v-if="isAddingToCart" stroke="4" size="12" color="#fff" />
         </button>
+        <NuxtLink
+          v-else
+          :to="generateProductUrl(node)"
+          class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-3 sm:px-4 rounded-lg transition-colors duration-200 text-sm sm:text-base flex items-center justify-center gap-2">
+          <span>View Item</span>
+        </NuxtLink>
                  <button 
            type="button" 
            class="bg-white border border-gray-300 rounded-lg p-2 hover:bg-gray-50 transition-colors duration-200 flex items-center justify-center aspect-square"

@@ -715,7 +715,7 @@ onMounted(async () => {
              v-if="isVariableProduct || isSimpleProduct"
              type="button"
              @click="handleAddToCartSticky"
-             class="rounded-full bg-accent hover:bg-accent-dark text-white flex items-center justify-center aspect-square w-12 h-12 md:w-14 md:h-14 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 active:scale-95 hover:scale-105 shadow-md hover:shadow-lg relative" 
+             class="rounded-full bg-accent hover:bg-accent-dark text-white flex items-center justify-center aspect-square w-12 h-12 md:w-14 md:h-14 focus:outline-none disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:scale-100 transition-all duration-200 active:scale-95 hover:scale-105 shadow-md hover:shadow-lg relative" 
              :disabled="disabledAddToCart || isAddingToCartSticky">
              <Icon v-if="!isAddingToCartSticky" name="mdi:cart-plus" size="24" class="md:w-7 md:h-7" />
              <LoadingIcon v-if="isAddingToCartSticky" stroke="4" size="20" color="#fff" class="absolute" />
@@ -793,6 +793,24 @@ onMounted(async () => {
                     <span>{{ showAllFeatures ? 'Show Less' : `Show More (${processedFeaturesHtml.totalItems - 4} more)` }}</span>
                     <Icon :name="showAllFeatures ? 'ion:chevron-up' : 'ion:chevron-down'" size="18" />
                   </button>
+                  
+                  <!-- Warranty Table in Features Tab -->
+                  <div v-if="productSpecsHtml.warranty" class="mt-6 pt-6 border-t">
+                    <div class="flex items-center gap-2 mb-2 text-gray-800 font-semibold text-sm md:text-base">
+                      <Icon name="ph:shield-check" class="w-5 h-5 text-accent" />
+                      <span>Warranty Period</span>
+                    </div>
+                    <div class="font-light prose text-sm md:text-base" v-html="productSpecsHtml.warranty" />
+                    
+                    <!-- Warranty T&C link -->
+                    <NuxtLink
+                      to="/terms-and-conditions#warranty"
+                      class="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-primary mt-2 transition-colors"
+                    >
+                      <Icon name="ion:document-text-outline" size="14" />
+                      <span>View Warranty Terms & Conditions</span>
+                    </NuxtLink>
+                  </div>
                 </div>
                 
                 <!-- Specs tab - labeled HTML blocks; first visible section has no separator -->
@@ -923,7 +941,7 @@ onMounted(async () => {
                   class="bg-white border rounded-lg flex text-left p-2.5 w-20 gap-4 items-center justify-center focus:outline-none" />
                 <button 
                   type="submit"
-                  class="flex-1 w-full md:max-w-xs rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center p-2.5 gap-4 items-center justify-center focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+                  class="flex-1 w-full md:max-w-xs rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center p-2.5 gap-4 items-center justify-center focus:outline-none disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200"
                   :disabled="disabledAddToCart || isAddingToCartForm">
                   <span>{{ addToCartButtonTextForm }}</span>
                   <LoadingIcon v-if="isAddingToCartForm" stroke="4" size="12" color="#fff" />

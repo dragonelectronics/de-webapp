@@ -6,13 +6,8 @@ const linkTitle = computed<string>(() => viewer.value?.username || 'Sign In');
 <template>
   <NuxtLink to="/my-account" :title="linkTitle" class="hidden sm:inline-flex aspect-square items-center">
     <Transition name="pop-in" mode="out-in">
-      <span v-if="avatar" class="relative avatar">
-        <img
-          :src="avatar"
-          class="rounded-full transform scale-125 shadow-md overflow-hidden border border-white my-auto"
-          width="22"
-          height="22"
-          :alt="linkTitle" />
+      <span v-if="viewer" class="relative user-avatar">
+        <UserInitials :user="viewer" :size="22" class="transform scale-125 shadow-md" />
         <div class="account-dropdown">
           <NuxtLink :to="wishlistLink" class="hover:bg-gray-100"><Icon name="ion:heart-outline" size="16" /><span>Wishlist</span></NuxtLink>
           <NuxtLink to="/my-account" class="hover:bg-gray-100"><Icon name="ion:person-outline" size="16" /><span>My Account</span></NuxtLink>
@@ -39,7 +34,7 @@ const linkTitle = computed<string>(() => viewer.value?.username || 'Sign In');
   transform: scale(0);
 }
 
-.avatar {
+.user-avatar {
   .account-dropdown {
     @apply absolute gap-2 top-6 -right-2  z-50 p-2 bg-white border border-gray-200 rounded-lg shadow-lg text-sm text-gray-700 hidden;
 

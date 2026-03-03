@@ -314,18 +314,38 @@ const handleSubmit = async () => {
 
 <template>
   <div class="min-h-screen bg-white">
-    <main class="container mx-auto px-4 py-8">
-      <!-- Hero Section -->
-      <section class="text-center mb-12">
-        <h1 class="text-3xl md:text-4xl font-bold mb-4">Appliance Service Request</h1>
-        <p class="text-lg text-gray-500 max-w-2xl mx-auto mb-4">
-          Need help with your LG appliance? Submit a service request and our expert technicians will assist you with repairs and maintenance.
-        </p>
-        <div class="inline-flex items-center gap-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-lg">
-          <Icon name="ion:time" class="w-5 h-5 text-primary" />
-          <span><strong>Service Hours:</strong> Mon - Fri, 08:00 - 17:00</span>
+    <!-- Hero Section with Ken Burns Effect -->
+    <section class="relative h-[400px] md:h-[500px] overflow-hidden mb-12">
+      <!-- Background Image with Ken Burns Animation -->
+      <div class="absolute inset-0 ken-burns">
+        <img 
+          src="/images/hero/SC_photo.jpg" 
+          alt="Appliance Service" 
+          class="w-full h-full object-cover"
+        />
+      </div>
+      
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30"></div>
+      
+      <!-- Content -->
+      <div class="relative h-full flex items-center justify-center">
+        <div class="container mx-auto px-4 text-center text-white">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
+            Appliance Service Request
+          </h1>
+          <p class="text-lg md:text-xl max-w-2xl mx-auto mb-6 drop-shadow-md">
+            Need help with your appliance? Submit a service request and our expert technicians will assist you with repairs and maintenance.
+          </p>
+          <div class="inline-flex items-center gap-2 text-sm md:text-base bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
+            <Icon name="ion:time" class="w-5 h-5 text-white" />
+            <span><strong>Service Hours:</strong> Mon - Fri, 08:00 - 17:00</span>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-8">
 
       <!-- Success Message -->
       <Transition name="scale-y" mode="out-in">
@@ -754,3 +774,23 @@ const handleSubmit = async () => {
     </main>
   </div>
 </template>
+
+<style scoped>
+/* Ken Burns Animation - Slow Zoom Effect */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.ken-burns {
+  animation: kenBurns 20s ease-in-out infinite alternate;
+}
+
+.ken-burns img {
+  transition: transform 0.3s ease;
+}
+</style>
