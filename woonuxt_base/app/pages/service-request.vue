@@ -708,25 +708,6 @@ const handleSubmit = async () => {
             <!-- Label Picture Upload -->
             <div class="mb-4">
               <label class="block text-sm font-medium mb-2">Label Picture (Product Label/Sticker)</label>
-              <div 
-                :class="[
-                  'border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
-                  labelDragOver 
-                    ? 'border-primary bg-primary/5 scale-105' 
-                    : 'border-gray-300 hover:border-primary'
-                ]"
-                @click="labelFileInput?.click()"
-                @dragenter="handleLabelDragEnter"
-                @dragleave="handleLabelDragLeave"
-                @dragover="handleLabelDragOver"
-                @drop="handleLabelDrop"
-              >
-                <Icon name="ion:cloud-upload" class="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p class="text-sm text-gray-600 mb-1">
-                  {{ labelDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
-                </p>
-                <p class="text-xs text-gray-500">JPEG, PNG, or PDF (Max 10MB)</p>
-              </div>
               <input 
                 ref="labelFileInput"
                 type="file" 
@@ -735,6 +716,25 @@ const handleSubmit = async () => {
                 @change="handleLabelFileSelect"
                 class="hidden"
               />
+              <label
+                :class="[
+                  'block border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
+                  labelDragOver 
+                    ? 'border-primary bg-primary/5 scale-105' 
+                    : 'border-gray-300 hover:border-primary'
+                ]"
+                @click="labelFileInput?.click()"
+                @dragenter.prevent.stop="handleLabelDragEnter"
+                @dragleave.prevent.stop="handleLabelDragLeave"
+                @dragover.prevent.stop="handleLabelDragOver"
+                @drop.prevent.stop="handleLabelDrop"
+              >
+                <Icon name="ion:cloud-upload" class="w-8 h-8 text-gray-400 mx-auto mb-2" />
+                <p class="text-sm text-gray-600 mb-1">
+                  {{ labelDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
+                </p>
+                <p class="text-xs text-gray-500">JPEG, PNG, or PDF (Max 10MB)</p>
+              </label>
               
               <!-- Label File Error Message -->
               <Transition name="scale-y" mode="out-in">
@@ -772,25 +772,6 @@ const handleSubmit = async () => {
             <!-- Media Upload -->
             <div>
               <label class="block text-sm font-medium mb-2">Video/Photo (Additional Photos or Videos)</label>
-              <div 
-                :class="[
-                  'border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
-                  mediaDragOver 
-                    ? 'border-primary bg-primary/5 scale-105' 
-                    : 'border-gray-300 hover:border-primary'
-                ]"
-                @click="mediaFileInput?.click()"
-                @dragenter="handleMediaDragEnter"
-                @dragleave="handleMediaDragLeave"
-                @dragover="handleMediaDragOver"
-                @drop="handleMediaDrop"
-              >
-                <Icon name="ion:videocam" class="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p class="text-sm text-gray-600 mb-1">
-                  {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
-                </p>
-                <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM (Max 20MB each)</p>
-              </div>
               <input 
                 ref="mediaFileInput"
                 type="file" 
@@ -799,6 +780,25 @@ const handleSubmit = async () => {
                 @change="handleMediaFileSelect"
                 class="hidden"
               />
+              <label
+                :class="[
+                  'block border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
+                  mediaDragOver 
+                    ? 'border-primary bg-primary/5 scale-105' 
+                    : 'border-gray-300 hover:border-primary'
+                ]"
+                @click="mediaFileInput?.click()"
+                @dragenter.prevent.stop="handleMediaDragEnter"
+                @dragleave.prevent.stop="handleMediaDragLeave"
+                @dragover.prevent.stop="handleMediaDragOver"
+                @drop.prevent.stop="handleMediaDrop"
+              >
+                <Icon name="ion:videocam" class="w-8 h-8 text-gray-400 mx-auto mb-2" />
+                <p class="text-sm text-gray-600 mb-1">
+                  {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
+                </p>
+                <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM (Max 20MB each)</p>
+              </label>
               
               <!-- Media File Error Message -->
               <Transition name="scale-y" mode="out-in">

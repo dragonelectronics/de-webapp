@@ -75,6 +75,7 @@ const fileInput = ref<HTMLInputElement | null>(null)
 const isSubmitting = ref(false)
 const submitMessage = ref('')
 const submitError = ref('')
+const fileError = ref('')
 
 // Max file size: 10MB
 const MAX_FILE_SIZE = 10 * 1024 * 1024
@@ -103,30 +104,80 @@ const handleFileSelect = (event: Event) => {
   const input = event.target as HTMLInputElement
   if (!input.files) return
 
+  fileError.value = ''
   const newFiles = Array.from(input.files)
   
   for (const file of newFiles) {
     // Check file size
     if (file.size > MAX_FILE_SIZE) {
-      submitError.value = `File "${file.name}" exceeds 10MB limit`
+      fileError.value = `File "${file.name}" exceeds the 10MB limit. Please select a smaller file.`
+      input.value = ''
       return
     }
     // Check file type
     if (!ALLOWED_TYPES.includes(file.type)) {
-      submitError.value = `File "${file.name}" is not a supported format. Please upload PDF, DOC, DOCX, JPG, or PNG files`
+      fileError.value = `File "${file.name}" is not a supported format. Please upload PDF, DOC, DOCX, JPG, or PNG files only.`
+      input.value = ''
       return
     }
   }
 
-  submitError.value = ''
   files.value = [...files.value, ...newFiles]
   
   // Reset input to allow selecting same file again
   input.value = ''
 }
 
+// Drag and drop handlers
+const dragOver = ref(false)
+
+const handleDragEnter = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  dragOver.value = true
+}
+
+const handleDragLeave = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  dragOver.value = false
+}
+
+const handleDragOver = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+}
+
+const handleDrop = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  dragOver.value = false
+
+  const droppedFiles = e.dataTransfer?.files
+  if (!droppedFiles || droppedFiles.length === 0) return
+
+  fileError.value = ''
+  const newFiles = Array.from(droppedFiles)
+  
+  for (const file of newFiles) {
+    // Check file size
+    if (file.size > MAX_FILE_SIZE) {
+      fileError.value = `File "${file.name}" exceeds the 10MB limit. Please select a smaller file.`
+      return
+    }
+    // Check file type
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      fileError.value = `File "${file.name}" is not a supported format. Please upload PDF, DOC, DOCX, JPG, or PNG files only.`
+      return
+    }
+  }
+
+  files.value = [...files.value, ...newFiles]
+}
+
 const removeFile = (index: number) => {
   files.value = files.value.filter((_, i) => i !== index)
+  fileError.value = ''
 }
 
 const formatFileSize = (bytes: number): string => {
@@ -142,9 +193,12 @@ const fileToBase64 = (file: File): Promise<string> => {
     reader.readAsDataURL(file)
     reader.onload = () => {
       const result = reader.result as string
-      // Remove data URL prefix to get pure base64
-      const base64 = result.split(',')[1]
-      resolve(base64)
+      const base64Parts = result.split(',')
+      if (base64Parts.length > 1 && base64Parts[1]) {
+        resolve(base64Parts[1])
+      } else {
+        reject(new Error('Failed to convert file to base64'))
+      }
     }
     reader.onerror = error => reject(error)
   })
@@ -195,6 +249,7 @@ const handleSubmit = async () => {
     form.phone = ''
     form.position = ''
     files.value = []
+    fileError.value = ''
 
     // Clear success message after 8 seconds
     setTimeout(() => {
@@ -388,26 +443,44 @@ const handleSubmit = async () => {
                   <label class="block text-sm font-medium mb-1">
                     CV / Documents <span class="text-red-500">*</span>
                   </label>
-                  <div 
-                    class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer"
+                  <input 
+                    ref="fileInput"
+                    type="file" 
+                    multiple
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    class="hidden"
+                    @change="handleFileSelect"
+                  />
+                  <label
+                    :for="`file-input-${Math.random()}`"
+                    :class="[
+                      'block border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
+                      dragOver 
+                        ? 'border-primary bg-primary/5 scale-105' 
+                        : 'border-gray-300 hover:border-primary'
+                    ]"
                     @click="fileInput?.click()"
+                    @dragenter.prevent.stop="handleDragEnter"
+                    @dragleave.prevent.stop="handleDragLeave"
+                    @dragover.prevent.stop="handleDragOver"
+                    @drop.prevent.stop="handleDrop"
                   >
-                    <input 
-                      ref="fileInput"
-                      type="file" 
-                      multiple
-                      accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                      class="hidden"
-                      @change="handleFileSelect"
-                    />
                     <Icon name="ion:cloud-upload-outline" class="w-10 h-10 text-gray-400 mx-auto mb-2" />
                     <p class="text-sm text-gray-600">
-                      Click to upload or drag and drop
+                      {{ dragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
                     </p>
                     <p class="text-xs text-gray-400 mt-1">
                       PDF, DOC, DOCX, JPG, PNG (max 10MB each)
                     </p>
-                  </div>
+                  </label>
+
+                  <!-- File Error Message -->
+                  <Transition name="scale-y" mode="out-in">
+                    <div v-if="fileError" class="mt-3 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
+                      <Icon name="ion:alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" />
+                      <span>{{ fileError }}</span>
+                    </div>
+                  </Transition>
 
                   <!-- Selected Files List -->
                   <div v-if="files.length > 0" class="mt-3 space-y-2">
