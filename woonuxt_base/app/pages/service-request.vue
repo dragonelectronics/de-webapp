@@ -83,8 +83,9 @@ const isSubmitting = ref(false)
 const submitMessage = ref('')
 const submitError = ref('')
 
-// Max file size: 10MB
-const MAX_FILE_SIZE = 10 * 1024 * 1024
+// Max file size: 10MB for labels, 20MB for media
+const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024
+const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf']
 const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
 
@@ -161,7 +162,7 @@ const handleLabelFileSelect = (event: Event) => {
   const newFiles = Array.from(input.files)
   
   for (const file of newFiles) {
-    if (file.size > MAX_FILE_SIZE) {
+    if (file.size > MAX_LABEL_FILE_SIZE) {
       submitError.value = `File "${file.name}" exceeds 10MB limit`
       return
     }
@@ -176,6 +177,51 @@ const handleLabelFileSelect = (event: Event) => {
   input.value = ''
 }
 
+// Drag and drop handlers for label files
+const labelDragOver = ref(false)
+
+const handleLabelDragEnter = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  labelDragOver.value = true
+}
+
+const handleLabelDragLeave = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  labelDragOver.value = false
+}
+
+const handleLabelDragOver = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+}
+
+const handleLabelDrop = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  labelDragOver.value = false
+
+  const files = e.dataTransfer?.files
+  if (!files || files.length === 0) return
+
+  const newFiles = Array.from(files)
+  
+  for (const file of newFiles) {
+    if (file.size > MAX_LABEL_FILE_SIZE) {
+      submitError.value = `File "${file.name}" exceeds 10MB limit`
+      return
+    }
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      submitError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, or PDF files`
+      return
+    }
+  }
+
+  submitError.value = ''
+  labelFiles.value = [...labelFiles.value, ...newFiles]
+}
+
 // File handling for media files
 const handleMediaFileSelect = (event: Event) => {
   const input = event.target as HTMLInputElement
@@ -184,8 +230,8 @@ const handleMediaFileSelect = (event: Event) => {
   const newFiles = Array.from(input.files)
   
   for (const file of newFiles) {
-    if (file.size > MAX_FILE_SIZE) {
-      submitError.value = `File "${file.name}" exceeds 10MB limit`
+    if (file.size > MAX_MEDIA_FILE_SIZE) {
+      submitError.value = `File "${file.name}" exceeds 20MB limit`
       return
     }
     if (!ALLOWED_MEDIA_TYPES.includes(file.type)) {
@@ -197,6 +243,51 @@ const handleMediaFileSelect = (event: Event) => {
   submitError.value = ''
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
   input.value = ''
+}
+
+// Drag and drop handlers for media files
+const mediaDragOver = ref(false)
+
+const handleMediaDragEnter = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  mediaDragOver.value = true
+}
+
+const handleMediaDragLeave = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  mediaDragOver.value = false
+}
+
+const handleMediaDragOver = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+}
+
+const handleMediaDrop = (e: DragEvent) => {
+  e.preventDefault()
+  e.stopPropagation()
+  mediaDragOver.value = false
+
+  const files = e.dataTransfer?.files
+  if (!files || files.length === 0) return
+
+  const newFiles = Array.from(files)
+  
+  for (const file of newFiles) {
+    if (file.size > MAX_MEDIA_FILE_SIZE) {
+      submitError.value = `File "${file.name}" exceeds 20MB limit`
+      return
+    }
+    if (!ALLOWED_MEDIA_TYPES.includes(file.type)) {
+      submitError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, PDF, MP4, or WEBM files`
+      return
+    }
+  }
+
+  submitError.value = ''
+  mediaFiles.value = [...mediaFiles.value, ...newFiles]
 }
 
 const removeLabelFile = (index: number) => {
@@ -220,8 +311,12 @@ const fileToBase64 = (file: File): Promise<string> => {
     reader.readAsDataURL(file)
     reader.onload = () => {
       const result = reader.result as string
-      const base64 = result.split(',')[1]
-      resolve(base64)
+      const base64Parts = result.split(',')
+      if (base64Parts.length > 1 && base64Parts[1]) {
+        resolve(base64Parts[1])
+      } else {
+        reject(new Error('Failed to convert file to base64'))
+      }
     }
     reader.onerror = error => reject(error)
   })
@@ -604,11 +699,22 @@ const handleSubmit = async () => {
             <div class="mb-4">
               <label class="block text-sm font-medium mb-2">Label Picture (Product Label/Sticker)</label>
               <div 
-                class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer"
+                :class="[
+                  'border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
+                  labelDragOver 
+                    ? 'border-primary bg-primary/5 scale-105' 
+                    : 'border-gray-300 hover:border-primary'
+                ]"
                 @click="labelFileInput?.click()"
+                @dragenter="handleLabelDragEnter"
+                @dragleave="handleLabelDragLeave"
+                @dragover="handleLabelDragOver"
+                @drop="handleLabelDrop"
               >
                 <Icon name="ion:cloud-upload" class="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p class="text-sm text-gray-600 mb-1">Click to upload or drag and drop</p>
+                <p class="text-sm text-gray-600 mb-1">
+                  {{ labelDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
+                </p>
                 <p class="text-xs text-gray-500">JPEG, PNG, or PDF (Max 10MB)</p>
               </div>
               <input 
@@ -649,11 +755,22 @@ const handleSubmit = async () => {
             <div>
               <label class="block text-sm font-medium mb-2">Video/Photo (Additional Photos or Videos)</label>
               <div 
-                class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer"
+                :class="[
+                  'border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
+                  mediaDragOver 
+                    ? 'border-primary bg-primary/5 scale-105' 
+                    : 'border-gray-300 hover:border-primary'
+                ]"
                 @click="mediaFileInput?.click()"
+                @dragenter="handleMediaDragEnter"
+                @dragleave="handleMediaDragLeave"
+                @dragover="handleMediaDragOver"
+                @drop="handleMediaDrop"
               >
                 <Icon name="ion:videocam" class="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p class="text-sm text-gray-600 mb-1">Click to upload or drag and drop</p>
+                <p class="text-sm text-gray-600 mb-1">
+                  {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
+                </p>
                 <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM (Max 10MB each)</p>
               </div>
               <input 

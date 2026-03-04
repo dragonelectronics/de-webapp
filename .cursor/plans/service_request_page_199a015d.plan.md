@@ -4,16 +4,16 @@ overview: Create a user-friendly service request page for customers to submit ap
 todos:
   - id: create-page
     content: Create service-request.vue page with hero section and comprehensive form
-    status: pending
+    status: completed
   - id: create-api
     content: Create service-request.post.ts API endpoint with email functionality
-    status: pending
+    status: completed
   - id: update-header
     content: Update AppHeader.vue to link Care Support menu item to /service-request
-    status: pending
+    status: completed
   - id: update-footer
     content: Add Service Request link to footer Customer Service section
-    status: pending
+    status: completed
 isProject: false
 ---
 

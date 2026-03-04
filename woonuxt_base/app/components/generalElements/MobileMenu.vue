@@ -1,14 +1,38 @@
 <script setup lang="ts">
 const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
+const { wishlistLink } = useAuth();
+const activeTab = ref<'shop' | 'more'>('shop');
 </script>
 
 <template>
-  <div class="bg-white flex flex-col w-full h-full top-0 bottom-0 left-0 z-50 fixed overflow-y-auto">
-    <CloseIcon class="bg-white rounded-xl shadow-xl p-1.5 m-4" @click="toggleMobileMenu(false)" />
-    <div class="mt-4 text-center font-lg-headline text-lg mb-6">{{ $t('messages.general.menu') }}</div>
-    
-    <!-- Mobile Mega Menu Items -->
-    <div class="px-6 pb-6">
+  <div class="bg-white flex flex-col w-full h-full top-0 bottom-0 left-0 z-50 fixed overflow-y-auto relative">
+    <CloseIcon
+      class="absolute top-4 right-4 z-10 bg-white rounded-xl shadow-xl p-1.5 cursor-pointer"
+      @click="toggleMobileMenu(false)"
+    />
+
+    <!-- Tabs: Shop (default) | More -->
+    <div class="flex border-b border-gray-200 sticky top-0 bg-white z-[1] mt-12">
+      <button
+        type="button"
+        class="flex-1 py-3 text-sm font-medium transition-colors"
+        :class="activeTab === 'shop' ? 'text-primary border-b-2 border-primary' : 'text-gray-500 border-b-2 border-transparent'"
+        @click="activeTab = 'shop'"
+      >
+        {{ $t('messages.shop.shop') }}
+      </button>
+      <button
+        type="button"
+        class="flex-1 py-3 text-sm font-medium transition-colors"
+        :class="activeTab === 'more' ? 'text-primary border-b-2 border-primary' : 'text-gray-500 border-b-2 border-transparent'"
+        @click="activeTab = 'more'"
+      >
+        More
+      </button>
+    </div>
+
+    <!-- Tab: Shop (Categories) - default -->
+    <div v-show="activeTab === 'shop'" class="px-6 pb-6 pt-4">
       <div class="grid grid-cols-2 gap-4">
         <!-- Left Column (Alphabetically sorted A-K) -->
         <div class="space-y-3">
@@ -231,8 +255,88 @@ const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
         </div>
       </div>
     </div>
-    <div class="mt-auto text-center p-8 text-[10px] text-gray-400">
-      <a href="/" :title="wooNuxtVersionInfo">WooNuxt v{{ wooNuxtVersionInfo }}</a>
+
+    <!-- Tab: More (left: site + account links | right: Powered by Care) -->
+    <div v-show="activeTab === 'more'" class="px-6 pb-6 pt-4">
+      <div class="flex flex-row gap-4">
+        <!-- Left: Home, About, Contact, My Account, Wishlist, Login -->
+        <div class="min-w-0 flex-1 space-y-1">
+          <NuxtLink
+            to="/"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Home</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/about"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.general.aboutUs') }}</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/contact"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.general.contact') }}</span>
+          </NuxtLink>
+          <NuxtLink
+            :to="wishlistLink"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            :prefetch="false"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.shop.wishlist') }}</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/my-account"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            :prefetch="false"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.account.myAccount') }}</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/my-account"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            :prefetch="false"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.account.login') }}</span>
+          </NuxtLink>
+        </div>
+        <!-- Right: Powered by Care™ + sub-links -->
+        <div class="flex-shrink-0 w-36">
+          <span class="inline-block bg-accent text-white text-sm font-medium px-3 py-1.5 rounded-lg mb-2">
+            Powered by Care<sup class="text-[0.65em] opacity-90">™</sup>
+          </span>
+          <div class="space-y-1">
+            <NuxtLink
+              to="#"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="toggleMobileMenu(false)"
+            >
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care Service</span>
+            </NuxtLink>
+            <NuxtLink
+              to="#"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="toggleMobileMenu(false)"
+            >
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care Guide</span>
+            </NuxtLink>
+            <NuxtLink
+              to="/service-request"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="toggleMobileMenu(false)"
+            >
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care Support</span>
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
