@@ -84,15 +84,20 @@ export default defineEventHandler(async (event) => {
       })
     }
 
-    // Validate file sizes (10MB max per file)
-    const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10MB in bytes
+    // Validate file sizes (10MB for labels, 20MB for media)
+    const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024 // 10MB in bytes
+    const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024 // 20MB in bytes
+    
     for (const attachment of body.attachments) {
       // Base64 increases size by ~33%, so we check the decoded size
       const decodedSize = (attachment.content.length * 3) / 4
-      if (decodedSize > MAX_FILE_SIZE) {
+      const maxSize = attachment.type === 'label' ? MAX_LABEL_FILE_SIZE : MAX_MEDIA_FILE_SIZE
+      const maxSizeMB = attachment.type === 'label' ? 10 : 20
+      
+      if (decodedSize > maxSize) {
         throw createError({
           statusCode: 400,
-          message: `File "${attachment.filename}" exceeds the 10MB size limit.`
+          message: `File "${attachment.filename}" exceeds the ${maxSizeMB}MB size limit.`
         })
       }
     }

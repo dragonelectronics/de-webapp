@@ -82,6 +82,8 @@ const mediaFileInput = ref<HTMLInputElement | null>(null)
 const isSubmitting = ref(false)
 const submitMessage = ref('')
 const submitError = ref('')
+const labelFileError = ref('')
+const mediaFileError = ref('')
 
 // Max file size: 10MB for labels, 20MB for media
 const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024
@@ -159,20 +161,22 @@ const handleLabelFileSelect = (event: Event) => {
   const input = event.target as HTMLInputElement
   if (!input.files) return
 
+  labelFileError.value = ''
   const newFiles = Array.from(input.files)
   
   for (const file of newFiles) {
     if (file.size > MAX_LABEL_FILE_SIZE) {
-      submitError.value = `File "${file.name}" exceeds 10MB limit`
+      labelFileError.value = `File "${file.name}" exceeds the 10MB limit. Please select a smaller file.`
+      input.value = ''
       return
     }
     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      submitError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, or PDF files`
+      labelFileError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, or PDF files only.`
+      input.value = ''
       return
     }
   }
 
-  submitError.value = ''
   labelFiles.value = [...labelFiles.value, ...newFiles]
   input.value = ''
 }
@@ -205,20 +209,20 @@ const handleLabelDrop = (e: DragEvent) => {
   const files = e.dataTransfer?.files
   if (!files || files.length === 0) return
 
+  labelFileError.value = ''
   const newFiles = Array.from(files)
   
   for (const file of newFiles) {
     if (file.size > MAX_LABEL_FILE_SIZE) {
-      submitError.value = `File "${file.name}" exceeds 10MB limit`
+      labelFileError.value = `File "${file.name}" exceeds the 10MB limit. Please select a smaller file.`
       return
     }
     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      submitError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, or PDF files`
+      labelFileError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, or PDF files only.`
       return
     }
   }
 
-  submitError.value = ''
   labelFiles.value = [...labelFiles.value, ...newFiles]
 }
 
@@ -227,20 +231,22 @@ const handleMediaFileSelect = (event: Event) => {
   const input = event.target as HTMLInputElement
   if (!input.files) return
 
+  mediaFileError.value = ''
   const newFiles = Array.from(input.files)
   
   for (const file of newFiles) {
     if (file.size > MAX_MEDIA_FILE_SIZE) {
-      submitError.value = `File "${file.name}" exceeds 20MB limit`
+      mediaFileError.value = `File "${file.name}" exceeds the 20MB limit. Please select a smaller file.`
+      input.value = ''
       return
     }
     if (!ALLOWED_MEDIA_TYPES.includes(file.type)) {
-      submitError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, PDF, MP4, or WEBM files`
+      mediaFileError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, PDF, MP4, or WEBM files only.`
+      input.value = ''
       return
     }
   }
 
-  submitError.value = ''
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
   input.value = ''
 }
@@ -273,29 +279,31 @@ const handleMediaDrop = (e: DragEvent) => {
   const files = e.dataTransfer?.files
   if (!files || files.length === 0) return
 
+  mediaFileError.value = ''
   const newFiles = Array.from(files)
   
   for (const file of newFiles) {
     if (file.size > MAX_MEDIA_FILE_SIZE) {
-      submitError.value = `File "${file.name}" exceeds 20MB limit`
+      mediaFileError.value = `File "${file.name}" exceeds the 20MB limit. Please select a smaller file.`
       return
     }
     if (!ALLOWED_MEDIA_TYPES.includes(file.type)) {
-      submitError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, PDF, MP4, or WEBM files`
+      mediaFileError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, PDF, MP4, or WEBM files only.`
       return
     }
   }
 
-  submitError.value = ''
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
 }
 
 const removeLabelFile = (index: number) => {
   labelFiles.value = labelFiles.value.filter((_, i) => i !== index)
+  labelFileError.value = ''
 }
 
 const removeMediaFile = (index: number) => {
   mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index)
+  mediaFileError.value = ''
 }
 
 const formatFileSize = (bytes: number): string => {
@@ -391,6 +399,8 @@ const handleSubmit = async () => {
     form.preferredTime = ''
     labelFiles.value = []
     mediaFiles.value = []
+    labelFileError.value = ''
+    mediaFileError.value = ''
 
     // Clear success message after 7 seconds
     setTimeout(() => {
@@ -726,6 +736,14 @@ const handleSubmit = async () => {
                 class="hidden"
               />
               
+              <!-- Label File Error Message -->
+              <Transition name="scale-y" mode="out-in">
+                <div v-if="labelFileError" class="mt-3 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
+                  <Icon name="ion:alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" />
+                  <span>{{ labelFileError }}</span>
+                </div>
+              </Transition>
+              
               <!-- Label Files Preview -->
               <div v-if="labelFiles.length > 0" class="mt-3 space-y-2">
                 <div 
@@ -771,7 +789,7 @@ const handleSubmit = async () => {
                 <p class="text-sm text-gray-600 mb-1">
                   {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
                 </p>
-                <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM (Max 10MB each)</p>
+                <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM (Max 20MB each)</p>
               </div>
               <input 
                 ref="mediaFileInput"
@@ -781,6 +799,14 @@ const handleSubmit = async () => {
                 @change="handleMediaFileSelect"
                 class="hidden"
               />
+              
+              <!-- Media File Error Message -->
+              <Transition name="scale-y" mode="out-in">
+                <div v-if="mediaFileError" class="mt-3 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
+                  <Icon name="ion:alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" />
+                  <span>{{ mediaFileError }}</span>
+                </div>
+              </Transition>
               
               <!-- Media Files Preview -->
               <div v-if="mediaFiles.length > 0" class="mt-3 space-y-2">
