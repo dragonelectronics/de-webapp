@@ -83,41 +83,17 @@ const handleSubmit = async () => {
       <section class="text-center mb-12">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">Get in Touch</h1>
         <p class="text-lg text-gray-500 max-w-2xl mx-auto">
-          Visit any of our 9 stores across Mauritius or get in touch with us. 
-          We're here to help you find the perfect LG products for your needs.
+          Visit any of our 9 stores across Mauritius or get in touch with us.
         </p>
       </section>
 
-      <!-- Map Section -->
+      <!-- Map Section: landscape = 4/12 CRT+Service Centre left, 8/12 map right -->
       <section class="mb-12">
-        <ClientOnly>
-          <div class="bg-white rounded-lg border shadow-sm">
-            <div class="p-6 border-b">
-              <h3 class="flex items-center gap-2 text-lg font-semibold">
-                <Icon name="ion:location" class="w-5 h-5 text-primary" />
-                Our Shop Locations
-              </h3>
-            </div>
-            <div class="p-6">
-              <MapboxMap class-name="h-[500px]" />
-            </div>
-          </div>
-          <template #fallback>
-            <div class="bg-white rounded-lg border shadow-sm p-6">
-              <div class="h-[500px] bg-gray-100 rounded-lg flex items-center justify-center">
-                <p class="text-gray-500">Loading map...</p>
-              </div>
-            </div>
-          </template>
-        </ClientOnly>
-      </section>
-
-      <!-- Contact Information & Form -->
-      <div class="grid lg:grid-cols-2 gap-8 mb-12 items-start">
-        <!-- Left Column: Contact Information Sections -->
-        <div class="space-y-4">
-          <!-- Customer Relationship Team -->
-          <div class="bg-white rounded-lg border shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left (4/12): CRT + Service Centre - shown beside map on landscape -->
+          <div class="lg:col-span-4 space-y-4 order-2 lg:order-1">
+            <!-- Customer Relationship Team -->
+            <div class="bg-white rounded-lg border shadow-sm">
             <div class="p-4 border-b">
               <h3 class="text-lg font-semibold">Customer Relationship Team</h3>
             </div>
@@ -168,10 +144,10 @@ const handleSubmit = async () => {
                 </div>
               </div>
             </div>
-          </div>
+            </div>
 
-          <!-- Service Centre -->
-          <div class="bg-white rounded-lg border shadow-sm">
+            <!-- Service Centre -->
+            <div class="bg-white rounded-lg border shadow-sm">
             <div class="p-4 border-b">
               <h3 class="text-lg font-semibold">Service Centre</h3>
             </div>
@@ -219,8 +195,39 @@ const handleSubmit = async () => {
                 </div>
               </div>
             </div>
+            </div>
           </div>
 
+          <!-- Right (8/12): Map - stretches to match left column height on landscape -->
+          <div class="lg:col-span-8 order-1 lg:order-2 flex flex-col min-h-[400px] lg:min-h-0">
+            <ClientOnly>
+              <div class="bg-white rounded-lg border shadow-sm flex flex-col flex-1 min-h-0">
+                <div class="p-4 lg:p-6 border-b flex-shrink-0">
+                  <h3 class="flex items-center gap-2 text-lg font-semibold">
+                    <Icon name="ion:location" class="w-5 h-5 text-primary" />
+                    Our Shop Locations
+                  </h3>
+                </div>
+                <div class="p-4 lg:p-6 flex-1 min-h-0">
+                  <MapboxMap class-name="h-full min-h-[340px] lg:min-h-[400px]" />
+                </div>
+              </div>
+              <template #fallback>
+                <div class="bg-white rounded-lg border shadow-sm flex flex-col flex-1 min-h-[400px]">
+                  <div class="flex-1 min-h-[360px] bg-gray-100 rounded-lg flex items-center justify-center">
+                    <p class="text-gray-500">Loading map...</p>
+                  </div>
+                </div>
+              </template>
+            </ClientOnly>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Information & Form -->
+      <div class="grid lg:grid-cols-2 gap-8 mb-12 items-start">
+        <!-- Left Column: Warehouse (CRT + Service Centre moved to map section) -->
+        <div class="space-y-4">
           <!-- Warehouse -->
           <div class="bg-white rounded-lg border shadow-sm">
             <div class="p-4 border-b">

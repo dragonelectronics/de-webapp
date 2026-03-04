@@ -13,7 +13,7 @@ const { wishlistLink } = useAuth();
         
       </div>
       <div class="w-3/7 lg:w-auto">
-        <div class="mb-1 font-semibold text-white">Shop with Dragon Electronics</div>
+        <div class="mb-1 font-semibold text-white">Shop with Us</div>
         <div class="text-sm text-gray-300">
           <a class="py-1.5 block hover:text-white transition-colors" href="/menu-aircon">Air Conditioner</a>
           <a href="/audio" class="py-1.5 block hover:text-white transition-colors">Audio</a>
@@ -27,6 +27,7 @@ const { wishlistLink } = useAuth();
       </div>
       <div class="w-3/7 lg:w-auto">
         <div class="text-sm text-gray-300">
+          <div class="mb-1 font-semibold text-white invisible">{{ $t('messages.general.customerService') }}</div>
           <a href="/microwave" class="py-1.5 block hover:text-white transition-colors">Microwave Oven</a>
           <a href="/refrigerator-freezer" class="py-1.5 block hover:text-white transition-colors">Refrigerator & Freezer</a>
           <a href="/small-appliance" class="py-1.5 block hover:text-white transition-colors">Small Appliance</a>

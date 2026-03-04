@@ -33,11 +33,21 @@ interface DeliveryOptions {
   secondFloor?: DeliveryOption;
 }
 
+interface RemovalCartAwayFees {
+  /** Cart away only (appliances except small) */
+  cartaway_fee?: number;
+  /** Removal + cart away (aircons) */
+  removal_cartaway_fee?: number;
+  /** Removal only (aircons) */
+  removal_only?: number;
+}
+
 interface ProductExtensions {
   product_accessories?: ProductAccessory[];
   installation_fee?: InstallationFee;
   flat_installation_fee?: FlatInstallationFee;
   delivery_options?: DeliveryOptions;
+  removal_cartaway_fees?: RemovalCartAwayFees;
 }
 
 export function useProductExtensions() {
@@ -60,6 +70,9 @@ export function useProductExtensions() {
     let installationFee: InstallationFee | undefined = undefined;
     let flatInstallationFee: FlatInstallationFee | undefined = undefined;
     let deliveryOptions: DeliveryOptions | undefined = undefined;
+    let cartawayFee: number | null = null;
+    let removalCartawayFee: number | null = null;
+    let removalOnlyFee: number | null = null;
 
     // Extract data from metaData
     let baseFee = null;
@@ -167,6 +180,20 @@ export function useProductExtensions() {
         const val = parseFloat(meta.value);
         secondFloorFee = Number.isNaN(val) ? 0 : val;
       }
+
+      // Removal and cart away fees
+      if ((meta.key === 'cartaway_fee' || meta.key === '_cartaway_fee') && meta.value != null) {
+        const val = parseFloat(meta.value);
+        cartawayFee = Number.isNaN(val) ? null : val;
+      }
+      if ((meta.key === 'removal_cartaway_fee' || meta.key === '_removal_cartaway_fee') && meta.value != null) {
+        const val = parseFloat(meta.value);
+        removalCartawayFee = Number.isNaN(val) ? null : val;
+      }
+      if ((meta.key === 'removal_only' || meta.key === '_removal_only') && meta.value != null) {
+        const val = parseFloat(meta.value);
+        removalOnlyFee = Number.isNaN(val) ? null : val;
+      }
     });
 
     // If we have separate base fee and additional cost, combine them
@@ -189,11 +216,21 @@ export function useProductExtensions() {
       }
     }
 
+    const removalCartawayFees: RemovalCartAwayFees | undefined =
+      cartawayFee !== null || removalCartawayFee !== null || removalOnlyFee !== null
+        ? {
+            ...(cartawayFee !== null && { cartaway_fee: cartawayFee }),
+            ...(removalCartawayFee !== null && { removal_cartaway_fee: removalCartawayFee }),
+            ...(removalOnlyFee !== null && { removal_only: removalOnlyFee }),
+          }
+        : undefined;
+
     return {
       product_accessories: productAccessories,
       installation_fee: installationFee,
       flat_installation_fee: flatInstallationFee,
       delivery_options: deliveryOptions,
+      removal_cartaway_fees: removalCartawayFees,
     };
   }
 
@@ -207,6 +244,19 @@ export function useProductExtensions() {
     
     return product.productCategories.nodes.some((category: any) => 
       category.slug === 'menu-aircon' || category.slug === 'air-conditioner'
+    );
+  }
+
+  /**
+   * Check if a product is in the small appliance category (excluded from removal/cart away fees)
+   * @param product - The product object with categories
+   * @returns boolean indicating if it's a small appliance
+   */
+  function isSmallAppliance(product: any): boolean {
+    if (!product?.productCategories?.nodes?.length) return false;
+    const excludeSlugs = ['small-appliance', 'small-appliances'];
+    return product.productCategories.nodes.some((category: any) =>
+      excludeSlugs.includes(category.slug)
     );
   }
 
@@ -343,6 +393,7 @@ export function useProductExtensions() {
   return {
     extractProductExtensions,
     isAirConditioner,
+    isSmallAppliance,
     requiresDeliveryOptions,
     getProductCategorySlug,
     calculateInstallationFee,

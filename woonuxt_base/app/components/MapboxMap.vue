@@ -74,7 +74,7 @@ const props = withDefaults(defineProps<Props>(), {
 const runtimeConfig = useRuntimeConfig()
 const envToken = runtimeConfig.public?.MAPBOX_TOKEN || ''
 
-// Store locations data (Dragon Electronics – 9 shops, no Mahebourg)
+// Store locations data (Dragon Electronics – 9 shops)
 const stores = [
   {
     id: 1,
@@ -82,8 +82,10 @@ const stores = [
     markerLabel: "Bagatelle Mall Shop",
     address: "Bagatelle Mall, Moka",
     phone: "+230 468-8928",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Bagatelle+Mall+Mauritius",
-    coordinates: [57.4960, -20.2248] as [number, number]
+    whatsapp: "+230 5919-3085",
+    mapUrl: "https://maps.google.com/?cid=4236127799569432368&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.4960, -20.2248] as [number, number],
+    imageUrl: "/images/storefronts/DB/DB.jpg"
   },
   {
     id: 2,
@@ -91,8 +93,10 @@ const stores = [
     markerLabel: "Curepipe Shop",
     address: "Arcade Salaffa, Curepipe",
     phone: "+230 676-1302",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Curepipe+Arcade+Salaffa+Mauritius",
-    coordinates: [57.5233, -20.3162] as [number, number]
+    whatsapp: "+230 5252-6711",
+    mapUrl: "https://maps.google.com/?cid=737594575173818187&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.5233, -20.3162] as [number, number],
+    imageUrl: "/images/storefronts/DC/DC.jpg"
   },
   {
     id: 3,
@@ -100,8 +104,10 @@ const stores = [
     markerLabel: "Coeur de Ville Flacq Shop",
     address: "Coeur de Ville, Flacq",
     phone: "+230 413-0822",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Coeur+de+Ville+Flacq+Mauritius",
-    coordinates: [57.7236, -20.1848] as [number, number]
+    whatsapp: "+230 5943-9678",
+    mapUrl: "https://maps.google.com/?cid=4503788630288412466&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.7236, -20.1848] as [number, number],
+    imageUrl: "/images/storefronts/DF/DF.jpg"
   },
   {
     id: 4,
@@ -109,8 +115,10 @@ const stores = [
     markerLabel: "Grand Baie La Croisette Shop",
     address: "La Croisette, Grand Baie",
     phone: "+230 269-6180",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Baie+La+Croisette+Mauritius",
-    coordinates: [57.5792, -20.0222] as [number, number]
+    whatsapp: "+230 5256-2818",
+    mapUrl: "https://maps.google.com/?cid=6221938802532359996&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.5792, -20.0222] as [number, number],
+    imageUrl: "/images/storefronts/DG/DG.jpg"
   },
   {
     id: 5,
@@ -118,8 +126,10 @@ const stores = [
     markerLabel: "Le Valentina Shop",
     address: "Le Valentina, Phoenix",
     phone: "+230 606-5609",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Le+Valentina+Phoenix+Mauritius",
-    coordinates: [57.4908, -20.2941] as [number, number]
+    whatsapp: "+230 5919-3163",
+    mapUrl: "https://maps.google.com/?cid=16370522324637172789&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.4908, -20.2941] as [number, number],
+    imageUrl: "/images/storefronts/DV/DV.jpg"
   },
   {
     id: 6,
@@ -127,8 +137,10 @@ const stores = [
     markerLabel: "La Chaussée Shop",
     address: "La Chaussée, Port Louis",
     phone: "+230 212-1820",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=La+Chaussee+Port+Louis+Mauritius",
-    coordinates: [57.5012, -20.1636] as [number, number]
+    whatsapp: "+230 5252-6724",
+    mapUrl: "https://maps.google.com/?cid=5597454597796503857&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.5012, -20.1636] as [number, number],
+    imageUrl: "/images/storefronts/DP/DP.jpg"
   },
   {
     id: 7,
@@ -136,8 +148,10 @@ const stores = [
     markerLabel: "Ruisseau Créole Shop",
     address: "Ruisseau Créole, Rivière Noire",
     phone: "+230 484-0406",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Ruisseau+Creole+Riviere+Noire+Mauritius",
-    coordinates: [57.3681, -20.3419] as [number, number]
+    whatsapp: "+230 5862-7998",
+    mapUrl: "https://maps.google.com/?cid=5865540276327401711&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.3681, -20.3419] as [number, number],
+    imageUrl: "/images/storefronts/DRC/DRC.jpg"
   },
   {
     id: 8,
@@ -145,8 +159,10 @@ const stores = [
     markerLabel: "Roche Bois Shop",
     address: "Dragon House, Pump Road, Roche Bois",
     phone: "+230 241-3127",
-    mapUrl: "https://maps.app.goo.gl/FA47qg9sPMsQzNbX7",
-    coordinates: [57.5017, -20.1438] as [number, number]
+    whatsapp: "+230 5509-4094",
+    mapUrl: "https://maps.google.com/?cid=14871269533085756616&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.5017, -20.1438] as [number, number],
+    imageUrl: "/images/storefronts/DH/DH.jpg"
   },
   {
     id: 9,
@@ -154,8 +170,10 @@ const stores = [
     markerLabel: "Trianon Tribeca Mall Shop",
     address: "Trianon Tribeca Mall, Moka",
     phone: "+230 471-3049",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Tribeca+Mall+Trianon+Mauritius",
-    coordinates: [57.4893, -20.2293] as [number, number]
+    whatsapp: "+230 5919-3295",
+    mapUrl: "https://maps.google.com/?cid=11235405437059821535&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
+    coordinates: [57.4893, -20.2293] as [number, number],
+    imageUrl: "/images/storefronts/DT/DT.jpg"
   }
 ]
 
@@ -165,11 +183,15 @@ interface Store {
   markerLabel: string
   address: string
   phone: string
+  whatsapp: string
   mapUrl?: string
   /** Optional store photo; omit to use placeholder */
   imageUrl?: string
   coordinates: [number, number]
 }
+
+// Format phone for tel: and wa.me links (strip spaces/dashes)
+const toTelNumber = (s: string) => s.replace(/\D/g, '')
 
 // Refs
 const mapContainer = ref<HTMLDivElement | null>(null)
@@ -262,8 +284,12 @@ const initializeMap = () => {
           })
         })
 
-        // Popup on icon: placeholder image + store details
+        // Popup on icon: image + store details + phone/WhatsApp with icons
         const storeImage = store.imageUrl || '/images/store-placeholder.svg'
+        const telNum = toTelNumber(store.phone)
+        const waNum = toTelNumber(store.whatsapp)
+        const phoneIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+        const waIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
         const mapLink = store.mapUrl
           ? `<a href="${store.mapUrl}" target="_blank" rel="noopener noreferrer" class="mapbox-popup-directions">Directions</a>`
           : ''
@@ -272,7 +298,10 @@ const initializeMap = () => {
             <img src="${storeImage}" alt="" class="mapbox-store-popup-img" />
             <h3 class="mapbox-store-popup-name">${store.name}</h3>
             <p class="mapbox-store-popup-address">${store.address}</p>
-            <p class="mapbox-store-popup-phone">${store.phone}</p>
+            <div class="mapbox-popup-contacts">
+              <a href="tel:${telNum}" class="mapbox-popup-contact"><span class="mapbox-popup-icon">${phoneIcon}</span>${store.phone}</a>
+              <a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" class="mapbox-popup-contact"><span class="mapbox-popup-icon">${waIcon}</span>${store.whatsapp}</a>
+            </div>
             ${mapLink}
           </div>`
         )
@@ -373,12 +402,31 @@ onUnmounted(() => {
   margin: 0;
   padding: 0 12px;
 }
-.mapbox-store-popup-phone {
+.mapbox-popup-contacts {
+  padding: 6px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mapbox-popup-contact {
   font-size: 0.75rem;
-  color: #c40653;
   font-weight: 500;
-  margin: 0;
-  padding: 2px 12px 6px;
+  color: #c40653;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mapbox-popup-contact:hover {
+  text-decoration: underline;
+}
+.mapbox-popup-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.mapbox-popup-icon svg {
+  vertical-align: middle;
 }
 .mapbox-popup-directions {
   display: inline-block;

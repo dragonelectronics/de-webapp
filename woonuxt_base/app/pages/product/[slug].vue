@@ -23,6 +23,7 @@ const { addToCart, addToCartWithAccessories, isUpdatingCart } = useCart();
 const { 
   extractProductExtensions, 
   isAirConditioner,
+  isSmallAppliance,
   requiresDeliveryOptions,
   getProductCategorySlug,
   calculateInstallationFee 
@@ -143,13 +144,14 @@ const handleAddToCartSticky = async () => {
     const hasAirconInstallation = installationFeeAmount.value > 0;
     const hasFlatInstallation = deliveryInstallationFee.value > 0;
     const hasDelivery = deliveryFeeAmount.value > 0 && !hideDeliverySection.value;
+    const hasRemovalCartAway = removalCartAwayFees.value.length > 0;
     
-    if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery) {
-      // Prepare accessories data for GraphQL
-      const accessoriesForCart = selectedAccessories.value.map(acc => ({
-        name: acc.name,
-        price: acc.price
-      }));
+    if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery || hasRemovalCartAway) {
+      // Prepare accessories data for GraphQL (includes removal/cart away fees as accessory items)
+      const accessoriesForCart = [
+        ...selectedAccessories.value.map(acc => ({ name: acc.name, price: acc.price })),
+        ...removalCartAwayFees.value
+      ];
       
       // Prepare installation fee data for GraphQL
       let installationFeeForCart = undefined;
@@ -221,13 +223,14 @@ const handleAddToCartForm = async () => {
     const hasAirconInstallation = installationFeeAmount.value > 0;
     const hasFlatInstallation = deliveryInstallationFee.value > 0;
     const hasDelivery = deliveryFeeAmount.value > 0 && !hideDeliverySection.value;
+    const hasRemovalCartAway = removalCartAwayFees.value.length > 0;
     
-    if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery) {
-      // Prepare accessories data for GraphQL
-      const accessoriesForCart = selectedAccessories.value.map(acc => ({
-        name: acc.name,
-        price: acc.price
-      }));
+    if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery || hasRemovalCartAway) {
+      // Prepare accessories data for GraphQL (includes removal/cart away fees as accessory items)
+      const accessoriesForCart = [
+        ...selectedAccessories.value.map(acc => ({ name: acc.name, price: acc.price })),
+        ...removalCartAwayFees.value
+      ];
       
       // Prepare installation fee data for GraphQL
       let installationFeeForCart = undefined;
@@ -452,6 +455,11 @@ const hideDeliverySection = computed(() => {
   return (isAircon && hasAirconInstallation) || (isKitchenHood && hasFlatInstallation);
 });
 
+// Show removal/cart away fee notice for aircons (both fees) and all appliances except small appliance (cart away only)
+const showRemovalCartAwaySection = computed(() => {
+  return product.value && !isSmallAppliance(product.value);
+});
+
 // Hide entire delivery options when user has both "wall bracket" and "installation" in selected accessories (TV bundle)
 const hasWallBracketAndInstallationAccessories = computed(() => {
   if (!selectedAccessories.value?.length) return false;
@@ -504,14 +512,21 @@ const handleDeliveryChange = (installFee: number, installName: string, floor: st
   deliveryFeeAmount.value = delivFee;
 };
 
-// Calculate total price including accessories and installation fee
+// Removal / cart away fee selection (sent to cart as accessories)
+const removalCartAwayFees = ref<Array<{ name: string; price: number }>>([]);
+const handleRemovalCartAwayChange = (items: Array<{ name: string; price: number }>) => {
+  removalCartAwayFees.value = items;
+};
+
+// Calculate total price including accessories, installation, delivery, and removal/cart away
 const totalPrice = computed(() => {
   const basePrice = parseFloat((type.value?.salePrice || type.value?.regularPrice || '0').replace(/[^0-9.]/g, ''));
   const accessoriesTotal = selectedAccessories.value.reduce((sum, acc) => sum + acc.price, 0);
   const installationTotal = installationFeeAmount.value || 0;
   const deliveryInstallTotal = deliveryInstallationFee.value || 0;
   const deliveryTotal = hideDeliverySection.value ? 0 : (deliveryFeeAmount.value || 0);
-  return basePrice + accessoriesTotal + installationTotal + deliveryInstallTotal + deliveryTotal;
+  const removalCartAwayTotal = removalCartAwayFees.value.reduce((sum, item) => sum + item.price, 0);
+  return basePrice + accessoriesTotal + installationTotal + deliveryInstallTotal + deliveryTotal + removalCartAwayTotal;
 });
 
 // Format total price for display
@@ -877,6 +892,15 @@ onMounted(async () => {
                 :delivery-options="productExtensions.delivery_options"
                 :show-delivery-section="!hideDeliverySection"
                 @delivery-changed="handleDeliveryChange"
+                class="mb-6 md:mb-8"
+              />
+
+              <!-- Removal and cart away fee (aircons: both; other appliances except small: cart away only) -->
+              <RemovalAndCartAwayFee
+                v-if="showRemovalCartAwaySection && productExtensions?.removal_cartaway_fees"
+                :product="product"
+                :fees="productExtensions?.removal_cartaway_fees"
+                @selection-changed="handleRemovalCartAwayChange"
                 class="mb-6 md:mb-8"
               />
 
