@@ -440,8 +440,7 @@ const handleSubmit = async () => {
             Appliance Service Request
           </h1> -->
           <p class="text-lg md:text-xl max-w-2xl mx-auto mb-6 mt-10 drop-shadow-md">
-            Need help with your appliance? Submit a service request and our expert technicians will assist you with repairs and maintenance.
-          </p>
+            Book your Service Appointment Online! Our Team from Service Centre will promptly assist you.</p>
           <div class="inline-flex items-center gap-2 text-sm md:text-base bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
             <Icon name="ion:time" class="w-5 h-5 text-white" />
             <span><strong>Service Hours:</strong> Mon - Fri, 08:00 - 17:00</span>
