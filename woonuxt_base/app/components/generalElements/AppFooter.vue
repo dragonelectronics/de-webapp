@@ -43,8 +43,7 @@ const { wishlistLink } = useAuth();
         <div class="text-sm text-gray-300">
           <NuxtLink to="/contact" class="py-1.5 block hover:text-white transition-colors">Contact Us</NuxtLink>
           <NuxtLink to="/service-request" class="py-1.5 block hover:text-white transition-colors">Service Request</NuxtLink>
-          <NuxtLink to="/my-account/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.account.myAccount') }}</NuxtLink>
-          <a href="/" class="py-1.5 block hover:text-white transition-colors">Care & Maintenance</a>
+          <NuxtLink to="/care-guide" class="py-1.5 block hover:text-white transition-colors">Care Guide</NuxtLink>
           <a href="/terms-and-conditions#warranty" class="py-1.5 block hover:text-white transition-colors">Warranty Policy</a>
           <a href="/terms-and-conditions#home-delivery" class="py-1.5 block hover:text-white transition-colors">Delivery Policy</a>
           <NuxtLink to="/faq" class="py-1.5 block hover:text-white transition-colors">FAQs</NuxtLink>
@@ -54,6 +53,7 @@ const { wishlistLink } = useAuth();
       <div class="w-3/7 lg:w-auto">
         <div class="mb-1 font-semibold text-white invisible">{{ $t('messages.general.customerService') }}</div>
         <div class="text-sm text-gray-300">
+          <NuxtLink to="/my-account/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.account.myAccount') }}</NuxtLink>
           <NuxtLink to="/my-account/?tab=orders" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.orderHistory') }}</NuxtLink>
           <NuxtLink :to="wishlistLink" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.wishlist') }}</NuxtLink>
           <!-- <a href="/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.general.newsletter') }}</a> -->

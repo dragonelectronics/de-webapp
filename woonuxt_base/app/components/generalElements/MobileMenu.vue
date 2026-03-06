@@ -313,15 +313,16 @@ const activeTab = ref<'shop' | 'more'>('shop');
             Powered by Care<sup class="text-[0.65em] opacity-90">™</sup>
           </span>
           <div class="space-y-1">
-            <NuxtLink
+            <!-- Care Service - hidden for now -->
+            <!-- <NuxtLink
               to="#"
               class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
               @click="toggleMobileMenu(false)"
             >
               <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care Service</span>
-            </NuxtLink>
+            </NuxtLink> -->
             <NuxtLink
-              to="#"
+              to="/care-guide"
               class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
               @click="toggleMobileMenu(false)"
             >

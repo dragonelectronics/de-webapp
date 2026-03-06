@@ -134,7 +134,8 @@ const closeCareDropdown = () => {
           >
           <div class="p-6">
             <div class="space-y-3">
-              <NuxtLink
+              <!-- Care Service - hidden for now -->
+              <!-- <NuxtLink
                 to="#"
                 class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeCareDropdown"
@@ -148,9 +149,9 @@ const closeCareDropdown = () => {
                   <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Care Service</span>
                   <p class="text-xs text-gray-500">Professional care services</p>
                 </div>
-              </NuxtLink>
+              </NuxtLink> -->
               <NuxtLink
-                to="#"
+                to="/care-guide"
                 class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeCareDropdown"
               >
