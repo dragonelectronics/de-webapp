@@ -27,7 +27,7 @@
           </div>
           
           <!-- Fixed Controls Bar (stays outside the carousel) -->
-          <div class="bg-black rounded-b-[60px] px-8 py-6">
+          <div class="bg-black rounded-b-[60px] px-8 py-8">
             <div class="flex justify-center justify-center items-center gap-3">
               <!-- Progress indicators -->
               <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
