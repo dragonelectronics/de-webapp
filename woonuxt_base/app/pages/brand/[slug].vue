@@ -16,17 +16,12 @@ if (!brandInfo) {
   throw showError({ statusCode: 404, statusMessage: 'Brand not found' });
 }
 
-// Fetch all products (filter by brand client-side). Single request so SSR can run it server-side and avoid CORS on staging.
-const { data } = await useAsyncGql('getProducts', { first: 9999 });
-const allProducts = (data.value?.products?.nodes || []) as Product[];
-
-// Filter products by brand (taxonomy product_brand or _product_brand)
-const productsByBrand = allProducts.filter((product) => {
-  return product.terms?.nodes?.find((term: any) =>
-    (term.taxonomyName === 'product_brand' || term.taxonomyName === '_product_brand') &&
-    term.slug === brandSlug
-  );
+// Same pattern as category page: pass a filter so backend returns only this brand's products (no 9999 unfiltered request).
+const { data } = await useAsyncGql('getProducts', {
+  first: 9999,
+  taxonomyFilter: { filters: [{ taxonomy: 'PRODUCT_BRAND', terms: [brandSlug] }] }
 });
+const productsByBrand = (data.value?.products?.nodes || []) as Product[];
 
 setProducts(productsByBrand);
 
