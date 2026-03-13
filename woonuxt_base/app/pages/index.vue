@@ -84,18 +84,18 @@ useSeoMeta({
       
       <!-- Brands Grid -->
       <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto">
-        <NuxtLink
-          v-for="brand in brands" 
+        <a
+          v-for="brand in brands"
           :key="brand.name"
-          :to="`/brand/${brand.slug}`"
+          :href="`/brand/${brand.slug}`"
           class="bg-stone-50 rounded-lg shadow-sm p-6 md:p-8 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 flex items-center justify-center"
         >
-          <img 
-            :src="brand.logo" 
+          <img
+            :src="brand.logo"
             :alt="brand.name"
             class="w-full h-20 md:h-24 object-contain"
           />
-        </NuxtLink>
+        </a>
       </div>
     </div>
   </section>
