@@ -16,18 +16,9 @@ if (!brandInfo) {
   throw showError({ statusCode: 404, statusMessage: 'Brand not found' });
 }
 
-// Fetch products in chunks so staging (lower API limit) doesn't return empty
-const CHUNK = 200;
-const allProducts: Product[] = [];
-let cursor: string | undefined;
-let hasNext = true;
-while (hasNext) {
-  const res = await GqlGetProducts({ first: CHUNK, after: cursor ?? undefined });
-  const nodes = (res?.products?.nodes || []) as Product[];
-  allProducts.push(...nodes);
-  hasNext = res?.products?.pageInfo?.hasNextPage === true;
-  cursor = res?.products?.pageInfo?.endCursor ?? undefined;
-}
+// Fetch all products (filter by brand client-side). Single request so SSR can run it server-side and avoid CORS on staging.
+const { data } = await useAsyncGql('getProducts', { first: 9999 });
+const allProducts = (data.value?.products?.nodes || []) as Product[];
 
 // Filter products by brand (taxonomy product_brand or _product_brand)
 const productsByBrand = allProducts.filter((product) => {
