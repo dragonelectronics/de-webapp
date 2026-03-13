@@ -6,10 +6,6 @@ const route = useRoute();
 const router = useRouter();
 const brandSlug = route.params.slug as string;
 
-// Fetch all products (we'll filter by brand client-side)
-const { data } = await useAsyncGql('getProducts', { first: 9999 });
-const allProducts = (data.value?.products?.nodes || []) as Product[];
-
 // Get brand info from the brands query
 const { data: brandsData } = await useAsyncGql('getProductBrands');
 const brandInfo = brandsData.value?.productBrands?.nodes?.find(
@@ -20,13 +16,15 @@ if (!brandInfo) {
   throw showError({ statusCode: 404, statusMessage: 'Brand not found' });
 }
 
-// Filter products by brand
-const productsByBrand = allProducts.filter((product) => {
-  return product.terms?.nodes?.find((term: any) => 
-    (term.taxonomyName === 'product_brand' || term.taxonomyName === '_product_brand') && 
-    term.slug === brandSlug
-  );
+// Fetch products filtered by brand server-side (avoids fetching 9999 products)
+const taxonomyFilter = {
+  filters: [{ taxonomy: 'PRODUCT_BRAND' as const, terms: [brandSlug] }]
+};
+const { data } = await useAsyncGql('getProducts', {
+  first: 9999,
+  taxonomyFilter
 });
+const productsByBrand = (data.value?.products?.nodes || []) as Product[];
 
 setProducts(productsByBrand);
 

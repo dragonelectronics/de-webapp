@@ -1,4 +1,4 @@
-query getProducts($after: String, $slug: [String], $tagSlugs: [String], $include: [Int], $exclude: [Int], $featured: Boolean, $first: Int = 9999, $orderby: ProductsOrderByEnum = DATE) {
+query getProducts($after: String, $slug: [String], $tagSlugs: [String], $include: [Int], $exclude: [Int], $featured: Boolean, $first: Int = 9999, $orderby: ProductsOrderByEnum = DATE, $taxonomyFilter: ProductTaxonomyInput) {
   products(
     first: $first
     after: $after
@@ -11,7 +11,8 @@ query getProducts($after: String, $slug: [String], $tagSlugs: [String], $include
       visibility: VISIBLE, 
       minPrice: 0, 
       orderby: { field: $orderby, order: DESC }, 
-      status: "publish" 
+      status: "publish",
+      taxonomyFilter: $taxonomyFilter
     }
   ) {
     pageInfo {
