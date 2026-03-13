@@ -9,8 +9,11 @@ const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings ?? {};
 const { allProducts } = useProducts();
 
-// hide-categories prop is used to hide the category filter on the product category page
-const { hideCategories } = defineProps({ hideCategories: { type: Boolean, default: false } });
+// hide-categories: hide category filter on product category page; hideBrandFilter: hide brand filter on brand page (already filtered by brand)
+const { hideCategories, hideBrandFilter } = defineProps({
+  hideCategories: { type: Boolean, default: false },
+  hideBrandFilter: { type: Boolean, default: false },
+});
 
 // Include brand (pa_brand) and size (pa_size) attributes; fall back to string enums when necessary
 // Revert to known-good taxonomies to avoid breaking the panel if brand isn't exposed yet
@@ -174,7 +177,7 @@ const filteredAttributes = computed(() => {
       <PriceFilter />
       <CategoryFilter v-if="!hideCategories" :terms="productCategoryTerms" />
       <CategoryFilter v-if="hideCategories && childCategories.length > 0" :terms="childCategories" label="Subcategory" />
-      <div v-if="availableBrands.length > 1" class="pt-4">
+      <div v-if="!hideBrandFilter && availableBrands.length > 1" class="pt-4">
         <BrandFilter :brands="availableBrands" />
       </div>
       <div v-for="attribute in filteredAttributes" :key="attribute.slug">

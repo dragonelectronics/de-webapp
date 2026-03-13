@@ -16,12 +16,16 @@ if (!brandInfo) {
   throw showError({ statusCode: 404, statusMessage: 'Brand not found' });
 }
 
-// Same pattern as category page: pass a filter so backend returns only this brand's products (no 9999 unfiltered request).
-const { data } = await useAsyncGql('getProducts', {
-  first: 9999,
-  taxonomyFilter: { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, terms: [brandSlug] }] }
-});
-const productsByBrand = (data.value?.products?.nodes || []) as Product[];
+// Same pattern as category page: pass a filter so backend returns only this brand's products.
+const taxonomyFilter = { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, terms: [brandSlug] }] };
+const { data } = await useAsyncGql('getProducts', { first: 9999, taxonomyFilter });
+let productsByBrand = (data.value?.products?.nodes || []) as Product[];
+
+// Retry once if empty (handles intermittent backend/cache e.g. for slug "lg")
+if (productsByBrand.length === 0) {
+  const retry = await GqlGetProducts({ first: 9999, taxonomyFilter });
+  productsByBrand = (retry?.products?.nodes || []) as Product[];
+}
 
 setProducts(productsByBrand);
 
@@ -53,7 +57,7 @@ useHead({
 <template>
   <div class="w-[90%] mx-auto" v-if="productsByBrand.length">
     <div class="flex items-start gap-16">
-      <Filters v-if="storeSettings.showFilters" :hide-categories="true" class="hidden xl:block" />
+      <Filters v-if="storeSettings.showFilters" :hide-categories="true" :hide-brand-filter="true" class="hidden xl:block" />
 
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between w-full gap-4 mt-8 md:gap-8">
