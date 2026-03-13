@@ -293,7 +293,7 @@ const toggleBusinessDropdown = () => {
               </NuxtLink>
 
               <NuxtLink 
-                to="/styler-5-2kg-clothing-care-made-in-korea" 
+                to="/steam-clothing-care" 
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeShopDropdown"
               >

@@ -103,7 +103,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
       alt: 'Small Appliances Warranty Information'
     }
   ],
-  'styler-5-2kg-clothing-care-made-in-korea': [
+  'steam-clothing-care': [
     {
       type: 'warranty',
       position: 'below-sidebar',

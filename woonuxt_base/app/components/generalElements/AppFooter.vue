@@ -31,7 +31,7 @@ const { wishlistLink } = useAuth();
           <a href="/microwave" class="py-1.5 block hover:text-white transition-colors">Microwave Oven</a>
           <a href="/refrigerator-freezer" class="py-1.5 block hover:text-white transition-colors">Refrigerator & Freezer</a>
           <a href="/small-appliance" class="py-1.5 block hover:text-white transition-colors">Small Appliance</a>
-          <a href="/styler-5-2kg-clothing-care-made-in-korea" class="py-1.5 block hover:text-white transition-colors">Steam Clothing Care</a>
+          <a href="/steam-clothing-care" class="py-1.5 block hover:text-white transition-colors">Steam Clothing Care</a>
           <a href="/tv" class="py-1.5 block hover:text-white transition-colors">TV</a>
           <a href="/vacuum-cleaner" class="py-1.5 block hover:text-white transition-colors">Vacuum Cleaner</a>
           <a href="/washing-machine-dryer" class="py-1.5 block hover:text-white transition-colors">Washer & Dryer</a>

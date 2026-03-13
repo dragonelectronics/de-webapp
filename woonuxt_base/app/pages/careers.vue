@@ -266,19 +266,16 @@ const handleSubmit = async () => {
 <template>
   <div class="min-h-screen bg-white">
     <!-- Hero Section with Image -->
-    <section class="relative h-64 md:h-80 lg:h-96 bg-gray-200 overflow-hidden">
-      <!-- Placeholder image - replace src with actual image -->
+    <section class="relative h-64 md:h-80 lg:h-[36rem] bg-gray-200 overflow-hidden">
       <img 
-        src="/images/careers-hero.jpg" 
+        src="/images/career/careers-hero.png" 
         alt="Join Dragon Electronics Team" 
         class="w-full h-full object-cover"
-        onerror="this.style.display='none'"
       />
-      <!-- Fallback gradient if image doesn't load -->
-      <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/60"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[rgb(204_0_68/69%)] to-[rgb(204_0_68/17%)]"></div>
       <!-- Hero Content -->
-      <div class="absolute inset-0 flex items-center justify-center">
-        <div class="text-center text-white px-4">
+      <div class="absolute inset-0 flex items-end justify-center">
+        <div class="text-center text-white px-4 mb-8 md:mb-12">
           <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Join Our Team</h1>
           <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90">
             Be part of the Dragon Electronics family. We're looking for passionate individuals 
