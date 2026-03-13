@@ -16,15 +16,26 @@ if (!brandInfo) {
   throw showError({ statusCode: 404, statusMessage: 'Brand not found' });
 }
 
-// Fetch products filtered by brand server-side (avoids fetching 9999 products)
-const taxonomyFilter = {
-  filters: [{ taxonomy: 'PRODUCT_BRAND' as const, terms: [brandSlug] }]
-};
-const { data } = await useAsyncGql('getProducts', {
-  first: 9999,
-  taxonomyFilter
+// Fetch products in chunks so staging (lower API limit) doesn't return empty
+const CHUNK = 200;
+const allProducts: Product[] = [];
+let cursor: string | undefined;
+let hasNext = true;
+while (hasNext) {
+  const res = await GqlGetProducts({ first: CHUNK, after: cursor ?? undefined });
+  const nodes = (res?.products?.nodes || []) as Product[];
+  allProducts.push(...nodes);
+  hasNext = res?.products?.pageInfo?.hasNextPage === true;
+  cursor = res?.products?.pageInfo?.endCursor ?? undefined;
+}
+
+// Filter products by brand (taxonomy product_brand or _product_brand)
+const productsByBrand = allProducts.filter((product) => {
+  return product.terms?.nodes?.find((term: any) =>
+    (term.taxonomyName === 'product_brand' || term.taxonomyName === '_product_brand') &&
+    term.slug === brandSlug
+  );
 });
-const productsByBrand = (data.value?.products?.nodes || []) as Product[];
 
 setProducts(productsByBrand);
 
