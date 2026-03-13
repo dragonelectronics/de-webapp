@@ -1,16 +1,21 @@
 <script setup lang="ts">
+const route = useRoute();
 const { getFilter, setFilter, isFiltersActive } = useFiltering();
 
 const { brands } = defineProps({
   brands: { type: Array as PropType<Array<{name: string, slug: string, count: number}>>, required: true },
 });
 
-const selectedBrands = ref(getFilter('brand') || []);
+// On brand page, show current brand as selected even when URL has no filter (so we don't add filter on load)
+const urlBrands = () => getFilter('brand') || [];
+const brandPageSlug = () => (route.name === 'brand-page' && route.params.slug) ? [route.params.slug as string] : [];
+const selectedBrands = ref(urlBrands().length ? urlBrands() : brandPageSlug());
 const isOpen = ref(true);
 
-watch(isFiltersActive, () => {
-  // uncheck all checkboxes when filters are cleared
+watch([() => route.name, () => route.params.slug, isFiltersActive], () => {
   if (!isFiltersActive.value) selectedBrands.value = [];
+  else if (urlBrands().length) selectedBrands.value = urlBrands();
+  else selectedBrands.value = brandPageSlug();
 });
 
 // Update the URL when the checkbox is changed

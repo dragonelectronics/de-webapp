@@ -19,26 +19,14 @@ if (!brandInfo) {
 // Same pattern as category page: pass a filter so backend returns only this brand's products (no 9999 unfiltered request).
 const { data } = await useAsyncGql('getProducts', {
   first: 9999,
-  taxonomyFilter: { filters: [{ taxonomy: 'PRODUCT_BRAND', terms: [brandSlug] }] }
+  taxonomyFilter: { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, terms: [brandSlug] }] }
 });
 const productsByBrand = (data.value?.products?.nodes || []) as Product[];
 
 setProducts(productsByBrand);
 
-// Set brand filter in URL query if not already set
+// Don't add filter=brand[slug] on load: keeps URL as /brand/lg so new-tab and client nav don't hit CORS
 onMounted(() => {
-  const currentFilter = route.query.filter as string;
-  const hasBrandFilter = currentFilter?.includes('brand[');
-  
-  if (!hasBrandFilter) {
-    router.replace({
-      query: {
-        ...route.query,
-        filter: currentFilter ? `${currentFilter},brand[${brandSlug}]` : `brand[${brandSlug}]`
-      }
-    });
-  }
-  
   if (!isQueryEmpty.value) updateProductList();
 });
 

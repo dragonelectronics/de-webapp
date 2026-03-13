@@ -13,8 +13,13 @@ export function useSorting() {
     return { orderBy: route.query.orderby as string, order: route.query.order as string };
   }
 
-  function setOrderQuery(orderby: string, order?: string): void {
-    router.push({ query: { ...route.query, orderby: orderby ?? undefined, order: order ?? undefined } });
+  function setOrderQuery(orderby: string, order?: string, replace = false): void {
+    const query = { ...route.query, orderby: orderby ?? undefined, order: order ?? undefined };
+    if (replace) {
+      router.replace({ query });
+    } else {
+      router.push({ query });
+    }
     setTimeout(() => {
       updateProductList();
     }, 100);
