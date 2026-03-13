@@ -32,7 +32,7 @@
               type="checkbox"
               class="w-4 h-4 text-accent bg-gray-100 border-gray-300 rounded focus:ring-accent focus:ring-2"
             />
-            <span class="text-sm text-gray-900">Removal + cart away fee</span>
+            <span class="text-sm text-gray-900">Removal + Cart Away Fee</span>
           </div>
           <span class="text-sm font-semibold text-accent">{{ formatPrice(fees.removal_cartaway_fee!) }}</span>
         </label>

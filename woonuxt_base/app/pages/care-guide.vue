@@ -113,7 +113,7 @@ const tabsRef = ref<HTMLElement | null>(null)
           Care & Maintenance
         </h1>
         <p class="text-lg md:text-xl text-white/90 max-w-2xl">
-          Learn how to care for your appliances with our expert video guides
+          Learn how to care for your products with our expert video guides
         </p>
       </div>
     </section>

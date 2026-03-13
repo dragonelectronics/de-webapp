@@ -43,7 +43,7 @@ const { wishlistLink } = useAuth();
         <div class="text-sm text-gray-300">
           <NuxtLink to="/contact" class="py-1.5 block hover:text-white transition-colors">Contact Us</NuxtLink>
           <NuxtLink to="/service-request" class="py-1.5 block hover:text-white transition-colors">Service Request</NuxtLink>
-          <NuxtLink to="/care-guide" class="py-1.5 block hover:text-white transition-colors">Care Guide</NuxtLink>
+          <NuxtLink to="/care-maintenance" class="py-1.5 block hover:text-white transition-colors">Care & Maintenance</NuxtLink>
           <a href="/terms-and-conditions#warranty" class="py-1.5 block hover:text-white transition-colors">Warranty Policy</a>
           <a href="/terms-and-conditions#home-delivery" class="py-1.5 block hover:text-white transition-colors">Delivery Policy</a>
           <NuxtLink to="/faq" class="py-1.5 block hover:text-white transition-colors">FAQs</NuxtLink>

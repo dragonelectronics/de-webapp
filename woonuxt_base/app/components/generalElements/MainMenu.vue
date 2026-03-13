@@ -3,9 +3,13 @@ const { wishlistLink } = useAuth();
 const careButtonRef = ref<HTMLElement | null>(null);
 const careDropdownPosition = ref({ top: 0, left: 0 });
 
+const businessButtonRef = ref<HTMLElement | null>(null);
+const businessDropdownPosition = ref({ top: 0, left: 0 });
+
 interface Props {
   isShop2DropdownOpen?: boolean;
   isCareDropdownOpen?: boolean;
+  isBusinessDropdownOpen?: boolean;
 }
 
 const props = defineProps<Props>();
@@ -20,19 +24,39 @@ function updateCareDropdownPosition() {
   }
 }
 
+function updateBusinessDropdownPosition() {
+  if (businessButtonRef.value && props.isBusinessDropdownOpen) {
+    const rect = businessButtonRef.value.getBoundingClientRect();
+    businessDropdownPosition.value = {
+      top: 85,
+      left: rect.left + rect.width / 2
+    };
+  }
+}
+
 watch(() => props.isCareDropdownOpen, (open) => {
   if (open) {
     nextTick(() => updateCareDropdownPosition());
   }
 });
 
+watch(() => props.isBusinessDropdownOpen, (open) => {
+  if (open) {
+    nextTick(() => updateBusinessDropdownPosition());
+  }
+});
+
 onMounted(() => {
   window.addEventListener('resize', updateCareDropdownPosition);
+  window.addEventListener('resize', updateBusinessDropdownPosition);
   window.addEventListener('scroll', updateCareDropdownPosition, true);
+  window.addEventListener('scroll', updateBusinessDropdownPosition, true);
 });
 onUnmounted(() => {
   window.removeEventListener('resize', updateCareDropdownPosition);
+  window.removeEventListener('resize', updateBusinessDropdownPosition);
   window.removeEventListener('scroll', updateCareDropdownPosition, true);
+  window.removeEventListener('scroll', updateBusinessDropdownPosition, true);
 });
 const emit = defineEmits<{
   'toggle-shop2-dropdown': [];
@@ -41,6 +65,9 @@ const emit = defineEmits<{
   'toggle-care-dropdown': [];
   'open-care-dropdown': [];
   'close-care-dropdown': [];
+  'toggle-business-dropdown': [];
+  'open-business-dropdown': [];
+  'close-business-dropdown': [];
 }>();
 
 const toggleShopDropdown = () => {
@@ -66,6 +93,18 @@ const openCareDropdown = () => {
 const closeCareDropdown = () => {
   emit('close-care-dropdown');
 };
+
+const toggleBusinessDropdown = () => {
+  emit('toggle-business-dropdown');
+};
+
+const openBusinessDropdown = () => {
+  emit('open-business-dropdown');
+};
+
+const closeBusinessDropdown = () => {
+  emit('close-business-dropdown');
+};
 </script>
 
 <template>
@@ -88,6 +127,95 @@ const closeCareDropdown = () => {
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
         </svg>
       </button>
+    </div>
+
+    <!-- Business Dropdown (Desktop) -->
+    <div class="relative hidden lg:block" @mouseleave="closeBusinessDropdown">
+      <button
+        ref="businessButtonRef"
+        @click="toggleBusinessDropdown"
+        @mouseenter="openBusinessDropdown"
+        class="flex items-center gap-1 hover:text-primary transition-colors font-bold text-black"
+      >
+        Business
+        <svg
+          class="w-4 h-4 transition-transform duration-200"
+          :class="{ 'rotate-180': isBusinessDropdownOpen }"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <Teleport to="body">
+        <Transition
+          enter-active-class="transition duration-200 ease-out"
+          enter-from-class="transform scale-95 opacity-0"
+          enter-to-class="transform scale-100 opacity-100"
+          leave-active-class="transition duration-75 ease-in"
+          leave-from-class="transform scale-100 opacity-100"
+          leave-to-class="transform scale-95 opacity-0"
+        >
+          <div
+            v-if="isBusinessDropdownOpen"
+            @mouseenter="openBusinessDropdown"
+            @mouseleave="closeBusinessDropdown"
+            class="fixed bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-80 -translate-x-1/2"
+            :style="{ top: `${businessDropdownPosition.top}px`, left: `${businessDropdownPosition.left}px` }"
+          >
+            <div class="p-6">
+              <div class="space-y-3">
+                <NuxtLink
+                  to="/commercial-aircon"
+                  class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+                  @click="closeBusinessDropdown"
+                >
+                  <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" d="M18 13v-1a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v1m12-7h-2m-4 13.5V21m5.25-2.25L16.5 18m-9.75.75L7.5 18M19 13H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Commercial Aircon</span>
+                    <p class="text-xs text-gray-500">Commercial air conditioning solutions</p>
+                  </div>
+                </NuxtLink>
+                <NuxtLink
+                  to="/commercial-laundry"
+                  class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+                  @click="closeBusinessDropdown"
+                >
+                  <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20.78 8H3m13-2.5h2m-9.464 11a1.91 1.91 0 0 1 .584-2.536l.001-.001a1.91 1.91 0 0 1 2.193.037l1.372.999c.65.473 1.527.488 2.193.037l.001-.001a1.91 1.91 0 0 0 .584-2.536M5 21h13.779a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Commercial Laundry</span>
+                    <p class="text-xs text-gray-500">Commercial laundry solutions</p>
+                  </div>
+                </NuxtLink>
+                <NuxtLink
+                  to="/digital-signage-displays"
+                  class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+                  @click="closeBusinessDropdown"
+                >
+                  <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-2.991 2.993H5.25A3.75 3.75 0 011.5 17.25V6.75A3.75 3.75 0 015.25 3h13.5A3.75 3.75 0 0122.5 6.75v10.5a3.75 3.75 0 01-3.75 3.75H17.991a3 3 0 01-2.991-2.993V17.25m0 0h-6m6 0v-1.5m0 1.5v-1.5m0 0H9m6 0H9" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Digital Signage & Displays</span>
+                    <p class="text-xs text-gray-500">Interactive displays & signage</p>
+                  </div>
+                </NuxtLink>
+              </div>
+            </div>
+          </div>
+        </Transition>
+      </Teleport>
     </div>
     
     <!-- Shop Links (Mobile) - /shop now shows categories -->
@@ -151,7 +279,7 @@ const closeCareDropdown = () => {
                 </div>
               </NuxtLink> -->
               <NuxtLink
-                to="/care-guide"
+                to="/care-maintenance"
                 class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeCareDropdown"
               >
@@ -161,7 +289,7 @@ const closeCareDropdown = () => {
                   </svg>
                 </div>
                 <div>
-                  <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Care Guide</span>
+                  <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Care & Maintenance</span>
                   <p class="text-xs text-gray-500">Learn how to care for your products</p>
                 </div>
               </NuxtLink>

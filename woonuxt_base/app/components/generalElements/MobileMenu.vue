@@ -307,6 +307,33 @@ const activeTab = ref<'shop' | 'more'>('shop');
             <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.account.login') }}</span>
           </NuxtLink>
         </div>
+        <!-- Center: Business + sub-links -->
+        <div class="min-w-0 flex-1 space-y-1">
+          <span class="inline-block text-sm font-semibold text-gray-900 mb-2">Business</span>
+          <div class="space-y-1">
+            <NuxtLink
+              to="/commercial-aircon"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="toggleMobileMenu(false)"
+            >
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Aircon</span>
+            </NuxtLink>
+            <NuxtLink
+              to="/commercial-laundry"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="toggleMobileMenu(false)"
+            >
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Laundry</span>
+            </NuxtLink>
+            <NuxtLink
+              to="/digital-signage-displays"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+              @click="toggleMobileMenu(false)"
+            >
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Digital Signage & Displays</span>
+            </NuxtLink>
+          </div>
+        </div>
         <!-- Right: Powered by Care™ + sub-links -->
         <div class="flex-shrink-0 w-36">
           <span class="inline-block bg-accent text-white text-sm font-medium px-3 py-1.5 rounded-lg mb-2">
@@ -322,11 +349,11 @@ const activeTab = ref<'shop' | 'more'>('shop');
               <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care Service</span>
             </NuxtLink> -->
             <NuxtLink
-              to="/care-guide"
+              to="/care-maintenance"
               class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
               @click="toggleMobileMenu(false)"
             >
-              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care Guide</span>
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care & Maintenance</span>
             </NuxtLink>
             <NuxtLink
               to="/service-request"

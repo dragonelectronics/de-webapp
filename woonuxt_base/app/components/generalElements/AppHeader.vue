@@ -2,8 +2,10 @@
 const { isShowingSearch } = useSearching();
 const isShopDropdownOpen = ref(false);
 const isCareDropdownOpen = ref(false);
+const isBusinessDropdownOpen = ref(false);
 let closeShopTimeout: NodeJS.Timeout | null = null;
 let closeCareTimeout: NodeJS.Timeout | null = null;
+let closeBusinessTimeout: NodeJS.Timeout | null = null;
 
 const closeShopDropdown = () => {
   if (closeShopTimeout) {
@@ -44,6 +46,26 @@ const openCareDropdown = () => {
 const toggleCareDropdown = () => {
   isCareDropdownOpen.value = !isCareDropdownOpen.value;
 };
+
+const closeBusinessDropdown = () => {
+  if (closeBusinessTimeout) {
+    clearTimeout(closeBusinessTimeout);
+  }
+  closeBusinessTimeout = setTimeout(() => {
+    isBusinessDropdownOpen.value = false;
+  }, 300);
+};
+
+const openBusinessDropdown = () => {
+  if (closeBusinessTimeout) {
+    clearTimeout(closeBusinessTimeout);
+  }
+  isBusinessDropdownOpen.value = true;
+};
+
+const toggleBusinessDropdown = () => {
+  isBusinessDropdownOpen.value = !isBusinessDropdownOpen.value;
+};
 </script>
 
 <template>
@@ -77,12 +99,16 @@ const toggleCareDropdown = () => {
             class="relative items-center gap-6 text-sm text-gray-500 lg:flex lg:px-4 flex-1" 
             :is-shop2-dropdown-open="isShopDropdownOpen"
             :is-care-dropdown-open="isCareDropdownOpen"
+            :is-business-dropdown-open="isBusinessDropdownOpen"
             @toggle-shop2-dropdown="toggleShopDropdown"
             @open-shop2-dropdown="openShopDropdown"
             @close-shop2-dropdown="closeShopDropdown"
             @toggle-care-dropdown="toggleCareDropdown"
             @open-care-dropdown="openCareDropdown"
             @close-care-dropdown="closeCareDropdown"
+            @toggle-business-dropdown="toggleBusinessDropdown"
+            @open-business-dropdown="openBusinessDropdown"
+            @close-business-dropdown="closeBusinessDropdown"
           />
         </div>
         <div class="flex justify-end items-center md:w-[250px] flex-1 ml-auto gap-4 md:gap-6">
