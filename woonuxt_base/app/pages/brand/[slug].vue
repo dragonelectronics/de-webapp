@@ -16,12 +16,15 @@ if (!brandInfo) {
   throw showError({ statusCode: 404, statusMessage: 'Brand not found' });
 }
 
-// Same pattern as category page: pass a filter so backend returns only this brand's products.
-const taxonomyFilter = { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, terms: [brandSlug] }] };
+// Filter by brand ID (not slug) to avoid backend 500 for slug "lg" and other slug quirks.
+const brandId = brandInfo.databaseId != null ? brandInfo.databaseId : undefined;
+const taxonomyFilter = brandId != null
+  ? { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, ids: [brandId] }] }
+  : { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, terms: [brandSlug] }] };
 const { data } = await useAsyncGql('getProducts', { first: 9999, taxonomyFilter });
 let productsByBrand = (data.value?.products?.nodes || []) as Product[];
 
-// Retry once if empty (handles intermittent backend/cache e.g. for slug "lg")
+// Retry once if empty (handles intermittent backend/cache)
 if (productsByBrand.length === 0) {
   const retry = await GqlGetProducts({ first: 9999, taxonomyFilter });
   productsByBrand = (retry?.products?.nodes || []) as Product[];

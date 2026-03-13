@@ -2,6 +2,7 @@ query getProductBrands {
   productBrands {
     nodes {
       id
+      databaseId
       name
       slug
       count
