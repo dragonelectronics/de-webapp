@@ -12,30 +12,24 @@ useHead({
 
 const { customer } = useAuth()
 
-// Product types dropdown options
+// Product types - from menu categories in AppHeader
 const productTypes = [
-  'AIR CONDITIONER',
-  'BUILT-IN DISHWASHER',
-  'BUILT-IN HOB',
-  'BUILT-IN MICROWAVE OVEN',
-  'BUILT-IN OVEN',
-  'BUILT-IN WINE CELLAR',
-  'COMMERCIAL AC',
-  'COMMERCIAL TV',
-  'DIGITAL SIGNAGE',
-  'DISHWASHER',
-  'DRYER',
-  'FREEZER',
-  'KITCHEN HOOD',
-  'LCD|LED TV',
-  'MULTI SPLIT AIR CON',
-  'MULTI V',
-  'OTHER ITEM',
-  'REFRIGERATOR',
-  'WASHER DRYER',
-  'WASHING MACHINE',
-  'ELECTRIC/GAS COOKER',
-  'TV SIGNAGE'
+  'Air Conditioner',
+  'Audio',
+  'Built-In Appliance',
+  'Dehumidifier',
+  'Dishwasher',
+  'Fan',
+  'Free Standing Cooker',
+  'Kitchen Hood',
+  'Microwave Oven',
+  'Refrigerator & Freezer',
+  'Small Appliance',
+  'Steam Clothing Care',
+  'TV',
+  'Vacuum Cleaner',
+  'Washer & Dryer',
+  'Other'
 ]
 
 // Time slot options
@@ -55,12 +49,12 @@ const form = reactive({
   phoneNumber: customer.value?.billing?.phone || '',
   alternativePhone: '',
   productType: '',
+  productTypeOther: '',
   model: '',
   serialNumber: '',
   dateOfPurchase: '',
   faultDescription: '',
-  warrantyStatus: '',
-  previousRepair: '',
+  errorCode: '',
   preferredDate: '',
   preferredTime: ''
 })
@@ -72,6 +66,13 @@ watch(() => customer.value, (newCustomer) => {
     form.lastName = newCustomer.lastName || ''
     form.email = newCustomer.email || ''
     form.phoneNumber = newCustomer.billing?.phone || ''
+  }
+})
+
+// Clear productTypeOther when switching away from Other
+watch(() => form.productType, (newVal) => {
+  if (newVal !== 'Other') {
+    form.productTypeOther = ''
   }
 })
 
@@ -94,6 +95,8 @@ const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
 // Form validation
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 const isFormValid = computed(() => {
+  const productTypeValid = form.productType &&
+    (form.productType !== 'Other' || form.productTypeOther.trim())
   return (
     form.firstName.trim() &&
     form.lastName.trim() &&
@@ -101,13 +104,11 @@ const isFormValid = computed(() => {
     form.address.trim() &&
     form.phoneNumber.trim() &&
     form.alternativePhone.trim() &&
-    form.productType &&
+    productTypeValid &&
     form.model.trim() &&
     form.serialNumber.trim() &&
     form.dateOfPurchase &&
     form.faultDescription.trim() &&
-    form.warrantyStatus &&
-    form.previousRepair &&
     form.preferredDate &&
     form.preferredTime &&
     (labelFiles.value.length > 0 || mediaFiles.value.length > 0) // At least one attachment
@@ -371,10 +372,12 @@ const handleSubmit = async () => {
     }
 
     // Submit to API
+    const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
     const response = await $fetch('/api/service-request', {
       method: 'POST',
       body: {
         ...form,
+        productType: productTypeDisplay,
         attachments
       }
     })
@@ -389,12 +392,12 @@ const handleSubmit = async () => {
     form.phoneNumber = customer.value?.billing?.phone || ''
     form.alternativePhone = ''
     form.productType = ''
+    form.productTypeOther = ''
     form.model = ''
     form.serialNumber = ''
     form.dateOfPurchase = ''
     form.faultDescription = ''
-    form.warrantyStatus = ''
-    form.previousRepair = ''
+    form.errorCode = ''
     form.preferredDate = ''
     form.preferredTime = ''
     labelFiles.value = []
@@ -440,7 +443,7 @@ const handleSubmit = async () => {
             Appliance Service Request
           </h1> -->
           <p class="text-lg md:text-xl max-w-2xl mx-auto mb-6 mt-10 drop-shadow-md">
-            Book your Service Appointment Online! Our Team from Service Centre will promptly assist you.</p>
+            Book your Service Request Online! Our Team from Service Centre will promptly assist you.</p>
           <div class="inline-flex items-center gap-2 text-sm md:text-base bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
             <Icon name="ion:time" class="w-5 h-5 text-white" />
             <span><strong>Service Hours:</strong> Mon - Fri, 08:00 - 17:00</span>
@@ -477,7 +480,7 @@ const handleSubmit = async () => {
           <div class="mb-8">
             <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
               <Icon name="ion:person" class="w-5 h-5 text-primary" />
-              Personal Information
+              Contact Details
             </h3>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -518,7 +521,7 @@ const handleSubmit = async () => {
               </div>
               
               <div>
-                <label for="phoneNumber" class="block text-sm font-medium mb-1">Phone Number *</label>
+                <label for="phoneNumber" class="block text-sm font-medium mb-1">Mobile Number *</label>
                 <input 
                   id="phoneNumber" 
                   type="tel" 
@@ -532,7 +535,7 @@ const handleSubmit = async () => {
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
               <div>
-                <label for="alternativePhone" class="block text-sm font-medium mb-1">Alternative Phone Number *</label>
+                <label for="alternativePhone" class="block text-sm font-medium mb-1">Home Phone Number *</label>
                 <input 
                   id="alternativePhone" 
                   type="tel" 
@@ -578,6 +581,17 @@ const handleSubmit = async () => {
                 </select>
               </div>
               
+              <div v-if="form.productType === 'Other'" class="md:col-span-2">
+                <label for="productTypeOther" class="block text-sm font-medium mb-1">Please specify product type *</label>
+                <input 
+                  id="productTypeOther" 
+                  v-model="form.productTypeOther"
+                  placeholder="Enter product type"
+                  :required="form.productType === 'Other'"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                />
+              </div>
+              
               <div>
                 <label for="model" class="block text-sm font-medium mb-1">Model *</label>
                 <input 
@@ -614,66 +628,6 @@ const handleSubmit = async () => {
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-              <div>
-                <label class="block text-sm font-medium mb-2">Is the product under warranty? *</label>
-                <div class="flex gap-4">
-                  <label class="flex items-center">
-                    <input 
-                      type="radio" 
-                      v-model="form.warrantyStatus" 
-                      value="Yes"
-                      required
-                      class="mr-2"
-                    />
-                    <span>Yes</span>
-                  </label>
-                  <label class="flex items-center">
-                    <input 
-                      type="radio" 
-                      v-model="form.warrantyStatus" 
-                      value="No"
-                      class="mr-2"
-                    />
-                    <span>No</span>
-                  </label>
-                  <label class="flex items-center">
-                    <input 
-                      type="radio" 
-                      v-model="form.warrantyStatus" 
-                      value="Not sure"
-                      class="mr-2"
-                    />
-                    <span>Not sure</span>
-                  </label>
-                </div>
-              </div>
-              
-              <div>
-                <label class="block text-sm font-medium mb-2">Has any previous repair been done? *</label>
-                <div class="flex gap-4">
-                  <label class="flex items-center">
-                    <input 
-                      type="radio" 
-                      v-model="form.previousRepair" 
-                      value="Yes"
-                      required
-                      class="mr-2"
-                    />
-                    <span>Yes</span>
-                  </label>
-                  <label class="flex items-center">
-                    <input 
-                      type="radio" 
-                      v-model="form.previousRepair" 
-                      value="No"
-                      class="mr-2"
-                    />
-                    <span>No</span>
-                  </label>
-                </div>
-              </div>
-            </div>
           </div>
 
           <!-- Fault Description Section -->
@@ -691,6 +645,15 @@ const handleSubmit = async () => {
                 placeholder="Please describe the issue in detail..." 
                 rows="5"
                 required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+              />
+            </div>
+            <div class="mt-4">
+              <label for="errorCode" class="block text-sm font-medium mb-1">Error Code (if any)</label>
+              <input 
+                id="errorCode" 
+                v-model="form.errorCode"
+                placeholder="e.g. E1, F2, H5"
                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
               />
             </div>

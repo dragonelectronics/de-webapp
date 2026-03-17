@@ -242,16 +242,6 @@ const activeTab = ref<'shop' | 'more'>('shop');
             <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Washer & Dryer</span>
           </NuxtLink>
 
-          <NuxtLink 
-            to="/coming-soon" 
-            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-            @click="toggleMobileMenu(false)"
-          >
-            <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Coming Soon</span>
-          </NuxtLink>
         </div>
       </div>
     </div>

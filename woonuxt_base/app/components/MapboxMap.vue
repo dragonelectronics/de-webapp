@@ -155,8 +155,8 @@ const stores = [
   },
   {
     id: 8,
-    name: "Roche Bois",
-    markerLabel: "Roche Bois Shop",
+    name: "Roche Bois Shop | Service Centre",
+    markerLabel: "Roche Bois Shop | Service Centre",
     address: "Dragon House, Pump Road, Roche Bois",
     phone: "+230 241-3127",
     whatsapp: "+230 5509-4094",
@@ -174,17 +174,6 @@ const stores = [
     mapUrl: "https://maps.google.com/?cid=11235405437059821535&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.4893, -20.2293] as [number, number],
     imageUrl: "/images/storefronts/DT/DT.jpg"
-  },
-  {
-    id: 10,
-    name: "Service Centre",
-    markerLabel: "Service Centre",
-    address: "Ground Floor Dragon House, Pump Road, Roche Bois",
-    phone: "+230 206-1888",
-    whatsapp: "+230 5961-1888",
-    mapUrl: "https://www.google.com/maps/dir//Dragon+Electronics+Service+Centre,+GF+Dragon+House,+MU,+Pump+Road,+11601/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x217c517934db9b09:0x13713a7d2fc28f26?sa=X&ved=1t:57443&ictx=111",
-    coordinates: [57.5022, -20.1438] as [number, number],
-    imageUrl: "/images/store-placeholder.svg"
   }
 ]
 

@@ -71,7 +71,7 @@ const faqData = ref<FAQItem[]>([
   {
     id: '7',
     question: 'What payment method do you accept?',
-    answer: 'We accept various payment methods both online and in-store. Please <a href="/contact">contact us</a> or visit any of our <a href="/store-locator">showrooms</a> for detailed payment options available.',
+    answer: 'We accept various payment methods both online and in-store. Please <a href="/contact">contact us</a> or visit our <a href="/contact">Contact page</a> for detailed payment options available.',
     category: 'Order & Payment'
   },
   // Return and Exchange
@@ -92,13 +92,13 @@ const faqData = ref<FAQItem[]>([
   {
     id: '10',
     question: 'How can I contact you?',
-    answer: 'You can reach us through our <a href="/contact">Contact Us page</a>, by phone, email, or by visiting any of our <a href="/store-locator">showrooms</a> across Mauritius.',
+    answer: 'You can reach us through our <a href="/contact">Contact Us page</a>, by phone, email, or by visiting our <a href="/contact">Contact page</a> for store locations across Mauritius.',
     category: 'Customer Support'
   },
   {
     id: '11',
     question: 'Where are your stores located?',
-    answer: 'We operate multiple showrooms across Mauritius. Visit our <a href="/store-locator">Store Locator page</a> to find the nearest location.',
+    answer: 'We operate multiple showrooms across Mauritius. Visit our <a href="/contact">Contact page</a> to find the nearest location.',
     category: 'Customer Support'
   },
   {
@@ -143,7 +143,7 @@ const faqData = ref<FAQItem[]>([
   {
     id: '18',
     question: 'What are your operating hours?',
-    answer: 'Operating hours vary by location. Please visit our <a href="/contact">Contact page</a> or <a href="/store-locator">Store Locator</a> for specific hours for each showroom, service centre, and warehouse.',
+    answer: 'Operating hours vary by location. Please visit our <a href="/contact">Contact page</a> or <a href="/contact">Contact page</a> for specific hours for each showroom, service centre, and warehouse.',
     category: 'Operating Hours'
   },
   // Career and Opportunity

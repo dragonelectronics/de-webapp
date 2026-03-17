@@ -81,7 +81,7 @@ const handleSubmit = async () => {
     <main class="container mx-auto px-4 py-8">
       <!-- Hero Section -->
       <section class="text-center mb-12">
-        <h1 class="text-3xl md:text-4xl font-bold mb-4">Get in Touch</h1>
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">Find Us</h1>
         <p class="text-lg text-gray-500 max-w-2xl mx-auto">
           Visit any of our 9 stores across Mauritius or get in touch with us.
         </p>

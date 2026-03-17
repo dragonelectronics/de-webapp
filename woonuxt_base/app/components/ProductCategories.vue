@@ -94,6 +94,11 @@ const categories = [
     slug: "/tv"
   },
   {
+    title: "Air Conditioner",
+    image: "/images/categories/plpselect-airconditioner.avif",
+    slug: "/menu-aircon"
+  },
+  {
     title: "Refrigerator", 
     image: "/images/categories/plpselect-refrigerators.avif",
     slug: "/refrigerator-freezer"
@@ -113,15 +118,10 @@ const categories = [
     image: "/images/categories/plpselect-vacuums.avif",
     slug: "/vacuum-cleaner"
   },
-  // {
-  //   title: "Monitor",
-  //   image: "/images/categories/plpselect-monitors.avif",
-  //   slug: "/monitors"
-  // },
   {
-    title: "Air Conditioner",
-    image: "/images/categories/category-seclector-LW1024RSMX.avif",
-    slug: "/menu-aircon"
+    title: "Microwave",
+    image: "/images/categories/plpselect-mircowave.avif",
+    slug: "/microwave"
   },
   {
     title: "Cooking",
@@ -129,9 +129,9 @@ const categories = [
     slug: "/cooker"
   },
   {
-    title: "Laptop",
-    image: "/images/categories/plpselect-laptops.avif",
-    slug: "/laptops"
+    title: "Steam Clothing Care",
+    image: "/images/categories/plpselect-styler.avif",
+    slug: "/steam-clothing-care"
   },
   {
     title: "Soundbar",

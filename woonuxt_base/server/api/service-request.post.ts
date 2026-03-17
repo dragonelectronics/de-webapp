@@ -23,8 +23,7 @@ interface ServiceRequestData {
   serialNumber: string
   dateOfPurchase: string
   faultDescription: string
-  warrantyStatus: string
-  previousRepair: string
+  errorCode?: string
   preferredDate: string
   preferredTime: string
   attachments: Attachment[]
@@ -56,8 +55,6 @@ export default defineEventHandler(async (event) => {
       !body.serialNumber ||
       !body.dateOfPurchase ||
       !body.faultDescription ||
-      !body.warrantyStatus ||
-      !body.previousRepair ||
       !body.preferredDate ||
       !body.preferredTime
     ) {
@@ -218,14 +215,6 @@ export default defineEventHandler(async (event) => {
           <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Date of Purchase</td>
           <td style="padding: 8px; border: 1px solid #ddd;">${body.dateOfPurchase}</td>
         </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Warranty Status</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.warrantyStatus}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Previous Repair</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.previousRepair}</td>
-        </tr>
       </table>
 
       <h3>Issue Description</h3>
@@ -269,11 +258,10 @@ Product Type: ${body.productType}
 Model: ${body.model}
 Serial Number: ${body.serialNumber}
 Date of Purchase: ${body.dateOfPurchase}
-Warranty Status: ${body.warrantyStatus}
-Previous Repair: ${body.previousRepair}
 
 ISSUE DESCRIPTION
 ${body.faultDescription}
+${body.errorCode ? `\nError Code: ${body.errorCode}` : ''}
 
 PREFERRED APPOINTMENT
 Date: ${body.preferredDate}

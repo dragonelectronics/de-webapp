@@ -13,46 +13,28 @@ useHead({
 // Available job positions
 const jobPositions = [
   {
-    id: 'sales-consultant',
-    title: 'Sales Consultant',
+    id: 'sales-demonstrator',
+    title: 'Sales Demonstrator',
     location: 'Multiple Locations',
-    type: 'Full-time',
-    description: 'Join our sales team and help customers find the perfect LG products for their homes',
+    type: 'Full Time',
+    description: 'Join our retail team and help customers choose the right products for their needs. As a Sales Demonstrator, you will promote our products, provide professional advice and ensure an excellent shopping experience for every customer.',
+    keyResponsibilities: [
+      'Welcome and assist customers in a friendly and professional manner',
+      'Provide clear information on product features, pricing, promotions, and after-sales services',
+      'Prepare quotations, follow up with customers, and process orders accurately',
+      'Support the sales team to achieve sales targets',
+      'Maintain an attractive and organised shop display',
+      'Work closely with colleagues to deliver excellent customer service'
+    ],
     requirements: [
-      'Minimum SC/HSC qualification',
-      'Excellent communication skills in English and French',
-      'Customer service experience preferred',
-      'Knowledge of electronics is a plus',
-      'Ability to work weekends and public holidays'
-    ]
-  },
-  {
-    id: 'service-technician',
-    title: 'Service Technician',
-    location: 'Roche Bois Service Centre',
-    type: 'Full-time',
-    description: 'Diagnose and repair LG appliances and electronics at our service centre',
-    requirements: [
-      'Technical diploma in Electronics or related field',
-      'Minimum 2 years experience in appliance repair',
-      'Knowledge of LG products preferred',
-      'Valid driving license',
-      'Problem-solving skills and attention to detail'
-    ]
-  },
-  {
-    id: 'warehouse-assistant',
-    title: 'Warehouse Assistant',
-    location: 'Roche Bois Warehouse',
-    type: 'Full-time',
-    description: 'Manage inventory, handle stock, and ensure efficient warehouse operations',
-    requirements: [
-      'SC qualification minimum',
-      'Physical fitness for lifting and moving stock',
-      'Basic computer skills',
-      'Forklift license is a plus',
-      'Team player with good organizational skills'
-    ]
+      'School Certificate or equivalent qualification',
+      'Experience in sales or customer service is an advantage',
+      'Good communication skills in English and French',
+      'Customer-focused with strong interpersonal skills',
+      'Basic knowledge of Microsoft Office tools',
+      'Able to work independently and as part of a team'
+    ],
+    applyNote: 'We encourage you to apply even though you do not fully meet the requirements.'
   }
 ]
 
@@ -276,10 +258,9 @@ const handleSubmit = async () => {
       <!-- Hero Content -->
       <div class="absolute inset-0 flex items-end justify-center">
         <div class="text-center text-white px-4 mb-8 md:mb-12">
-          <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Join Our Team</h1>
+          <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Interested in joining our Team?</h1>
           <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90">
-            Be part of the Dragon Electronics family. We're looking for passionate individuals 
-            to help us deliver exceptional service across Mauritius
+            We encourage motivated candidates to apply even if they do not meet every requirement listed in the job descriptions
           </p>
         </div>
       </div>
@@ -287,75 +268,103 @@ const handleSubmit = async () => {
 
     <main class="container mx-auto px-4 py-8">
 
-       <!-- Why Work With Us -->
-       <section class="mb-12">
-        <div class="bg-primary/5 rounded-lg border border-primary/10 p-6 md:p-8">
-          <h2 class="text-xl font-bold mb-6 text-center">Why Work at Dragon Electronics?</h2>
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="text-center">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Icon name="ion:people" class="w-6 h-6 text-primary" />
-              </div>
-              <h3 class="font-medium mb-1">Great Team</h3>
-              <p class="text-sm text-gray-500">Work with passionate professionals who share your drive</p>
+      <!-- 1. Why work at Dragon Electronics? -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold mb-6">Why work at Dragon Electronics?</h2>
+
+        <!-- Life at Dragon Electronics -->
+        <div class="mb-10">
+          <h3 class="text-lg font-semibold mb-3">Life at Dragon Electronics</h3>
+          <p class="text-gray-600">
+            At Dragon Electronics, we believe in “One Team Dragon Electronics Way.”
+            Our employees work together with respect, professionalism and a shared goal of delivering the best service to our customers.
+            With more than 60 years of experience in Mauritius, the company continues to grow while providing employees with a supportive environment where teamwork and dedication are valued.
+          </p>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-3">
+          <!-- Supportive Team -->
+          <div class="bg-primary/5 rounded-lg border border-primary/10 p-6">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+              <Icon name="ion:people" class="w-6 h-6 text-primary" />
             </div>
-            <div class="text-center">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Icon name="ion:trending-up" class="w-6 h-6 text-primary" />
-              </div>
-              <h3 class="font-medium mb-1">Career Growth</h3>
-              <p class="text-sm text-gray-500">Opportunities to learn and advance within the company</p>
+            <h3 class="text-lg font-semibold mb-3">Supportive Team</h3>
+            <p class="text-sm text-gray-600">
+              At Dragon Electronics, we believe in working together as "One Team Dragon Electronics Way". Everyone supports one another and shares knowledge, enabling us to provide the best service to our customers. We respect every role in the company and value the ideas and contributions of each person. When we work together with trust and respect, we achieve more as a team.
+            </p>
+          </div>
+
+          <!-- Career Growth -->
+          <div class="bg-primary/5 rounded-lg border border-primary/10 p-6">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+              <Icon name="ion:trending-up" class="w-6 h-6 text-primary" />
             </div>
-            <div class="text-center">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Icon name="ion:gift" class="w-6 h-6 text-primary" />
-              </div>
-              <h3 class="font-medium mb-1">Staff Benefits</h3>
-              <p class="text-sm text-gray-500">Competitive salary and employee discounts on products</p>
+            <h3 class="text-lg font-semibold mb-3">Career Growth</h3>
+            <p class="text-sm text-gray-600">
+              Dragon Electronics encourages employees to learn and improve their skills. With many departments and locations across Mauritius, employees have the opportunity to gain new experience to grow professionally. We believe in recognising talent and giving employees the opportunity to take on new responsibilities as they grow within the company.
+            </p>
+          </div>
+
+          <!-- Job Security -->
+          <div class="bg-primary/5 rounded-lg border border-primary/10 p-6">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+              <Icon name="ion:shield-checkmark" class="w-6 h-6 text-primary" />
             </div>
-            <div class="text-center">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Icon name="ion:shield-checkmark" class="w-6 h-6 text-primary" />
-              </div>
-              <h3 class="font-medium mb-1">Job Security</h3>
-              <p class="text-sm text-gray-500">Stable employment with an established company since 1995</p>
-            </div>
+            <h3 class="text-lg font-semibold mb-3">Job Security</h3>
+            <p class="text-sm text-gray-600">
+              Dragon Electronics has been serving Mauritius for more than 60 years. The company continues to grow through strong partnerships and trusted brands. Our long history reflects stability and a clear commitment to the future. When employees join Dragon Electronics, they become part of a well-established company focusing on long-term success and continuous development.
+            </p>
           </div>
         </div>
       </section>
 
-      <!-- Available Positions -->
+      <!-- 5. Current Vacancies -->
       <section class="mb-12">
-        <h2 class="text-2xl font-bold mb-6">Available Positions</h2>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div 
-            v-for="job in jobPositions" 
-            :key="job.id"
-            class="bg-white rounded-lg border shadow-sm hover:shadow-md transition-shadow"
-          >
-            <div class="p-5 border-b">
-              <h3 class="text-lg font-semibold mb-2">{{ job.title }}</h3>
-              <div class="flex flex-wrap gap-2 text-sm">
-                <span class="inline-flex items-center gap-1 text-gray-500">
-                  <Icon name="ion:location-outline" class="w-4 h-4" />
-                  {{ job.location }}
-                </span>
-                <span class="inline-flex items-center gap-1 text-gray-500">
-                  <Icon name="ion:time-outline" class="w-4 h-4" />
-                  {{ job.type }}
-                </span>
-              </div>
+        <h2 class="text-2xl font-bold mb-6">Current Vacancies</h2>
+        <div 
+          v-for="job in jobPositions" 
+          :key="job.id"
+          class="bg-white rounded-lg border shadow-sm overflow-hidden"
+        >
+          <div class="p-6 border-b bg-gray-50">
+            <h3 class="text-xl font-semibold mb-2">{{ job.title }}</h3>
+            <div class="flex flex-wrap gap-3 text-sm text-gray-600">
+              <span class="inline-flex items-center gap-1">
+                <Icon name="ion:location-outline" class="w-4 h-4" />
+                {{ job.location }}
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <Icon name="ion:time-outline" class="w-4 h-4" />
+                {{ job.type }}
+              </span>
             </div>
-            <div class="p-5">
-              <p class="text-gray-600 mb-4">{{ job.description }}</p>
-              <h4 class="font-medium mb-2">Requirements:</h4>
-              <ul class="text-sm text-gray-500 space-y-1">
+          </div>
+          <div class="p-6 space-y-6">
+            <div>
+              <h4 class="font-semibold mb-2">Job Description</h4>
+              <p class="text-gray-600">{{ job.description }}</p>
+            </div>
+            <div>
+              <h4 class="font-semibold mb-2">Key Responsibilities</h4>
+              <ul class="text-gray-600 space-y-2">
+                <li v-for="(item, index) in job.keyResponsibilities" :key="index" class="flex items-start gap-2">
+                  <Icon name="ion:ellipse" class="w-2 h-2 text-primary mt-2 flex-shrink-0" />
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-semibold mb-2">Requirements</h4>
+              <ul class="text-gray-600 space-y-2">
                 <li v-for="(req, index) in job.requirements" :key="index" class="flex items-start gap-2">
-                  <Icon name="ion:checkmark" class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                  <Icon name="ion:ellipse" class="w-2 h-2 text-primary mt-2 flex-shrink-0" />
                   <span>{{ req }}</span>
                 </li>
               </ul>
             </div>
+            <p v-if="job.applyNote" class="text-sm text-primary font-medium">
+              {{ job.applyNote }}
+            </p>
           </div>
         </div>
       </section>

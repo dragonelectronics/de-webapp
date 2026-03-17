@@ -35,7 +35,6 @@ const { wishlistLink } = useAuth();
           <a href="/tv" class="py-1.5 block hover:text-white transition-colors">TV</a>
           <a href="/vacuum-cleaner" class="py-1.5 block hover:text-white transition-colors">Vacuum Cleaner</a>
           <a href="/washing-machine-dryer" class="py-1.5 block hover:text-white transition-colors">Washer & Dryer</a>
-          <a href="/coming-soon" class="py-1.5 block hover:text-white transition-colors">Coming Soon</a>
         </div>
       </div>
       <div class="w-3/7 lg:w-auto">
