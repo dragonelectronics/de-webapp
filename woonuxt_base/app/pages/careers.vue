@@ -544,10 +544,7 @@ const handleSubmit = async () => {
               <div class="text-sm text-gray-600">
                 <p class="font-medium mb-1">Application Disclaimer</p>
                 <p>
-                  By submitting this application, you consent to Dragon Electronics storing and processing 
-                  your personal information for recruitment purposes. We will review all applications and 
-                  contact shortlisted candidates within 2-3 weeks. If you do not hear from us within this 
-                  period, please consider your application unsuccessful for this particular role
+                  By submitting this application you consent to Dragon Electronics storing and processing your personal information for recruitment purposes. We review applications on an ongoing basis and we will contact shortlisted candidates promptly. If you do not hear from us please consider your application unsuccessful for this particular role.
                 </p>
               </div>
             </div>
