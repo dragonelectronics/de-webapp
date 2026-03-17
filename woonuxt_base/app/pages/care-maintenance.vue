@@ -10,18 +10,18 @@ useHead({
   ]
 })
 
-// Video categories (matches original site)
+// Video categories (alphabetical by label)
 const categories = [
   { id: 'all', label: 'All Videos' },
   { id: 'AC', label: 'Air Conditioner' },
-  { id: 'Dishwasher', label: 'Dishwasher' },
-  { id: 'Refrigerator', label: 'Refrigerator' },
-  { id: 'VacuumCleaner', label: 'Vacuum Cleaner' },
-  { id: 'Washer', label: 'Washer' },
-  { id: 'Dryer', label: 'Dryer' },
   { id: 'Hob', label: 'Built in Hob' },
+  { id: 'Dishwasher', label: 'Dishwasher' },
+  { id: 'Dryer', label: 'Dryer' },
   { id: 'MWO', label: 'Microwave' },
-  { id: 'TV', label: 'TV' }
+  { id: 'Refrigerator', label: 'Refrigerator' },
+  { id: 'TV', label: 'TV' },
+  { id: 'VacuumCleaner', label: 'Vacuum Cleaner' },
+  { id: 'Washer', label: 'Washer' }
 ]
 
 // Video data from dragonelectronics.mu
@@ -115,7 +115,7 @@ const tabsRef = ref<HTMLElement | null>(null)
         <!-- Category Tabs -->
         <div
           ref="tabsRef"
-          class="flex gap-2 overflow-x-auto pb-4 scrollbar-hide justify-center -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap"
+          class="flex gap-2 overflow-x-auto pb-4 scrollbar-hide justify-start -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap md:justify-center"
         >
           <button
             v-for="cat in categories"
