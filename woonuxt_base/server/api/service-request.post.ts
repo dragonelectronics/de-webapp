@@ -24,8 +24,6 @@ interface ServiceRequestData {
   dateOfPurchase: string
   faultDescription: string
   errorCode?: string
-  preferredDate: string
-  preferredTime: string
   attachments: Attachment[]
 }
 
@@ -55,8 +53,7 @@ export default defineEventHandler(async (event) => {
       !body.serialNumber ||
       !body.dateOfPurchase ||
       !body.faultDescription ||
-      !body.preferredDate ||
-      !body.preferredTime
+      !body.attachments
     ) {
       throw createError({
         statusCode: 400,
@@ -99,26 +96,6 @@ export default defineEventHandler(async (event) => {
       }
     }
 
-    // Validate date is not in the past
-    const selectedDate = new Date(body.preferredDate)
-    const today = new Date()
-    today.setHours(0, 0, 0, 0)
-    if (selectedDate < today) {
-      throw createError({
-        statusCode: 400,
-        message: 'Preferred date cannot be in the past.'
-      })
-    }
-
-    // Validate date is not a weekend (business days only)
-    const dayOfWeek = selectedDate.getDay()
-    if (dayOfWeek === 0 || dayOfWeek === 6) {
-      throw createError({
-        statusCode: 400,
-        message: 'Please select a business day (Monday-Friday) for your appointment.'
-      })
-    }
-
     // Get SMTP config from environment
     const smtpHost = process.env.SMTP_HOST
     const smtpPort = parseInt(process.env.SMTP_PORT || '587')
@@ -140,8 +117,6 @@ export default defineEventHandler(async (event) => {
         phone: body.phoneNumber,
         productType: body.productType,
         model: body.model,
-        preferredDate: body.preferredDate,
-        preferredTime: body.preferredTime,
         attachments: body.attachments.map(a => `${a.filename} (${a.type})`),
         timestamp: new Date().toISOString()
       })
@@ -219,18 +194,7 @@ export default defineEventHandler(async (event) => {
 
       <h3>Issue Description</h3>
       <div style="padding: 12px; border: 1px solid #ddd; background: #f9f9f9; margin-bottom: 20px; white-space: pre-wrap;">${body.faultDescription}</div>
-
-      <h3>Preferred Appointment</h3>
-      <table style="border-collapse: collapse; width: 100%; max-width: 600px; margin-bottom: 20px;">
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold; width: 180px;">Date</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.preferredDate}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Time Slot</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.preferredTime}</td>
-        </tr>
-      </table>
+      ${body.errorCode ? `<p style="margin-bottom: 20px;"><strong>Error Code:</strong> ${body.errorCode}</p>` : ''}
 
       <h3>Attachments</h3>
       <ul>
@@ -262,10 +226,6 @@ Date of Purchase: ${body.dateOfPurchase}
 ISSUE DESCRIPTION
 ${body.faultDescription}
 ${body.errorCode ? `\nError Code: ${body.errorCode}` : ''}
-
-PREFERRED APPOINTMENT
-Date: ${body.preferredDate}
-Time Slot: ${body.preferredTime}
 
 ATTACHMENTS
 ${labelFiles.length > 0 ? `Label Pictures: ${labelFiles.map(f => f.filename).join(', ')}` : ''}
@@ -299,7 +259,6 @@ This service request was submitted via the ${siteName} website.
       email: body.email,
       productType: body.productType,
       model: body.model,
-      preferredDate: body.preferredDate,
       timestamp: new Date().toISOString()
     })
 

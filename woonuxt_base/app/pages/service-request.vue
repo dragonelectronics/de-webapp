@@ -32,14 +32,6 @@ const productTypes = [
   'Other'
 ]
 
-// Time slot options
-const timeSlots = [
-  '9:00 - 11:00',
-  '11:00 - 13:00',
-  '13:00 - 15:00',
-  '15:00 - 16:30'
-]
-
 // Form state - auto-fill from customer if available
 const form = reactive({
   firstName: customer.value?.firstName || '',
@@ -54,9 +46,7 @@ const form = reactive({
   serialNumber: '',
   dateOfPurchase: '',
   faultDescription: '',
-  errorCode: '',
-  preferredDate: '',
-  preferredTime: ''
+  errorCode: ''
 })
 
 // Watch for customer changes to update form
@@ -109,52 +99,8 @@ const isFormValid = computed(() => {
     form.serialNumber.trim() &&
     form.dateOfPurchase &&
     form.faultDescription.trim() &&
-    form.preferredDate &&
-    form.preferredTime &&
     (labelFiles.value.length > 0 || mediaFiles.value.length > 0) // At least one attachment
   )
-})
-
-// Get min date for date picker (tomorrow)
-const minDate = computed(() => {
-  const tomorrow = new Date()
-  tomorrow.setDate(tomorrow.getDate() + 1)
-  return tomorrow.toISOString().split('T')[0]
-})
-
-// Check if a date is a weekend
-const isWeekend = (dateString: string): boolean => {
-  const date = new Date(dateString)
-  const day = date.getDay()
-  return day === 0 || day === 6 // Sunday or Saturday
-}
-
-// Check if a date is in the past
-const isPastDate = (dateString: string): boolean => {
-  const date = new Date(dateString)
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  return date < today
-}
-
-// Validate preferred date (business days only, future dates)
-const validateDate = (dateString: string): boolean => {
-  if (!dateString) return false
-  if (isPastDate(dateString)) return false
-  if (isWeekend(dateString)) return false
-  return true
-}
-
-// Watch for date changes and validate
-watch(() => form.preferredDate, (newDate) => {
-  if (newDate && !validateDate(newDate)) {
-    submitError.value = 'Please select a future business day (Monday-Friday) for your appointment.'
-    form.preferredDate = ''
-  } else {
-    if (submitError.value.includes('business day')) {
-      submitError.value = ''
-    }
-  }
 })
 
 // File handling for label pictures
@@ -338,11 +284,6 @@ const handleSubmit = async () => {
     return
   }
 
-  if (!validateDate(form.preferredDate)) {
-    submitError.value = 'Please select a valid business day (Monday-Friday) for your appointment.'
-    return
-  }
-
   isSubmitting.value = true
   submitError.value = ''
   submitMessage.value = ''
@@ -398,8 +339,6 @@ const handleSubmit = async () => {
     form.dateOfPurchase = ''
     form.faultDescription = ''
     form.errorCode = ''
-    form.preferredDate = ''
-    form.preferredTime = ''
     labelFiles.value = []
     mediaFiles.value = []
     labelFileError.value = ''
@@ -799,42 +738,9 @@ const handleSubmit = async () => {
             </div>
           </div>
 
-          <!-- Appointment Scheduling Section -->
+          <!-- Appointment Notice -->
           <div class="mb-8">
-            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Icon name="ion:calendar" class="w-5 h-5 text-primary" />
-              Preferred Appointment
-            </h3>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label for="preferredDate" class="block text-sm font-medium mb-1">Preferred Date *</label>
-                <input 
-                  id="preferredDate" 
-                  type="date" 
-                  v-model="form.preferredDate"
-                  :min="minDate"
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-                <p class="text-xs text-gray-500 mt-1">Business days only (Monday - Friday)</p>
-              </div>
-              
-              <div>
-                <label for="preferredTime" class="block text-sm font-medium mb-1">Preferred Time Slot *</label>
-                <select 
-                  id="preferredTime" 
-                  v-model="form.preferredTime"
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                >
-                  <option value="" disabled>Select time slot</option>
-                  <option v-for="slot in timeSlots" :key="slot" :value="slot">{{ slot }}</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="mt-3 p-3 bg-blue-50 rounded-md">
+            <div class="p-3 bg-blue-50 rounded-md">
               <p class="text-sm text-blue-800">
                 <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
                 <strong>Note:</strong> Our service team will confirm the appointment date according to availability.
@@ -843,7 +749,7 @@ const handleSubmit = async () => {
           </div>
 
           <!-- Submit Button -->
-          <div class="flex justify-end">
+          <div class="flex justify-center">
             <button 
               type="submit" 
               :disabled="!isFormValid || isSubmitting"

@@ -161,7 +161,7 @@ const stores = [
     phone: "+230 241-3127",
     whatsapp: "+230 5509-4094",
     mapUrl: "https://maps.google.com/?cid=14871269533085756616&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
-    coordinates: [57.5017, -20.1438] as [number, number],
+    coordinates: [ 57.506348642255745, -20.153605029837227] as [number, number],
     imageUrl: "/images/storefronts/DH/DH.jpg"
   },
   {
