@@ -29,7 +29,7 @@
                     <img 
                       :src="category.image" 
                       :alt="category.title"
-                      class="w-full h-full object-none"
+                      class="w-full h-full object-contain"
                     />
                   </div>
                   <h3 class="text-center font-medium text-gray-900 text-xs sm:text-sm md:text-base">
@@ -144,10 +144,10 @@ const categories = [
 const currentSlide = ref(0);
 const windowWidth = ref(0);
 
-// Responsive items per slide
+// Responsive items per slide (mobile-first: fewer cards on small screens)
 const itemsPerSlide = computed(() => {
-  if (windowWidth.value < 640) return 4; // Mobile: 2 items
-  if (windowWidth.value < 768) return 4; // Small tablet: 3 items  
+  if (windowWidth.value < 640) return 3; // Mobile: 2 items
+  if (windowWidth.value < 768) return 3; // Small tablet: 3 items
   if (windowWidth.value < 1024) return 4; // Tablet: 4 items
   return 5; // Desktop: 5 items
 });
@@ -161,18 +161,15 @@ const slides = computed(() => {
   return result;
 });
 
-// Update window width on mount and resize
+const handleResize = () => { windowWidth.value = window.innerWidth; };
+
 onMounted(() => {
   windowWidth.value = window.innerWidth;
-  window.addEventListener('resize', () => {
-    windowWidth.value = window.innerWidth;
-  });
+  window.addEventListener('resize', handleResize);
 });
 
 onUnmounted(() => {
-  window.removeEventListener('resize', () => {
-    windowWidth.value = window.innerWidth;
-  });
+  window.removeEventListener('resize', handleResize);
 });
 
 // Navigation functions
