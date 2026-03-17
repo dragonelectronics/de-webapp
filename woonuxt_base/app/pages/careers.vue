@@ -33,8 +33,7 @@ const jobPositions = [
       'Customer-focused with strong interpersonal skills',
       'Basic knowledge of Microsoft Office tools',
       'Able to work independently and as part of a team'
-    ],
-    applyNote: 'We encourage you to apply even though you do not fully meet the requirements.'
+    ]
   }
 ]
 
@@ -362,9 +361,6 @@ const handleSubmit = async () => {
                 </li>
               </ul>
             </div>
-            <p v-if="job.applyNote" class="text-sm text-primary font-medium">
-              {{ job.applyNote }}
-            </p>
           </div>
         </div>
       </section>
