@@ -299,7 +299,7 @@ const activeTab = ref<'shop' | 'more'>('shop');
         </div>
         <!-- Center: Business + sub-links -->
         <div class="min-w-0 flex-1 space-y-1">
-          <span class="inline-block text-sm font-semibold text-gray-900 mb-2">Business</span>
+          <!-- <span class="inline-block text-sm font-semibold text-gray-900 mb-2">Business</span> -->
           <div class="space-y-1">
             <NuxtLink
               to="/commercial-aircon"
