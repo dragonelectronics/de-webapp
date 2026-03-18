@@ -1,9 +1,9 @@
 <template>
   <section class="relative bg-white">
     <div class="container mx-auto px-4 py-8">
-      <div class="flex flex-col lg:flex-row gap-6 lg:gap-2">
+      <div class="flex flex-col min-[1024px]:flex-row gap-6 min-[1024px]:gap-2">
         <!-- Left Side - Carousel (50% width) -->
-        <div class="w-full lg:w-1/2 relative">
+        <div class="w-full min-[1024px]:w-1/2 relative">
           <div class="swiper carousel-v2 rounded-t-[60px] overflow-hidden" ref="swiperContainer">
             <div class="swiper-wrapper">
               <!-- Slide 1: September Pick -->
@@ -72,10 +72,10 @@
         </div>
 
         <!-- Right Side - Callout Cards (50% width) -->
-        <div class="w-full lg:w-1/2 flex flex-col gap-6">
+        <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
           <!-- Top: Rogers Capital Banner -->
           <div 
-            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#233870] min-h-[200px] md:min-h-[250px] lg:min-h-[280px]"
+            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#233870] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px]"
             style="background-image: url('/images/hero/ROGERS_CAPITAL_02.webp')"
           >
           </div>
@@ -253,7 +253,7 @@ onUnmounted(() => {
 }
 
 .swiper-slide {
-  @apply min-h-[500px] lg:min-h-[600px] flex items-center;
+  @apply min-h-[500px] min-[1024px]:min-h-[600px] flex items-center;
   width: 100% !important;
   flex-shrink: 0;
 }
@@ -272,6 +272,13 @@ onUnmounted(() => {
     min-height: 400px;
     padding: 0;
   }
+}
+
+/* Tablet: 1:1 square from 440px */
+@media (min-width: 440px) and (max-width: 1023px) {
+  .swiper-slide {
+    aspect-ratio: 1 / 1;
+  }
   
   .text-5xl {
     font-size: 2.5rem;
@@ -284,7 +291,7 @@ onUnmounted(() => {
   }
   
   /* Stack layout on mobile/tablet */
-  .flex.flex-col.lg\\:flex-row {
+  .flex.flex-col.min-\[1024px\]\:flex-row {
     gap: 1.5rem;
   }
 }
