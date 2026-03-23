@@ -120,16 +120,16 @@ useSeoMeta({
 />
     </section>
 
-  <!-- Promotional Deals Section -->
-  <section class="container mb-8">
+    <!-- Promotional Deals Section -->
+  <!-- <section class="container mb-8">
     <div class="container mx-auto px-4">
       <div class="text-center mb-8 md:mb-12">
         <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 text-gray-900">Special Offers</h2>
         <p class="text-base md:text-lg text-gray-600">Don't miss out on our latest deals and promotions</p>
       </div>
-      
+       -->
       <!-- Promo Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <!-- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
 
         <PromoCard
           image-src="/images/callout-cards/aristonhobpromo.avif"
@@ -160,7 +160,7 @@ useSeoMeta({
         />
       </div>
     </div>
-  </section>
+  </section> -->
     <!-- Category Carousels -->
     <section class="container gap-y-4">
       <ProductCarousel
