@@ -1,0 +1,70 @@
+query getProductsLite(
+  $after: String
+  $first: Int = 40
+  $orderby: ProductsOrderByEnum = DATE
+  $taxonomyFilter: ProductTaxonomyInput
+) {
+  products(
+    first: $first
+    after: $after
+    where: {
+      visibility: VISIBLE
+      minPrice: 0
+      orderby: { field: $orderby, order: DESC }
+      status: "publish"
+      taxonomyFilter: $taxonomyFilter
+    }
+  ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      id
+      databaseId
+      name
+      slug
+      averageRating
+      reviewCount
+      onSale
+      stockStatus
+      image {
+        sourceUrl
+        producCardSourceUrl: sourceUrl(size: WOOCOMMERCE_THUMBNAIL)
+        altText
+        title
+      }
+      productCategories {
+        nodes {
+          slug
+          name
+        }
+      }
+      terms(first: 30) {
+        nodes {
+          taxonomyName
+          slug
+        }
+      }
+      ... on SimpleProduct {
+        sku
+        price
+        rawPrice: price(format: RAW)
+        regularPrice
+        rawRegularPrice: regularPrice(format: RAW)
+        salePrice
+        rawSalePrice: salePrice(format: RAW)
+        stockQuantity
+      }
+      ... on VariableProduct {
+        price
+        rawPrice: price(format: RAW)
+        regularPrice
+        rawRegularPrice: regularPrice(format: RAW)
+        salePrice
+        rawSalePrice: salePrice(format: RAW)
+        stockQuantity
+      }
+    }
+  }
+}

@@ -22,7 +22,7 @@ const taxonomyFilter = brandId != null
   ? { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, ids: [brandId] }] }
   : { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, terms: [brandSlug] }] };
 let productsByBrand: Product[] = [];
-const perPage = 100;
+const perPage = 40;
 let after: string | null = null;
 let hasNextPage = true;
 let safetyCounter = 0;
@@ -30,7 +30,7 @@ const maxPages = 100;
 
 try {
   while (hasNextPage && safetyCounter < maxPages) {
-    const res = await GqlGetProducts({
+    const res = await GqlGetProductsLite({
       first: perPage,
       after,
       taxonomyFilter,
