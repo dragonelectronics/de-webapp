@@ -5,7 +5,7 @@ COPY apache2.conf /etc/apache2/apache2.conf
 COPY ports.conf /etc/apache2/ports.conf
 
 # Copy WordPress CORS configuration
-COPY wp-config-cors.php /var/www/html/wp-content/mu-plugins/cors-config.php
+# COPY wp-config-cors.php /var/www/html/wp-content/mu-plugins/cors-config.php
 
 # Copy .htaccess file
 COPY .htaccess /var/www/html/.htaccess

@@ -21,13 +21,31 @@ const brandId = brandInfo.databaseId != null ? brandInfo.databaseId : undefined;
 const taxonomyFilter = brandId != null
   ? { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, ids: [brandId] }] }
   : { filters: [{ taxonomy: 'PRODUCT_BRAND' as any, terms: [brandSlug] }] };
-const { data } = await useAsyncGql('getProducts', { first: 9999, taxonomyFilter });
-let productsByBrand = (data.value?.products?.nodes || []) as Product[];
+let productsByBrand: Product[] = [];
+const perPage = 100;
+let after: string | null = null;
+let hasNextPage = true;
+let safetyCounter = 0;
+const maxPages = 100;
 
-// Retry once if empty (handles intermittent backend/cache)
-if (productsByBrand.length === 0) {
-  const retry = await GqlGetProducts({ first: 9999, taxonomyFilter });
-  productsByBrand = (retry?.products?.nodes || []) as Product[];
+try {
+  while (hasNextPage && safetyCounter < maxPages) {
+    const res = await GqlGetProducts({
+      first: perPage,
+      after,
+      taxonomyFilter,
+    });
+
+    const pageNodes = (res?.products?.nodes || []) as Product[];
+    productsByBrand.push(...pageNodes);
+
+    hasNextPage = !!res?.products?.pageInfo?.hasNextPage;
+    after = res?.products?.pageInfo?.endCursor || null;
+    safetyCounter++;
+  }
+} catch (error) {
+  // Avoid full page SSR crash if backend temporarily fails under load.
+  console.error('Brand products query failed:', error);
 }
 
 setProducts(productsByBrand);
