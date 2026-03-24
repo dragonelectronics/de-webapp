@@ -27,23 +27,24 @@ query getProductsLite(
       averageRating
       reviewCount
       onSale
-      stockStatus
       image {
         sourceUrl
         producCardSourceUrl: sourceUrl(size: WOOCOMMERCE_THUMBNAIL)
         altText
         title
       }
-      productCategories {
-        nodes {
-          slug
-          name
+      ... on Product {
+        productCategories {
+          nodes {
+            slug
+            name
+          }
         }
-      }
-      terms(first: 30) {
-        nodes {
-          taxonomyName
-          slug
+        terms(first: 30) {
+          nodes {
+            taxonomyName
+            slug
+          }
         }
       }
       ... on SimpleProduct {
@@ -54,6 +55,7 @@ query getProductsLite(
         rawRegularPrice: regularPrice(format: RAW)
         salePrice
         rawSalePrice: salePrice(format: RAW)
+        stockStatus
         stockQuantity
       }
       ... on VariableProduct {
@@ -63,6 +65,7 @@ query getProductsLite(
         rawRegularPrice: regularPrice(format: RAW)
         salePrice
         rawSalePrice: salePrice(format: RAW)
+        stockStatus
         stockQuantity
       }
     }
