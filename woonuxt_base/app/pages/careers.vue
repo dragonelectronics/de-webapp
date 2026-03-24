@@ -16,7 +16,7 @@ const jobPositions = [
     id: 'sales-demonstrator',
     title: 'Sales Demonstrator',
     location: 'Multiple Locations',
-    type: 'Full Time',
+    type: 'Full Time | Part Time',
     description: 'Join our retail team and help customers choose the right products for their needs. As a Sales Demonstrator, you will promote our products, provide professional advice and ensure an excellent shopping experience for every customer.',
     keyResponsibilities: [
       'Welcome and assist customers in a friendly and professional manner',
@@ -275,7 +275,7 @@ const handleSubmit = async () => {
         <div class="mb-10">
           <h3 class="text-lg font-semibold mb-3">Life at Dragon Electronics</h3>
           <p class="text-gray-600">
-            At Dragon Electronics, we believe in “One Team Dragon Electronics Way.”
+            At Dragon Electronics, we believe in <b>“One Team Dragon Electronics Way.”</b>
             Our employees work together with respect, professionalism and a shared goal of delivering the best service to our customers.
             With more than 60 years of experience in Mauritius, the company continues to grow while providing employees with a supportive environment where teamwork and dedication are valued.
           </p>
@@ -370,8 +370,7 @@ const handleSubmit = async () => {
         <div class="max-w-2xl mx-auto">
           <div class="bg-white rounded-lg border shadow-sm">
             <div class="p-6 border-b">
-              <h2 class="text-xl font-semibold">Apply Now</h2>
-              <p class="text-sm text-gray-500 mt-1">Fill in the form below to submit your application</p>
+              <h2 class="text-xl font-semibold">Apply Online Now</h2>
             </div>
             <div class="p-6">
               <form @submit.prevent="handleSubmit" class="space-y-5">
@@ -443,7 +442,7 @@ const handleSubmit = async () => {
                 <!-- File Upload -->
                 <div>
                   <label class="block text-sm font-medium mb-1">
-                    CV / Documents <span class="text-red-500">*</span>
+                    CV | Documents <span class="text-red-500">*</span>
                   </label>
                   <input 
                     ref="fileInput"

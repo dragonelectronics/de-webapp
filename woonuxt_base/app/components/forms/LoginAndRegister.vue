@@ -36,6 +36,22 @@
           Forgot password?
         </div>
       </div>
+      <div v-if="formView === 'register'" class="mt-2 text-left">
+        <label class="flex items-start gap-2 text-sm text-gray-600">
+          <input v-model="hasAcceptedPolicies" type="checkbox" class="mt-1" :required="formView === 'register'" />
+          <span>
+            {{ $t('messages.account.acceptLegalPrefix') }}
+            <button type="button" class="font-semibold text-primary hover:underline" @click="openModal('terms')">
+              {{ $t('messages.account.termsAndConditions') }}
+            </button>
+            {{ $t('messages.account.and') }}
+            <button type="button" class="font-semibold text-primary hover:underline" @click="openModal('privacy')">
+              {{ $t('messages.account.privacyPolicy') }}
+            </button>
+            .
+          </span>
+        </label>
+      </div>
 
       <!-- Login button -->
       <button class="flex items-center justify-center gap-4 my-6 text-lg">
@@ -57,6 +73,30 @@
     </div>
 
     <div class="my-8 text-center cursor-pointer" @click="navigate('login')" v-if="formView === 'forgotPassword'">{{ $t('messages.account.backToLogin') }}</div>
+
+    <div v-if="showTermsModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" @click.self="closeModals">
+      <div class="w-full max-w-xl rounded-lg bg-white p-5 text-left">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">{{ $t('messages.account.termsAndConditions') }}</h2>
+          <button type="button" class="text-sm font-semibold text-primary hover:underline" @click="closeModals">
+            {{ $t('messages.shop.close') }}
+          </button>
+        </div>
+        <p class="text-sm leading-6 text-gray-600">{{ $t('messages.account.termsModalBody') }}</p>
+      </div>
+    </div>
+
+    <div v-if="showPrivacyModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" @click.self="closeModals">
+      <div class="w-full max-w-xl rounded-lg bg-white p-5 text-left">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">{{ $t('messages.account.privacyPolicy') }}</h2>
+          <button type="button" class="text-sm font-semibold text-primary hover:underline" @click="closeModals">
+            {{ $t('messages.shop.close') }}
+          </button>
+        </div>
+        <p class="text-sm leading-6 text-gray-600">{{ $t('messages.account.privacyModalBody') }}</p>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -70,6 +110,9 @@ const userInfo = ref({ email: '', password: '', username: '', rememberMe: false 
 const formView = ref('login');
 const message = ref('');
 const errorMessage = ref('');
+const hasAcceptedPolicies = ref(false);
+const showTermsModal = ref(false);
+const showPrivacyModal = ref(false);
 
 const updateFormView = () => {
   if (route.query.action === 'forgotPassword') {
@@ -107,6 +150,11 @@ const login = async (userInfo: UserInfo) => {
 
 const handleFormSubmit = async (userInfo: UserInfo) => {
   if (formView.value === 'register') {
+    if (!hasAcceptedPolicies.value) {
+      errorMessage.value = t('messages.account.acceptLegalRequired');
+      return;
+    }
+
     // Create a registration payload without the rememberMe field
     const registrationData = {
       email: userInfo.email,
@@ -150,6 +198,19 @@ const navigate = (view: string) => {
   } else {
     router.push({ query: {} });
   }
+};
+
+const openModal = (modalType: 'terms' | 'privacy') => {
+  if (modalType === 'terms') {
+    showTermsModal.value = true;
+  } else {
+    showPrivacyModal.value = true;
+  }
+};
+
+const closeModals = () => {
+  showTermsModal.value = false;
+  showPrivacyModal.value = false;
 };
 
 const formTitle = computed(() => {

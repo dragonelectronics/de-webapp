@@ -2,9 +2,6 @@ import { createResolver } from '@nuxt/kit'
 const { resolve } = createResolver(import.meta.url)
 
 export default defineNuxtConfig({
-  experimental: {
-    viteNode: true
-  },
   devtools: { enabled: true },
 
   // Development speed optimizations
@@ -128,10 +125,14 @@ export default defineNuxtConfig({
     build: {
       chunkSizeWarningLimit: 1200 // Avoid noisy warnings on large builds
     },
-    // Development optimizations
+    // Dev: polling helps HMR when native file watchers miss saves (Windows, AV, cloud sync).
     server: {
       fs: {
         allow: ['..']
+      },
+      watch: {
+        usePolling: true,
+        interval: 300
       }
     },
     // Faster rebuilds in development

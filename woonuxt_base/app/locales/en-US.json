@@ -10,9 +10,9 @@
       "clearFilters": "Clear Filters",
       "up": "Up",
       "please": "Please",
-      "shipping": "Shipping",
-      "shippingDetails": "Shipping Details",
-      "shippingSelect": "Select Shipping Method",
+      "shipping": "Delivery",
+      "shippingDetails": "Delivery Address",
+      "shippingSelect": "Select Delivery Method",
       "tax": "Tax",
       "myDetails": "My Details",
       "home": "Home",
@@ -70,7 +70,14 @@
       "updating": "Updating",
       "updateDetails": "Update Details",
       "updateSuccess": "Updated successfully",
-      "failed": "Failed to update"
+      "failed": "Failed to update",
+      "acceptLegalPrefix": "I agree to the",
+      "and": "and",
+      "termsAndConditions": "Terms and Conditions",
+      "privacyPolicy": "Privacy Policy",
+      "acceptLegalRequired": "Please agree to the Terms and Conditions and Privacy Policy to continue.",
+      "termsModalBody": "By creating an account, you agree to use this website lawfully, provide accurate account information, and accept that service access may be limited, suspended, or terminated if these terms are violated. Additional order, payment, and delivery terms may apply at checkout.",
+      "privacyModalBody": "We collect and process your personal information to create and manage your account, provide services, process orders, and improve your experience. Your data is handled in line with applicable privacy laws and is only shared with trusted providers when needed to operate the service."
     },
     "shop": {
       "shop": "Shop",
