@@ -20,16 +20,20 @@ onMounted(async () => {
 });
 
 const buttonText = ref(isProcessingOrder.value ? t('messages.general.processing') : t('messages.shop.checkoutButton'));
+const hasAcceptedCheckoutTerms = ref(false);
+
 const isCheckoutDisabled = computed(() => {
   const isRCFSelected = orderInput.value.paymentMethod?.id === 'rogers_capital';
   const rcfValidation = isRCFSelected ? isRCFValid.value : true;
-  
+  const termsAccepted = viewer.value ? true : hasAcceptedCheckoutTerms.value;
+
   return Boolean(
     isProcessingOrder.value || 
     isUpdatingCart.value || 
     !orderInput.value.paymentMethod?.id ||
     (customer.value?.billing?.email && isInvalidEmail.value) ||
-    !rcfValidation
+    !rcfValidation ||
+    !termsAccepted
   );
 });
 
@@ -269,6 +273,13 @@ useSeoMeta({
         </div>
 
         <OrderSummary>
+          <label v-if="!viewer" class="flex items-start gap-2 mt-4 text-sm text-gray-600 cursor-pointer">
+            <input v-model="hasAcceptedCheckoutTerms" type="checkbox" class="mt-0.5 shrink-0" />
+            <span>
+              {{ $t('messages.account.acceptLegalPrefix') }}
+              <a href="/terms-and-conditions" target="_blank" rel="noopener" class="font-semibold text-primary hover:underline">{{ $t('messages.account.termsAndConditions') }}</a>.
+            </span>
+          </label>
           <button
             class="flex items-center justify-center w-full gap-3 p-3 mt-4 font-semibold text-center text-white rounded-lg shadow-md bg-accent hover:bg-accent-dark disabled:cursor-not-allowed disabled:bg-gray-400"
             :disabled="isCheckoutDisabled">
