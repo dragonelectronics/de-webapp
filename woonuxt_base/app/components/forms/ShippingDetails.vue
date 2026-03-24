@@ -36,8 +36,20 @@ const shipping = toRef(props, 'modelValue');
     </div>
 
     <div class="w-full">
-      <label for="state">{{ $t('messages.billing.state') }} ({{ $t('messages.general.optional') }})</label>
-      <StateSelect id="state" v-model="shipping.state" :default-value="shipping.state" :country-code="shipping.country" @change="updateShippingLocation" />
+      <label for="state">{{ $t('messages.billing.state') }}</label>
+      <select id="state" v-model="shipping.state" autocomplete="address-level1" @change="updateShippingLocation">
+        <option value="" disabled>Select a district</option>
+        <option value="Black River">Black River</option>
+        <option value="Flacq">Flacq</option>
+        <option value="Grand Port">Grand Port</option>
+        <option value="Moka">Moka</option>
+        <option value="Pamplemousses">Pamplemousses</option>
+        <option value="Plaines Wilhems">Plaines Wilhems</option>
+        <option value="Port Louis">Port Louis</option>
+        <option value="Rivière du Rempart">Rivière du Rempart</option>
+        <option value="Savanne">Savanne</option>
+        <option value="Rodrigues">Rodrigues</option>
+      </select>
     </div>
 
     <div class="w-full">
