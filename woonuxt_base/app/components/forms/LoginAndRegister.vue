@@ -41,14 +41,9 @@
           <input v-model="hasAcceptedPolicies" type="checkbox" class="mt-1" :required="formView === 'register'" />
           <span>
             {{ $t('messages.account.acceptLegalPrefix') }}
-            <button type="button" class="font-semibold text-primary hover:underline" @click="openModal('terms')">
-              {{ $t('messages.account.termsAndConditions') }}
-            </button>
+            <a class="font-semibold cursor-pointer text-primary hover:underline" @click.prevent="openModal('terms')">{{ $t('messages.account.termsAndConditions') }}</a>
             {{ $t('messages.account.and') }}
-            <button type="button" class="font-semibold text-primary hover:underline" @click="openModal('privacy')">
-              {{ $t('messages.account.privacyPolicy') }}
-            </button>
-            .
+            <a class="font-semibold cursor-pointer text-primary hover:underline" @click.prevent="openModal('privacy')">{{ $t('messages.account.privacyPolicy') }}</a>.
           </span>
         </label>
       </div>
