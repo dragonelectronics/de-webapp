@@ -7,10 +7,12 @@ fragment OrderFragment on Order {
   databaseId
   orderKey
   total
+  rawTotal: total(format: RAW)
   subtotal
   discountTotal
   rawDiscountTotal: discountTotal(format: RAW)
   totalTax
+  rawTotalTax: totalTax(format: RAW)
   shippingTotal
   paymentMethodTitle
   paymentMethod

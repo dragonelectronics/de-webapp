@@ -229,12 +229,12 @@ useSeoMeta({
         <div>
           <div class="flex justify-between">
             <span>{{ $t('messages.general.tax') }}</span>
-            <span>{{ order.totalTax }}</span>
+            <span>{{ formatPrice(order.rawTotalTax!) }}</span>
           </div>
           <hr class="my-8" />
           <div class="flex justify-between">
-            <span class>{{ $t('messages.shop.total') }}</span>
-            <span class="font-semibold">{{ order.total }}</span>
+            <span>{{ $t('messages.shop.total') }}</span>
+            <span class="font-semibold">{{ formatPrice(order.rawTotal!) }}</span>
           </div>
         </div>
       </div>
