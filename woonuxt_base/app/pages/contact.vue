@@ -300,12 +300,13 @@ const handleSubmit = async () => {
               </div>
               
               <div>
-                <label for="phone" class="block text-sm font-medium mb-1">Phone Number</label>
+                <label for="phone" class="block text-sm font-medium mb-1">Phone Number <span class="text-red-500">*</span></label>
                 <input 
                   id="phone" 
                   type="tel" 
                   v-model="form.phone"
-                  placeholder="+230 5xxx xxxx" 
+                  placeholder="+230 5xxx xxxx"
+                  required
                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                 />
               </div>

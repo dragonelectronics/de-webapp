@@ -21,12 +21,26 @@
 
       <div class="w-full">
         <label for="billing-phone" class="block text-sm font-medium mb-1">{{ $t('messages.billing.phone') }}</label>
-        <input id="billing-phone" v-model="customer.billing.phone" placeholder="+230 5xxx xxxx" autocomplete="tel" type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+        <input id="billing-phone" v-model="customer.billing.phone" placeholder="+230 5xxx xxxx" autocomplete="tel" type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
       </div>
 
-      <div class="w-full">
-        <label for="billing-company" class="block text-sm font-medium mb-1">Company ({{ $t('messages.general.optional') }})</label>
-        <input id="billing-company" v-model="customer.billing.company" placeholder="Company Name" autocomplete="organization" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+      <!-- Company Information Subsection -->
+      <div class="w-full md:col-span-2 border-t pt-4 mt-2">
+        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">{{ $t('messages.billing.companyInfo') }} ({{ $t('messages.general.optional') }})</p>
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="w-full">
+            <label for="billing-company" class="block text-sm font-medium mb-1">{{ $t('messages.billing.companyName') }}</label>
+            <input id="billing-company" v-model="customer.billing.company" placeholder="Company Name" autocomplete="organization" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+          </div>
+          <div class="w-full">
+            <label for="billing-vat" class="block text-sm font-medium mb-1">{{ $t('messages.billing.vatNo') }}</label>
+            <input id="billing-vat" v-model="customer.billing.vatNumber" placeholder="VAT12345678" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+          </div>
+          <div class="w-full">
+            <label for="billing-brn" class="block text-sm font-medium mb-1">{{ $t('messages.billing.brn') }}</label>
+            <input id="billing-brn" v-model="customer.billing.brn" placeholder="BRN12345678" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+          </div>
+        </div>
       </div>
 
       <div class="w-full">
@@ -98,12 +112,26 @@
 
       <div class="w-full">
         <label for="shipping-phone" class="block text-sm font-medium mb-1">{{ $t('messages.billing.phone') }}</label>
-        <input id="shipping-phone" v-model="customer.shipping.phone" placeholder="+230 5xxx xxxx" autocomplete="tel" type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+        <input id="shipping-phone" v-model="customer.shipping.phone" placeholder="+230 5xxx xxxx" autocomplete="tel" type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
       </div>
 
-      <div class="w-full">
-        <label for="shipping-company" class="block text-sm font-medium mb-1">Company ({{ $t('messages.general.optional') }})</label>
-        <input id="shipping-company" v-model="customer.shipping.company" placeholder="Company Name" autocomplete="organization" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+      <!-- Company Information Subsection -->
+      <div class="w-full md:col-span-2 border-t pt-4 mt-2">
+        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">{{ $t('messages.billing.companyInfo') }} ({{ $t('messages.general.optional') }})</p>
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="w-full">
+            <label for="shipping-company" class="block text-sm font-medium mb-1">{{ $t('messages.billing.companyName') }}</label>
+            <input id="shipping-company" v-model="customer.shipping.company" placeholder="Company Name" autocomplete="organization" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+          </div>
+          <div class="w-full">
+            <label for="shipping-vat" class="block text-sm font-medium mb-1">{{ $t('messages.billing.vatNo') }}</label>
+            <input id="shipping-vat" v-model="customer.shipping.vatNumber" placeholder="VAT12345678" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+          </div>
+          <div class="w-full">
+            <label for="shipping-brn" class="block text-sm font-medium mb-1">{{ $t('messages.billing.brn') }}</label>
+            <input id="shipping-brn" v-model="customer.shipping.brn" placeholder="BRN12345678" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+          </div>
+        </div>
       </div>
 
       <div class="w-full">

@@ -83,7 +83,7 @@ export function useCheckout() {
     const { customer, loginUser } = useAuth();
     const router = useRouter();
     const { replaceQueryParam } = useHelpers();
-    const { cart, emptyCart, refreshCart, paymentGateways } = useCart();
+    const { cart, emptyCart, paymentGateways } = useCart();
 
     isProcessingOrder.value = true;
 
@@ -130,14 +130,7 @@ export function useCheckout() {
         checkoutPayload.account = null;
       }
 
-      // Enhanced logging for debugging
-      console.log('Checkout payload:', JSON.stringify(checkoutPayload, null, 2));
-      console.log('Available payment gateways:', paymentGateways.value?.nodes?.map(g => ({id: g.id, title: g.title})));
-
       const { checkout } = await GqlCheckout(checkoutPayload);
-
-      // Enhanced logging for checkout response
-      console.log('Checkout response:', JSON.stringify(checkout, null, 2));
 
       // Login user if account was created during checkout
       if (orderInput.value.createAccount) {
@@ -209,8 +202,8 @@ export function useCheckout() {
         router.push(`/checkout/order-received/${orderId}/?key=${orderKey}`);
       }
 
-      await emptyCart();
-      await refreshCart();
+      isProcessingOrder.value = false;
+      emptyCart();
       
     } catch (error: any) {
       // Enhanced error logging

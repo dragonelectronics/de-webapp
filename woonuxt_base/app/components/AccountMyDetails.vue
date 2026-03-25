@@ -14,10 +14,10 @@
 .account-form textarea,
 .account-form .StripeElement,
 .account-form select {
-  @apply bg-white border rounded-md outline-none w-full py-2 px-4 block md:bg-gray-50;
+  @apply bg-white border border-gray-300 rounded-md outline-none w-full py-2 px-3 block focus:ring-2 focus:ring-primary;
 }
 
 .account-form label {
-  @apply text-xs mb-1 text-gray-600 inline-block uppercase;
+  @apply block text-sm font-medium mb-1;
 }
 </style>

@@ -309,7 +309,7 @@ useSeoMeta({
 }
 
 .checkout-form label {
-  @apply my-1.5 text-xs text-gray-600 uppercase;
+  @apply block text-sm font-medium mb-1;
 }
 
 .checkout-form .StripeElement {

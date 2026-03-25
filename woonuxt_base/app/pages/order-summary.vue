@@ -186,7 +186,10 @@ useSeoMeta({
                     loading="lazy" />
                 </NuxtLink>
                 <div class="flex-1 leading-tight">
-                  {{ item.variation ? item.variation?.node?.name : item.product?.node.name! }}
+                  <div>{{ item.variation ? item.variation?.node?.name : item.product?.node.name! }}</div>
+                  <div v-if="item.product?.node?.metaData?.find((m: any) => m.key === 'product_model')?.value" class="text-xs text-gray-500 uppercase font-medium mt-0.5">
+                    Model {{ item.product.node.metaData.find((m: any) => m.key === 'product_model').value }}
+                  </div>
                 </div>
                 <div class="text-sm text-gray-600">Qty. {{ item.quantity }}</div>
                 <span class="text-sm font-semibold">{{ formatPrice(item.total!) }}</span>
