@@ -203,7 +203,7 @@ export function useCheckout() {
       }
 
       isProcessingOrder.value = false;
-      emptyCart();
+      await emptyCart();
       
     } catch (error: any) {
       // Enhanced error logging
