@@ -3,10 +3,10 @@ const { resolve } = createResolver(import.meta.url)
 
 export default defineNuxtConfig({
   devtools: { enabled: true },
+  compatibilityDate: '2026-03-25',
 
-  // Development speed optimizations
   dev: process.env.NODE_ENV === 'development',
-  ssr: true, // Keep SSR for production but optimize dev
+  ssr: true,
 
   future: {
     compatibilityVersion: 4,
@@ -125,15 +125,10 @@ export default defineNuxtConfig({
     build: {
       chunkSizeWarningLimit: 1200 // Avoid noisy warnings on large builds
     },
-    // Dev: polling helps HMR when native file watchers miss saves (Windows, AV, cloud sync).
     server: {
       fs: {
         allow: ['..']
       },
-      watch: {
-        usePolling: true,
-        interval: 300
-      }
     },
     // Faster rebuilds in development
     define: {
