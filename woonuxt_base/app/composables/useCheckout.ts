@@ -83,7 +83,7 @@ export function useCheckout() {
     const { customer, loginUser } = useAuth();
     const router = useRouter();
     const { replaceQueryParam } = useHelpers();
-    const { cart, emptyCart, paymentGateways } = useCart();
+    const { cart, emptyCart, updateCart, paymentGateways } = useCart();
 
     isProcessingOrder.value = true;
 
@@ -203,7 +203,8 @@ export function useCheckout() {
       }
 
       isProcessingOrder.value = false;
-      await emptyCart();
+      updateCart(null);
+      emptyCart();
       
     } catch (error: any) {
       // Enhanced error logging
