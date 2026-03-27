@@ -191,7 +191,7 @@ useSeoMeta({
                     Model {{ item.product.node.metaData.find((m: any) => m.key === 'product_model').value }}
                   </div>
                 </div>
-                <div class="text-sm text-gray-600">Qty. {{ item.quantity }}</div>
+                <div class="text-sm text-gray-600">Qty {{ item.quantity }}</div>
                 <span class="text-sm font-semibold">{{ formatPrice(item.total!) }}</span>
               </div>
               
@@ -231,12 +231,7 @@ useSeoMeta({
 
         <div>
           <div class="flex justify-between">
-            <span>{{ $t('messages.general.tax') }}</span>
-            <span>{{ formatPrice(order.rawTotalTax!) }}</span>
-          </div>
-          <hr class="my-8" />
-          <div class="flex justify-between">
-            <span>{{ $t('messages.shop.total') }}</span>
+            <span>{{ $t('messages.shop.total') }} <span class="text-xs text-gray-400">(VAT incl.)</span></span>
             <span class="font-semibold">{{ formatPrice(order.rawTotal!) }}</span>
           </div>
         </div>

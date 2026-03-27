@@ -162,11 +162,7 @@
       "paymentOptions": "Payment Options",
       "creditCard": "Credit Card",
       "cashOnDelivery": "Cash on Delivery",
-      "differentAddress": "Ship to a different address?",
-      "companyInfo": "Company Information",
-      "companyName": "Company Name",
-      "vatNo": "VAT No.",
-      "brn": "BRN"
+      "differentAddress": "Ship to a different address?"
     },
     "error": {
       "invalidUsername": "No account found with that username. Sign up for a new account.",

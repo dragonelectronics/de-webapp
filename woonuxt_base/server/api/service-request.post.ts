@@ -24,6 +24,7 @@ interface ServiceRequestData {
   dateOfPurchase: string
   faultDescription: string
   errorCode?: string
+  requestType: 'appointment' | 'collection'
   attachments: Attachment[]
 }
 
@@ -53,7 +54,8 @@ export default defineEventHandler(async (event) => {
       !body.serialNumber ||
       !body.dateOfPurchase ||
       !body.faultDescription ||
-      !body.attachments
+      !body.attachments ||
+      !body.requestType
     ) {
       throw createError({
         statusCode: 400,
@@ -144,12 +146,17 @@ export default defineEventHandler(async (event) => {
     const mediaFiles = body.attachments.filter(a => a.type === 'media')
 
     // Format email content
-    const emailSubject = `Service Request: ${body.productType} - ${body.model}`
+    const requestTypeLabel = body.requestType === 'appointment' ? 'Service Appointment (Carry-In)' : 'Home Collection (Team Pickup)'
+    const emailSubject = `[${body.requestType === 'appointment' ? 'Appointment' : 'Collection'}] Service Request: ${body.productType} - ${body.model}`
     const emailHtml = `
-      <h2>New Service Request</h2>
+      <h2>New Service Request — ${requestTypeLabel}</h2>
       
       <h3>Customer Information</h3>
       <table style="border-collapse: collapse; width: 100%; max-width: 600px; margin-bottom: 20px;">
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold; width: 180px;">Service Type</td>
+          <td style="padding: 8px; border: 1px solid #ddd;"><strong>${requestTypeLabel}</strong></td>
+        </tr>
         <tr>
           <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold; width: 180px;">Name</td>
           <td style="padding: 8px; border: 1px solid #ddd;">${body.firstName} ${body.lastName}</td>
@@ -208,9 +215,10 @@ export default defineEventHandler(async (event) => {
     `
 
     const emailText = `
-New Service Request
+New Service Request — ${requestTypeLabel}
 
 CUSTOMER INFORMATION
+Service Type: ${requestTypeLabel}
 Name: ${body.firstName} ${body.lastName}
 Email: ${body.email}
 Phone Number: ${body.phoneNumber}

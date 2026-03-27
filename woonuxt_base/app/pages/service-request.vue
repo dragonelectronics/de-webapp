@@ -1,19 +1,23 @@
 <script setup lang="ts">
-// Meta tags for SEO
 useHead({
   title: 'Service Request | Dragon Electronics',
   meta: [
     {
       name: 'description',
-      content: 'Request service for your LG appliance. Submit a service request with our expert technicians for repairs and maintenance.'
+      content: 'Book a service appointment or request home collection for your LG appliance. Expert technicians ready to assist.'
     }
   ]
 })
 
 const { customer } = useAuth()
 
-// Product types - from menu categories in AppHeader
-const productTypes = [
+// Booking type & step state
+const bookingType = ref<'appointment' | 'collection' | null>(null)
+const currentStep = ref(1)
+const TOTAL_STEPS = 3
+
+// All product types
+const allProductTypes = [
   'Air Conditioner',
   'Audio',
   'Built-In Appliance',
@@ -32,7 +36,17 @@ const productTypes = [
   'Other'
 ]
 
-// Form state - auto-fill from customer if available
+// Portable/small appliances excluded from home collection
+const excludedFromCollection = ['Audio', 'Fan', 'Microwave Oven', 'Small Appliance', 'Vacuum Cleaner', 'Dehumidifier']
+
+const availableProductTypes = computed(() => {
+  if (bookingType.value === 'collection') {
+    return allProductTypes.filter(t => !excludedFromCollection.includes(t))
+  }
+  return allProductTypes
+})
+
+// Form state - auto-fill from customer if logged in
 const form = reactive({
   firstName: customer.value?.firstName || '',
   lastName: customer.value?.lastName || '',
@@ -49,7 +63,6 @@ const form = reactive({
   errorCode: ''
 })
 
-// Watch for customer changes to update form
 watch(() => customer.value, (newCustomer) => {
   if (newCustomer && !form.firstName) {
     form.firstName = newCustomer.firstName || ''
@@ -59,13 +72,11 @@ watch(() => customer.value, (newCustomer) => {
   }
 })
 
-// Clear productTypeOther when switching away from Other
 watch(() => form.productType, (newVal) => {
-  if (newVal !== 'Other') {
-    form.productTypeOther = ''
-  }
+  if (newVal !== 'Other') form.productTypeOther = ''
 })
 
+// File state
 const labelFiles = ref<File[]>([])
 const mediaFiles = ref<File[]>([])
 const labelFileInput = ref<HTMLInputElement | null>(null)
@@ -75,42 +86,91 @@ const submitMessage = ref('')
 const submitError = ref('')
 const labelFileError = ref('')
 const mediaFileError = ref('')
+const labelDragOver = ref(false)
+const mediaDragOver = ref(false)
 
-// Max file size: 10MB for labels, 20MB for media
 const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024
 const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf']
 const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
 
-// Form validation
+// Per-step validation
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-const isFormValid = computed(() => {
-  const productTypeValid = form.productType &&
-    (form.productType !== 'Other' || form.productTypeOther.trim())
-  return (
-    form.firstName.trim() &&
-    form.lastName.trim() &&
-    emailRegex.test(form.email) &&
-    form.address.trim() &&
-    form.phoneNumber.trim() &&
-    form.alternativePhone.trim() &&
-    productTypeValid &&
-    form.model.trim() &&
-    form.serialNumber.trim() &&
-    form.dateOfPurchase &&
-    form.faultDescription.trim() &&
-    (labelFiles.value.length > 0 || mediaFiles.value.length > 0) // At least one attachment
-  )
+
+const isStep1Valid = computed(() =>
+  !!(form.firstName.trim() && form.lastName.trim() && emailRegex.test(form.email) &&
+    form.address.trim() && form.phoneNumber.trim())
+)
+
+const isStep2Valid = computed(() => {
+  const productTypeValid = !!(form.productType && (form.productType !== 'Other' || form.productTypeOther.trim()))
+  return productTypeValid && !!(form.model.trim() && form.serialNumber.trim())
 })
 
-// File handling for label pictures
+const isStep3Valid = computed(() =>
+  !!(form.faultDescription.trim() && (labelFiles.value.length > 0 || mediaFiles.value.length > 0))
+)
+
+const isFormValid = computed(() => isStep1Valid.value && isStep2Valid.value && isStep3Valid.value)
+
+const canGoNext = computed(() => {
+  if (currentStep.value === 1) return isStep1Valid.value
+  if (currentStep.value === 2) return isStep2Valid.value
+  return false
+})
+
+// Slide direction for step transitions
+const stepDirection = ref<'forward' | 'backward'>('forward')
+
+// Booking section ref for smooth scroll
+const bookingSection = ref<HTMLElement | null>(null)
+
+const scrollToBookingSection = () => {
+  nextTick(() => {
+    bookingSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+}
+
+const selectBookingType = (type: 'appointment' | 'collection') => {
+  bookingType.value = type
+  currentStep.value = 1
+  form.productType = ''
+  form.productTypeOther = ''
+  scrollToBookingSection()
+}
+
+const resetBookingType = () => {
+  bookingType.value = null
+  currentStep.value = 1
+  form.productType = ''
+  form.productTypeOther = ''
+  labelFiles.value = []
+  mediaFiles.value = []
+  submitMessage.value = ''
+  submitError.value = ''
+  scrollToBookingSection()
+}
+
+const nextStep = () => {
+  if (currentStep.value < TOTAL_STEPS && canGoNext.value) {
+    stepDirection.value = 'forward'
+    currentStep.value++
+  }
+}
+
+const prevStep = () => {
+  if (currentStep.value > 1) {
+    stepDirection.value = 'backward'
+    currentStep.value--
+  }
+}
+
+// File handlers - label files
 const handleLabelFileSelect = (event: Event) => {
   const input = event.target as HTMLInputElement
   if (!input.files) return
-
   labelFileError.value = ''
   const newFiles = Array.from(input.files)
-  
   for (const file of newFiles) {
     if (file.size > MAX_LABEL_FILE_SIZE) {
       labelFileError.value = `File "${file.name}" exceeds the 10MB limit. Please select a smaller file.`
@@ -123,64 +183,32 @@ const handleLabelFileSelect = (event: Event) => {
       return
     }
   }
-
   labelFiles.value = [...labelFiles.value, ...newFiles]
   input.value = ''
 }
 
-// Drag and drop handlers for label files
-const labelDragOver = ref(false)
-
-const handleLabelDragEnter = (e: DragEvent) => {
-  e.preventDefault()
-  e.stopPropagation()
-  labelDragOver.value = true
-}
-
-const handleLabelDragLeave = (e: DragEvent) => {
-  e.preventDefault()
-  e.stopPropagation()
-  labelDragOver.value = false
-}
-
-const handleLabelDragOver = (e: DragEvent) => {
-  e.preventDefault()
-  e.stopPropagation()
-}
-
+const handleLabelDragEnter = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); labelDragOver.value = true }
+const handleLabelDragLeave = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); labelDragOver.value = false }
+const handleLabelDragOver = (e: DragEvent) => { e.preventDefault(); e.stopPropagation() }
 const handleLabelDrop = (e: DragEvent) => {
-  e.preventDefault()
-  e.stopPropagation()
-  labelDragOver.value = false
-
+  e.preventDefault(); e.stopPropagation(); labelDragOver.value = false
   const files = e.dataTransfer?.files
   if (!files || files.length === 0) return
-
   labelFileError.value = ''
   const newFiles = Array.from(files)
-  
   for (const file of newFiles) {
-    if (file.size > MAX_LABEL_FILE_SIZE) {
-      labelFileError.value = `File "${file.name}" exceeds the 10MB limit. Please select a smaller file.`
-      return
-    }
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      labelFileError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, or PDF files only.`
-      return
-    }
+    if (file.size > MAX_LABEL_FILE_SIZE) { labelFileError.value = `File "${file.name}" exceeds the 10MB limit.`; return }
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) { labelFileError.value = `File "${file.name}" is not a supported format.`; return }
   }
-
   labelFiles.value = [...labelFiles.value, ...newFiles]
 }
 
-// File handling for media files
+// File handlers - media files
 const handleMediaFileSelect = (event: Event) => {
   const input = event.target as HTMLInputElement
   if (!input.files) return
-
   mediaFileError.value = ''
   const newFiles = Array.from(input.files)
-  
   for (const file of newFiles) {
     if (file.size > MAX_MEDIA_FILE_SIZE) {
       mediaFileError.value = `File "${file.name}" exceeds the 20MB limit. Please select a smaller file.`
@@ -193,65 +221,28 @@ const handleMediaFileSelect = (event: Event) => {
       return
     }
   }
-
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
   input.value = ''
 }
 
-// Drag and drop handlers for media files
-const mediaDragOver = ref(false)
-
-const handleMediaDragEnter = (e: DragEvent) => {
-  e.preventDefault()
-  e.stopPropagation()
-  mediaDragOver.value = true
-}
-
-const handleMediaDragLeave = (e: DragEvent) => {
-  e.preventDefault()
-  e.stopPropagation()
-  mediaDragOver.value = false
-}
-
-const handleMediaDragOver = (e: DragEvent) => {
-  e.preventDefault()
-  e.stopPropagation()
-}
-
+const handleMediaDragEnter = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); mediaDragOver.value = true }
+const handleMediaDragLeave = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); mediaDragOver.value = false }
+const handleMediaDragOver = (e: DragEvent) => { e.preventDefault(); e.stopPropagation() }
 const handleMediaDrop = (e: DragEvent) => {
-  e.preventDefault()
-  e.stopPropagation()
-  mediaDragOver.value = false
-
+  e.preventDefault(); e.stopPropagation(); mediaDragOver.value = false
   const files = e.dataTransfer?.files
   if (!files || files.length === 0) return
-
   mediaFileError.value = ''
   const newFiles = Array.from(files)
-  
   for (const file of newFiles) {
-    if (file.size > MAX_MEDIA_FILE_SIZE) {
-      mediaFileError.value = `File "${file.name}" exceeds the 20MB limit. Please select a smaller file.`
-      return
-    }
-    if (!ALLOWED_MEDIA_TYPES.includes(file.type)) {
-      mediaFileError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, PDF, MP4, or WEBM files only.`
-      return
-    }
+    if (file.size > MAX_MEDIA_FILE_SIZE) { mediaFileError.value = `File "${file.name}" exceeds the 20MB limit.`; return }
+    if (!ALLOWED_MEDIA_TYPES.includes(file.type)) { mediaFileError.value = `File "${file.name}" is not a supported format.`; return }
   }
-
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
 }
 
-const removeLabelFile = (index: number) => {
-  labelFiles.value = labelFiles.value.filter((_, i) => i !== index)
-  labelFileError.value = ''
-}
-
-const removeMediaFile = (index: number) => {
-  mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index)
-  mediaFileError.value = ''
-}
+const removeLabelFile = (index: number) => { labelFiles.value = labelFiles.value.filter((_, i) => i !== index); labelFileError.value = '' }
+const removeMediaFile = (index: number) => { mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index); mediaFileError.value = '' }
 
 const formatFileSize = (bytes: number): string => {
   if (bytes < 1024) return bytes + ' B'
@@ -259,7 +250,6 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-// Convert file to base64
 const fileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
@@ -277,7 +267,6 @@ const fileToBase64 = (file: File): Promise<string> => {
   })
 }
 
-// Form submit handler
 const handleSubmit = async () => {
   if (!isFormValid.value) {
     submitError.value = 'Please fill in all required fields correctly.'
@@ -289,42 +278,31 @@ const handleSubmit = async () => {
   submitMessage.value = ''
 
   try {
-    // Convert all files to base64
     const attachments = []
-    
     for (const file of labelFiles.value) {
       const base64 = await fileToBase64(file)
-      attachments.push({
-        filename: file.name,
-        content: base64,
-        contentType: file.type,
-        type: 'label'
-      })
+      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'label' as const })
     }
-    
     for (const file of mediaFiles.value) {
       const base64 = await fileToBase64(file)
-      attachments.push({
-        filename: file.name,
-        content: base64,
-        contentType: file.type,
-        type: 'media'
-      })
+      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'media' as const })
     }
 
-    // Submit to API
     const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
-    const response = await $fetch('/api/service-request', {
+    await $fetch('/api/service-request', {
       method: 'POST',
       body: {
         ...form,
         productType: productTypeDisplay,
+        requestType: bookingType.value,
         attachments
       }
     })
 
-    submitMessage.value = 'Thank you! Your service request has been submitted successfully. Our service team will contact you within 24-48 hours to confirm your appointment.'
-    
+    submitMessage.value = bookingType.value === 'appointment'
+      ? 'Thank you! Your service appointment has been booked. Please bring your appliance to our service centre. Our team will contact you within 24-48 hours to confirm.'
+      : 'Thank you! Your home collection request has been submitted. Our team will contact you within 24-48 hours to schedule a pickup.'
+
     // Reset form
     form.firstName = customer.value?.firstName || ''
     form.lastName = customer.value?.lastName || ''
@@ -343,13 +321,10 @@ const handleSubmit = async () => {
     mediaFiles.value = []
     labelFileError.value = ''
     mediaFileError.value = ''
+    bookingType.value = null
+    currentStep.value = 1
 
-    // Clear success message after 7 seconds
-    setTimeout(() => {
-      submitMessage.value = ''
-    }, 7000)
-
-    // Scroll to top to show success message
+    setTimeout(() => { submitMessage.value = '' }, 10000)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (error: any) {
     submitError.value = error?.data?.message || error?.message || 'Failed to submit service request. Please try again later.'
@@ -361,37 +336,36 @@ const handleSubmit = async () => {
 
 <template>
   <div class="min-h-screen bg-white">
-    <!-- Hero Section with Ken Burns Effect -->
-    <section class="relative h-[400px] md:h-[600px] overflow-hidden mb-12">
-      <!-- Background Image with Ken Burns Animation -->
+    <!-- Hero Section -->
+    <section class="relative h-[480px] md:h-[560px] overflow-hidden">
       <div class="absolute inset-0 ken-burns">
-        <img 
-          src="/images/hero/SC_Photo.jpg" 
-          alt="Appliance Service" 
+        <img
+          src="/images/hero/SC_Photo.jpg"
+          alt="Appliance Service"
           class="w-full h-full object-cover"
         />
       </div>
-      
-      <!-- Overlay -->
-      <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30"></div>
-      
-      <!-- Content -->
+      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30"></div>
+
       <div class="relative h-full flex items-center justify-center">
         <div class="container mx-auto px-4 text-center text-white">
-          <!-- <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
-            Appliance Service Request
-          </h1> -->
-          <p class="text-lg md:text-xl max-w-2xl mx-auto mb-6 mt-10 drop-shadow-md">
-            Book your Service Request Online! Our Team from Service Centre will promptly assist you.</p>
-          <div class="inline-flex items-center gap-2 text-sm md:text-base bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
-            <Icon name="ion:time" class="w-5 h-5 text-white" />
+          <p class="text-xs md:text-sm uppercase tracking-widest text-white/70 mb-3">Dragon Electronics Service Centre</p>
+          <h1 class="text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg leading-tight">
+            Expert Appliance Service,<br class="hidden sm:block" /> Your Way
+          </h1>
+          <p class="text-sm md:text-lg max-w-xl mx-auto mb-8 text-white/90 drop-shadow-md">
+            Bring your appliance to us or let our team come to you. Choose the service that suits you best.
+          </p>
+
+          <div class="inline-flex items-center gap-2 text-xs md:text-sm bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/20">
+            <Icon name="ion:time" class="w-4 h-4 text-white" />
             <span><strong>Service Hours:</strong> Mon - Fri, 08:00 - 17:00</span>
           </div>
         </div>
       </div>
     </section>
 
-    <main class="container mx-auto px-4 py-8">
+    <main class="container mx-auto px-4 py-10">
 
       <!-- Success Message -->
       <Transition name="scale-y" mode="out-in">
@@ -407,364 +381,492 @@ const handleSubmit = async () => {
         </div>
       </Transition>
 
-      <!-- Service Request Form -->
-      <div class="bg-white rounded-lg border shadow-sm">
-        <div class="p-6 border-b">
-          <h2 class="text-xl font-semibold">Service Request Form</h2>
-          <p class="text-sm text-gray-500 mt-1">Please fill in all required fields marked with *</p>
-        </div>
-        
-        <form @submit.prevent="handleSubmit" class="p-6">
-          <!-- Personal Information Section -->
-          <div class="mb-8">
-            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Icon name="ion:person" class="w-5 h-5 text-primary" />
-              Contact Details
-            </h3>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label for="firstName" class="block text-sm font-medium mb-1">First Name *</label>
-                <input 
-                  id="firstName" 
-                  v-model="form.firstName"
-                  placeholder="John" 
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-              
-              <div>
-                <label for="lastName" class="block text-sm font-medium mb-1">Last Name *</label>
-                <input 
-                  id="lastName" 
-                  v-model="form.lastName"
-                  placeholder="Doe" 
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
+      <!-- Booking Section -->
+      <div ref="bookingSection" class="scroll-mt-6">
+        <Transition name="fade" mode="out-in">
+
+          <!-- Booking Type Cards -->
+          <div v-if="!bookingType" key="cards">
+            <div class="text-center mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold mb-2">How would you like to proceed?</h2>
+              <p class="text-gray-500 text-sm md:text-base">Select the service type that best suits your needs</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-              <div>
-                <label for="email" class="block text-sm font-medium mb-1">Email *</label>
-                <input 
-                  id="email" 
-                  type="email" 
-                  v-model="form.email"
-                  placeholder="john@example.com" 
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-              
-              <div>
-                <label for="phoneNumber" class="block text-sm font-medium mb-1">Mobile Number *</label>
-                <input 
-                  id="phoneNumber" 
-                  type="tel" 
-                  v-model="form.phoneNumber"
-                  placeholder="+230 5xxx xxxx" 
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-              <div>
-                <label for="alternativePhone" class="block text-sm font-medium mb-1">Home Phone Number *</label>
-                <input 
-                  id="alternativePhone" 
-                  type="tel" 
-                  v-model="form.alternativePhone"
-                  placeholder="+230 5xxx xxxx" 
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-              
-              <div>
-                <label for="address" class="block text-sm font-medium mb-1">Address *</label>
-                <textarea 
-                  id="address" 
-                  v-model="form.address"
-                  placeholder="Your complete address" 
-                  rows="1"
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white resize-none"
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- Product Details Section -->
-          <div class="mb-8">
-            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Icon name="ion:cube" class="w-5 h-5 text-primary" />
-              Product Information
-            </h3>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label for="productType" class="block text-sm font-medium mb-1">Product Type *</label>
-                <select 
-                  id="productType" 
-                  v-model="form.productType"
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                >
-                  <option value="" disabled>Select product type</option>
-                  <option v-for="type in productTypes" :key="type" :value="type">{{ type }}</option>
-                </select>
-              </div>
-              
-              <div v-if="form.productType === 'Other'" class="md:col-span-2">
-                <label for="productTypeOther" class="block text-sm font-medium mb-1">Please specify product type *</label>
-                <input 
-                  id="productTypeOther" 
-                  v-model="form.productTypeOther"
-                  placeholder="Enter product type"
-                  :required="form.productType === 'Other'"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-              
-              <div>
-                <label for="model" class="block text-sm font-medium mb-1">Model *</label>
-                <input 
-                  id="model" 
-                  v-model="form.model"
-                  placeholder="Model number" 
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-              <div>
-                <label for="serialNumber" class="block text-sm font-medium mb-1">Serial Number *</label>
-                <input 
-                  id="serialNumber" 
-                  v-model="form.serialNumber"
-                  placeholder="Serial number" 
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-              
-              <div>
-                <label for="dateOfPurchase" class="block text-sm font-medium mb-1">Date of Purchase *</label>
-                <input 
-                  id="dateOfPurchase" 
-                  type="date" 
-                  v-model="form.dateOfPurchase"
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Fault Description Section -->
-          <div class="mb-8">
-            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Icon name="ion:alert-circle" class="w-5 h-5 text-primary" />
-              Issue Description
-            </h3>
-            
-            <div>
-              <label for="faultDescription" class="block text-sm font-medium mb-1">Fault Description *</label>
-              <textarea 
-                id="faultDescription" 
-                v-model="form.faultDescription"
-                placeholder="Please describe the issue in detail..." 
-                rows="5"
-                required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-              />
-            </div>
-            <div class="mt-4">
-              <label for="errorCode" class="block text-sm font-medium mb-1">Error Code (if any)</label>
-              <input 
-                id="errorCode" 
-                v-model="form.errorCode"
-                placeholder="e.g. E1, F2, H5"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-              />
-            </div>
-          </div>
-
-          <!-- File Attachments Section -->
-          <div class="mb-8">
-            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Icon name="ion:image" class="w-5 h-5 text-primary" />
-              Attachments
-            </h3>
-            <p class="text-sm text-gray-500 mb-4">* At least one attachment is required (label picture or photo/video)</p>
-            
-            <!-- Label Picture Upload -->
-            <div class="mb-4">
-              <label class="block text-sm font-medium mb-2">Label Picture (Product Label/Sticker)</label>
-              <input 
-                ref="labelFileInput"
-                type="file" 
-                accept="image/jpeg,image/jpg,image/png,application/pdf"
-                multiple
-                @change="handleLabelFileSelect"
-                class="hidden"
-              />
-              <label
-                :class="[
-                  'block border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
-                  labelDragOver 
-                    ? 'border-primary bg-primary/5 scale-105' 
-                    : 'border-gray-300 hover:border-primary'
-                ]"
-                @click="labelFileInput?.click()"
-                @dragenter.prevent.stop="handleLabelDragEnter"
-                @dragleave.prevent.stop="handleLabelDragLeave"
-                @dragover.prevent.stop="handleLabelDragOver"
-                @drop.prevent.stop="handleLabelDrop"
+              <!-- Service Appointment Card -->
+              <button
+                @click="selectBookingType('appointment')"
+                class="group text-left p-6 md:p-8 border-2 border-gray-200 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-200 bg-white"
               >
-                <Icon name="ion:cloud-upload" class="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p class="text-sm text-gray-600 mb-1">
-                  {{ labelDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
-                </p>
-                <p class="text-xs text-gray-500">JPEG, PNG, or PDF (Max 10MB)</p>
-              </label>
-              
-              <!-- Label File Error Message -->
-              <Transition name="scale-y" mode="out-in">
-                <div v-if="labelFileError" class="mt-3 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
-                  <Icon name="ion:alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" />
-                  <span>{{ labelFileError }}</span>
-                </div>
-              </Transition>
-              
-              <!-- Label Files Preview -->
-              <div v-if="labelFiles.length > 0" class="mt-3 space-y-2">
-                <div 
-                  v-for="(file, index) in labelFiles" 
-                  :key="`label-${index}`"
-                  class="flex items-center justify-between p-3 bg-gray-50 rounded-md"
-                >
-                  <div class="flex items-center gap-3">
-                    <Icon name="ion:document" class="w-5 h-5 text-primary" />
-                    <div>
-                      <p class="text-sm font-medium">{{ file.name }}</p>
-                      <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
+                <div class="flex items-start gap-4">
+                  <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Icon name="ion:storefront" class="w-6 h-6 text-primary" />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">Service Appointment</h3>
+                    <p class="text-sm text-gray-500 mb-4">Bring your appliance directly to our service centre. Suitable for all portable and large appliances.</p>
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        v-for="tag in ['Audio', 'Fan', 'Microwave', 'Small Appliances', 'TV', 'AC', '+ all types']"
+                        :key="tag"
+                        class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full"
+                      >{{ tag }}</span>
                     </div>
                   </div>
-                  <button 
-                    type="button"
-                    @click="removeLabelFile(index)"
-                    class="text-red-500 hover:text-red-700"
-                  >
-                    <Icon name="ion:close-circle" class="w-5 h-5" />
-                  </button>
                 </div>
-              </div>
+                <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
+                  <span>Book Appointment</span>
+                  <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </button>
+
+              <!-- Home Collection Card -->
+              <button
+                @click="selectBookingType('collection')"
+                class="group text-left p-6 md:p-8 border-2 border-gray-200 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-200 bg-white"
+              >
+                <div class="flex items-start gap-4">
+                  <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Icon name="ion:home" class="w-6 h-6 text-primary" />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">Home Collection</h3>
+                    <p class="text-sm text-gray-500 mb-4">Our team comes to collect your appliance. For large or non-portable appliances at your home.</p>
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        v-for="tag in ['Air Conditioner', 'Refrigerator', 'Washer & Dryer', 'TV', 'Dishwasher', '+ more']"
+                        :key="tag"
+                        class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full"
+                      >{{ tag }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
+                  <span>Request Collection</span>
+                  <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Multi-Step Form -->
+          <div v-else key="form" class="max-w-3xl mx-auto">
+
+            <!-- Booking Type Badge + Change Link -->
+            <div class="flex items-center justify-between mb-6">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary">
+                <Icon :name="bookingType === 'appointment' ? 'ion:storefront' : 'ion:home'" class="w-4 h-4" />
+                {{ bookingType === 'appointment' ? 'Service Appointment' : 'Home Collection' }}
+              </span>
+              <button
+                @click="resetBookingType"
+                class="text-sm text-gray-500 hover:text-primary transition-colors flex items-center gap-1"
+              >
+                <Icon name="ion:arrow-back" class="w-4 h-4" />
+                Change
+              </button>
             </div>
 
-            <!-- Media Upload -->
-            <div>
-              <label class="block text-sm font-medium mb-2">Video/Photo (Additional Photos or Videos)</label>
-              <input 
-                ref="mediaFileInput"
-                type="file" 
-                accept="image/jpeg,image/jpg,image/png,application/pdf,video/mp4,video/webm"
-                multiple
-                @change="handleMediaFileSelect"
-                class="hidden"
-              />
-              <label
-                :class="[
-                  'block border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
-                  mediaDragOver 
-                    ? 'border-primary bg-primary/5 scale-105' 
-                    : 'border-gray-300 hover:border-primary'
-                ]"
-                @click="mediaFileInput?.click()"
-                @dragenter.prevent.stop="handleMediaDragEnter"
-                @dragleave.prevent.stop="handleMediaDragLeave"
-                @dragover.prevent.stop="handleMediaDragOver"
-                @drop.prevent.stop="handleMediaDrop"
-              >
-                <Icon name="ion:videocam" class="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p class="text-sm text-gray-600 mb-1">
-                  {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
-                </p>
-                <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM (Max 20MB each)</p>
-              </label>
-              
-              <!-- Media File Error Message -->
-              <Transition name="scale-y" mode="out-in">
-                <div v-if="mediaFileError" class="mt-3 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
-                  <Icon name="ion:alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" />
-                  <span>{{ mediaFileError }}</span>
+            <!-- Step Indicator -->
+            <div class="flex items-center mb-8">
+              <template v-for="step in TOTAL_STEPS" :key="step">
+                <div class="flex items-center gap-2">
+                  <div
+                    :class="[
+                      'w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-200 flex-shrink-0',
+                      currentStep > step
+                        ? 'bg-primary text-white'
+                        : currentStep === step
+                          ? 'bg-primary text-white ring-4 ring-primary/20'
+                          : 'bg-gray-100 text-gray-400'
+                    ]"
+                  >
+                    <Icon v-if="currentStep > step" name="ion:checkmark" class="w-4 h-4" />
+                    <span v-else>{{ step }}</span>
+                  </div>
+                  <span
+                    :class="[
+                      'text-xs sm:text-sm hidden sm:block whitespace-nowrap',
+                      currentStep === step ? 'font-medium text-gray-800' : 'text-gray-400'
+                    ]"
+                  >
+                    {{ ['Contact Details', 'Product Info', 'Issue & Attachments'][step - 1] }}
+                  </span>
                 </div>
-              </Transition>
-              
-              <!-- Media Files Preview -->
-              <div v-if="mediaFiles.length > 0" class="mt-3 space-y-2">
-                <div 
-                  v-for="(file, index) in mediaFiles" 
-                  :key="`media-${index}`"
-                  class="flex items-center justify-between p-3 bg-gray-50 rounded-md"
-                >
-                  <div class="flex items-center gap-3">
-                    <Icon 
-                      :name="file.type.startsWith('video') ? 'ion:videocam' : 'ion:image'" 
-                      class="w-5 h-5 text-primary" 
+                <div
+                  v-if="step < TOTAL_STEPS"
+                  class="flex-1 h-px mx-2 sm:mx-3 transition-colors duration-200"
+                  :class="currentStep > step ? 'bg-primary' : 'bg-gray-200'"
+                />
+              </template>
+            </div>
+
+            <!-- Form Card -->
+            <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+
+              <!-- Card Header -->
+              <div class="p-5 border-b bg-gray-50 flex items-center gap-3">
+                <Icon
+                  :name="(['ion:person', 'ion:cube', 'ion:alert-circle'][currentStep - 1] as string)"
+                  class="w-5 h-5 text-primary flex-shrink-0"
+                />
+                <div>
+                  <h2 class="text-base font-semibold">
+                    {{ ['Contact Details', 'Product Information', 'Issue Description'][currentStep - 1] }}
+                  </h2>
+                  <p class="text-xs text-gray-500 mt-0.5">Step {{ currentStep }} of {{ TOTAL_STEPS }} — Required fields marked *</p>
+                </div>
+              </div>
+
+              <form @submit.prevent="handleSubmit" class="p-5 md:p-6">
+
+                <div class="overflow-hidden">
+                  <Transition :name="stepDirection === 'forward' ? 'slide-forward' : 'slide-backward'" mode="out-in">
+
+                <!-- STEP 1: Contact Details -->
+                <div v-if="currentStep === 1" key="step-1">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="firstName" class="block text-sm font-medium mb-1">First Name *</label>
+                      <input
+                        id="firstName"
+                        v-model="form.firstName"
+                        placeholder="John"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label for="lastName" class="block text-sm font-medium mb-1">Last Name *</label>
+                      <input
+                        id="lastName"
+                        v-model="form.lastName"
+                        placeholder="Doe"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                    <div>
+                      <label for="email" class="block text-sm font-medium mb-1">Email *</label>
+                      <input
+                        id="email"
+                        type="email"
+                        v-model="form.email"
+                        placeholder="john@example.com"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label for="phoneNumber" class="block text-sm font-medium mb-1">Mobile Number *</label>
+                      <input
+                        id="phoneNumber"
+                        type="tel"
+                        v-model="form.phoneNumber"
+                        placeholder="+230 5xxx xxxx"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                    <div>
+                      <label for="alternativePhone" class="block text-sm font-medium mb-1">Home Phone Number</label>
+                      <input
+                        id="alternativePhone"
+                        type="tel"
+                        v-model="form.alternativePhone"
+                        placeholder="+230 5xxx xxxx"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label for="address" class="block text-sm font-medium mb-1">Address *</label>
+                      <textarea
+                        id="address"
+                        v-model="form.address"
+                        placeholder="Your complete address"
+                        rows="1"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white resize-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 2: Product Info -->
+                <div v-else-if="currentStep === 2" key="step-2">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="productType" class="block text-sm font-medium mb-1">Product Type *</label>
+                      <select
+                        id="productType"
+                        v-model="form.productType"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      >
+                        <option value="" disabled>Select product type</option>
+                        <option v-for="type in availableProductTypes" :key="type" :value="type">{{ type }}</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="model" class="block text-sm font-medium mb-1">Model *</label>
+                      <input
+                        id="model"
+                        v-model="form.model"
+                        placeholder="Model number"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div v-if="form.productType === 'Other'" class="mt-4">
+                    <label for="productTypeOther" class="block text-sm font-medium mb-1">Please specify product type *</label>
+                    <input
+                      id="productTypeOther"
+                      v-model="form.productTypeOther"
+                      placeholder="Enter product type"
+                      :required="form.productType === 'Other'"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                     />
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                     <div>
-                      <p class="text-sm font-medium">{{ file.name }}</p>
-                      <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
+                      <label for="serialNumber" class="block text-sm font-medium mb-1">Serial Number / Invoice No. *</label>
+                      <input
+                        id="serialNumber"
+                        v-model="form.serialNumber"
+                        placeholder="Serial number or invoice number"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label for="dateOfPurchase" class="block text-sm font-medium mb-1">Date of Purchase</label>
+                      <input
+                        id="dateOfPurchase"
+                        type="date"
+                        v-model="form.dateOfPurchase"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
                     </div>
                   </div>
-                  <button 
+                </div>
+
+                <!-- STEP 3: Issue & Attachments -->
+                <div v-else-if="currentStep === 3" key="step-3">
+                  <div class="mb-5">
+                    <label for="faultDescription" class="block text-sm font-medium mb-1">Fault Description *</label>
+                    <textarea
+                      id="faultDescription"
+                      v-model="form.faultDescription"
+                      placeholder="Please describe the issue in detail..."
+                      rows="5"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                    />
+                  </div>
+
+                  <div class="mb-6">
+                    <label for="errorCode" class="block text-sm font-medium mb-1">Error Code (if any)</label>
+                    <input
+                      id="errorCode"
+                      v-model="form.errorCode"
+                      placeholder="e.g. DE, IE, OE, HE, C0, CH05, CH10, CH38"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                    />
+                  </div>
+
+                  <!-- Attachments -->
+                  <div class="mb-2 flex items-center gap-2">
+                    <Icon name="ion:image" class="w-4 h-4 text-primary" />
+                    <span class="text-sm font-semibold text-gray-700">Attachments</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mb-4">* At least one attachment is required (label picture or photo/video)</p>
+
+                  <!-- Label Picture Upload -->
+                  <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">Label Picture (Product Label/Sticker)</label>
+                    <input
+                      ref="labelFileInput"
+                      type="file"
+                      accept="image/jpeg,image/jpg,image/png,application/pdf"
+                      multiple
+                      @change="handleLabelFileSelect"
+                      class="hidden"
+                    />
+                    <label
+                      :class="[
+                        'block border-2 border-dashed rounded-lg p-5 text-center transition-all cursor-pointer',
+                        labelDragOver ? 'border-primary bg-primary/5 scale-105' : 'border-gray-300 hover:border-primary'
+                      ]"
+                      @click="labelFileInput?.click()"
+                      @dragenter.prevent.stop="handleLabelDragEnter"
+                      @dragleave.prevent.stop="handleLabelDragLeave"
+                      @dragover.prevent.stop="handleLabelDragOver"
+                      @drop.prevent.stop="handleLabelDrop"
+                    >
+                      <Icon name="ion:cloud-upload" class="w-7 h-7 text-gray-400 mx-auto mb-1" />
+                      <p class="text-sm text-gray-600 mb-0.5">
+                        {{ labelDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
+                      </p>
+                      <p class="text-xs text-gray-500">JPEG, PNG, or PDF (Max 10MB)</p>
+                    </label>
+
+                    <Transition name="scale-y" mode="out-in">
+                      <div v-if="labelFileError" class="mt-2 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
+                        <Icon name="ion:alert-circle" class="w-4 h-4 flex-shrink-0 mt-0.5" />
+                        <span>{{ labelFileError }}</span>
+                      </div>
+                    </Transition>
+
+                    <div v-if="labelFiles.length > 0" class="mt-2 space-y-2">
+                      <div
+                        v-for="(file, index) in labelFiles"
+                        :key="`label-${index}`"
+                        class="flex items-center justify-between p-3 bg-gray-50 rounded-md"
+                      >
+                        <div class="flex items-center gap-3">
+                          <Icon name="ion:document" class="w-5 h-5 text-primary" />
+                          <div>
+                            <p class="text-sm font-medium">{{ file.name }}</p>
+                            <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
+                          </div>
+                        </div>
+                        <button type="button" @click="removeLabelFile(index)" class="text-red-500 hover:text-red-700">
+                          <Icon name="ion:close-circle" class="w-5 h-5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Media Upload -->
+                  <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Video/Photo (Additional Photos or Videos)</label>
+                    <input
+                      ref="mediaFileInput"
+                      type="file"
+                      accept="image/jpeg,image/jpg,image/png,application/pdf,video/mp4,video/webm"
+                      multiple
+                      @change="handleMediaFileSelect"
+                      class="hidden"
+                    />
+                    <label
+                      :class="[
+                        'block border-2 border-dashed rounded-lg p-5 text-center transition-all cursor-pointer',
+                        mediaDragOver ? 'border-primary bg-primary/5 scale-105' : 'border-gray-300 hover:border-primary'
+                      ]"
+                      @click="mediaFileInput?.click()"
+                      @dragenter.prevent.stop="handleMediaDragEnter"
+                      @dragleave.prevent.stop="handleMediaDragLeave"
+                      @dragover.prevent.stop="handleMediaDragOver"
+                      @drop.prevent.stop="handleMediaDrop"
+                    >
+                      <Icon name="ion:videocam" class="w-7 h-7 text-gray-400 mx-auto mb-1" />
+                      <p class="text-sm text-gray-600 mb-0.5">
+                        {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
+                      </p>
+                      <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM (Max 20MB each)</p>
+                    </label>
+
+                    <Transition name="scale-y" mode="out-in">
+                      <div v-if="mediaFileError" class="mt-2 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
+                        <Icon name="ion:alert-circle" class="w-4 h-4 flex-shrink-0 mt-0.5" />
+                        <span>{{ mediaFileError }}</span>
+                      </div>
+                    </Transition>
+
+                    <div v-if="mediaFiles.length > 0" class="mt-2 space-y-2">
+                      <div
+                        v-for="(file, index) in mediaFiles"
+                        :key="`media-${index}`"
+                        class="flex items-center justify-between p-3 bg-gray-50 rounded-md"
+                      >
+                        <div class="flex items-center gap-3">
+                          <Icon
+                            :name="file.type.startsWith('video') ? 'ion:videocam' : 'ion:image'"
+                            class="w-5 h-5 text-primary"
+                          />
+                          <div>
+                            <p class="text-sm font-medium">{{ file.name }}</p>
+                            <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
+                          </div>
+                        </div>
+                        <button type="button" @click="removeMediaFile(index)" class="text-red-500 hover:text-red-700">
+                          <Icon name="ion:close-circle" class="w-5 h-5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Notice -->
+                  <div class="p-3 bg-blue-50 rounded-md">
+                    <p class="text-sm text-blue-800">
+                      <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
+                      <strong>Note:</strong>
+                      {{ bookingType === 'appointment'
+                        ? 'Our service team will confirm the appointment date according to availability.'
+                        : 'Our team will contact you to schedule a pickup date according to availability.' }}
+                    </p>
+                  </div>
+                </div>
+
+                  </Transition>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between pt-5 border-t mt-5">
+                  <button
+                    v-if="currentStep > 1"
                     type="button"
-                    @click="removeMediaFile(index)"
-                    class="text-red-500 hover:text-red-700"
+                    @click="prevStep"
+                    class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-2 text-sm font-medium"
                   >
-                    <Icon name="ion:close-circle" class="w-5 h-5" />
+                    <Icon name="ion:arrow-back" class="w-4 h-4" />
+                    Back
+                  </button>
+                  <div v-else></div>
+
+                  <button
+                    v-if="currentStep < TOTAL_STEPS"
+                    type="button"
+                    @click="nextStep"
+                    :disabled="!canGoNext"
+                    class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm font-semibold"
+                  >
+                    Next
+                    <Icon name="ion:arrow-forward" class="w-4 h-4" />
+                  </button>
+
+                  <button
+                    v-else
+                    type="submit"
+                    :disabled="!isFormValid || isSubmitting"
+                    class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm font-semibold"
+                  >
+                    <LoadingIcon v-if="isSubmitting" size="16" color="#fff" />
+                    <span>{{ isSubmitting ? 'Submitting...' : 'Submit Request' }}</span>
                   </button>
                 </div>
-              </div>
+
+              </form>
             </div>
           </div>
 
-          <!-- Appointment Notice -->
-          <div class="mb-8">
-            <div class="p-3 bg-blue-50 rounded-md">
-              <p class="text-sm text-blue-800">
-                <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
-                <strong>Note:</strong> Our service team will confirm the appointment date according to availability.
-              </p>
-            </div>
-          </div>
-
-          <!-- Submit Button -->
-          <div class="flex justify-center">
-            <button 
-              type="submit" 
-              :disabled="!isFormValid || isSubmitting"
-              class="px-8 py-3 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-lg font-medium"
-            >
-              <LoadingIcon v-if="isSubmitting" size="20" color="#fff" />
-              <span>{{ isSubmitting ? 'Submitting...' : 'Submit Service Request' }}</span>
-            </button>
-          </div>
-        </form>
+        </Transition>
       </div>
 
       <!-- Contact Information -->
-      <div class="mt-8 bg-gray-50 border rounded-lg p-6">
-        <h3 class="text-lg font-semibold mb-3">Need Immediate Assistance?</h3>
+      <div class="mt-10 bg-gray-50 border rounded-lg p-6 max-w-3xl mx-auto">
+        <h3 class="text-base font-semibold mb-3">Need Immediate Assistance?</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div class="flex items-center gap-3">
             <Icon name="ion:call" class="w-5 h-5 text-primary" />
@@ -782,26 +884,60 @@ const handleSubmit = async () => {
           </div>
         </div>
       </div>
+
     </main>
   </div>
 </template>
 
 <style scoped>
-/* Ken Burns Animation - Slow Zoom Effect */
 @keyframes kenBurns {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.1);
-  }
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
 }
 
 .ken-burns {
   animation: kenBurns 20s ease-in-out infinite alternate;
 }
 
-.ken-burns img {
-  transition: transform 0.3s ease;
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Step slide — forward (left) */
+.slide-forward-enter-active,
+.slide-forward-leave-active {
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.slide-forward-enter-from {
+  transform: translateX(40px);
+  opacity: 0;
+}
+
+.slide-forward-leave-to {
+  transform: translateX(-40px);
+  opacity: 0;
+}
+
+/* Step slide — backward (right) */
+.slide-backward-enter-active,
+.slide-backward-leave-active {
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.slide-backward-enter-from {
+  transform: translateX(-40px);
+  opacity: 0;
+}
+
+.slide-backward-leave-to {
+  transform: translateX(40px);
+  opacity: 0;
 }
 </style>
