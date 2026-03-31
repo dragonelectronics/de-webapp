@@ -52,6 +52,7 @@ const form = reactive({
   lastName: customer.value?.lastName || '',
   email: customer.value?.email || '',
   address: '',
+  locationPin: '',
   phoneNumber: customer.value?.billing?.phone || '',
   alternativePhone: '',
   productType: '',
@@ -91,6 +92,9 @@ const mediaDragOver = ref(false)
 
 const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024
 const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024
+const MAX_LABEL_FILES = 3
+const MAX_MEDIA_FILES = 5
+const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf']
 const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
 
@@ -107,8 +111,14 @@ const isStep2Valid = computed(() => {
   return productTypeValid && !!(form.model.trim() && form.serialNumber.trim())
 })
 
+const totalAttachmentSize = computed(() =>
+  [...labelFiles.value, ...mediaFiles.value].reduce((sum, f) => sum + f.size, 0)
+)
+
 const isStep3Valid = computed(() =>
-  !!(form.faultDescription.trim() && (labelFiles.value.length > 0 || mediaFiles.value.length > 0))
+  !!(form.faultDescription.trim() &&
+    (labelFiles.value.length > 0 || mediaFiles.value.length > 0) &&
+    totalAttachmentSize.value <= MAX_TOTAL_ATTACHMENT_SIZE)
 )
 
 const isFormValid = computed(() => isStep1Valid.value && isStep2Valid.value && isStep3Valid.value)
@@ -183,6 +193,17 @@ const handleLabelFileSelect = (event: Event) => {
       return
     }
   }
+  if (labelFiles.value.length + newFiles.length > MAX_LABEL_FILES) {
+    labelFileError.value = `You can add a maximum of ${MAX_LABEL_FILES} label files.`
+    input.value = ''
+    return
+  }
+  const newLabelTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
+  if (newLabelTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
+    labelFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`
+    input.value = ''
+    return
+  }
   labelFiles.value = [...labelFiles.value, ...newFiles]
   input.value = ''
 }
@@ -199,6 +220,13 @@ const handleLabelDrop = (e: DragEvent) => {
   for (const file of newFiles) {
     if (file.size > MAX_LABEL_FILE_SIZE) { labelFileError.value = `File "${file.name}" exceeds the 10MB limit.`; return }
     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) { labelFileError.value = `File "${file.name}" is not a supported format.`; return }
+  }
+  if (labelFiles.value.length + newFiles.length > MAX_LABEL_FILES) {
+    labelFileError.value = `You can add a maximum of ${MAX_LABEL_FILES} label files.`; return
+  }
+  const newLabelDropTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
+  if (newLabelDropTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
+    labelFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`; return
   }
   labelFiles.value = [...labelFiles.value, ...newFiles]
 }
@@ -221,6 +249,17 @@ const handleMediaFileSelect = (event: Event) => {
       return
     }
   }
+  if (mediaFiles.value.length + newFiles.length > MAX_MEDIA_FILES) {
+    mediaFileError.value = `You can add a maximum of ${MAX_MEDIA_FILES} media files.`
+    input.value = ''
+    return
+  }
+  const newMediaTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
+  if (newMediaTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
+    mediaFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`
+    input.value = ''
+    return
+  }
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
   input.value = ''
 }
@@ -237,6 +276,13 @@ const handleMediaDrop = (e: DragEvent) => {
   for (const file of newFiles) {
     if (file.size > MAX_MEDIA_FILE_SIZE) { mediaFileError.value = `File "${file.name}" exceeds the 20MB limit.`; return }
     if (!ALLOWED_MEDIA_TYPES.includes(file.type)) { mediaFileError.value = `File "${file.name}" is not a supported format.`; return }
+  }
+  if (mediaFiles.value.length + newFiles.length > MAX_MEDIA_FILES) {
+    mediaFileError.value = `You can add a maximum of ${MAX_MEDIA_FILES} media files.`; return
+  }
+  const newMediaDropTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
+  if (newMediaDropTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
+    mediaFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`; return
   }
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
 }
@@ -308,6 +354,7 @@ const handleSubmit = async () => {
     form.lastName = customer.value?.lastName || ''
     form.email = customer.value?.email || ''
     form.address = ''
+    form.locationPin = ''
     form.phoneNumber = customer.value?.billing?.phone || ''
     form.alternativePhone = ''
     form.productType = ''
@@ -529,7 +576,7 @@ const handleSubmit = async () => {
                 <div v-if="currentStep === 1" key="step-1">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label for="firstName" class="block text-sm font-medium mb-1">First Name *</label>
+                      <label for="firstName" class="block text-sm font-medium mb-1">{{ $t('messages.billing.firstName') }} *</label>
                       <input
                         id="firstName"
                         v-model="form.firstName"
@@ -539,7 +586,7 @@ const handleSubmit = async () => {
                       />
                     </div>
                     <div>
-                      <label for="lastName" class="block text-sm font-medium mb-1">Last Name *</label>
+                      <label for="lastName" class="block text-sm font-medium mb-1">{{ $t('messages.billing.lastName') }} *</label>
                       <input
                         id="lastName"
                         v-model="form.lastName"
@@ -552,7 +599,7 @@ const handleSubmit = async () => {
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                     <div>
-                      <label for="email" class="block text-sm font-medium mb-1">Email *</label>
+                      <label for="email" class="block text-sm font-medium mb-1">{{ $t('messages.billing.email') }} *</label>
                       <input
                         id="email"
                         type="email"
@@ -563,7 +610,7 @@ const handleSubmit = async () => {
                       />
                     </div>
                     <div>
-                      <label for="phoneNumber" class="block text-sm font-medium mb-1">Mobile Number *</label>
+                      <label for="phoneNumber" class="block text-sm font-medium mb-1">{{ $t('messages.form.mobileNumber') }} *</label>
                       <input
                         id="phoneNumber"
                         type="tel"
@@ -577,7 +624,7 @@ const handleSubmit = async () => {
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                     <div>
-                      <label for="alternativePhone" class="block text-sm font-medium mb-1">Home Phone Number</label>
+                      <label for="alternativePhone" class="block text-sm font-medium mb-1">{{ $t('messages.form.homePhone') }}</label>
                       <input
                         id="alternativePhone"
                         type="tel"
@@ -587,7 +634,7 @@ const handleSubmit = async () => {
                       />
                     </div>
                     <div>
-                      <label for="address" class="block text-sm font-medium mb-1">Address *</label>
+                      <label for="address" class="block text-sm font-medium mb-1">{{ $t('messages.form.address') }} *</label>
                       <textarea
                         id="address"
                         v-model="form.address"
@@ -597,6 +644,9 @@ const handleSubmit = async () => {
                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white resize-none"
                       />
                     </div>
+                    <div class="sm:col-span-2">
+                      <LocationPin v-model="form.locationPin" />
+                    </div>
                   </div>
                 </div>
 
@@ -604,7 +654,7 @@ const handleSubmit = async () => {
                 <div v-else-if="currentStep === 2" key="step-2">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label for="productType" class="block text-sm font-medium mb-1">Product Type *</label>
+                      <label for="productType" class="block text-sm font-medium mb-1">{{ $t('messages.form.productType') }} *</label>
                       <select
                         id="productType"
                         v-model="form.productType"
@@ -616,7 +666,7 @@ const handleSubmit = async () => {
                       </select>
                     </div>
                     <div>
-                      <label for="model" class="block text-sm font-medium mb-1">Model *</label>
+                      <label for="model" class="block text-sm font-medium mb-1">{{ $t('messages.form.model') }} *</label>
                       <input
                         id="model"
                         v-model="form.model"
@@ -628,7 +678,7 @@ const handleSubmit = async () => {
                   </div>
 
                   <div v-if="form.productType === 'Other'" class="mt-4">
-                    <label for="productTypeOther" class="block text-sm font-medium mb-1">Please specify product type *</label>
+                    <label for="productTypeOther" class="block text-sm font-medium mb-1">{{ $t('messages.form.specifyProductType') }} *</label>
                     <input
                       id="productTypeOther"
                       v-model="form.productTypeOther"
@@ -640,7 +690,7 @@ const handleSubmit = async () => {
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                     <div>
-                      <label for="serialNumber" class="block text-sm font-medium mb-1">Serial Number / Invoice No. *</label>
+                      <label for="serialNumber" class="block text-sm font-medium mb-1">{{ $t('messages.form.serialNumber') }} *</label>
                       <input
                         id="serialNumber"
                         v-model="form.serialNumber"
@@ -650,7 +700,7 @@ const handleSubmit = async () => {
                       />
                     </div>
                     <div>
-                      <label for="dateOfPurchase" class="block text-sm font-medium mb-1">Date of Purchase</label>
+                      <label for="dateOfPurchase" class="block text-sm font-medium mb-1">{{ $t('messages.form.dateOfPurchase') }}</label>
                       <input
                         id="dateOfPurchase"
                         type="date"
@@ -664,7 +714,7 @@ const handleSubmit = async () => {
                 <!-- STEP 3: Issue & Attachments -->
                 <div v-else-if="currentStep === 3" key="step-3">
                   <div class="mb-5">
-                    <label for="faultDescription" class="block text-sm font-medium mb-1">Fault Description *</label>
+                    <label for="faultDescription" class="block text-sm font-medium mb-1">{{ $t('messages.form.faultDescription') }} *</label>
                     <textarea
                       id="faultDescription"
                       v-model="form.faultDescription"
@@ -676,7 +726,7 @@ const handleSubmit = async () => {
                   </div>
 
                   <div class="mb-6">
-                    <label for="errorCode" class="block text-sm font-medium mb-1">Error Code (if any)</label>
+                    <label for="errorCode" class="block text-sm font-medium mb-1">{{ $t('messages.form.errorCode') }}</label>
                     <input
                       id="errorCode"
                       v-model="form.errorCode"
@@ -686,15 +736,23 @@ const handleSubmit = async () => {
                   </div>
 
                   <!-- Attachments -->
-                  <div class="mb-2 flex items-center gap-2">
-                    <Icon name="ion:image" class="w-4 h-4 text-primary" />
-                    <span class="text-sm font-semibold text-gray-700">Attachments</span>
+                  <div class="mb-1 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <Icon name="ion:image" class="w-4 h-4 text-primary" />
+                      <span class="text-sm font-semibold text-gray-700">Attachments</span>
+                    </div>
+                    <span :class="['text-xs font-medium tabular-nums', totalAttachmentSize > MAX_TOTAL_ATTACHMENT_SIZE * 0.9 ? 'text-amber-500' : 'text-gray-400']">
+                      {{ formatFileSize(totalAttachmentSize) }} / 30 MB
+                    </span>
                   </div>
                   <p class="text-xs text-gray-500 mb-4">* At least one attachment is required (label picture or photo/video)</p>
 
                   <!-- Label Picture Upload -->
                   <div class="mb-4">
-                    <label class="block text-sm font-medium mb-2">Label Picture (Product Label/Sticker)</label>
+                    <div class="flex items-center justify-between mb-2">
+                      <label class="text-sm font-medium">Label Picture (Product Label/Sticker)</label>
+                      <span class="text-xs text-gray-400">{{ labelFiles.length }}/{{ MAX_LABEL_FILES }} files</span>
+                    </div>
                     <input
                       ref="labelFileInput"
                       type="file"
@@ -718,7 +776,7 @@ const handleSubmit = async () => {
                       <p class="text-sm text-gray-600 mb-0.5">
                         {{ labelDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
                       </p>
-                      <p class="text-xs text-gray-500">JPEG, PNG, or PDF (Max 10MB)</p>
+                      <p class="text-xs text-gray-500">JPEG, PNG, PDF · Max {{ MAX_LABEL_FILES }} files · 10MB each</p>
                     </label>
 
                     <Transition name="scale-y" mode="out-in">
@@ -750,7 +808,10 @@ const handleSubmit = async () => {
 
                   <!-- Media Upload -->
                   <div class="mb-6">
-                    <label class="block text-sm font-medium mb-2">Video/Photo (Additional Photos or Videos)</label>
+                    <div class="flex items-center justify-between mb-2">
+                      <label class="text-sm font-medium">Video/Photo (Additional Photos or Videos)</label>
+                      <span class="text-xs text-gray-400">{{ mediaFiles.length }}/{{ MAX_MEDIA_FILES }} files</span>
+                    </div>
                     <input
                       ref="mediaFileInput"
                       type="file"
@@ -774,7 +835,7 @@ const handleSubmit = async () => {
                       <p class="text-sm text-gray-600 mb-0.5">
                         {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
                       </p>
-                      <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM (Max 20MB each)</p>
+                      <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM · Max {{ MAX_MEDIA_FILES }} files · 20MB each</p>
                     </label>
 
                     <Transition name="scale-y" mode="out-in">
@@ -813,8 +874,8 @@ const handleSubmit = async () => {
                       <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
                       <strong>Note:</strong>
                       {{ bookingType === 'appointment'
-                        ? 'Our service team will confirm the appointment date according to availability.'
-                        : 'Our team will contact you to schedule a pickup date according to availability.' }}
+                        ? 'Our service team will confirm the appointment date subject to availability.'
+                        : 'Our team will contact you to schedule a pickup date subject to availability.' }}
                     </p>
                   </div>
                 </div>

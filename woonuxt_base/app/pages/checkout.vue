@@ -9,6 +9,7 @@ const { customer, viewer } = useAuth();
 const { orderInput, isProcessingOrder, processCheckout } = useCheckout();
 const rcfPhone = ref('');
 const isRCFValid = ref(false);
+const locationPin = ref('');
 const runtimeConfig = useRuntimeConfig();
 const stripeKey = typeof runtimeConfig.public?.STRIPE_PUBLISHABLE_KEY === 'string' ? runtimeConfig.public.STRIPE_PUBLISHABLE_KEY : null;
 
@@ -132,6 +133,11 @@ const payNow = async () => {
       orderInput.value.metaData.push({ key: '_test_order', value: 'true' });
     }
 
+    if (locationPin.value.trim()) {
+      orderInput.value.metaData = orderInput.value.metaData.filter(meta => meta.key !== 'location_pin');
+      orderInput.value.metaData.push({ key: 'location_pin', value: locationPin.value.trim() });
+    }
+
     await processCheckout(isPaid.value);
   } catch (error: any) {
     console.error('Checkout error:', error);
@@ -219,6 +225,9 @@ useSeoMeta({
           <div v-if="customer?.billing">
             <h2 class="w-full mb-3 text-2xl font-semibold">{{ $t('messages.billing.billingDetails') }}</h2>
             <BillingDetails v-model="customer.billing" />
+            <div class="mt-4">
+              <LocationPin v-model="locationPin" />
+            </div>
           </div>
 
           <label v-if="hasShippingMethods" for="shipToDifferentAddress" class="flex items-center gap-2">
@@ -272,20 +281,31 @@ useSeoMeta({
           </div>
         </div>
 
-        <OrderSummary>
-          <label v-if="!viewer" class="flex items-start gap-2 mt-4 text-sm text-gray-600 cursor-pointer">
-            <input v-model="hasAcceptedCheckoutTerms" type="checkbox" class="mt-0.5 shrink-0" />
-            <span>
-              {{ $t('messages.account.acceptLegalPrefix') }}
-              <a href="/terms-and-conditions" target="_blank" rel="noopener" class="font-semibold text-primary hover:underline">{{ $t('messages.account.termsAndConditions') }}</a>.
-            </span>
-          </label>
-          <button
-            class="flex items-center justify-center w-full gap-3 p-3 mt-4 font-semibold text-center text-white rounded-lg shadow-md bg-accent hover:bg-accent-dark disabled:cursor-not-allowed disabled:bg-gray-400"
-            :disabled="isCheckoutDisabled">
-            {{ buttonText }}<LoadingIcon v-if="isProcessingOrder" color="#fff" size="18" />
-          </button>
-        </OrderSummary>
+        <div class="flex flex-col gap-4 w-full md:max-w-md md:top-32 md:sticky self-start">
+          <OrderSummary>
+            <label v-if="!viewer" class="flex items-start gap-2 mt-4 text-sm text-gray-600 cursor-pointer">
+              <input v-model="hasAcceptedCheckoutTerms" type="checkbox" class="mt-0.5 shrink-0" />
+              <span>
+                {{ $t('messages.account.acceptLegalPrefix') }}
+                <a href="/terms-and-conditions" target="_blank" rel="noopener" class="font-semibold text-primary hover:underline">{{ $t('messages.account.termsAndConditions') }}</a>.
+              </span>
+            </label>
+            <button
+              class="flex items-center justify-center w-full gap-3 p-3 mt-4 font-semibold text-center text-white rounded-lg shadow-md bg-accent hover:bg-accent-dark disabled:cursor-not-allowed disabled:bg-gray-400"
+              :disabled="isCheckoutDisabled">
+              {{ buttonText }}<LoadingIcon v-if="isProcessingOrder" color="#fff" size="18" />
+            </button>
+          </OrderSummary>
+
+          <div class="flex items-start gap-3 p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
+            <Icon name="ion:warning-outline" class="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+            <p>
+              If you want to invoice on a company name please WhatsApp a copy of your
+              <span class="font-semibold">VAT Certificate</span> &amp;
+              <span class="font-semibold">BRN Certificate</span> on +230 5288-1888.
+            </p>
+          </div>
+        </div>
       </form>
     </template>
     <LoadingIcon v-else class="m-auto" />

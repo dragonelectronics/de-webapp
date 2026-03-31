@@ -4,6 +4,21 @@
  */
 import nodemailer from 'nodemailer'
 
+// In-memory rate limiter — resets on server restart, sufficient for low-traffic service forms
+const rateLimitStore = new Map<string, number[]>()
+const RATE_LIMIT_MAX = 5
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000 // 15 minutes
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now()
+  const windowStart = now - RATE_LIMIT_WINDOW_MS
+  const recent = (rateLimitStore.get(ip) || []).filter(t => t > windowStart)
+  if (recent.length >= RATE_LIMIT_MAX) return true
+  recent.push(now)
+  rateLimitStore.set(ip, recent)
+  return false
+}
+
 interface Attachment {
   filename: string
   content: string // base64 encoded
@@ -37,6 +52,18 @@ export default defineEventHandler(async (event) => {
     })
   }
 
+  // Rate limiting — 5 submissions per IP per 15 minutes
+  const clientIp = (getHeader(event, 'x-forwarded-for') || '').split(',')[0].trim()
+    || event.node.req.socket?.remoteAddress
+    || 'unknown'
+
+  if (isRateLimited(clientIp)) {
+    throw createError({
+      statusCode: 429,
+      message: 'Too many requests. Please wait 15 minutes before submitting another service request.'
+    })
+  }
+
   try {
     // Get form data from request body
     const body = await readBody<ServiceRequestData>(event)
@@ -48,11 +75,9 @@ export default defineEventHandler(async (event) => {
       !body.email || 
       !body.address ||
       !body.phoneNumber ||
-      !body.alternativePhone ||
       !body.productType ||
       !body.model ||
       !body.serialNumber ||
-      !body.dateOfPurchase ||
       !body.faultDescription ||
       !body.attachments ||
       !body.requestType
@@ -96,6 +121,29 @@ export default defineEventHandler(async (event) => {
           message: `File "${attachment.filename}" exceeds the ${maxSizeMB}MB size limit.`
         })
       }
+    }
+
+    // Validate file counts per type
+    const MAX_LABEL_FILES = 3
+    const MAX_MEDIA_FILES = 5
+    const labelCount = body.attachments.filter(a => a.type === 'label').length
+    const mediaCount = body.attachments.filter(a => a.type === 'media').length
+
+    if (labelCount > MAX_LABEL_FILES) {
+      throw createError({ statusCode: 400, message: `Too many label files. Maximum ${MAX_LABEL_FILES} allowed.` })
+    }
+    if (mediaCount > MAX_MEDIA_FILES) {
+      throw createError({ statusCode: 400, message: `Too many media files. Maximum ${MAX_MEDIA_FILES} allowed.` })
+    }
+
+    // Validate total attachment size (30MB cap)
+    const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
+    const totalAttachmentSize = body.attachments.reduce((sum, a) => sum + (a.content.length * 3) / 4, 0)
+    if (totalAttachmentSize > MAX_TOTAL_ATTACHMENT_SIZE) {
+      throw createError({
+        statusCode: 400,
+        message: 'Total attachment size exceeds the 30MB limit. Please reduce the number or size of your files.'
+      })
     }
 
     // Get SMTP config from environment

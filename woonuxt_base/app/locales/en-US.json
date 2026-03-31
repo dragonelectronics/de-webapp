@@ -164,6 +164,20 @@
       "cashOnDelivery": "Cash on Delivery",
       "differentAddress": "Ship to a different address?"
     },
+    "form": {
+      "mobileNumber": "Mobile Number",
+      "homePhone": "Home Phone Number",
+      "address": "Address",
+      "subject": "Subject",
+      "message": "Message",
+      "productType": "Product Type",
+      "specifyProductType": "Please specify product type",
+      "model": "Model",
+      "serialNumber": "Serial Number / Invoice No.",
+      "dateOfPurchase": "Date of Purchase",
+      "faultDescription": "Fault Description",
+      "errorCode": "Error Code (if any)"
+    },
     "error": {
       "invalidUsername": "No account found with that username. Sign up for a new account.",
       "incorrectPassword": "Incorrect password. Please try again.",

@@ -159,6 +159,20 @@
       "cashOnDelivery": "Paiement à la livraison",
       "differentAddress": "Expédier à une autre adresse ?"
     },
+    "form": {
+      "mobileNumber": "Numéro de mobile",
+      "homePhone": "Numéro de téléphone fixe",
+      "address": "Adresse",
+      "subject": "Sujet",
+      "message": "Message",
+      "productType": "Type de produit",
+      "specifyProductType": "Veuillez préciser le type de produit",
+      "model": "Modèle",
+      "serialNumber": "Numéro de série / N° de facture",
+      "dateOfPurchase": "Date d'achat",
+      "faultDescription": "Description de la panne",
+      "errorCode": "Code d'erreur (si applicable)"
+    },
     "error": {
       "invalidUsername": "Aucun compte n'a été trouvé avec ce nom d'utilisateur. Veuillez vous inscrire.",
       "incorrectPassword": "Mot de passe invalide. Veuillez réessayer.",

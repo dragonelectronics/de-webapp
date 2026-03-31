@@ -255,6 +255,30 @@ const handleSubmit = async () => {
               </div>
             </div>
           </div>
+
+          <!-- General Enquiry -->
+          <div class="bg-white rounded-lg border shadow-sm">
+            <div class="p-4 border-b">
+              <h3 class="text-lg font-semibold">General Enquiry</h3>
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="flex items-start gap-3">
+                <Icon name="ion:mail" class="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <h4 class="font-semibold">Email Address</h4>
+                  <a href="mailto:infodesk@dragonelectronics.mu" class="text-gray-500 hover:text-primary transition-colors">infodesk@dragonelectronics.mu</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <Icon name="ion:call" class="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+                <div>
+                  <h4 class="font-semibold">Telephone</h4>
+                  <a href="tel:+2302061888" class="text-gray-500 hover:text-primary transition-colors">+230 206-1888</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Right Column: Contact Form -->
@@ -266,7 +290,7 @@ const handleSubmit = async () => {
             <form @submit.prevent="handleSubmit" class="space-y-4">
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label for="firstName" class="block text-sm font-medium mb-1">First Name</label>
+                  <label for="firstName" class="block text-sm font-medium mb-1">{{ $t('messages.billing.firstName') }}</label>
                   <input 
                     id="firstName" 
                     v-model="form.firstName"
@@ -276,7 +300,7 @@ const handleSubmit = async () => {
                   />
                 </div>
                 <div>
-                  <label for="lastName" class="block text-sm font-medium mb-1">Last Name</label>
+                  <label for="lastName" class="block text-sm font-medium mb-1">{{ $t('messages.billing.lastName') }}</label>
                   <input 
                     id="lastName" 
                     v-model="form.lastName"
@@ -287,32 +311,33 @@ const handleSubmit = async () => {
                 </div>
               </div>
               
-              <div>
-                <label for="email" class="block text-sm font-medium mb-1">Email</label>
-                <input 
-                  id="email" 
-                  type="email" 
-                  v-model="form.email"
-                  placeholder="john@example.com" 
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="email" class="block text-sm font-medium mb-1">{{ $t('messages.billing.email') }}</label>
+                  <input 
+                    id="email" 
+                    type="email" 
+                    v-model="form.email"
+                    placeholder="john@example.com" 
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                  />
+                </div>
+                <div>
+                  <label for="phone" class="block text-sm font-medium mb-1">{{ $t('messages.billing.phone') }} <span class="text-red-500">*</span></label>
+                  <input 
+                    id="phone" 
+                    type="tel" 
+                    v-model="form.phone"
+                    placeholder="+230 5xxx xxxx"
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                  />
+                </div>
               </div>
               
               <div>
-                <label for="phone" class="block text-sm font-medium mb-1">Phone Number <span class="text-red-500">*</span></label>
-                <input 
-                  id="phone" 
-                  type="tel" 
-                  v-model="form.phone"
-                  placeholder="+230 5xxx xxxx"
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
-                />
-              </div>
-              
-              <div>
-                <label for="subject" class="block text-sm font-medium mb-1">Subject</label>
+                <label for="subject" class="block text-sm font-medium mb-1">{{ $t('messages.form.subject') }}</label>
                 <input 
                   id="subject" 
                   v-model="form.subject"
@@ -323,7 +348,7 @@ const handleSubmit = async () => {
               </div>
               
               <div>
-                <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                <label for="message" class="block text-sm font-medium mb-1">{{ $t('messages.form.message') }}</label>
                 <textarea 
                   id="message" 
                   v-model="form.message"
