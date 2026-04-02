@@ -25,11 +25,6 @@ const shipping = toRef(props, 'modelValue');
       <input id="address1" v-model="shipping.address1" placeholder="123 Main St" autocomplete="street-address" type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
     </div>
 
-    <div class="w-full col-span-full">
-      <label for="address2" class="block text-sm font-medium mb-1">{{ $t('messages.billing.address2') }} ({{ $t('messages.general.optional') }})</label>
-      <input id="address2" v-model="shipping.address2" placeholder="Apartment, studio, or floor" autocomplete="address-line2" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-    </div>
-
     <div class="w-full">
       <label for="city" class="block text-sm font-medium mb-1">{{ $t('messages.billing.city') }}</label>
       <input id="city" v-model="shipping.city" placeholder="City / Town" autocomplete="locality" type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />

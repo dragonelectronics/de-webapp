@@ -8,7 +8,7 @@
         <h2 id="greeting" class="text-xl font-semibold mt-8">1. Greeting</h2>
         <pre class="whitespace-pre-wrap leading-relaxed">1.1 Welcome to the website [the ‘Website’] of DRAGON ELECTRONICS LTD [‘DE’, ‘We’, ‘Us’ which terms shall be deemed include the officers, employees and representatives and préposes of DE].
 
-1.2 By accessing the Website or placing an order for any product advertised and sold by DE [a ‘DE Product’] on the Website, you [as a customer of any DE Product, ‘You’, ‘Yours’, ‘Yourself’] agree to be bound by the present terms and conditions [the ‘T&Cs’] and the provisions in the links referred to in such T&Cs [the ‘Links’].
+1.2 By accessing the Website or placing an order for any product and or service advertised and sold by DE [a ‘DE Product’] on the Website, you [as a customer of any DE Product, ‘You’, ‘Yours’, ‘Yourself’] agree to be bound by the present terms and conditions [the ‘T&Cs’] and the provisions in the links referred to in such T&Cs [the ‘Links’].
 
 1.3 DE reserves the right to amend and update the T&Cs at any time, without prior notice. If You do not agree to be bound by these T&Cs, You must cease to use or access the Website.
 
@@ -105,7 +105,9 @@ Should You have any query about Your order, please contact Us on the details bel
 
 5.2 DE reserves the right to change the prices of DE Products at any time, prior to the confirmation of Your order, without notice.
 
-5.3 All prices for DE Products are listed in Mauritian Rupees and are inclusive of value added tax [‘VAT’] at 15% or such other rate applicable at the time of Your order.</pre>
+5.3 All prices for DE Products are listed in Mauritian Rupees and are inclusive of value added tax [‘VAT’] at 15% or such other rate applicable at the time of Your order.
+
+5.4 All Installation Fees exclude electrical power installation and plumbing works</pre>
 
         <h2 id="offer-and-discount" class="text-xl font-semibold mt-8">6. Offer and Discount</h2>
         <pre class="whitespace-pre-wrap leading-relaxed">6.1 You should rely on the product text features and specifications in the Website when You place Your order. Photographs and videos of DE Products on the Website are not contractually binding and are for Your guidance only. We reserve the right to withdraw or vary Our offers and promotions at any time, prior to the confirmation of Your order, without notice.</pre>
@@ -119,7 +121,7 @@ Banks Details
 7.3 You may have the option to finance the purchase of Your DE Product by availing yourself of finance facilities from Rogers Capital Credit Ltd. Such finance facilities will have to be considered and if appropriate, approved by Rogers Capital Credit Ltd. The applicable annual percentage rate [‘APR’] will be the present rate as from 15% or such other applicable rate as at the time of Your Purchase.</pre>
 
         <h2 id="home-delivery" class="text-xl font-semibold mt-8">8. Home Delivery</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed">8.1 Upon Your request and upon Your full payment for Your DE Product, We will arrange for the delivery, free of charge of Your DE Product at Your residential or other address [‘Home Delivery’]. However, Home Delivery will not apply to the purchase of small DE Products including, without limitation, small domestic appliances and fans [together, ‘Small Domestic Appliances’ or ‘SDA’].
+        <pre class="whitespace-pre-wrap leading-relaxed">8.1 Upon Your request and upon Your full payment for Your DE Product, We will arrange for the delivery, free of charge of Your DE Product at Your residential or other address [‘Home Delivery’]. However : 1. An additional charge will be applicable for heavy appliances and oversized DE products if delivery is above Ground Floor. 2. Home Delivery will not apply to the purchase of hand-carried DE Products including, without limitation, small domestic appliances [together, ‘Small Domestic Appliances’ or ‘SDA’].
 
 8.2 For SDA, upon Your request, We will arrange for You to collect Your DE Product at any one of Our DE pick-up points in the mainland of Mauritius [the ‘DE Pick Up Point’].
 
@@ -171,9 +173,7 @@ Banks Details
 
 10.2 Any service sold is non-refundable
 
-10.3 If you wish to exchange or return any product after your payment, we will consider your request for exchange or return and if considered fit by us, accept that the product be exchanged or returned upon your payment of an Administrative Fee of Rs 500.00 inclusive of VAT and a Transport Fee as per our current rates [available on demand] if your product has already been delivered and has to be collected by us from you or is already in transit for delivery
-
-10.4 All Installation Fees exclude electrical power installation and plumbing works</pre>
+10.3 If you wish to exchange or return any product after your payment, we will consider your request for exchange or return and if considered fit by us, accept that the product be exchanged or returned upon your payment of an Administrative Fee of Rs 500.00 inclusive of VAT and a Transport Fee as per our current rates [available on demand] if your product has already been delivered and has to be collected by us from you or is already in transit for delivery</pre>
 
         <h2 id="storage-fee" class="text-xl font-semibold mt-8">11. Storage Fee</h2>
         <pre class="whitespace-pre-wrap leading-relaxed">11.1 A Storage Fee of Rs 350.00 inclusive of VAT per week per item will be payable by you in case you have not taken delivery of your product as agreed. However, this Storage Fee will only be applicable after 30 days as from the date of invoice</pre>
@@ -213,7 +213,7 @@ Banks Details
         <h2 id="functionality-of-website" class="text-xl font-semibold mt-8">13. Functionality of the Website</h2>
         <pre class="whitespace-pre-wrap leading-relaxed">13.1 We endeavour to provide You with the best service possible.
 
-13.2 We cannot guarantee that the operation of the Website will be uninterrupted or free from technical problems. If You come across any technical problem, please WhatsApp Us on +230 5862-7993 or e-mail Us on webmail@dragonelectronics.mu or live chat. We will remedy the technical problem as soon as We reasonably can.
+13.2 We cannot guarantee that the operation of the Website will be uninterrupted or free from technical problems. If You come across any technical problem, please WhatsApp Us on +230 5288-1888 or e-mail Us on webmail@dragonelectronics.mu or live chat. We will remedy the technical problem as soon as We reasonably can.
 
 13.3 There may be restricted or no access to the Website during periods of maintenance. An alert message will be displayed informing You about same.
 
@@ -274,7 +274,12 @@ Banks Details
 </template>
 
 <script setup lang="ts">
-// no script needed; static content above
+useSeoMeta({
+  title: 'Terms & Conditions - Dragon Electronics',
+  description: 'Read the full terms and conditions for purchasing products and services on the Dragon Electronics website, including delivery, warranty, refund and data protection policies.',
+  ogTitle: 'Terms & Conditions - Dragon Electronics',
+  ogDescription: 'Read the full terms and conditions for purchasing products and services on the Dragon Electronics website, including delivery, warranty, refund and data protection policies.',
+})
 </script>
 
 <style scoped>

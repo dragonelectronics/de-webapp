@@ -14,7 +14,25 @@ const { customer } = useAuth()
 // Booking type & step state
 const bookingType = ref<'appointment' | 'collection' | null>(null)
 const currentStep = ref(1)
-const TOTAL_STEPS = 3
+const totalSteps = computed(() => bookingType.value === 'appointment' ? 2 : 3)
+
+const stepLabels = computed(() =>
+  bookingType.value === 'appointment'
+    ? ['Contact Details', 'Product Info']
+    : ['Contact Details', 'Product Info', 'Issue & Attachments']
+)
+
+const stepTitles = computed(() =>
+  bookingType.value === 'appointment'
+    ? ['Contact Details', 'Product Information']
+    : ['Contact Details', 'Product Information', 'Issue Description']
+)
+
+const stepIcons = computed(() =>
+  bookingType.value === 'appointment'
+    ? ['ion:person', 'ion:cube']
+    : ['ion:person', 'ion:cube', 'ion:alert-circle']
+)
 
 // All product types
 const allProductTypes = [
@@ -101,14 +119,14 @@ const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
 // Per-step validation
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
-const isStep1Valid = computed(() =>
-  !!(form.firstName.trim() && form.lastName.trim() && emailRegex.test(form.email) &&
-    form.address.trim() && form.phoneNumber.trim())
-)
+const isStep1Valid = computed(() => {
+  const base = !!(form.firstName.trim() && form.lastName.trim() && emailRegex.test(form.email) && form.phoneNumber.trim())
+  return bookingType.value === 'collection' ? base && !!form.address.trim() : base
+})
 
 const isStep2Valid = computed(() => {
   const productTypeValid = !!(form.productType && (form.productType !== 'Other' || form.productTypeOther.trim()))
-  return productTypeValid && !!(form.model.trim() && form.serialNumber.trim())
+  return productTypeValid && !!form.model.trim()
 })
 
 const totalAttachmentSize = computed(() =>
@@ -121,7 +139,10 @@ const isStep3Valid = computed(() =>
     totalAttachmentSize.value <= MAX_TOTAL_ATTACHMENT_SIZE)
 )
 
-const isFormValid = computed(() => isStep1Valid.value && isStep2Valid.value && isStep3Valid.value)
+const isFormValid = computed(() => {
+  if (bookingType.value === 'appointment') return isStep1Valid.value && isStep2Valid.value
+  return isStep1Valid.value && isStep2Valid.value && isStep3Valid.value
+})
 
 const canGoNext = computed(() => {
   if (currentStep.value === 1) return isStep1Valid.value
@@ -162,7 +183,7 @@ const resetBookingType = () => {
 }
 
 const nextStep = () => {
-  if (currentStep.value < TOTAL_STEPS && canGoNext.value) {
+  if (currentStep.value < totalSteps.value && canGoNext.value) {
     stepDirection.value = 'forward'
     currentStep.value++
   }
@@ -346,8 +367,8 @@ const handleSubmit = async () => {
     })
 
     submitMessage.value = bookingType.value === 'appointment'
-      ? 'Thank you! Your service appointment has been booked. Please bring your appliance to our service centre. Our team will contact you within 24-48 hours to confirm.'
-      : 'Thank you! Your home collection request has been submitted. Our team will contact you within 24-48 hours to schedule a pickup.'
+      ? 'Thank you! Your carry-in service request has been submitted. Please bring your appliances to our service centre. Our team will contact you within 24-48 hours to confirm.'
+      : 'Thank you! Your in-home service request has been submitted. Our team will contact you within 24-48 hours to schedule an appointment.'
 
     // Reset form
     form.firstName = customer.value?.firstName || ''
@@ -401,7 +422,7 @@ const handleSubmit = async () => {
             Expert Appliance Service,<br class="hidden sm:block" /> Your Way
           </h1>
           <p class="text-sm md:text-lg max-w-xl mx-auto mb-8 text-white/90 drop-shadow-md">
-            Bring your appliance to us or let our team come to you. Choose the service that suits you best.
+            Bring your appliances to us or let our team come to you. Choose the service that suits you best.
           </p>
 
           <div class="inline-flex items-center gap-2 text-xs md:text-sm bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/20">
@@ -441,7 +462,7 @@ const handleSubmit = async () => {
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
 
-              <!-- Service Appointment Card -->
+              <!-- Carry-In Service Card -->
               <button
                 @click="selectBookingType('appointment')"
                 class="group text-left p-6 md:p-8 border-2 border-gray-200 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-200 bg-white"
@@ -451,24 +472,17 @@ const handleSubmit = async () => {
                     <Icon name="ion:storefront" class="w-6 h-6 text-primary" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">Service Appointment</h3>
-                    <p class="text-sm text-gray-500 mb-4">Bring your appliance directly to our service centre. Suitable for all portable and large appliances.</p>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        v-for="tag in ['Audio', 'Fan', 'Microwave', 'Small Appliances', 'TV', 'AC', '+ all types']"
-                        :key="tag"
-                        class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full"
-                      >{{ tag }}</span>
-                    </div>
+                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">Carry-In Service</h3>
+                    <p class="text-sm text-gray-500">Bring your appliances directly to our service centre for fast, expert repairs.</p>
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
-                  <span>Book Appointment</span>
+                  <span>Book Carry-In</span>
                   <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </button>
 
-              <!-- Home Collection Card -->
+              <!-- In-home Service Card -->
               <button
                 @click="selectBookingType('collection')"
                 class="group text-left p-6 md:p-8 border-2 border-gray-200 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-200 bg-white"
@@ -478,19 +492,12 @@ const handleSubmit = async () => {
                     <Icon name="ion:home" class="w-6 h-6 text-primary" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">Home Collection</h3>
-                    <p class="text-sm text-gray-500 mb-4">Our team comes to collect your appliance. For large or non-portable appliances at your home.</p>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        v-for="tag in ['Air Conditioner', 'Refrigerator', 'Washer & Dryer', 'TV', 'Dishwasher', '+ more']"
-                        :key="tag"
-                        class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full"
-                      >{{ tag }}</span>
-                    </div>
+                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">In-home Service</h3>
+                    <p class="text-sm text-gray-500">Our team comes to you. Ideal for large or non-portable appliances at your home.</p>
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
-                  <span>Request Collection</span>
+                  <span>Request In-home Service</span>
                   <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </button>
@@ -505,7 +512,7 @@ const handleSubmit = async () => {
             <div class="flex items-center justify-between mb-6">
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary">
                 <Icon :name="bookingType === 'appointment' ? 'ion:storefront' : 'ion:home'" class="w-4 h-4" />
-                {{ bookingType === 'appointment' ? 'Service Appointment' : 'Home Collection' }}
+                {{ bookingType === 'appointment' ? 'Carry-In Service' : 'In-home Service' }}
               </span>
               <button
                 @click="resetBookingType"
@@ -518,7 +525,7 @@ const handleSubmit = async () => {
 
             <!-- Step Indicator -->
             <div class="flex items-center mb-8">
-              <template v-for="step in TOTAL_STEPS" :key="step">
+              <template v-for="step in totalSteps" :key="step">
                 <div class="flex items-center gap-2">
                   <div
                     :class="[
@@ -539,11 +546,11 @@ const handleSubmit = async () => {
                       currentStep === step ? 'font-medium text-gray-800' : 'text-gray-400'
                     ]"
                   >
-                    {{ ['Contact Details', 'Product Info', 'Issue & Attachments'][step - 1] }}
+                    {{ stepLabels[step - 1] }}
                   </span>
                 </div>
                 <div
-                  v-if="step < TOTAL_STEPS"
+                  v-if="step < totalSteps"
                   class="flex-1 h-px mx-2 sm:mx-3 transition-colors duration-200"
                   :class="currentStep > step ? 'bg-primary' : 'bg-gray-200'"
                 />
@@ -556,14 +563,14 @@ const handleSubmit = async () => {
               <!-- Card Header -->
               <div class="p-5 border-b bg-gray-50 flex items-center gap-3">
                 <Icon
-                  :name="(['ion:person', 'ion:cube', 'ion:alert-circle'][currentStep - 1] as string)"
+                  :name="(stepIcons[currentStep - 1] as string)"
                   class="w-5 h-5 text-primary flex-shrink-0"
                 />
                 <div>
                   <h2 class="text-base font-semibold">
-                    {{ ['Contact Details', 'Product Information', 'Issue Description'][currentStep - 1] }}
+                    {{ stepTitles[currentStep - 1] }}
                   </h2>
-                  <p class="text-xs text-gray-500 mt-0.5">Step {{ currentStep }} of {{ TOTAL_STEPS }} — Required fields marked *</p>
+                  <p class="text-xs text-gray-500 mt-0.5">Step {{ currentStep }} of {{ totalSteps }} — Required fields marked *</p>
                 </div>
               </div>
 
@@ -633,7 +640,7 @@ const handleSubmit = async () => {
                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                       />
                     </div>
-                    <div>
+                    <div v-if="bookingType === 'collection'">
                       <label for="address" class="block text-sm font-medium mb-1">{{ $t('messages.form.address') }} *</label>
                       <textarea
                         id="address"
@@ -644,7 +651,7 @@ const handleSubmit = async () => {
                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white resize-none"
                       />
                     </div>
-                    <div class="sm:col-span-2">
+                    <div v-if="bookingType === 'collection'" class="sm:col-span-2">
                       <LocationPin v-model="form.locationPin" />
                     </div>
                   </div>
@@ -690,12 +697,11 @@ const handleSubmit = async () => {
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                     <div>
-                      <label for="serialNumber" class="block text-sm font-medium mb-1">{{ $t('messages.form.serialNumber') }} *</label>
+                      <label for="serialNumber" class="block text-sm font-medium mb-1">{{ $t('messages.form.serialNumber') }}</label>
                       <input
                         id="serialNumber"
                         v-model="form.serialNumber"
                         placeholder="Serial number or invoice number"
-                        required
                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                       />
                     </div>
@@ -708,6 +714,14 @@ const handleSubmit = async () => {
                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                       />
                     </div>
+                  </div>
+
+                  <!-- Note for carry-in (step 2 is the last step) -->
+                  <div v-if="bookingType === 'appointment'" class="mt-5 p-3 bg-blue-50 rounded-md">
+                    <p class="text-sm text-blue-800">
+                      <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
+                      <strong>Note:</strong> Our team will contact you to schedule an appointment subject to availability.
+                    </p>
                   </div>
                 </div>
 
@@ -873,9 +887,7 @@ const handleSubmit = async () => {
                     <p class="text-sm text-blue-800">
                       <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
                       <strong>Note:</strong>
-                      {{ bookingType === 'appointment'
-                        ? 'Our service team will confirm the appointment date subject to availability.'
-                        : 'Our team will contact you to schedule a pickup date subject to availability.' }}
+                      Our team will contact you to schedule an appointment subject to availability.
                     </p>
                   </div>
                 </div>
@@ -897,7 +909,7 @@ const handleSubmit = async () => {
                   <div v-else></div>
 
                   <button
-                    v-if="currentStep < TOTAL_STEPS"
+                    v-if="currentStep < totalSteps"
                     type="button"
                     @click="nextStep"
                     :disabled="!canGoNext"
@@ -941,6 +953,13 @@ const handleSubmit = async () => {
             <div>
               <span class="font-medium">WhatsApp:</span>
               <a href="https://wa.me/23059611888" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline ml-1">+230 5961-1888</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 md:col-span-2">
+            <Icon name="ion:time" class="w-5 h-5 text-primary" />
+            <div>
+              <span class="font-medium">Office Hours:</span>
+              <span class="ml-1 text-gray-600">Monday – Friday, 08:00 – 17:00</span>
             </div>
           </div>
         </div>

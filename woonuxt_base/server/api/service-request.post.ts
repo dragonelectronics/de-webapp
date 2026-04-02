@@ -30,14 +30,14 @@ interface ServiceRequestData {
   firstName: string
   lastName: string
   email: string
-  address: string
+  address?: string
   phoneNumber: string
   alternativePhone: string
   productType: string
   model: string
-  serialNumber: string
+  serialNumber?: string
   dateOfPurchase: string
-  faultDescription: string
+  faultDescription?: string
   errorCode?: string
   requestType: 'appointment' | 'collection'
   attachments: Attachment[]
@@ -69,19 +69,9 @@ export default defineEventHandler(async (event) => {
     const body = await readBody<ServiceRequestData>(event)
 
     // Validate required fields
-    if (
-      !body.firstName || 
-      !body.lastName || 
-      !body.email || 
-      !body.address ||
-      !body.phoneNumber ||
-      !body.productType ||
-      !body.model ||
-      !body.serialNumber ||
-      !body.faultDescription ||
-      !body.attachments ||
-      !body.requestType
-    ) {
+    const missingBase = !body.firstName || !body.lastName || !body.email || !body.phoneNumber || !body.productType || !body.model || !body.requestType
+    const missingCollectionFields = body.requestType === 'collection' && (!body.address || !body.faultDescription)
+    if (missingBase || missingCollectionFields) {
       throw createError({
         statusCode: 400,
         message: 'Missing required fields. Please fill in all required information.'
@@ -97,8 +87,8 @@ export default defineEventHandler(async (event) => {
       })
     }
 
-    // Validate attachments - at least one required
-    if (!body.attachments || body.attachments.length === 0) {
+    // Validate attachments - required for in-home service, optional for carry-in
+    if (body.requestType === 'collection' && (!body.attachments || body.attachments.length === 0)) {
       throw createError({
         statusCode: 400,
         message: 'Please upload at least one attachment (label picture or photo/video).'

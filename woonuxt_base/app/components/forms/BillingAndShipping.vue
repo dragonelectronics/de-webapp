@@ -35,11 +35,6 @@
       </div>
 
       <div class="w-full">
-        <label for="billing-address-2" class="block text-sm font-medium mb-1">{{ $t('messages.billing.address2') }} ({{ $t('messages.general.optional') }})</label>
-        <input id="billing-address-2" v-model="customer.billing.address2" placeholder="Apartment, studio, or floor" autocomplete="address-line2" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-
-      <div class="w-full">
         <label for="billing-city" class="block text-sm font-medium mb-1">{{ $t('messages.billing.city') }}</label>
         <input id="billing-city" v-model="customer.billing.city" placeholder="City / Town" autocomplete="address-level2" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
       </div>
@@ -109,11 +104,6 @@
       <div class="w-full">
         <label for="shipping-address" class="block text-sm font-medium mb-1">{{ $t('messages.billing.address1') }}</label>
         <input id="shipping-address" v-model="customer.shipping.address1" placeholder="123 Main St" autocomplete="address-line1" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-address-2" class="block text-sm font-medium mb-1">{{ $t('messages.billing.address2') }} ({{ $t('messages.general.optional') }})</label>
-        <input id="shipping-address-2" v-model="customer.shipping.address2" placeholder="Apartment, studio, or floor" autocomplete="address-line2" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
       </div>
 
       <div class="w-full">

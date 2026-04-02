@@ -2,6 +2,8 @@
 import { LoginProviderEnum } from '#woo';
 const { loginClients, loginWithProvider } = useAuth();
 
+const props = defineProps<{ disabled?: boolean }>();
+
 const route = useRoute();
 const router = useRouter();
 const { storeSettings } = useAppConfig();
@@ -88,7 +90,8 @@ const labelFallback = (provider?: LoginProviderEnum | null) => {
         <NuxtLink
           v-if="loginClient && loginClient?.authorizationUrl"
           :to="loginClient?.authorizationUrl"
-          class="flex items-center justify-center gap-3 p-3 bg-white rounded-lg shadow-sm hover:shadow transition duration-100 ease-in-out">
+          class="flex items-center justify-center gap-3 p-3 bg-white rounded-lg shadow-sm hover:shadow transition duration-100 ease-in-out"
+          :class="{ 'opacity-50 pointer-events-none cursor-not-allowed': props.disabled }">
           <Icon v-if="loginClient.provider" :name="providerIcons[loginClient.provider as keyof typeof providerIcons]" size="20" />
           <icon v-else name="ion:log-in" size="20" />
           <span v-if="socialLoginsDisplay === 'buttons'">{{ loginClient.name || labelFallback(loginClient.provider) }}</span>

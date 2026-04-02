@@ -6,7 +6,7 @@
       <p class="text-gray-500 mt-2">{{ welcomeMessage }}</p>
     </div>
 
-    <LoginProviders class="my-8" v-if="formView === 'login' || formView === 'register'" />
+    <LoginProviders class="my-8" v-if="formView === 'login' || formView === 'register'" :disabled="formView === 'register' && !hasAcceptedPolicies" />
 
     <form class="mt-6" @submit.prevent="handleFormSubmit(userInfo)">
       <div v-if="formView === 'register' || formView === 'forgotPassword'" for="email">
