@@ -68,73 +68,6 @@
 
     </div>
 
-    <!-- Shipping Section -->
-    <div class="p-6 border-t border-b">
-      <h3 class="text-lg font-semibold flex items-center gap-2">
-        <Icon name="ion:location" class="w-5 h-5 text-primary" />
-        {{ $t('messages.general.shipping') }}
-      </h3>
-    </div>
-
-    <div class="grid p-6 gap-4 md:grid-cols-2">
-      <div class="w-full">
-        <label for="shipping-first-name" class="block text-sm font-medium mb-1">{{ $t('messages.billing.firstName') }}</label>
-        <input id="shipping-first-name" v-model="customer.shipping.firstName" placeholder="John" autocomplete="given-name" type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-last-name" class="block text-sm font-medium mb-1">{{ $t('messages.billing.lastName') }}</label>
-        <input id="shipping-last-name" v-model="customer.shipping.lastName" placeholder="Doe" autocomplete="family-name" type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-phone" class="block text-sm font-medium mb-1">{{ $t('messages.billing.phone') }}</label>
-        <input id="shipping-phone" v-model="customer.shipping.phone" placeholder="+230 5xxx xxxx" autocomplete="tel" type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-company" class="block text-sm font-medium mb-1">Company ({{ $t('messages.general.optional') }})</label>
-        <input id="shipping-company" v-model="customer.shipping.company" placeholder="Company Name" autocomplete="organization" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-address" class="block text-sm font-medium mb-1">{{ $t('messages.billing.address1') }}</label>
-        <input id="shipping-address" v-model="customer.shipping.address1" placeholder="123 Main St" autocomplete="address-line1" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-city" class="block text-sm font-medium mb-1">{{ $t('messages.billing.city') }}</label>
-        <input id="shipping-city" v-model="customer.shipping.city" placeholder="City / Town" autocomplete="address-level2" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-state" class="block text-sm font-medium mb-1">{{ $t('messages.billing.state') }}</label>
-        <select id="shipping-state" v-model="customer.shipping.state" autocomplete="address-level1" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white">
-          <option value="" disabled>Select a district</option>
-          <option value="Black River">Black River</option>
-          <option value="Flacq">Flacq</option>
-          <option value="Grand Port">Grand Port</option>
-          <option value="Moka">Moka</option>
-          <option value="Pamplemousses">Pamplemousses</option>
-          <option value="Plaines Wilhems">Plaines Wilhems</option>
-          <option value="Port Louis">Port Louis</option>
-          <option value="Rivière du Rempart">Rivière du Rempart</option>
-          <option value="Savanne">Savanne</option>
-          <option value="Rodrigues">Rodrigues</option>
-        </select>
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-country" class="block text-sm font-medium mb-1">{{ $t('messages.billing.country') }}</label>
-        <CountrySelect id="shipping-country" v-model="customer.shipping.country" :default-value="customer.shipping?.country" />
-      </div>
-
-      <div class="w-full">
-        <label for="shipping-zip" class="block text-sm font-medium mb-1">{{ $t('messages.billing.zip') }}</label>
-        <input id="shipping-zip" v-model="customer.shipping.postcode" placeholder="00000" autocomplete="postal-code" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
-    </div>
-
     <div class="bg-white backdrop-blur-sm bg-opacity-75 border-t p-4 sticky bottom-0 rounded-b-lg">
       <button
         class="rounded-md flex font-semibold ml-auto text-white py-2 px-6 gap-4 items-center disabled:bg-gray-400 disabled:cursor-not-allowed"
@@ -157,11 +90,10 @@ const button = ref<{ text: string; color: string }>({ text: t('messages.account.
 async function saveChanges(): Promise<void> {
   loading.value = true;
   button.value.text = t('messages.account.updating');
-  const shipping = customer.value.shipping;
   const billing = { ...customer.value.billing, email: customer.value.email };
 
   try {
-    const { updateCustomer } = await GqlUpdateCustomer({ input: { id: viewer.value.id, shipping, billing } });
+    const { updateCustomer } = await GqlUpdateCustomer({ input: { id: viewer.value.id, billing } });
     if (updateCustomer) button.value = { text: t('messages.account.updateSuccess'), color: 'bg-green-500' };
   } catch (error) {
     button.value = { text: t('messages.account.failed'), color: 'bg-red-500' };

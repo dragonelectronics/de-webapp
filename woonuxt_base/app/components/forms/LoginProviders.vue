@@ -35,7 +35,7 @@ const processOAuthCallback = () => {
         isProcessing.value = false;
         if (result.success) {
           console.log('OAuth login successful, redirecting...');
-          router.replace('/my-account');
+          router.replace('/');
         } else {
           console.error('OAuth login failed:', result.error);
           router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });

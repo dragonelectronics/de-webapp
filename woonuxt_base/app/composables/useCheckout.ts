@@ -92,6 +92,11 @@ export function useCheckout() {
     const shipping = shipToDifferentAddress ? customer.value?.shipping : billing;
     const shippingMethod = cart.value?.chosenShippingMethods;
 
+    // Ensure billing email is always in sync with account email
+    if (billing && !billing.email && customer.value?.email) {
+      billing.email = customer.value.email;
+    }
+
     try {
       // Validation before processing checkout
       if (!orderInput.value.paymentMethod?.id) {
