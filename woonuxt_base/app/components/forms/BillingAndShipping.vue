@@ -66,10 +66,6 @@
         <input id="billing-zip" v-model="customer.billing.postcode" placeholder="00000" autocomplete="postal-code" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
       </div>
 
-      <div class="w-full md:col-span-2">
-        <label for="billing-email" class="block text-sm font-medium mb-1">{{ $t('messages.billing.email') }}</label>
-        <input id="billing-email" v-model="customer.billing.email" placeholder="johndoe@email.com" autocomplete="email" type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
-      </div>
     </div>
 
     <!-- Shipping Section -->
@@ -162,7 +158,7 @@ async function saveChanges(): Promise<void> {
   loading.value = true;
   button.value.text = t('messages.account.updating');
   const shipping = customer.value.shipping;
-  const billing = customer.value.billing;
+  const billing = { ...customer.value.billing, email: customer.value.email };
 
   try {
     const { updateCustomer } = await GqlUpdateCustomer({ input: { id: viewer.value.id, shipping, billing } });

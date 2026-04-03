@@ -52,12 +52,15 @@ export const useAuth = () => {
         };
       }
 
-      // Backfill billing email to DB for existing users who don't have it set
+      // Backfill billing email for existing users who don't have it set
       if (customer.value?.email && !customer.value.billing?.email) {
+        // Update local state immediately so current session works
+        if (customer.value.billing) customer.value.billing.email = customer.value.email;
+        // Persist to DB so future sessions don't need the backfill
         try {
           await GqlUpdateCustomer({ input: { id: viewer.value.id, billing: { email: customer.value.email } } });
         } catch {
-          // Non-blocking — checkout will still work via the reactive fallback
+          // Non-fatal — local state is already fixed for this session
         }
       }
 
