@@ -123,11 +123,11 @@ const handleFormSubmit = async (userInfo: UserInfo) => {
       return;
     }
 
-    // Create a registration payload without the rememberMe field
     const registrationData = {
       email: userInfo.email,
       password: userInfo.password,
-      username: userInfo.username
+      username: userInfo.username,
+      billing: { email: userInfo.email },
     };
     
     const { success, error } = await registerUser(registrationData);

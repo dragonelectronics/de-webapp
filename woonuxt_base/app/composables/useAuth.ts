@@ -52,6 +52,15 @@ export const useAuth = () => {
         };
       }
 
+      // Backfill billing email to DB for existing users who don't have it set
+      if (customer.value?.email && !customer.value.billing?.email) {
+        try {
+          await GqlUpdateCustomer({ input: { id: viewer.value.id, billing: { email: customer.value.email } } });
+        } catch {
+          // Non-blocking — checkout will still work via the reactive fallback
+        }
+      }
+
       isPending.value = false;
       return {
         success: true,

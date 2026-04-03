@@ -230,18 +230,6 @@ useSeoMeta({
             </div>
           </div>
 
-          <label v-if="hasShippingMethods" for="shipToDifferentAddress" class="flex items-center gap-2">
-            <span>{{ t('messages.billing.differentAddress') }}</span>
-            <input id="shipToDifferentAddress" v-model="orderInput.shipToDifferentAddress" type="checkbox" name="shipToDifferentAddress" />
-          </label>
-
-          <Transition name="scale-y" mode="out-in">
-            <div v-if="orderInput.shipToDifferentAddress && customer?.shipping">
-              <h2 class="mb-4 text-xl font-semibold">{{ t('messages.general.shippingDetails') }}</h2>
-              <ShippingDetails v-model="customer.shipping" />
-            </div>
-          </Transition>
-
           <!-- Shipping methods -->
           <div v-if="hasShippingMethods && cart?.availableShippingMethods?.[0]">
             <h3 class="mb-4 text-xl font-semibold">{{ t('messages.general.shippingSelect') }}</h3>
