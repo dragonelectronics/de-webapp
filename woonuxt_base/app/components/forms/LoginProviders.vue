@@ -1,64 +1,10 @@
 <script setup lang="ts">
 import { LoginProviderEnum } from '#woo';
-const { loginClients, loginWithProvider } = useAuth();
+const { loginClients } = useAuth();
 
 const props = defineProps<{ disabled?: boolean }>();
 
-const route = useRoute();
-const router = useRouter();
 const { storeSettings } = useAppConfig();
-
-// Handle OAuth callback - detect provider if missing
-const isProcessing = ref(false);
-const processOAuthCallback = () => {
-  const { provider, code, state } = route.query as { provider?: string; code?: string; state?: string };
-  
-  if (!code || !state || isProcessing.value) return;
-  
-  let detectedProvider = provider;
-  
-  // If provider is missing, try to detect from available login clients
-  if (!detectedProvider && loginClients.value?.length) {
-    const googleClient = loginClients.value.find((client: LoginClient) => 
-      client.provider === LoginProviderEnum.GOOGLE
-    );
-    if (googleClient) {
-      detectedProvider = 'GOOGLE';
-    }
-  }
-  
-  if (detectedProvider) {
-    isProcessing.value = true;
-    console.log('Processing OAuth login with provider:', detectedProvider);
-    loginWithProvider(state, code, detectedProvider.toUpperCase())
-      .then((result) => {
-        isProcessing.value = false;
-        if (result.success) {
-          console.log('OAuth login successful, redirecting...');
-          router.replace('/');
-        } else {
-          console.error('OAuth login failed:', result.error);
-          router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
-        }
-      })
-      .catch((error) => {
-        isProcessing.value = false;
-        console.error('OAuth login error:', error);
-        router.replace({ path: '/my-account', query: { error: 'oauth_failed' } });
-      });
-  } else if (code && state) {
-    console.warn('OAuth callback received but provider not detected. loginClients:', loginClients.value);
-  }
-};
-
-// Watch for route query changes and loginClients loading
-watch([() => route.query, loginClients], ([query, clients]) => {
-  const { provider: queryProvider, code: queryCode, state: queryState } = query as { provider?: string; code?: string; state?: string };
-  
-  if (queryCode && queryState && (queryProvider || (clients as LoginClient[])?.length)) {
-    processOAuthCallback();
-  }
-}, { immediate: true });
 
 const providerIcons = {
   FACEBOOK: 'ion:logo-facebook',

@@ -1,30 +1,26 @@
 <script setup lang="ts">
 const route = useRoute();
-const router = useRouter();
-
-const { cart } = useCart();
-const { viewer } = useAuth();
-const showLoader = computed(() => !cart.value && !viewer.value);
+const { loginWithProvider } = useAuth();
 
 const provider = route.params.provider as string;
-
 const code = route.query.code as string;
 const state = route.query.state as string;
 const error = route.query.error as string;
 
-if (code && state && provider && !error) {
-  // Redirect to my-account with OAuth params - LoginProviders component will handle the login
-  router.replace({ name: 'my-account', query: { ...route.query, provider } });
+if (error || !code || !state || !provider) {
+  await navigateTo('/my-account');
 } else {
-  // No OAuth params or error - redirect to clean my-account page
-  router.replace('/my-account');
+  const result = await loginWithProvider(state, code, provider.toUpperCase());
+  if (result.success) {
+    window.location.href = '/';
+  } else {
+    await navigateTo({ path: '/my-account', query: { error: 'oauth_failed' } });
+  }
 }
 </script>
 
 <template>
-  <div class="container min-h-[600px]">
-    <div v-if="showLoader" class="flex flex-col min-h-[500px]">
-      <LoadingIcon class="m-auto" />
-    </div>
+  <div class="flex items-center justify-center min-h-[600px]">
+    <LoadingIcon size="48" />
   </div>
 </template>

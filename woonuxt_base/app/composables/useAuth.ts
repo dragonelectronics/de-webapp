@@ -119,6 +119,16 @@ export const useAuth = () => {
         };
       }
 
+      // Backfill billing email for OAuth users who don't have it set
+      if (customer.value?.email && !customer.value.billing?.email) {
+        if (customer.value.billing) customer.value.billing.email = customer.value.email;
+        try {
+          await GqlUpdateCustomer({ input: { id: viewer.value.id, billing: { email: customer.value.email } } });
+        } catch {
+          // Non-fatal — local state is already fixed for this session
+        }
+      }
+
       return {
         success: true,
         error: null,
