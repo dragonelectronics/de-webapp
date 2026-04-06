@@ -220,7 +220,7 @@ Submitted via ${siteName} on ${submittedAt}
     })
 
     try {
-      await transporter.sendMail({
+      const info = await transporter.sendMail({
         from: smtpFrom,
         to: serviceEmail,
         subject: emailSubject,
@@ -228,6 +228,7 @@ Submitted via ${siteName} on ${submittedAt}
         html: emailHtml,
         replyTo: body.email
       })
+      console.log('Email sent:', { messageId: info.messageId, to: serviceEmail, accepted: info.accepted, rejected: info.rejected })
     } catch (mailError: any) {
       // Files are safely in Drive — don't fail the request over email issues
       console.error('Email send failed (files are in Drive):', mailError?.message, '| Drive folder:', folderLink)
