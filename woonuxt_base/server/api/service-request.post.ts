@@ -1,8 +1,9 @@
 /**
  * Service Request API Endpoint
- * Handles service request submissions with file attachments via SMTP
+ * Files are uploaded to Google Drive; email contains only form data + a folder link.
  */
 import nodemailer from 'nodemailer'
+import { createRequestFolder, uploadFileToDrive } from '../utils/googleDrive'
 
 // In-memory rate limiter — resets on server restart, sufficient for low-traffic service forms
 const rateLimitStore = new Map<string, number[]>()
@@ -31,12 +32,13 @@ interface ServiceRequestData {
   lastName: string
   email: string
   address?: string
+  locationPin?: string
   phoneNumber: string
-  alternativePhone: string
+  alternativePhone?: string
   productType: string
   model: string
   serialNumber?: string
-  dateOfPurchase: string
+  dateOfPurchase?: string
   faultDescription?: string
   errorCode?: string
   requestType: 'appointment' | 'collection'
@@ -44,12 +46,8 @@ interface ServiceRequestData {
 }
 
 export default defineEventHandler(async (event) => {
-  // Only allow POST requests
   if (event.node.req.method !== 'POST') {
-    throw createError({
-      statusCode: 405,
-      message: 'Method not allowed'
-    })
+    throw createError({ statusCode: 405, message: 'Method not allowed' })
   }
 
   // Rate limiting — 5 submissions per IP per 15 minutes
@@ -65,55 +63,34 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    // Get form data from request body
     const body = await readBody<ServiceRequestData>(event)
 
-    // Validate required fields
-    const missingBase = !body.firstName || !body.lastName || !body.email || !body.phoneNumber || !body.productType || !body.model || !body.requestType
-    const missingCollectionFields = body.requestType === 'collection' && (!body.address || !body.faultDescription)
-    if (missingBase || missingCollectionFields) {
-      throw createError({
-        statusCode: 400,
-        message: 'Missing required fields. Please fill in all required information.'
-      })
+    // --- Validation ---
+    if (!body.firstName || !body.lastName || !body.email || !body.phoneNumber || !body.productType || !body.model || !body.requestType) {
+      throw createError({ statusCode: 400, message: 'Missing required fields. Please fill in all required information.' })
     }
 
-    // Validate email format
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
     if (!emailRegex.test(body.email)) {
-      throw createError({
-        statusCode: 400,
-        message: 'Invalid email address format.'
-      })
+      throw createError({ statusCode: 400, message: 'Invalid email address format.' })
     }
 
-    // Validate attachments - required for in-home service, optional for carry-in
-    if (body.requestType === 'collection' && (!body.attachments || body.attachments.length === 0)) {
-      throw createError({
-        statusCode: 400,
-        message: 'Please upload at least one attachment (label picture or photo/video).'
-      })
+    if (!body.attachments || body.attachments.length === 0) {
+      throw createError({ statusCode: 400, message: 'Please upload at least one attachment (label picture or photo/video).' })
     }
 
-    // Validate file sizes (10MB for labels, 20MB for media)
-    const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024 // 10MB in bytes
-    const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024 // 20MB in bytes
-    
+    const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024
+    const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024
+
     for (const attachment of body.attachments) {
-      // Base64 increases size by ~33%, so we check the decoded size
       const decodedSize = (attachment.content.length * 3) / 4
       const maxSize = attachment.type === 'label' ? MAX_LABEL_FILE_SIZE : MAX_MEDIA_FILE_SIZE
       const maxSizeMB = attachment.type === 'label' ? 10 : 20
-      
       if (decodedSize > maxSize) {
-        throw createError({
-          statusCode: 400,
-          message: `File "${attachment.filename}" exceeds the ${maxSizeMB}MB size limit.`
-        })
+        throw createError({ statusCode: 400, message: `File "${attachment.filename}" exceeds the ${maxSizeMB}MB size limit.` })
       }
     }
 
-    // Validate file counts per type
     const MAX_LABEL_FILES = 3
     const MAX_MEDIA_FILES = 5
     const labelCount = body.attachments.filter(a => a.type === 'label').length
@@ -126,129 +103,88 @@ export default defineEventHandler(async (event) => {
       throw createError({ statusCode: 400, message: `Too many media files. Maximum ${MAX_MEDIA_FILES} allowed.` })
     }
 
-    // Validate total attachment size (30MB cap)
     const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
     const totalAttachmentSize = body.attachments.reduce((sum, a) => sum + (a.content.length * 3) / 4, 0)
     if (totalAttachmentSize > MAX_TOTAL_ATTACHMENT_SIZE) {
-      throw createError({
-        statusCode: 400,
-        message: 'Total attachment size exceeds the 30MB limit. Please reduce the number or size of your files.'
-      })
+      throw createError({ statusCode: 400, message: 'Total attachment size exceeds the 30MB limit. Please reduce the number or size of your files.' })
     }
 
-    // Get SMTP config from environment
+    // --- Google Drive upload ---
+    const now = new Date()
+    const dateStr = now.toLocaleDateString('en-GB', { timeZone: 'Indian/Mauritius' }).split('/').reverse().join('-')
+    const timeStr = now.toLocaleTimeString('en-GB', { timeZone: 'Indian/Mauritius', hour: '2-digit', minute: '2-digit' }).replace(':', '-')
+    const folderName = `${dateStr} ${timeStr} - ${body.firstName} ${body.lastName} - ${body.productType} - ${body.model}`
+
+    const { folderId, folderLink } = await createRequestFolder(folderName)
+
+    await Promise.all(
+      body.attachments.map(a => uploadFileToDrive(folderId, a.filename, a.contentType, a.content))
+    )
+
+    console.log('Files uploaded to Drive:', { folderName, folderLink, files: body.attachments.map(a => a.filename) })
+
+    // --- Email notification ---
     const smtpHost = process.env.SMTP_HOST
     const smtpPort = parseInt(process.env.SMTP_PORT || '587')
     const smtpSecure = process.env.SMTP_SECURE === 'true'
     const smtpUser = process.env.SMTP_USER
     const smtpPass = process.env.SMTP_PASS
     const smtpFrom = process.env.SMTP_FROM || smtpUser
-    const serviceEmail = process.env.SERVICE_EMAIL || process.env.CONTACT_EMAIL || 'service@dragonelectronics.net'
+    const serviceEmail = process.env.SERVICE_EMAIL || 'service@dragonelectronics.net'
     const siteName = process.env.SITE_NAME || 'Dragon Electronics'
 
-    // Check if SMTP is configured
     if (!smtpHost || !smtpUser || !smtpPass) {
-      console.error('SMTP not configured. Missing SMTP_HOST, SMTP_USER, or SMTP_PASS environment variables.')
-      
-      // Log the submission for manual processing
-      console.log('Service request received (SMTP not configured):', {
-        customer: `${body.firstName} ${body.lastName}`,
-        email: body.email,
-        phone: body.phoneNumber,
-        productType: body.productType,
-        model: body.model,
-        attachments: body.attachments.map(a => `${a.filename} (${a.type})`),
-        timestamp: new Date().toISOString()
-      })
-
-      // Still return success but log the issue
-      return {
-        success: true,
-        message: 'Service request received. Our team will contact you within 24-48 hours.'
-      }
+      // Drive upload succeeded — data is safe. Log and return success; team can check Drive directly.
+      console.warn('SMTP not configured — email skipped. Files are in Drive:', folderLink)
+      return { success: true, message: 'Service request received. Our team will contact you within 24-48 hours.' }
     }
 
-    // Create SMTP transporter
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass
-      }
-    })
-
-    // Separate attachments by type
-    const labelFiles = body.attachments.filter(a => a.type === 'label')
-    const mediaFiles = body.attachments.filter(a => a.type === 'media')
-
-    // Format email content
     const requestTypeLabel = body.requestType === 'appointment' ? 'Service Appointment (Carry-In)' : 'Home Collection (Team Pickup)'
     const emailSubject = `[${body.requestType === 'appointment' ? 'Appointment' : 'Collection'}] Service Request: ${body.productType} - ${body.model}`
+    const submittedAt = now.toLocaleString('en-GB', { timeZone: 'Indian/Mauritius' })
+
+    const labelFiles = body.attachments.filter(a => a.type === 'label')
+    const mediaFiles = body.attachments.filter(a => a.type === 'media')
+    const attachmentSummary = [
+      labelFiles.length > 0 ? `${labelFiles.length} label picture(s): ${labelFiles.map(f => f.filename).join(', ')}` : '',
+      mediaFiles.length > 0 ? `${mediaFiles.length} photo/video(s): ${mediaFiles.map(f => f.filename).join(', ')}` : ''
+    ].filter(Boolean).join('<br>')
+
     const emailHtml = `
-      <h2>New Service Request — ${requestTypeLabel}</h2>
-      
+      <h2 style="color:#CC0044;">New Service Request — ${requestTypeLabel}</h2>
+
       <h3>Customer Information</h3>
-      <table style="border-collapse: collapse; width: 100%; max-width: 600px; margin-bottom: 20px;">
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold; width: 180px;">Service Type</td>
-          <td style="padding: 8px; border: 1px solid #ddd;"><strong>${requestTypeLabel}</strong></td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold; width: 180px;">Name</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.firstName} ${body.lastName}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Email</td>
-          <td style="padding: 8px; border: 1px solid #ddd;"><a href="mailto:${body.email}">${body.email}</a></td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Phone Number</td>
-          <td style="padding: 8px; border: 1px solid #ddd;"><a href="tel:${body.phoneNumber}">${body.phoneNumber}</a></td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Alternative Phone</td>
-          <td style="padding: 8px; border: 1px solid #ddd;"><a href="tel:${body.alternativePhone}">${body.alternativePhone}</a></td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Address</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.address.replace(/\n/g, '<br>')}</td>
-        </tr>
+      <table style="border-collapse:collapse;width:100%;max-width:600px;margin-bottom:20px;">
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;width:180px;">Service Type</td><td style="padding:8px;border:1px solid #ddd;"><strong>${requestTypeLabel}</strong></td></tr>
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Name</td><td style="padding:8px;border:1px solid #ddd;">${body.firstName} ${body.lastName}</td></tr>
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Email</td><td style="padding:8px;border:1px solid #ddd;"><a href="mailto:${body.email}">${body.email}</a></td></tr>
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Phone</td><td style="padding:8px;border:1px solid #ddd;"><a href="tel:${body.phoneNumber}">${body.phoneNumber}</a></td></tr>
+        ${body.alternativePhone ? `<tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Alt. Phone</td><td style="padding:8px;border:1px solid #ddd;">${body.alternativePhone}</td></tr>` : ''}
+        ${body.address ? `<tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Address</td><td style="padding:8px;border:1px solid #ddd;">${body.address.replace(/\n/g, '<br>')}</td></tr>` : ''}
+        ${body.locationPin ? `<tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Location Pin</td><td style="padding:8px;border:1px solid #ddd;"><a href="${body.locationPin}" target="_blank">View on map</a></td></tr>` : ''}
       </table>
 
       <h3>Product Information</h3>
-      <table style="border-collapse: collapse; width: 100%; max-width: 600px; margin-bottom: 20px;">
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold; width: 180px;">Product Type</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.productType}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Model</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.model}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Serial Number</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.serialNumber}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; border: 1px solid #ddd; background: #f5f5f5; font-weight: bold;">Date of Purchase</td>
-          <td style="padding: 8px; border: 1px solid #ddd;">${body.dateOfPurchase}</td>
-        </tr>
+      <table style="border-collapse:collapse;width:100%;max-width:600px;margin-bottom:20px;">
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;width:180px;">Product Type</td><td style="padding:8px;border:1px solid #ddd;">${body.productType}</td></tr>
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Model</td><td style="padding:8px;border:1px solid #ddd;">${body.model}</td></tr>
+        ${body.serialNumber ? `<tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Serial / Invoice No.</td><td style="padding:8px;border:1px solid #ddd;">${body.serialNumber}</td></tr>` : ''}
+        ${body.dateOfPurchase ? `<tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Date of Purchase</td><td style="padding:8px;border:1px solid #ddd;">${body.dateOfPurchase}</td></tr>` : ''}
       </table>
 
       <h3>Issue Description</h3>
-      <div style="padding: 12px; border: 1px solid #ddd; background: #f9f9f9; margin-bottom: 20px; white-space: pre-wrap;">${body.faultDescription}</div>
-      ${body.errorCode ? `<p style="margin-bottom: 20px;"><strong>Error Code:</strong> ${body.errorCode}</p>` : ''}
+      <div style="padding:12px;border:1px solid #ddd;background:#f9f9f9;margin-bottom:12px;white-space:pre-wrap;">${body.faultDescription || '—'}</div>
+      ${body.errorCode ? `<p style="margin-bottom:20px;"><strong>Error Code:</strong> ${body.errorCode}</p>` : ''}
 
       <h3>Attachments</h3>
-      <ul>
-        ${labelFiles.length > 0 ? `<li><strong>Label Pictures:</strong> ${labelFiles.map(f => f.filename).join(', ')}</li>` : ''}
-        ${mediaFiles.length > 0 ? `<li><strong>Photos/Videos:</strong> ${mediaFiles.map(f => f.filename).join(', ')}</li>` : ''}
-      </ul>
+      <p style="margin-bottom:12px;color:#555;">${attachmentSummary || 'No attachments'}</p>
+      <a href="${folderLink}" target="_blank"
+        style="display:inline-block;padding:12px 24px;background:#CC0044;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;font-size:14px;">
+        View Attachments in Google Drive
+      </a>
 
-      <p style="margin-top: 30px; color: #666; font-size: 12px; border-top: 1px solid #ddd; padding-top: 10px;">
-        This service request was submitted via the ${siteName} website on ${new Date().toLocaleString('en-GB', { timeZone: 'Indian/Mauritius' })}.
+      <p style="margin-top:30px;color:#999;font-size:11px;border-top:1px solid #eee;padding-top:10px;">
+        Submitted via ${siteName} on ${submittedAt}
       </p>
     `
 
@@ -256,74 +192,67 @@ export default defineEventHandler(async (event) => {
 New Service Request — ${requestTypeLabel}
 
 CUSTOMER INFORMATION
-Service Type: ${requestTypeLabel}
 Name: ${body.firstName} ${body.lastName}
 Email: ${body.email}
-Phone Number: ${body.phoneNumber}
-Alternative Phone: ${body.alternativePhone}
-Address: ${body.address}
+Phone: ${body.phoneNumber}${body.alternativePhone ? `\nAlt. Phone: ${body.alternativePhone}` : ''}${body.address ? `\nAddress: ${body.address}` : ''}${body.locationPin ? `\nLocation Pin: ${body.locationPin}` : ''}
 
 PRODUCT INFORMATION
 Product Type: ${body.productType}
-Model: ${body.model}
-Serial Number: ${body.serialNumber}
-Date of Purchase: ${body.dateOfPurchase}
+Model: ${body.model}${body.serialNumber ? `\nSerial / Invoice No.: ${body.serialNumber}` : ''}${body.dateOfPurchase ? `\nDate of Purchase: ${body.dateOfPurchase}` : ''}
 
 ISSUE DESCRIPTION
-${body.faultDescription}
-${body.errorCode ? `\nError Code: ${body.errorCode}` : ''}
+${body.faultDescription || '—'}${body.errorCode ? `\nError Code: ${body.errorCode}` : ''}
 
 ATTACHMENTS
-${labelFiles.length > 0 ? `Label Pictures: ${labelFiles.map(f => f.filename).join(', ')}` : ''}
-${mediaFiles.length > 0 ? `Photos/Videos: ${mediaFiles.map(f => f.filename).join(', ')}` : ''}
+${attachmentSummary.replace(/<br>/g, '\n')}
+
+View files: ${folderLink}
 
 ---
-This service request was submitted via the ${siteName} website.
+Submitted via ${siteName} on ${submittedAt}
 `
 
-    // Prepare attachments for nodemailer
-    const mailAttachments = body.attachments.map(attachment => ({
-      filename: attachment.filename,
-      content: Buffer.from(attachment.content, 'base64'),
-      contentType: attachment.contentType
-    }))
-
-    // Send email
-    await transporter.sendMail({
-      from: smtpFrom,
-      to: serviceEmail,
-      subject: emailSubject,
-      text: emailText,
-      html: emailHtml,
-      replyTo: body.email,
-      attachments: mailAttachments
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure,
+      auth: { user: smtpUser, pass: smtpPass }
     })
 
-    // Log successful submission
-    console.log('Service request sent successfully:', {
+    try {
+      await transporter.sendMail({
+        from: smtpFrom,
+        to: serviceEmail,
+        subject: emailSubject,
+        text: emailText,
+        html: emailHtml,
+        replyTo: body.email
+      })
+    } catch (mailError: any) {
+      // Files are safely in Drive — don't fail the request over email issues
+      console.error('Email send failed (files are in Drive):', mailError?.message, '| Drive folder:', folderLink)
+    }
+
+    console.log('Service request processed:', {
       customer: `${body.firstName} ${body.lastName}`,
-      email: body.email,
       productType: body.productType,
       model: body.model,
-      timestamp: new Date().toISOString()
+      driveFolder: folderLink,
+      timestamp: now.toISOString()
     })
 
-    // Return success response
     return {
       success: true,
       message: 'Thank you! Your service request has been submitted successfully. Our service team will contact you within 24-48 hours to confirm your appointment.'
     }
+
   } catch (error: any) {
-    // Handle known errors
-    if (error.statusCode) {
-      throw error
-    }
+    if (error.statusCode) throw error
 
     console.error('Service request error:', error)
-    
     throw createError({
       statusCode: 500,
-      message: error.message || 'Failed to submit service request. Please try again later.'
+      message: 'Failed to submit service request. Please try again later.'
     })
   }
 })

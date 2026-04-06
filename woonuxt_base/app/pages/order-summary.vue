@@ -150,22 +150,22 @@ useSeoMeta({
         </template>
         <div v-if="!isGuest" class="flex-1 w-full">
         <hr class="my-8" />
-        <div class="flex items-start justify-between">
-          <div class="w-[21%]">
+        <div class="grid grid-cols-1 gap-5 sm:gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div class="min-w-0">
             <div class="mb-2 text-xs text-gray-400 uppercase">{{ $t('messages.shop.order') }}</div>
-            <div class="leading-none">#{{ order.orderNumber }}</div>
+            <div class="leading-none break-words">#{{ order.orderNumber }}</div>
           </div>
-          <div class="w-[21%]">
+          <div class="min-w-0">
             <div class="mb-2 text-xs text-gray-400 uppercase">{{ $t('messages.general.date') }}</div>
             <div class="leading-none">{{ formatDate(order.date) }}</div>
           </div>
-          <div class="w-[21%]">
+          <div class="min-w-0">
             <div class="mb-2 text-xs text-gray-400 uppercase">{{ $t('messages.general.status') }}</div>
             <OrderStatusLabel v-if="order.status" :order="order" />
           </div>
-          <div class="w-[21%]">
+          <div class="min-w-0">
             <div class="mb-2 text-xs text-gray-400 uppercase">{{ $t('messages.general.paymentMethod') }}</div>
-            <div class="leading-none">{{ order.paymentMethodTitle }}</div>
+            <div class="leading-none break-words">{{ order.paymentMethodTitle }}</div>
           </div>
         </div>
 
@@ -174,29 +174,33 @@ useSeoMeta({
 
           <div class="grid gap-2">
             <div v-for="item in order.lineItems.nodes" :key="item.id" class="border-b pb-4 mb-4 last:border-b-0 last:pb-0 last:mb-0">
-              <div class="flex items-center justify-between gap-8">
-                <NuxtLink v-if="item.product?.node" :to="`/product/${item.product.node.slug}`">
-                  <NuxtImg
-                    class="w-16 h-16 rounded-xl"
-                    :src="item.variation?.node?.image?.sourceUrl || item.product.node?.image?.sourceUrl || '/images/placeholder.png'"
-                    :alt="item.variation?.node?.image?.altText || item.product.node?.image?.altText || 'Product image'"
-                    :title="item.variation?.node?.image?.title || item.product.node?.image?.title || 'Product image'"
-                    width="64"
-                    height="64"
-                    loading="lazy" />
-                </NuxtLink>
-                <div class="flex-1 leading-tight">
-                  <div>{{ item.variation ? item.variation?.node?.name : item.product?.node.name! }}</div>
-                  <div v-if="item.product?.node?.metaData?.find((m: any) => m.key === 'product_model')?.value" class="text-xs text-gray-500 uppercase font-medium mt-0.5">
-                    Model {{ item.product.node.metaData.find((m: any) => m.key === 'product_model').value }}
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div class="flex gap-3 min-w-0 sm:flex-1 sm:items-center">
+                  <NuxtLink v-if="item.product?.node" :to="`/product/${item.product.node.slug}`" class="shrink-0">
+                    <NuxtImg
+                      class="w-16 h-16 rounded-xl"
+                      :src="item.variation?.node?.image?.sourceUrl || item.product.node?.image?.sourceUrl || '/images/placeholder.png'"
+                      :alt="item.variation?.node?.image?.altText || item.product.node?.image?.altText || 'Product image'"
+                      :title="item.variation?.node?.image?.title || item.product.node?.image?.title || 'Product image'"
+                      width="64"
+                      height="64"
+                      loading="lazy" />
+                  </NuxtLink>
+                  <div class="min-w-0 flex-1 leading-tight">
+                    <div class="break-words">{{ item.variation ? item.variation?.node?.name : item.product?.node.name! }}</div>
+                    <div v-if="item.product?.node?.metaData?.find((m: any) => m.key === 'product_model')?.value" class="text-xs text-gray-500 uppercase font-medium mt-0.5">
+                      Model {{ item.product.node.metaData.find((m: any) => m.key === 'product_model').value }}
+                    </div>
                   </div>
                 </div>
-                <div class="text-sm text-gray-600">Qty {{ item.quantity }}</div>
-                <span class="text-sm font-semibold">{{ formatPrice(item.total!) }}</span>
+                <div class="flex shrink-0 items-center justify-between gap-4 pl-[4.75rem] sm:pl-0 sm:justify-end">
+                  <div class="text-sm text-gray-600">Qty {{ item.quantity }}</div>
+                  <span class="text-sm font-semibold tabular-nums">{{ formatPrice(item.total!) }}</span>
+                </div>
               </div>
               
               <!-- Display accessories if any -->
-              <div v-if="item.accessories && item.accessories.length > 0" class="mt-3 ml-20">
+              <div v-if="item.accessories && item.accessories.length > 0" class="mt-3 pl-[4.75rem] sm:ml-20 sm:pl-0">
                 <div class="text-xs text-gray-500 mb-2">Accessories:</div>
                 <div class="space-y-1">
                   <div 
@@ -211,7 +215,7 @@ useSeoMeta({
               </div>
               
               <!-- Display installation fee if any -->
-              <div v-if="item.installationFee" class="mt-3 ml-20">
+              <div v-if="item.installationFee" class="mt-3 pl-[4.75rem] sm:ml-20 sm:pl-0">
                 <div class="text-xs text-gray-500 mb-2">Services:</div>
                 <div class="flex justify-between text-sm text-gray-600">
                   <span>+ {{ item.installationFee.name }}</span>

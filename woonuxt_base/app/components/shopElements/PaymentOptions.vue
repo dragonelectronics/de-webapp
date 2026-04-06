@@ -13,12 +13,12 @@ const updatePaymentMethod = (value: any) => {
 };
 
 const gatewayIconMap: Record<string, string> = {
-  rogers_capital: '/icons/payment-provider-icons/roger capital.svg',
-  blink: '/icons/payment-provider-icons/Blink.svg',
-  myt: '/icons/payment-provider-icons/my.t.svg',
-  mcb_juice: '/icons/payment-provider-icons/MCB Juice.svg',
-  mcb_internet_banking: '/icons/payment-provider-icons/MCB internet banking.svg',
-  sbm: '/icons/payment-provider-icons/SBM.svg',
+  bacs: '/icons/payment-provider-icons/MCB_Juice.svg',
+  cheque: '/icons/payment-provider-icons/SBM2.svg',
+  rogers_capital: '/icons/payment-provider-icons/RCF.svg',
+  blink_emtel: '/icons/payment-provider-icons/Blink2.svg',
+  myt_money: '/icons/payment-provider-icons/myt.svg',
+  mcb_internet_banking: '/icons/payment-provider-icons/MCB_internet_banking.svg',
 };
 
 // Watch for when paymentGateways data arrives (handles both immediate and async/delayed loading)
@@ -34,7 +34,7 @@ watch(
 </script>
 
 <template>
-  <div class="flex gap-2 flex-wrap">
+  <div class="grid grid-cols-3 gap-2">
     <div
       v-for="gateway in paymentGateways?.nodes"
       :key="gateway.id"
@@ -53,7 +53,7 @@ watch(
       <span class="text-xs font-medium leading-tight whitespace-nowrap" v-html="gateway.title" />
       <icon name="ion:checkmark-circle" size="16" class="ml-auto text-primary checkmark opacity-0 shrink-0" />
     </div>
-    <div v-if="activePaymentMethod.description" class="prose block w-full">
+    <div v-if="activePaymentMethod.description" class="prose block w-full w-max">
       <p class="text-sm text-gray-500" v-html="activePaymentMethod.description" />
     </div>
   </div>
@@ -61,7 +61,7 @@ watch(
 
 <style lang="postcss" scoped>
 .option {
-  @apply bg-white border rounded-lg text-gray-600 cursor-pointer flex flex-1 text-sm py-3 px-4 gap-2 items-center min-w-[130px] hover:border-purple-300 transition-colors;
+  @apply bg-white border rounded-lg text-gray-600 cursor-pointer flex text-sm py-3 px-4 gap-2 items-center hover:border-purple-300 transition-colors;
 
   &.active-option {
     @apply border-primary cursor-default border-opacity-50 shadow-sm pointer-events-none;
