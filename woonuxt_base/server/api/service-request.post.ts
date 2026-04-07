@@ -75,38 +75,40 @@ export default defineEventHandler(async (event) => {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
     }
 
-    if (!body.attachments || body.attachments.length === 0) {
-      throw createError({ statusCode: 400, message: 'Please upload at least one attachment (label picture or photo/video).' })
-    }
-
     const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024
     const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024
-
-    for (const attachment of body.attachments) {
-      const decodedSize = (attachment.content.length * 3) / 4
-      const maxSize = attachment.type === 'label' ? MAX_LABEL_FILE_SIZE : MAX_MEDIA_FILE_SIZE
-      const maxSizeMB = attachment.type === 'label' ? 10 : 20
-      if (decodedSize > maxSize) {
-        throw createError({ statusCode: 400, message: `File "${attachment.filename}" exceeds the ${maxSizeMB}MB size limit.` })
-      }
-    }
-
     const MAX_LABEL_FILES = 3
     const MAX_MEDIA_FILES = 5
-    const labelCount = body.attachments.filter(a => a.type === 'label').length
-    const mediaCount = body.attachments.filter(a => a.type === 'media').length
-
-    if (labelCount > MAX_LABEL_FILES) {
-      throw createError({ statusCode: 400, message: `Too many label files. Maximum ${MAX_LABEL_FILES} allowed.` })
-    }
-    if (mediaCount > MAX_MEDIA_FILES) {
-      throw createError({ statusCode: 400, message: `Too many media files. Maximum ${MAX_MEDIA_FILES} allowed.` })
-    }
-
     const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
-    const totalAttachmentSize = body.attachments.reduce((sum, a) => sum + (a.content.length * 3) / 4, 0)
-    if (totalAttachmentSize > MAX_TOTAL_ATTACHMENT_SIZE) {
-      throw createError({ statusCode: 400, message: 'Total attachment size exceeds the 30MB limit. Please reduce the number or size of your files.' })
+
+    if (body.requestType === 'collection') {
+      if (!body.attachments || body.attachments.length === 0) {
+        throw createError({ statusCode: 400, message: 'Please upload at least one attachment (label picture or photo/video).' })
+      }
+
+      for (const attachment of body.attachments) {
+        const decodedSize = (attachment.content.length * 3) / 4
+        const maxSize = attachment.type === 'label' ? MAX_LABEL_FILE_SIZE : MAX_MEDIA_FILE_SIZE
+        const maxSizeMB = attachment.type === 'label' ? 10 : 20
+        if (decodedSize > maxSize) {
+          throw createError({ statusCode: 400, message: `File "${attachment.filename}" exceeds the ${maxSizeMB}MB size limit.` })
+        }
+      }
+
+      const labelCount = body.attachments.filter(a => a.type === 'label').length
+      const mediaCount = body.attachments.filter(a => a.type === 'media').length
+
+      if (labelCount > MAX_LABEL_FILES) {
+        throw createError({ statusCode: 400, message: `Too many label files. Maximum ${MAX_LABEL_FILES} allowed.` })
+      }
+      if (mediaCount > MAX_MEDIA_FILES) {
+        throw createError({ statusCode: 400, message: `Too many media files. Maximum ${MAX_MEDIA_FILES} allowed.` })
+      }
+
+      const totalAttachmentSize = body.attachments.reduce((sum, a) => sum + (a.content.length * 3) / 4, 0)
+      if (totalAttachmentSize > MAX_TOTAL_ATTACHMENT_SIZE) {
+        throw createError({ statusCode: 400, message: 'Total attachment size exceeds the 30MB limit. Please reduce the number or size of your files.' })
+      }
     }
 
     // --- Google Drive upload ---
@@ -139,7 +141,7 @@ export default defineEventHandler(async (event) => {
       return { success: true, message: 'Service request received. Our team will contact you within 24-48 hours.' }
     }
 
-    const requestTypeLabel = body.requestType === 'appointment' ? 'Service Appointment (Carry-In)' : 'Home Collection (Team Pickup)'
+    const requestTypeLabel = body.requestType === 'appointment' ? 'Carry-In Service' : 'In-home Service'
     const emailSubject = `[${body.requestType === 'appointment' ? 'Appointment' : 'Collection'}] Service Request: ${body.productType} - ${body.model}`
     const submittedAt = now.toLocaleString('en-GB', { timeZone: 'Indian/Mauritius' })
 

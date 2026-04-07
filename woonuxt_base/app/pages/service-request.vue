@@ -393,7 +393,7 @@ const handleSubmit = async () => {
     currentStep.value = 1
 
     setTimeout(() => { submitMessage.value = '' }, 10000)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToBookingSection()
   } catch (error: any) {
     submitError.value = error?.data?.message || error?.message || 'Failed to submit service request. Please try again later.'
   } finally {
@@ -434,20 +434,6 @@ const handleSubmit = async () => {
     </section>
 
     <main class="container mx-auto px-4 py-10">
-
-      <!-- Success Message -->
-      <Transition name="scale-y" mode="out-in">
-        <div v-if="submitMessage" class="mb-6 text-sm text-green-600 p-4 bg-green-50 rounded-md border border-green-200">
-          {{ submitMessage }}
-        </div>
-      </Transition>
-
-      <!-- Error Message -->
-      <Transition name="scale-y" mode="out-in">
-        <div v-if="submitError" class="mb-6 text-sm text-red-600 p-4 bg-red-50 rounded-md border border-red-200">
-          {{ submitError }}
-        </div>
-      </Transition>
 
       <!-- Booking Section -->
       <div ref="bookingSection" class="scroll-mt-6">
@@ -936,6 +922,20 @@ const handleSubmit = async () => {
 
         </Transition>
       </div>
+
+      <!-- Success Message -->
+      <Transition name="scale-y" mode="out-in">
+        <div v-if="submitMessage" class="mt-6 text-sm text-green-600 p-4 bg-green-50 rounded-md border border-green-200 max-w-3xl mx-auto">
+          {{ submitMessage }}
+        </div>
+      </Transition>
+
+      <!-- Error Message -->
+      <Transition name="scale-y" mode="out-in">
+        <div v-if="submitError" class="mt-6 text-sm text-red-600 p-4 bg-red-50 rounded-md border border-red-200 max-w-3xl mx-auto">
+          {{ submitError }}
+        </div>
+      </Transition>
 
       <!-- Contact Information -->
       <div class="mt-10 bg-gray-50 border rounded-lg p-6 max-w-3xl mx-auto">
