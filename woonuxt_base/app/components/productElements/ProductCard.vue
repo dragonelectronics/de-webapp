@@ -11,7 +11,6 @@ const props = defineProps({
 });
 
 const imgWidth = 280;
-const imgHeight = Math.round(imgWidth * 1.125);
 
 // example: ?filter=pa_color[green,blue],pa_size[large]
 const filterQuery = ref(route.query?.filter as string);
@@ -128,7 +127,6 @@ const isAircon = computed(() => isAirConditioner(props.node));
         <NuxtImg
           v-if="imagetoDisplay"
           :width="imgWidth"
-          :height="imgHeight"
           :src="imagetoDisplay"
           :alt="node.image?.altText || node.name || 'Product image'"
           :title="node.image?.title || node.name"
