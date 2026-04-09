@@ -1,14 +1,16 @@
 <script setup lang="ts">
-// Meta tags for SEO
+const { baseUrl } = useAppConfig();
+
+useSeoMeta({
+  title: 'Careers',
+  description: 'Join the Dragon Electronics team. Explore career opportunities and apply for open positions.',
+  ogTitle: 'Careers at Dragon Electronics',
+  ogDescription: 'Join the Dragon Electronics team. Explore career opportunities and apply for open positions.',
+  twitterCard: 'summary_large_image',
+});
 useHead({
-  title: 'Careers | Dragon Electronics',
-  meta: [
-    {
-      name: 'description',
-      content: 'Join the Dragon Electronics team. Explore career opportunities and apply for open positions.'
-    }
-  ]
-})
+  link: [{ rel: 'canonical', href: `${baseUrl}/careers` }],
+});
 
 // Available job positions
 const jobPositions = [

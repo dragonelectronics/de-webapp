@@ -21,12 +21,18 @@
 </template>
 
 <script setup lang="ts">
+const { baseUrl } = useAppConfig();
+
 useSeoMeta({
-  title: 'Commercial Aircon - Dragon Electronics',
-  description: 'Professional commercial air conditioning solutions for businesses.',
-  ogTitle: 'Commercial Aircon - Dragon Electronics',
-  ogDescription: 'Professional commercial air conditioning solutions for businesses.',
-})
+  title: 'Commercial Air Conditioning',
+  description: 'Professional commercial air conditioning solutions for businesses in Mauritius. Explore LG and leading-brand HVAC systems.',
+  ogTitle: 'Commercial Air Conditioning',
+  ogDescription: 'Professional commercial air conditioning solutions for businesses in Mauritius. Explore LG and leading-brand HVAC systems.',
+  twitterCard: 'summary_large_image',
+});
+useHead({
+  link: [{ rel: 'canonical', href: `${baseUrl}/commercial-aircon` }],
+});
 </script>
 
 <style scoped>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+useSeoMeta({ robots: 'noindex, nofollow' });
+
 const route = useRoute();
 const { loginWithProvider } = useAuth();
 

@@ -274,12 +274,18 @@ Banks Details
 </template>
 
 <script setup lang="ts">
+const { baseUrl } = useAppConfig();
+
 useSeoMeta({
-  title: 'Terms & Conditions - Dragon Electronics',
+  title: 'Terms & Conditions',
   description: 'Read the full terms and conditions for purchasing products and services on the Dragon Electronics website, including delivery, warranty, refund and data protection policies.',
-  ogTitle: 'Terms & Conditions - Dragon Electronics',
+  ogTitle: 'Terms & Conditions',
   ogDescription: 'Read the full terms and conditions for purchasing products and services on the Dragon Electronics website, including delivery, warranty, refund and data protection policies.',
-})
+  twitterCard: 'summary_large_image',
+});
+useHead({
+  link: [{ rel: 'canonical', href: `${baseUrl}/terms-and-conditions` }],
+});
 </script>
 
 <style scoped>

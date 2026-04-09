@@ -167,6 +167,7 @@ const checkEmailOnInput = (email?: string | null): void => {
 
 useSeoMeta({
   title: () => t('messages.shop.checkout'),
+  robots: 'noindex, nofollow',
 });
 </script>
 

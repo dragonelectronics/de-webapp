@@ -1,11 +1,17 @@
 <script lang="ts" setup>
+const { baseUrl } = useAppConfig();
 const { data } = await useAsyncGql('getProductCategories');
 const productCategories = data.value.productCategories?.nodes as ProductCategory[];
 
+useSeoMeta({
+  title: 'Product Categories',
+  description: 'Browse all product categories at Dragon Electronics — TVs, air conditioners, appliances and more.',
+  ogTitle: 'Product Categories',
+  ogDescription: 'Browse all product categories at Dragon Electronics — TVs, air conditioners, appliances and more.',
+  twitterCard: 'summary_large_image',
+});
 useHead({
-  title: `Categories`,
-  meta: [{ name: 'description', content: 'All product categories' }],
-  link: [{ rel: 'canonical', href: 'https://v3.woonuxt.com/categories' }],
+  link: [{ rel: 'canonical', href: `${baseUrl}/shop` }],
 });
 </script>
 

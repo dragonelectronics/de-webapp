@@ -56,13 +56,17 @@ const brands = computed(() => {
   return Array.from(matchedBrands.values());
 });
 
+const { baseUrl } = useAppConfig();
+
 useSeoMeta({
   title: `Home`,
   ogTitle: siteName,
   description: description,
   ogDescription: shortDescription,
-  ogImage: siteImage,
   twitterCard: `summary_large_image`,
+});
+useHead({
+  link: [{ rel: 'canonical', href: baseUrl }],
 });
 </script>
 

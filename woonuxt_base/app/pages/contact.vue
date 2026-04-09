@@ -1,14 +1,16 @@
 <script setup lang="ts">
-// Meta tags for SEO
+const { baseUrl } = useAppConfig();
+
+useSeoMeta({
+  title: 'Contact Us',
+  description: 'Get in touch with Dragon Electronics. Visit our stores across Mauritius or contact us via phone, email, or contact form.',
+  ogTitle: 'Contact Us',
+  ogDescription: 'Get in touch with Dragon Electronics. Visit our stores across Mauritius or contact us via phone, email, or contact form.',
+  twitterCard: 'summary_large_image',
+});
 useHead({
-  title: 'Contact Us | Dragon Electronics',
-  meta: [
-    {
-      name: 'description',
-      content: 'Get in touch with Dragon Electronics. Visit our stores across Mauritius or contact us via phone, email, or contact form.'
-    }
-  ]
-})
+  link: [{ rel: 'canonical', href: `${baseUrl}/contact` }],
+});
 
 // Form state
 const form = reactive({

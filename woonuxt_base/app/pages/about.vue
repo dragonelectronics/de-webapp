@@ -5,14 +5,19 @@
 </template>
 
 <script setup>
-// SEO Meta tags
+const { baseUrl } = useAppConfig();
+
 useSeoMeta({
-  title: 'About Us - Dragon Electronics',
-  description: 'Discover the remarkable story of Dragon Electronics - from our humble beginnings in 1964 to becoming Mauritius\' leading electronics distributor.',
-  ogTitle: 'About Us - Dragon Electronics',
-  ogDescription: 'Discover the remarkable story of Dragon Electronics - from our humble beginnings in 1964 to becoming Mauritius\' leading electronics distributor.',
+  title: 'About Us',
+  description: 'Discover the remarkable story of Dragon Electronics — from our humble beginnings in 1964 to becoming Mauritius\' leading electronics distributor.',
+  ogTitle: 'About Us',
+  ogDescription: 'Discover the remarkable story of Dragon Electronics — from our humble beginnings in 1964 to becoming Mauritius\' leading electronics distributor.',
   ogImage: 'https://dragonelectronics.mu/assets/img/banner/banner-about_D.png',
-})
+  twitterCard: 'summary_large_image',
+});
+useHead({
+  link: [{ rel: 'canonical', href: `${baseUrl}/about` }],
+});
 </script>
 
 <style scoped>

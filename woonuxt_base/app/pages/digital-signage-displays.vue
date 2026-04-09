@@ -21,12 +21,18 @@
 </template>
 
 <script setup lang="ts">
+const { baseUrl } = useAppConfig();
+
 useSeoMeta({
-  title: 'Digital Signage & Displays - Dragon Electronics',
-  description: 'Interactive displays and digital signage solutions for modern businesses.',
-  ogTitle: 'Digital Signage & Displays - Dragon Electronics',
-  ogDescription: 'Interactive displays and digital signage solutions for modern businesses.',
-})
+  title: 'Digital Signage & Displays',
+  description: 'Interactive displays and digital signage solutions for modern businesses in Mauritius.',
+  ogTitle: 'Digital Signage & Displays',
+  ogDescription: 'Interactive displays and digital signage solutions for modern businesses in Mauritius.',
+  twitterCard: 'summary_large_image',
+});
+useHead({
+  link: [{ rel: 'canonical', href: `${baseUrl}/digital-signage-displays` }],
+});
 </script>
 
 <style scoped>

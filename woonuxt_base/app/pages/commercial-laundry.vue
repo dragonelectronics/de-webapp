@@ -135,12 +135,18 @@
 </template>
 
 <script setup lang="ts">
+const { baseUrl } = useAppConfig();
+
 useSeoMeta({
-  title: 'Commercial Laundry - Dragon Electronics',
-  description: 'Commercial laundry equipment and solutions for your business. Industrial washers and dryers for factories and store-front businesses.',
-  ogTitle: 'Commercial Laundry - Dragon Electronics',
-  ogDescription: 'Commercial laundry equipment and solutions for your business. Industrial washers and dryers for factories and store-front businesses.',
-})
+  title: 'Commercial Laundry',
+  description: 'Commercial laundry equipment and solutions for your business. Industrial washers and dryers for factories and store-front businesses in Mauritius.',
+  ogTitle: 'Commercial Laundry',
+  ogDescription: 'Commercial laundry equipment and solutions for your business. Industrial washers and dryers for factories and store-front businesses in Mauritius.',
+  twitterCard: 'summary_large_image',
+});
+useHead({
+  link: [{ rel: 'canonical', href: `${baseUrl}/commercial-laundry` }],
+});
 </script>
 
 <style scoped>

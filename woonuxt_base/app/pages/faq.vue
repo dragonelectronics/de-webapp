@@ -1,13 +1,15 @@
 <script setup lang="ts">
-// Meta tags for SEO
+const { baseUrl } = useAppConfig();
+
+useSeoMeta({
+  title: 'Frequently Asked Questions',
+  description: 'Find answers to common questions about our products, delivery, returns, and services at Dragon Electronics.',
+  ogTitle: 'Frequently Asked Questions',
+  ogDescription: 'Find answers to common questions about our products, delivery, returns, and services at Dragon Electronics.',
+  twitterCard: 'summary_large_image',
+});
 useHead({
-  title: 'Frequently Asked Questions | Dragon Electronics',
-  meta: [
-    {
-      name: 'description',
-      content: 'Find answers to common questions about our products, delivery, returns, and services at Dragon Electronics.'
-    }
-  ]
+  link: [{ rel: 'canonical', href: `${baseUrl}/faq` }],
 });
 </script>
 

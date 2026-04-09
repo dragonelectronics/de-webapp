@@ -1,13 +1,16 @@
 <script setup lang="ts">
+const { baseUrl } = useAppConfig();
+
+useSeoMeta({
+  title: 'Service Request',
+  description: 'Book a service appointment or request home collection for your appliance. Expert Dragon Electronics technicians ready to assist.',
+  ogTitle: 'Book a Service Request',
+  ogDescription: 'Book a service appointment or request home collection for your appliance. Expert Dragon Electronics technicians ready to assist.',
+  twitterCard: 'summary_large_image',
+});
 useHead({
-  title: 'Service Request | Dragon Electronics',
-  meta: [
-    {
-      name: 'description',
-      content: 'Book a service appointment or request home collection for your LG appliance. Expert technicians ready to assist.'
-    }
-  ]
-})
+  link: [{ rel: 'canonical', href: `${baseUrl}/service-request` }],
+});
 
 const { customer } = useAuth()
 

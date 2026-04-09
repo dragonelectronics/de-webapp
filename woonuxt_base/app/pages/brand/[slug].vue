@@ -63,15 +63,17 @@ watch(
   },
 );
 
-useHead({
+const { baseUrl } = useAppConfig();
+
+useSeoMeta({
   title: `${brandInfo.name || 'Brand'} Products`,
-  meta: [
-    { 
-      id: 'description', 
-      name: 'description', 
-      content: `Shop ${brandInfo.name || 'brand'} products - ${productsByBrand.length} items available` 
-    }
-  ],
+  description: `Shop ${brandInfo.name || 'brand'} products at Dragon Electronics. Discover the full range of ${brandInfo.name || 'brand'} appliances and electronics available in Mauritius.`,
+  ogTitle: `${brandInfo.name || 'Brand'} Products`,
+  ogDescription: `Shop ${brandInfo.name || 'brand'} products at Dragon Electronics. Discover the full range of ${brandInfo.name || 'brand'} appliances and electronics available in Mauritius.`,
+  twitterCard: 'summary_large_image',
+});
+useHead({
+  link: [{ rel: 'canonical', href: `${baseUrl}/brand/${brandSlug}` }],
 });
 </script>
 

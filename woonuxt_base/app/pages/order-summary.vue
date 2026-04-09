@@ -80,6 +80,7 @@ useSeoMeta({
   title() {
     return isSummaryPage.value ? t('messages.shop.orderSummary') : t('messages.shop.orderReceived');
   },
+  robots: 'noindex, nofollow',
 });
 </script>
 

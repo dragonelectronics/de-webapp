@@ -1,14 +1,16 @@
 <script setup lang="ts">
-// Meta tags for SEO
+const { baseUrl } = useAppConfig();
+
+useSeoMeta({
+  title: 'Appliance Care Guides',
+  description: 'Expert care guides and maintenance tips for your home appliances. Keep your air conditioners, refrigerators, washers and more performing at their best.',
+  ogTitle: 'Appliance Care Guides',
+  ogDescription: 'Expert care guides and maintenance tips for your home appliances. Keep your air conditioners, refrigerators, washers and more performing at their best.',
+  twitterCard: 'summary_large_image',
+});
 useHead({
-  title: 'Care & Maintenance | Dragon Electronics',
-  meta: [
-    {
-      name: 'description',
-      content: 'Learn how to care for your LG appliances. Video guides for air conditioners, dishwashers, refrigerators, washers, dryers, and more.'
-    }
-  ]
-})
+  link: [{ rel: 'canonical', href: `${baseUrl}/care-guide` }],
+});
 
 // Service highlights under hero
 const serviceHighlights = [

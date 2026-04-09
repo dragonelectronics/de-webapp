@@ -28,15 +28,17 @@ watch(
   },
 );
 
-useHead({
+const { baseUrl } = useAppConfig();
+
+useSeoMeta({
   title: `${categoryInfo?.name || 'Products'}`,
-  meta: [
-    { 
-      id: 'description', 
-      name: 'description', 
-      content: `Shop ${categoryInfo?.name || 'products'} - ${productsInCategory.length} items available` 
-    }
-  ],
+  description: `Shop ${categoryInfo?.name || 'products'} at Dragon Electronics. Browse our range of quality ${categoryInfo?.name?.toLowerCase() || 'products'} available in Mauritius.`,
+  ogTitle: `${categoryInfo?.name || 'Products'}`,
+  ogDescription: `Shop ${categoryInfo?.name || 'products'} at Dragon Electronics. Browse our range of quality ${categoryInfo?.name?.toLowerCase() || 'products'} available in Mauritius.`,
+  twitterCard: 'summary_large_image',
+});
+useHead({
+  link: [{ rel: 'canonical', href: `${baseUrl}/${slug}` }],
 });
 </script>
 
