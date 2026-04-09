@@ -29,7 +29,6 @@ query getProductsLite(
       onSale
       image {
         sourceUrl
-        producCardSourceUrl: sourceUrl(size: WOOCOMMERCE_THUMBNAIL)
         altText
         title
       }

@@ -27,7 +27,6 @@ fragment SimpleProduct on SimpleProduct {
   image {
     ...Image
     cartSourceUrl: sourceUrl(size: THUMBNAIL)
-    producCardSourceUrl: sourceUrl(size: WOOCOMMERCE_THUMBNAIL)
   }
   galleryImages(first: 20) {
     nodes {

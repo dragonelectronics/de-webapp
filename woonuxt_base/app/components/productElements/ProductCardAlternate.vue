@@ -26,7 +26,7 @@ watch(
   },
 );
 
-const mainImage = computed<string>(() => props.node?.image?.producCardSourceUrl || props.node?.image?.sourceUrl || '/images/placeholder.jpg');
+const mainImage = computed<string>(() => props.node?.image?.sourceUrl || '/images/placeholder.jpg');
 const imagetoDisplay = computed<string>(() => {
   if (paColor.value.length) {
     const activeColorImage = props.node?.variations?.nodes.filter((variation) => {
@@ -34,7 +34,7 @@ const imagetoDisplay = computed<string>(() => {
       const hasMatchingSlug = paColor.value.some((color) => variation.slug?.includes(color));
       return hasMatchingAttributes || hasMatchingSlug;
     });
-    if (activeColorImage?.length) return activeColorImage[0]?.image?.producCardSourceUrl || activeColorImage[0]?.image?.sourceUrl || mainImage.value;
+    if (activeColorImage?.length) return activeColorImage[0]?.image?.sourceUrl || mainImage.value;
   }
   return mainImage.value;
 });

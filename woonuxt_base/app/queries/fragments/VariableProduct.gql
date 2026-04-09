@@ -11,7 +11,6 @@ fragment VariableProduct on VariableProduct {
   image {
     ...Image
     cartSourceUrl: sourceUrl(size: THUMBNAIL)
-    producCardSourceUrl: sourceUrl(size: WOOCOMMERCE_THUMBNAIL)
   }
   averageRating
   reviewCount
@@ -48,7 +47,6 @@ fragment VariableProduct on VariableProduct {
       image {
         ...Image
         cartSourceUrl: sourceUrl(size: THUMBNAIL)
-        producCardSourceUrl: sourceUrl(size: WOOCOMMERCE_THUMBNAIL)
       }
       attributes {
         nodes {
