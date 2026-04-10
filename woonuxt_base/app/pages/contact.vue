@@ -281,6 +281,56 @@ const handleSubmit = async () => {
               </div>
             </div>
           </div>
+
+          <!-- B2B Enquiries -->
+          <div class="bg-white rounded-lg border shadow-sm">
+            <div class="p-4 border-b">
+              <h3 class="text-lg font-semibold">B2B Enquiries</h3>
+            </div>
+            <div class="p-4 space-y-4">
+              <!-- Industrial Laundry -->
+              <div>
+                <h4 class="font-semibold mb-2">Industrial Laundry</h4>
+                <div class="space-y-1 ml-1">
+                  <div class="flex items-center gap-2">
+                    <Icon name="ion:logo-whatsapp" class="w-4 h-4 text-primary flex-shrink-0" />
+                    <span class="text-sm text-gray-600">John Lee:</span>
+                    <a href="https://wa.me/23059193941" target="_blank" rel="noopener noreferrer" class="text-sm text-primary hover:underline">+230 5919 3941</a>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <Icon name="ion:logo-whatsapp" class="w-4 h-4 text-primary flex-shrink-0" />
+                    <span class="text-sm text-gray-600">Jayvee Seetaram:</span>
+                    <a href="https://wa.me/23059193091" target="_blank" rel="noopener noreferrer" class="text-sm text-primary hover:underline">+230 5919 3091</a>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <Icon name="ion:logo-whatsapp" class="w-4 h-4 text-primary flex-shrink-0" />
+                    <span class="text-sm text-gray-600">Kavi Chadee:</span>
+                    <a href="https://wa.me/23052548720" target="_blank" rel="noopener noreferrer" class="text-sm text-primary hover:underline">+230 5254 8720</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t pt-4">
+                <!-- Digital Signage | IP TV -->
+                <h4 class="font-semibold mb-2">Digital Signage | IP TV</h4>
+                <div class="flex items-center gap-2 ml-1">
+                  <Icon name="ion:logo-whatsapp" class="w-4 h-4 text-primary flex-shrink-0" />
+                  <span class="text-sm text-gray-600">John Lee:</span>
+                  <a href="https://wa.me/23059193941" target="_blank" rel="noopener noreferrer" class="text-sm text-primary hover:underline">+230 5919 3941</a>
+                </div>
+              </div>
+
+              <div class="border-t pt-4">
+                <!-- Commercial Air Conditioner -->
+                <h4 class="font-semibold mb-2">Commercial Air Conditioner</h4>
+                <div class="flex items-center gap-2 ml-1">
+                  <Icon name="ion:logo-whatsapp" class="w-4 h-4 text-primary flex-shrink-0" />
+                  <span class="text-sm text-gray-600">Nirmala Dhunoo:</span>
+                  <a href="https://wa.me/23052520622" target="_blank" rel="noopener noreferrer" class="text-sm text-primary hover:underline">+230 5252 0622</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Right Column: Contact Form -->

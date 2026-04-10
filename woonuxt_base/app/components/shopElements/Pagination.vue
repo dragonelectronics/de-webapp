@@ -42,10 +42,10 @@ const visiblePages = computed(() => {
   return Array.from({ length: end - start + 1 }, (_, i) => start + i);
 });
 
-// Determine the correct base URL based on current route
+// Derive base URL from current path — strip any existing /page/N suffix
 const getBaseUrl = () => {
-  const categorySlug = route.params.categorySlug;
-  return `/${categorySlug}/page`;
+  const basePath = route.path.replace(/\/page\/\d+\/?$/, '').replace(/\/$/, '');
+  return `${basePath}/page`;
 };
 
 const prevSrc = (pageNumber: number) => {

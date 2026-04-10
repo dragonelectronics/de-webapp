@@ -157,6 +157,7 @@ export default defineNuxtConfig({
       // Dynamic routes LAST (lower priority - catch-all)
       // Brand routes before category routes
       addPage('brand-page', '/brand/:slug', 'brand/[slug].vue')
+      addPage('brand-page-pager', '/brand/:slug/page/:pageNumber', 'brand/[slug].vue')
       // Hierarchical routes (3 segments) must come before 2-segment routes
       addPage('product-category-page-pager', '/:categorySlug/page/:pageNumber', 'product-category/[slug].vue')
       addPage('product-page-hierarchical', '/:parentSlug/:childSlug/:productSlug', 'product/[slug].vue')
