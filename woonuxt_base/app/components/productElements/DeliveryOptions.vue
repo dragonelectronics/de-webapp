@@ -66,7 +66,7 @@
               value="1st Floor"
               class="w-4 h-4 text-accent focus:ring-accent focus:ring-2"
             />
-            <span class="text-sm text-gray-900">1st Floor</span>
+            <span class="text-sm text-gray-900">1st Floor | Basement</span>
           </div>
           <span class="text-sm font-semibold" :class="deliveryOptions.firstFloor.price === 0 ? 'text-green-600' : 'text-accent'">
             {{ deliveryOptions.firstFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.firstFloor.price) }}
