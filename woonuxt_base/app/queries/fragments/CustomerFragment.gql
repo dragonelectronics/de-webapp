@@ -6,6 +6,10 @@ fragment Customer on Customer {
   databaseId
   sessionToken
   isPayingCustomer
+  metaData {
+    key
+    value
+  }
   billing {
     ...Address
   }

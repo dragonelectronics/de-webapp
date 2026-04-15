@@ -88,8 +88,11 @@ const { t } = useI18n();
 const loading = ref<boolean>(false);
 const button = ref<{ text: string; color: string }>({ text: t('messages.account.updateDetails'), color: 'bg-primary hover:bg-primary-dark' });
 
+type MetaEntry = { key: string; value: string };
+
 function getMeta(key: string): string {
-  return viewer.value?.metaData?.find((m: { key: string; value: string }) => m.key === key)?.value ?? '';
+  const meta = (customer.value as unknown as { metaData?: MetaEntry[] })?.metaData;
+  return meta?.find((m) => m.key === key)?.value ?? '';
 }
 
 const nicId = ref<string>(getMeta('billing_id_number'));
@@ -119,10 +122,7 @@ async function saveChanges() {
   }
 
   try {
-    await Promise.all([
-      GqlUpdateCustomer({ input: { id: viewer.value!.id, firstName, lastName } }),
-      GqlUpdateUserMeta({ id: viewer.value!.id, metaData }),
-    ]);
+    await GqlUpdateCustomer({ input: { id: viewer.value!.id, firstName, lastName, metaData } });
     button.value = { text: t('messages.account.updateSuccess'), color: 'bg-green-500' };
   } catch {
     button.value = { text: t('messages.account.failed'), color: 'bg-red-500' };

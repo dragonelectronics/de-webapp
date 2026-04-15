@@ -30,10 +30,6 @@ fragment Viewer on User {
   avatar {
     url
   }
-  metaData {
-    key
-    value
-  }
 }
 
 fragment PaymentGateway on PaymentGateway {

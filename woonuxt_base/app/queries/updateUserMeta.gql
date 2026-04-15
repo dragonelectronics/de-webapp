@@ -1,7 +1,0 @@
-mutation UpdateUserMeta($id: ID!, $metaData: [MetaDataInput]) {
-  updateUser(input: { id: $id, metaData: $metaData }) {
-    user {
-      id
-    }
-  }
-}
