@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: somewordpress
       MYSQL_DATABASE: wordpress
       MYSQL_USER: wordpress
-      MYSQL_PASSWORD: wordpress
+      MYSQL_PASSWORD: FX1et4CJjCMsXSfEncmgLMboiNmOiWaa
     volumes:
       - db_data:/var/lib/mysql
     ports:
@@ -48,7 +48,7 @@ services:
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: wordpress
-      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_PASSWORD: FX1et4CJjCMsXSfEncmgLMboiNmOiWaa
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DEBUG: 0
       WORDPRESS_CONFIG_EXTRA: |
@@ -61,6 +61,8 @@ services:
         define('WP_REDIS_HOST', 'redis');
         define('WP_REDIS_PORT', 6379);
         define('WP_REDIS_DATABASE', 0);
+        define('DISALLOW_FILE_EDIT', true);
+        define('DISALLOW_FILE_MODS', true);
     volumes:
       - ./wordpress-files:/var/www/html
       - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
@@ -87,7 +89,7 @@ services:
   #     PMA_HOST: db
   #     PMA_PORT: 3306
   #     PMA_USER: wordpress
-  #     PMA_PASSWORD: wordpress
+  #     PMA_PASSWORD: FX1et4CJjCMsXSfEncmgLMboiNmOiWaa
   #   ports:
   #     - "8081:80"
   #   networks:

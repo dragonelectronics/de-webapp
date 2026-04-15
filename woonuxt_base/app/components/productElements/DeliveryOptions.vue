@@ -98,7 +98,7 @@
         * Above 2nd Floor please contact +230 5288-1888
       </p>
       <p class="text-xs text-gray-500 mt-1">
-        Please ensure there is clear and safe access from the delivery vehicle to the installation area. Refunds will not be provided if access is restricted or unsuitable for delivery or installation.        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Check Refund Policy</NuxtLink>
+        Please ensure there is clear and safe access from the delivery vehicle to the installation area. Refunds will not be provided if access is restricted or unsuitable for delivery or installation.        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Refund | Cancellation | Exchange Policy</NuxtLink>
       </p>
      
     </div>

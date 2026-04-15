@@ -27,6 +27,46 @@
         <label for="email" class="block text-sm font-medium mb-1">{{ $t('messages.billing.email') }}</label>
         <input id="email" v-model="customer.email" placeholder="johndoe@email.com" autocomplete="email" type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
       </div>
+
+      <div class="w-full">
+        <label for="nic" class="block text-sm font-medium mb-1">
+          NIC / National ID
+          <span v-if="nicLocked" class="ml-1 text-xs font-normal text-gray-400">({{ $t('messages.general.readOnly') }})</span>
+        </label>
+        <input
+          id="nic"
+          v-model="nicId"
+          placeholder="Enter your NIC / National ID"
+          type="text"
+          :readonly="nicLocked"
+          :class="nicLocked ? 'bg-gray-50 text-gray-500 cursor-not-allowed' : 'bg-white focus:ring-2 focus:ring-primary focus:outline-none'"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md" />
+      </div>
+
+      <div class="w-full">
+        <label for="gender" class="block text-sm font-medium mb-1">Gender</label>
+        <select id="gender" v-model="gender" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white">
+          <option value="" disabled>Select gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="w-full">
+        <label for="dob" class="block text-sm font-medium mb-1">Date of Birth</label>
+        <input id="dob" v-model="dob" type="date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+      </div>
+
+      <div class="w-full">
+        <label for="fixed-phone" class="block text-sm font-medium mb-1">Fixed Line</label>
+        <input id="fixed-phone" v-model="fixedPhone" placeholder="+230 XXX XXXX" autocomplete="tel" type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+      </div>
+
+      <div class="w-full">
+        <label for="profession" class="block text-sm font-medium mb-1">Profession</label>
+        <input id="profession" v-model="profession" placeholder="e.g. Engineer" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white" />
+      </div>
     </div>
 
     <div class="bg-white backdrop-blur-sm bg-opacity-75 border-t p-4 sticky bottom-0 rounded-b-lg">
@@ -48,15 +88,43 @@ const { t } = useI18n();
 const loading = ref<boolean>(false);
 const button = ref<{ text: string; color: string }>({ text: t('messages.account.updateDetails'), color: 'bg-primary hover:bg-primary-dark' });
 
+function getMeta(key: string): string {
+  return viewer.value?.metaData?.find((m: { key: string; value: string }) => m.key === key)?.value ?? '';
+}
+
+const nicId = ref<string>(getMeta('billing_id_number'));
+const gender = ref<string>(getMeta('gender'));
+const dob = ref<string>(getMeta('dob'));
+const fixedPhone = ref<string>(getMeta('fixed_line_phone'));
+const profession = ref<string>(getMeta('profession'));
+
+const nicLocked = computed<boolean>(() => !!getMeta('billing_id_number'));
+
 async function saveChanges() {
   loading.value = true;
   button.value.text = t('messages.account.updating');
+
   const firstName = customer.value.firstName;
   const lastName = customer.value.lastName;
+
+  const metaData = [
+    { key: 'gender', value: gender.value },
+    { key: 'dob', value: dob.value },
+    { key: 'fixed_line_phone', value: fixedPhone.value },
+    { key: 'profession', value: profession.value },
+  ];
+
+  if (!nicLocked.value) {
+    metaData.push({ key: 'billing_id_number', value: nicId.value });
+  }
+
   try {
-    const { updateCustomer } = await GqlUpdateCustomer({ input: { id: viewer.value.id, firstName, lastName } });
-    if (updateCustomer) button.value = { text: t('messages.account.updateSuccess'), color: 'bg-green-500' };
-  } catch (error) {
+    await Promise.all([
+      GqlUpdateCustomer({ input: { id: viewer.value!.id, firstName, lastName } }),
+      GqlUpdateUserMeta({ id: viewer.value!.id, metaData }),
+    ]);
+    button.value = { text: t('messages.account.updateSuccess'), color: 'bg-green-500' };
+  } catch {
     button.value = { text: t('messages.account.failed'), color: 'bg-red-500' };
   }
 
