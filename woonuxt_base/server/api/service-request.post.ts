@@ -51,8 +51,8 @@ export default defineEventHandler(async (event) => {
   }
 
   // Rate limiting — 5 submissions per IP per 15 minutes
-  const clientIp = (getHeader(event, 'x-forwarded-for') || '').split(',')[0].trim()
-    || event.node.req.socket?.remoteAddress
+  const clientIp = (getHeader(event, 'x-forwarded-for') ?? '').split(',').at(0)?.trim()
+    || event.node.req.socket?.remoteAddress?.toString()
     || 'unknown'
 
   if (isRateLimited(clientIp)) {
@@ -111,19 +111,22 @@ export default defineEventHandler(async (event) => {
       }
     }
 
-    // --- Google Drive upload ---
+    // --- Google Drive upload (collection only) ---
     const now = new Date()
     const dateStr = now.toLocaleDateString('en-GB', { timeZone: 'Indian/Mauritius' }).split('/').reverse().join('-')
     const timeStr = now.toLocaleTimeString('en-GB', { timeZone: 'Indian/Mauritius', hour: '2-digit', minute: '2-digit' }).replace(':', '-')
     const folderName = `${dateStr} ${timeStr} - ${body.firstName} ${body.lastName} - ${body.productType} - ${body.model}`
 
-    const { folderId, folderLink } = await createRequestFolder(folderName)
+    let folderLink: string | undefined
 
-    await Promise.all(
-      body.attachments.map(a => uploadFileToDrive(folderId, a.filename, a.contentType, a.content))
-    )
-
-    console.log('Files uploaded to Drive:', { folderName, folderLink, files: body.attachments.map(a => a.filename) })
+    if (body.requestType === 'collection' && body.attachments?.length > 0) {
+      const { folderId, folderLink: link } = await createRequestFolder(folderName)
+      folderLink = link
+      await Promise.all(
+        body.attachments.map(a => uploadFileToDrive(folderId, a.filename, a.contentType, a.content))
+      )
+      console.log('Files uploaded to Drive:', { folderName, folderLink, files: body.attachments.map(a => a.filename) })
+    }
 
     // --- Email notification ---
     const smtpHost = process.env.SMTP_HOST
@@ -178,12 +181,14 @@ export default defineEventHandler(async (event) => {
       <div style="padding:12px;border:1px solid #ddd;background:#f9f9f9;margin-bottom:12px;white-space:pre-wrap;">${body.faultDescription || '—'}</div>
       ${body.errorCode ? `<p style="margin-bottom:20px;"><strong>Error Code:</strong> ${body.errorCode}</p>` : ''}
 
+      ${body.requestType === 'collection' ? `
       <h3>Attachments</h3>
       <p style="margin-bottom:12px;color:#555;">${attachmentSummary || 'No attachments'}</p>
-      <a href="${folderLink}" target="_blank"
+      ${folderLink ? `<a href="${folderLink}" target="_blank"
         style="display:inline-block;padding:12px 24px;background:#CC0044;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;font-size:14px;">
         View Attachments in Google Drive
-      </a>
+      </a>` : ''}
+      ` : ''}
 
       <p style="margin-top:30px;color:#999;font-size:11px;border-top:1px solid #eee;padding-top:10px;">
         Submitted via ${siteName} on ${submittedAt}
@@ -205,10 +210,7 @@ Model: ${body.model}${body.serialNumber ? `\nSerial / Invoice No.: ${body.serial
 ISSUE DESCRIPTION
 ${body.faultDescription || '—'}${body.errorCode ? `\nError Code: ${body.errorCode}` : ''}
 
-ATTACHMENTS
-${attachmentSummary.replace(/<br>/g, '\n')}
-
-View files: ${folderLink}
+${body.requestType === 'collection' ? `ATTACHMENTS\n${attachmentSummary.replace(/<br>/g, '\n')}${folderLink ? `\n\nView files: ${folderLink}` : ''}` : ''}
 
 ---
 Submitted via ${siteName} on ${submittedAt}
@@ -240,7 +242,7 @@ Submitted via ${siteName} on ${submittedAt}
       customer: `${body.firstName} ${body.lastName}`,
       productType: body.productType,
       model: body.model,
-      driveFolder: folderLink,
+      ...(folderLink && { driveFolder: folderLink }),
       timestamp: now.toISOString()
     })
 
