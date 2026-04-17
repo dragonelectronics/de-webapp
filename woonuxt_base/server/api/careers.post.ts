@@ -36,12 +36,9 @@ export default defineEventHandler(async (event) => {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
     }
 
-    if (!body.attachments || body.attachments.length === 0) {
-      throw createError({ statusCode: 400, message: 'Please upload at least one document (CV).' })
-    }
-
+    // TEMP DEBUG: attachments optional for testing
     const MAX_FILE_SIZE = 10 * 1024 * 1024
-    for (const attachment of body.attachments) {
+    for (const attachment of (body.attachments || [])) {
       const decodedSize = (attachment.content.length * 3) / 4
       if (decodedSize > MAX_FILE_SIZE) {
         throw createError({ statusCode: 400, message: `File "${attachment.filename}" exceeds the 10MB size limit.` })
@@ -71,7 +68,7 @@ export default defineEventHandler(async (event) => {
         email: body.email,
         phone: body.phone,
         position: body.position,
-        attachments: body.attachments.map(a => a.filename),
+        attachments: (body.attachments || []).map(a => a.filename),
         timestamp: now.toISOString()
       })
       return { success: true, message: 'Application received. We will review and contact you soon.' }
@@ -92,16 +89,16 @@ export default defineEventHandler(async (event) => {
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Full Name</td><td style="padding:8px;border:1px solid #ddd;">${body.fullName}</td></tr>
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Email</td><td style="padding:8px;border:1px solid #ddd;"><a href="mailto:${body.email}">${body.email}</a></td></tr>
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Phone</td><td style="padding:8px;border:1px solid #ddd;"><a href="tel:${body.phone}">${body.phone}</a></td></tr>
-        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Attachments</td><td style="padding:8px;border:1px solid #ddd;">${body.attachments.map(a => a.filename).join(', ')}</td></tr>
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Attachments</td><td style="padding:8px;border:1px solid #ddd;">${(body.attachments || []).map(a => a.filename).join(', ') || '—'}</td></tr>
       </table>
       <p style="margin-top:20px;color:#999;font-size:11px;border-top:1px solid #eee;padding-top:10px;">
         Submitted via ${siteName} careers page on ${submittedAt}
       </p>
     `
 
-    const emailText = `New Job Application\n\nPosition: ${body.position}\nFull Name: ${body.fullName}\nEmail: ${body.email}\nPhone: ${body.phone}\nAttachments: ${body.attachments.map(a => a.filename).join(', ')}\n\n---\nSubmitted via ${siteName} careers page on ${submittedAt}`
+    const emailText = `New Job Application\n\nPosition: ${body.position}\nFull Name: ${body.fullName}\nEmail: ${body.email}\nPhone: ${body.phone}\nAttachments: ${(body.attachments || []).map(a => a.filename).join(', ') || '—'}\n\n---\nSubmitted via ${siteName} careers page on ${submittedAt}`
 
-    const mailAttachments = body.attachments.map(attachment => ({
+    const mailAttachments = (body.attachments || []).map(attachment => ({
       filename: attachment.filename,
       content: Buffer.from(attachment.content, 'base64'),
       contentType: attachment.contentType
