@@ -240,30 +240,48 @@ Submitted via ${siteName} on ${submittedAt}
 
     // --- Customer confirmation email ---
     const isCarryIn = body.requestType === 'appointment'
+    const noReplyFrom = process.env.SMTP_NOREPLY || `"Dragon Electronics" <noreply@dragonelectronics.mu>`
     const confirmationSubject = isCarryIn
       ? 'Your Service Appointment at our Service Centre'
       : 'Your In-Home Service Request'
 
-    const confirmationHtml = `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#333;">
-        <p>Hello ${body.firstName},</p>
-        <p>Thank you for contacting Dragon Electronics Service Centre. One of our representatives will get in touch with you at the earliest convenience to schedule the appointment date.</p>
-        ${isCarryIn ? `
-        <p>Here is our Service Centre Location:<br>
-          <a href="https://maps.app.goo.gl/6259scT7eDf82bcQ9" style="color:#CC0044;">https://maps.app.goo.gl/6259scT7eDf82bcQ9</a>
-        </p>` : ''}
-        <p>Thank you and Best Regards,<br>
-        <strong>Dragon Electronics Service Team</strong><br>
-        <a href="tel:+23059611888" style="color:#CC0044;">+230 5961-1888</a><br>
-        <em>Dragon Electronics | OUR PROMISE THE SERVICE</em></p>
-      </div>
-    `
+    const confirmationHtml = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 0;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;max-width:600px;width:100%;">
+        <tr>
+          <td style="background:#CC0044;padding:20px 32px;">
+            <p style="margin:0;color:#ffffff;font-size:16px;font-weight:bold;letter-spacing:0.5px;">Dragon Electronics Service Centre</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:32px;color:#333333;font-size:15px;line-height:1.7;">
+            <p style="margin:0 0 16px;">Hello ${body.firstName},</p>
+            <p style="margin:0 0 16px;">Thank you for contacting Dragon Electronics Service Centre. One of our representatives will get in touch with you at the earliest convenience to schedule the appointment date.</p>
+            ${isCarryIn ? `<p style="margin:0 0 16px;">Here is our Service Centre Location:<br>
+            <a href="https://maps.app.goo.gl/6259scT7eDf82bcQ9" style="color:#CC0044;">https://maps.app.goo.gl/6259scT7eDf82bcQ9</a></p>` : ''}
+            <p style="margin:24px 0 0;">Thank you and Best Regards,<br>
+            <strong>Dragon Electronics Service Team</strong><br>
+            <a href="tel:+23059611888" style="color:#CC0044;text-decoration:none;">+230 5961-1888</a></p>
+          </td>
+        </tr>
+        <tr>
+          <td style="background:#f9f9f9;padding:16px 32px;border-top:1px solid #eeeeee;">
+            <p style="margin:0;font-size:12px;color:#999999;font-style:italic;">Dragon Electronics | OUR PROMISE THE SERVICE</p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`
 
     const confirmationText = `Hello ${body.firstName},\n\nThank you for contacting Dragon Electronics Service Centre. One of our representatives will get in touch with you at the earliest convenience to schedule the appointment date.\n\n${isCarryIn ? 'Here is our Service Centre Location:\nhttps://maps.app.goo.gl/6259scT7eDf82bcQ9\n\n' : ''}Thank you and Best Regards,\nDragon Electronics Service Team\n+230 5961-1888\nDragon Electronics | OUR PROMISE THE SERVICE`
 
     try {
       await transporter.sendMail({
-        from: smtpFrom,
+        from: noReplyFrom,
         to: body.email,
         subject: confirmationSubject,
         text: confirmationText,
