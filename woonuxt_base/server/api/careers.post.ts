@@ -76,7 +76,7 @@ export default defineEventHandler(async (event) => {
     const smtpUser = process.env.SMTP_USER
     const smtpPass = process.env.SMTP_PASS
     const smtpFrom = process.env.SMTP_FROM || smtpUser
-    const careersEmail = process.env.CAREERS_EMAIL || process.env.CONTACT_EMAIL || 'hr@dragonelectronics.net'
+    const careersEmail = process.env.CAREERS_EMAIL || process.env.CONTACT_EMAIL || 'marketing.3@dragonelectronics.net'
     const siteName = process.env.SITE_NAME || 'Dragon Electronics'
 
     // Check if SMTP is configured
