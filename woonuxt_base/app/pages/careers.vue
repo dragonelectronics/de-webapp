@@ -249,7 +249,7 @@ const isFormValid = computed(() => {
     emailRegex.test(form.email) &&
     form.phone.trim() &&
     form.position &&
-    true // TEMP DEBUG: file requirement disabled for testing
+    files.value.length > 0
   )
 })
 
