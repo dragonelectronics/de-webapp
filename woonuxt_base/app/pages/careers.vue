@@ -698,7 +698,6 @@ const handleSubmit = async () => {
                         ? 'border-primary bg-primary/5 scale-105' 
                         : 'border-gray-300 hover:border-primary'
                     ]"
-                    @click="fileInput?.click()"
                     @dragenter.prevent.stop="handleDragEnter"
                     @dragleave.prevent.stop="handleDragLeave"
                     @dragover.prevent.stop="handleDragOver"

@@ -55,6 +55,7 @@ export default defineEventHandler(async (event) => {
     const smtpUser = process.env.SMTP_USER
     const smtpPass = process.env.SMTP_PASS
     const smtpFrom = process.env.SMTP_FROM || smtpUser
+    // Split comma-separated addresses into an array so Nodemailer handles each recipient correctly
     const careersEmail = (process.env.CAREERS_EMAIL || process.env.CONTACT_EMAIL || 'hr@dragonelectronics.net')
       .split(',')
       .map(e => e.trim())
@@ -106,7 +107,8 @@ export default defineEventHandler(async (event) => {
       contentType: attachment.contentType
     }))
 
-    // --- Internal notification email ---
+    // --- Internal notification with CV attachments ---
+    // TEMP DEBUG: attachments disabled to test whether the recipient server is stripping them
     try {
       const info = await transporter.sendMail({
         from: smtpFrom,
@@ -115,14 +117,14 @@ export default defineEventHandler(async (event) => {
         text: emailText,
         html: emailHtml,
         replyTo: body.email,
-        attachments: mailAttachments
+        // attachments: mailAttachments
       })
       console.log('Career application email sent:', { messageId: info.messageId, to: careersEmail, accepted: info.accepted, rejected: info.rejected })
     } catch (mailError: any) {
       console.error('Career application email failed:', mailError?.message)
     }
 
-    // --- Customer confirmation email ---
+    // --- Applicant confirmation ---
     const confirmationHtml = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;">
