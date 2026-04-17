@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const route = useRoute();
+const router = useRouter();
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
@@ -12,32 +14,188 @@ useHead({
   link: [{ rel: 'canonical', href: `${baseUrl}/careers` }],
 });
 
-// Available job positions
-const jobPositions = [
+type JobPosition = {
+  id: string;
+  title: string;
+  location: string;
+  type: string;
+  description: string;
+  keyResponsibilities: string[];
+  requirements: string[];
+  jdFile: string;
+};
+
+// Available job positions (aligned with /public/positions/*.docx)
+const jobPositions: JobPosition[] = [
   {
     id: 'sales-demonstrator',
     title: 'Sales Demonstrator',
     location: 'Multiple Locations',
     type: 'Full Time | Part Time',
-    description: 'Join our retail team and help customers choose the right products for their needs. As a Sales Demonstrator, you will promote our products, provide professional advice and ensure an excellent shopping experience for every customer.',
+    jdFile: 'Sales Demonstrator.docx',
+    description:
+      'We are looking for a dynamic and customer-focused Sales Demonstrator to join our team.',
     keyResponsibilities: [
-      'Welcome and assist customers in a friendly and professional manner',
-      'Provide clear information on product features, pricing, promotions, and after-sales services',
-      'Prepare quotations, follow up with customers, and process orders accurately',
-      'Support the sales team to achieve sales targets',
-      'Maintain an attractive and organised shop display',
-      'Work closely with colleagues to deliver excellent customer service'
+      'Assist customers and provide product information to support sales',
+      'Promote products and help achieve sales targets',
+      'Prepare quotations and follow up with customers',
+      'Process orders accurately and handle customer queries',
+      'Maintain an attractive and organised showroom'
     ],
     requirements: [
-      'School Certificate or equivalent qualification',
-      'Experience in sales or customer service is an advantage',
+      'School Certificate or equivalent',
+      "1–2 years' experience in sales or customer service",
       'Good communication skills in English and French',
-      'Customer-focused with strong interpersonal skills',
-      'Basic knowledge of Microsoft Office tools',
-      'Able to work independently and as part of a team'
+      'Customer-oriented with strong interpersonal skills',
+      'Basic IT knowledge and ability to work in a team',
+      'Flexible to work shifts and weekends'
+    ]
+  },
+  {
+    id: 'air-conditioning-helper',
+    title: 'Air Conditioning Helper',
+    location: 'On-site (Mauritius)',
+    type: 'Full Time',
+    jdFile: 'Air Conditioning Helper.docx',
+    description:
+      'We are looking for a motivated and physically fit Air Conditioning Helper to support our technicians in installation, maintenance and repair of air conditioning systems.',
+    keyResponsibilities: [
+      'Assist technicians with installation, servicing and repairs of AC units',
+      'Help with loading, unloading and handling of tools and equipment',
+      'Support cleaning, maintenance and basic troubleshooting tasks',
+      'Ensure work areas are clean, organised and safe',
+      'Follow instructions and safety guidelines at all times'
+    ],
+    requirements: [
+      'Basic education with interest in technical or HVAC work',
+      'Physically fit and able to handle manual work',
+      'Willingness to learn and develop new skills',
+      'Team player with a responsible attitude',
+      'Flexible to work on sites and in different conditions'
+    ]
+  },
+  {
+    id: 'delivery-driver-25t',
+    title: 'Delivery Driver – 2.5T Lorry',
+    location: 'Mauritius',
+    type: 'Full Time',
+    jdFile: 'Delivery Driver - 2.5T Lorry.docx',
+    description:
+      'We are looking for a reliable and customer-focused Delivery Driver to handle deliveries and basic installations at customer sites.',
+    keyResponsibilities: [
+      'Deliver and install products safely and on time',
+      'Verify items during loading and delivery',
+      'Assist with unloading and basic setup at customer premises',
+      'Provide simple guidance to customers on product use',
+      'Maintain vehicle cleanliness and follow safety regulations'
+    ],
+    requirements: [
+      'Form 3',
+      'Valid and clean private vehicle driving licence (2.5T)',
+      'Previous delivery experience is an advantage',
+      'Good communication and customer service skills',
+      'Physically fit and able to handle goods',
+      'Flexible to work shifts and odd hours'
+    ]
+  },
+  {
+    id: 'goods-vehicle-driver',
+    title: 'Goods Vehicle Driver',
+    location: 'Mauritius',
+    type: 'Full Time',
+    jdFile: 'Goods Vehicle Driver.docx',
+    description:
+      'We are looking for an experienced Goods Vehicle Driver to ensure safe and timely delivery of products across different locations.',
+    keyResponsibilities: [
+      'Carry out multiple deliveries and collections efficiently',
+      'Ensure goods are securely loaded and transported safely',
+      'Complete delivery documentation accurately',
+      'Support loading and unloading with the team',
+      'Maintain vehicle condition and follow health and safety rules'
+    ],
+    requirements: [
+      'Form 3',
+      'Valid, clean goods vehicle driving licence',
+      'Experience in a similar role preferred',
+      'Good sense of responsibility and time management',
+      'Physically fit with good eyesight',
+      'Able to work under pressure and flexible hours'
+    ]
+  },
+  {
+    id: 'technician-home-appliances',
+    title: 'Technician – Home Appliances',
+    location: 'Service Centre & customer sites',
+    type: 'Full Time',
+    jdFile: 'Technician - Home Appliances.docx',
+    description:
+      'We are looking for a skilled and reliable Home Appliances Technician to join our Service Centre team.',
+    keyResponsibilities: [
+      'Diagnose and repair appliances such as TVs, refrigerators, washing machines, ovens and air conditioners',
+      'Carry out routine maintenance and installations at customer sites',
+      'Troubleshoot electrical and mechanical issues efficiently',
+      'Provide basic guidance to customers on proper use and care of appliances',
+      'Maintain accurate service records and ensure high service standards'
+    ],
+    requirements: [
+      'Experience in appliance repair or a similar technical role',
+      'Good knowledge of electrical and mechanical systems',
+      'Strong problem-solving and troubleshooting skills',
+      'Good communication and customer service skills',
+      'Valid driving licence is an advantage'
+    ]
+  },
+  {
+    id: 'warehouse-lorry-attendant',
+    title: 'Warehouse & Lorry Attendant',
+    location: 'Warehouse & deliveries (Mauritius)',
+    type: 'Full Time',
+    jdFile: 'Warehouse & Lorry Attendant.docx',
+    description:
+      'We are looking for a reliable and physically fit Warehouse & Lorry Attendant to support our daily warehouse and delivery operations.',
+    keyResponsibilities: [
+      'Assist with loading and unloading of goods safely',
+      'Support deliveries and ensure items reach customers on time',
+      'Handle receiving, storing and dispatching of stock',
+      'Maintain cleanliness and organisation of the warehouse',
+      'Follow safety procedures and report any issues'
+    ],
+    requirements: [
+      'Basic education; previous warehouse experience is an advantage',
+      'Physically fit and able to handle heavy items',
+      'Responsible team player with a good work attitude',
+      'Willing to work flexible hours when needed'
     ]
   }
-]
+];
+
+const jdDownloadUrl = (filename: string) => `/positions/${encodeURIComponent(filename)}`;
+
+const openJobId = ref<string | null>(null);
+
+const toggleJobPanel = (id: string) => {
+  openJobId.value = openJobId.value === id ? null : id;
+};
+
+const applicationFormEl = ref<HTMLElement | null>(null);
+
+const scrollToApplicationForm = () => {
+  applicationFormEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+const SPONTANEOUS_POSITION_ID = 'spontaneous';
+
+const goToSpontaneousApplication = async () => {
+  form.position = SPONTANEOUS_POSITION_ID;
+  await nextTick();
+  scrollToApplicationForm();
+};
+
+const applyForJob = async (jobId: string) => {
+  form.position = jobId;
+  await nextTick();
+  scrollToApplicationForm();
+};
 
 // Form state
 const form = reactive({
@@ -45,16 +203,29 @@ const form = reactive({
   email: '',
   phone: '',
   position: ''
-})
+});
 
-// Position options including general application
+onMounted(async () => {
+  const apply = route.query.apply;
+  if (apply === SPONTANEOUS_POSITION_ID || apply === 'general') {
+    form.position = SPONTANEOUS_POSITION_ID;
+    await nextTick();
+    scrollToApplicationForm();
+    if (apply === 'general') {
+      await router.replace({ query: { ...route.query, apply: SPONTANEOUS_POSITION_ID } });
+    }
+  }
+});
+
+// Position options including spontaneous application
 const positionOptions = computed(() => [
-  { id: 'general', title: 'General Application (No specific position)' },
+  { id: SPONTANEOUS_POSITION_ID, title: 'Spontaneous Application' },
   ...jobPositions
-])
+]);
 
 const files = ref<File[]>([])
-const fileInput = ref<HTMLInputElement | null>(null)
+const fileInput = ref<HTMLInputElement | null>(null);
+const fileInputId = 'careers-cv-upload';
 const isSubmitting = ref(false)
 const submitMessage = ref('')
 const submitError = ref('')
@@ -263,6 +434,14 @@ const handleSubmit = async () => {
           <p class="text-lg md:text-xl max-w-2xl mx-auto opacity-90">
             We encourage motivated candidates to apply even if they do not meet every requirement listed in the job descriptions
           </p>
+          <button
+            type="button"
+            class="mt-6 inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/90 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(204_0_68/40%)]"
+            @click="goToSpontaneousApplication"
+          >
+            <Icon name="ion:paper-plane-outline" class="h-5 w-5" aria-hidden="true" />
+            Spontaneous application
+          </button>
         </div>
       </div>
     </section>
@@ -320,55 +499,111 @@ const handleSubmit = async () => {
       </section>
 
       <!-- 5. Current Vacancies -->
-      <section class="mb-12">
-        <h2 class="text-2xl font-bold mb-6">Current Vacancies</h2>
-        <div 
-          v-for="job in jobPositions" 
-          :key="job.id"
-          class="bg-white rounded-lg border shadow-sm overflow-hidden"
-        >
-          <div class="p-6 border-b bg-gray-50">
-            <h3 class="text-xl font-semibold mb-2">{{ job.title }}</h3>
-            <div class="flex flex-wrap gap-3 text-sm text-gray-600">
-              <span class="inline-flex items-center gap-1">
-                <Icon name="ion:location-outline" class="w-4 h-4" />
-                {{ job.location }}
-              </span>
-              <span class="inline-flex items-center gap-1">
-                <Icon name="ion:time-outline" class="w-4 h-4" />
-                {{ job.type }}
-              </span>
-            </div>
-          </div>
-          <div class="p-6 space-y-6">
-            <div>
-              <h4 class="font-semibold mb-2">Job Description</h4>
-              <p class="text-gray-600">{{ job.description }}</p>
-            </div>
-            <div>
-              <h4 class="font-semibold mb-2">Key Responsibilities</h4>
-              <ul class="text-gray-600 space-y-2">
-                <li v-for="(item, index) in job.keyResponsibilities" :key="index" class="flex items-start gap-2">
-                  <Icon name="ion:ellipse" class="w-2 h-2 text-primary mt-2 flex-shrink-0" />
-                  <span>{{ item }}</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="font-semibold mb-2">Requirements</h4>
-              <ul class="text-gray-600 space-y-2">
-                <li v-for="(req, index) in job.requirements" :key="index" class="flex items-start gap-2">
-                  <Icon name="ion:ellipse" class="w-2 h-2 text-primary mt-2 flex-shrink-0" />
-                  <span>{{ req }}</span>
-                </li>
-              </ul>
+      <section class="mb-12" aria-labelledby="vacancies-heading">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="vacancies-heading" class="text-2xl font-bold">Current Vacancies</h2>
+          <button
+            type="button"
+            class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
+            @click="goToSpontaneousApplication"
+          >
+            <Icon name="ion:paper-plane-outline" class="h-5 w-5" aria-hidden="true" />
+            Spontaneous application
+          </button>
+        </div>
+
+        <p class="mb-6 text-sm text-gray-600">
+          Tap a role to expand the full description. You can also apply without a specific vacancy using the button above.
+        </p>
+
+        <div class="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+          <div v-for="job in jobPositions" :key="job.id">
+            <button
+              type="button"
+              class="flex w-full items-start justify-between gap-4 p-4 text-left transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-5"
+              :aria-expanded="openJobId === job.id"
+              :aria-controls="`job-panel-${job.id}`"
+              @click="toggleJobPanel(job.id)"
+            >
+              <div class="min-w-0 flex-1">
+                <h3 class="text-lg font-semibold text-gray-900">{{ job.title }}</h3>
+                <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-600">
+                  <span class="inline-flex items-center gap-1.5">
+                    <Icon name="ion:location-outline" class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    {{ job.location }}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <Icon name="ion:time-outline" class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    {{ job.type }}
+                  </span>
+                </div>
+              </div>
+              <Icon
+                :name="openJobId === job.id ? 'ion:chevron-up' : 'ion:chevron-down'"
+                class="mt-1 h-6 w-6 shrink-0 text-gray-400"
+                aria-hidden="true"
+              />
+            </button>
+
+            <div
+              v-show="openJobId === job.id"
+              :id="`job-panel-${job.id}`"
+              class="border-t border-gray-100 bg-gray-50/60 px-4 pb-5 pt-4 sm:px-5"
+            >
+              <div class="space-y-5">
+                <div>
+                  <h4 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-500">Overview</h4>
+                  <p class="text-gray-700">{{ job.description }}</p>
+                </div>
+                <div>
+                  <h4 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-500">Key responsibilities</h4>
+                  <ul class="space-y-2 text-gray-700">
+                    <li v-for="(item, index) in job.keyResponsibilities" :key="index" class="flex items-start gap-2">
+                      <Icon name="ion:ellipse" class="mt-2 h-2 w-2 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{{ item }}</span>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-500">Requirements</h4>
+                  <ul class="space-y-2 text-gray-700">
+                    <li v-for="(req, index) in job.requirements" :key="index" class="flex items-start gap-2">
+                      <Icon name="ion:ellipse" class="mt-2 h-2 w-2 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{{ req }}</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="flex flex-col gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  <a
+                    :href="jdDownloadUrl(job.jdFile)"
+                    download
+                    class="inline-flex items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 transition-colors hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <Icon name="ion:document-attach-outline" class="h-5 w-5" aria-hidden="true" />
+                    Download job description
+                  </a>
+                  <button
+                    type="button"
+                    class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    @click="applyForJob(job.id)"
+                  >
+                    Apply for this role
+                    <Icon name="ion:arrow-down" class="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Application Form -->
-      <section class="mb-12">
+      <section
+        id="careers-application-form"
+        ref="applicationFormEl"
+        class="mb-12 scroll-mt-24 md:scroll-mt-28"
+        tabindex="-1"
+      >
         <div class="max-w-2xl mx-auto">
           <div class="bg-white rounded-lg border shadow-sm">
             <div class="p-6 border-b">
@@ -436,7 +671,7 @@ const handleSubmit = async () => {
                       {{ option.title }}
                     </option>
                   </select>
-                  <p v-if="form.position === 'general'" class="text-xs text-gray-500 mt-1">
+                  <p v-if="form.position === 'spontaneous'" class="text-xs text-gray-500 mt-1">
                     We'll keep your CV on file and contact you when a suitable position opens
                   </p>
                 </div>
@@ -447,6 +682,7 @@ const handleSubmit = async () => {
                     CV | Documents <span class="text-red-500">*</span>
                   </label>
                   <input 
+                    :id="fileInputId"
                     ref="fileInput"
                     type="file" 
                     multiple
@@ -455,7 +691,7 @@ const handleSubmit = async () => {
                     @change="handleFileSelect"
                   />
                   <label
-                    :for="`file-input-${Math.random()}`"
+                    :for="fileInputId"
                     :class="[
                       'block border-2 border-dashed rounded-lg p-6 text-center transition-all cursor-pointer',
                       dragOver 

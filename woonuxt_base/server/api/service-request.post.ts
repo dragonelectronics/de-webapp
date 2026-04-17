@@ -135,7 +135,10 @@ export default defineEventHandler(async (event) => {
     const smtpUser = process.env.SMTP_USER
     const smtpPass = process.env.SMTP_PASS
     const smtpFrom = process.env.SMTP_FROM || smtpUser
-    const serviceEmail = process.env.SERVICE_EMAIL || 'service@dragonelectronics.net'
+    const serviceEmail = (process.env.SERVICE_EMAIL || 'service@dragonelectronics.net')
+      .split(',')
+      .map(e => e.trim())
+      .filter(Boolean)
     const siteName = process.env.SITE_NAME || 'Dragon Electronics'
 
     if (!smtpHost || !smtpUser || !smtpPass) {
