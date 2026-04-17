@@ -223,6 +223,7 @@ Submitted via ${siteName} on ${submittedAt}
       auth: { user: smtpUser, pass: smtpPass }
     })
 
+    // --- Internal notification email ---
     try {
       const info = await transporter.sendMail({
         from: smtpFrom,
@@ -232,10 +233,45 @@ Submitted via ${siteName} on ${submittedAt}
         html: emailHtml,
         replyTo: body.email
       })
-      console.log('Email sent:', { messageId: info.messageId, to: serviceEmail, accepted: info.accepted, rejected: info.rejected })
+      console.log('Internal email sent:', { messageId: info.messageId, to: serviceEmail, accepted: info.accepted, rejected: info.rejected })
     } catch (mailError: any) {
-      // Files are safely in Drive — don't fail the request over email issues
-      console.error('Email send failed (files are in Drive):', mailError?.message, '| Drive folder:', folderLink)
+      console.error('Internal email failed (files are in Drive):', mailError?.message, '| Drive folder:', folderLink)
+    }
+
+    // --- Customer confirmation email ---
+    const isCarryIn = body.requestType === 'appointment'
+    const confirmationSubject = isCarryIn
+      ? 'Your Service Appointment at our Service Centre'
+      : 'Your In-Home Service Request'
+
+    const confirmationHtml = `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#333;">
+        <p>Hello ${body.firstName},</p>
+        <p>Thank you for contacting Dragon Electronics Service Centre. One of our representatives will get in touch with you at the earliest convenience to schedule the appointment date.</p>
+        ${isCarryIn ? `
+        <p>Here is our Service Centre Location:<br>
+          <a href="https://maps.app.goo.gl/6259scT7eDf82bcQ9" style="color:#CC0044;">https://maps.app.goo.gl/6259scT7eDf82bcQ9</a>
+        </p>` : ''}
+        <p>Thank you and Best Regards,<br>
+        <strong>Dragon Electronics Service Team</strong><br>
+        <a href="tel:+23059611888" style="color:#CC0044;">+230 5961-1888</a><br>
+        <em>Dragon Electronics | OUR PROMISE THE SERVICE</em></p>
+      </div>
+    `
+
+    const confirmationText = `Hello ${body.firstName},\n\nThank you for contacting Dragon Electronics Service Centre. One of our representatives will get in touch with you at the earliest convenience to schedule the appointment date.\n\n${isCarryIn ? 'Here is our Service Centre Location:\nhttps://maps.app.goo.gl/6259scT7eDf82bcQ9\n\n' : ''}Thank you and Best Regards,\nDragon Electronics Service Team\n+230 5961-1888\nDragon Electronics | OUR PROMISE THE SERVICE`
+
+    try {
+      await transporter.sendMail({
+        from: smtpFrom,
+        to: body.email,
+        subject: confirmationSubject,
+        text: confirmationText,
+        html: confirmationHtml
+      })
+      console.log('Confirmation email sent to customer:', body.email)
+    } catch (mailError: any) {
+      console.error('Confirmation email failed:', mailError?.message)
     }
 
     console.log('Service request processed:', {
