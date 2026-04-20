@@ -12,6 +12,11 @@ const updatePaymentMethod = (value: any) => {
   emits('update:modelValue', value);
 };
 
+const gridClass = computed(() => {
+  const count = props.paymentGateways?.nodes?.length ?? 0;
+  return count <= 4 ? 'grid-cols-2' : 'grid-cols-3';
+});
+
 const gatewayIconMap: Record<string, string> = {
   bacs: '/icons/payment-provider-icons/MCB_Juice.svg',
   cheque: '/icons/payment-provider-icons/SBM2.svg',
@@ -34,7 +39,7 @@ watch(
 </script>
 
 <template>
-  <div class="grid grid-cols-3 gap-2">
+  <div class="grid gap-2" :class="gridClass">
     <div
       v-for="gateway in paymentGateways?.nodes"
       :key="gateway.id"
@@ -53,7 +58,7 @@ watch(
       <span class="text-xs font-medium leading-tight whitespace-nowrap" v-html="gateway.title" />
       <icon name="ion:checkmark-circle" size="16" class="ml-auto text-primary checkmark opacity-0 shrink-0" />
     </div>
-    <div v-if="activePaymentMethod.description" class="prose block w-full w-max">
+    <div v-if="activePaymentMethod.description" class="prose col-span-full w-full">
       <p class="text-sm text-gray-500" v-html="activePaymentMethod.description" />
     </div>
   </div>
