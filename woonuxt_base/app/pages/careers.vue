@@ -423,7 +423,7 @@ const handleSubmit = async () => {
 <template>
   <div class="min-h-screen bg-white">
     <!-- Hero Section with Image -->
-    <section class="relative h-64 md:h-80 lg:h-[36rem] bg-gray-200 overflow-hidden">
+    <section class="relative h-[24rem] md:h-80 lg:h-[36rem] bg-gray-200 overflow-hidden">
       <img 
         src="/images/career/careers-hero.png" 
         alt="Join Dragon Electronics Team" 
