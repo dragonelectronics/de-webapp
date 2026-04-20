@@ -63,7 +63,7 @@ const { wishlistLink } = useAuth();
           <p class="text-xs text-gray-400 text-center mb-4 md:hidden">All prices include VAT</p>
           <div class="flex items-center justify-between w-full">
             <p class="text-xs text-gray-400">
-              <a href="/" target="_blank" class="hover:text-white transition-colors">Dragon Electronics 2025 V2</a>
+              <a href="/" target="_blank" class="hover:text-white transition-colors">Dragon Electronics 2026</a>
               <a href="https://nazeemkhodabux.com" title="Khodabux Nazeem- Senior Full Stack Developer" target="_blank" class="hover:text-white transition-colors">.</a>
             </p>
             <p class="text-xs text-gray-400 text-center hidden md:block">All prices include VAT</p>
