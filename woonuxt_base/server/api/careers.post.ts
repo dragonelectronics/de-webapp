@@ -1,8 +1,12 @@
 /**
  * Careers Form API Endpoint
- * Handles job application submissions with file attachments via SMTP
+ * CV files are uploaded to the Careers Google Drive account.
+ * Internal notification email is sent to the careers Gmail (dragonelectronics.hr@gmail.com).
+ * The Apps Script in that Gmail inbox forwards to internal HR staff.
+ * Confirmation email is sent directly to the applicant.
  */
 import nodemailer from 'nodemailer'
+import { createCareersFolder, uploadFileToCareersDrive } from '../utils/googleDrive'
 
 interface Attachment {
   filename: string
@@ -15,6 +19,7 @@ interface CareerFormData {
   email: string
   phone: string
   position: string
+  message?: string
   attachments: Attachment[]
 }
 
@@ -48,6 +53,25 @@ export default defineEventHandler(async (event) => {
       }
     }
 
+    // --- Google Drive upload (Careers account) ---
+    const now = new Date()
+    const dateStr = now.toLocaleDateString('en-GB', { timeZone: 'Indian/Mauritius' }).split('/').reverse().join('-')
+    const timeStr = now.toLocaleTimeString('en-GB', { timeZone: 'Indian/Mauritius', hour: '2-digit', minute: '2-digit' }).replace(':', '-')
+    const folderName = `${dateStr} ${timeStr} - ${body.fullName} - ${body.position}`
+
+    let folderLink: string | undefined
+
+    try {
+      const { folderId, folderLink: link } = await createCareersFolder(folderName)
+      folderLink = link
+      await Promise.all(
+        body.attachments.map(a => uploadFileToCareersDrive(folderId, a.filename, a.contentType, a.content))
+      )
+      console.log('Career files uploaded to Drive:', { folderName, folderLink, files: body.attachments.map(a => a.filename) })
+    } catch (driveError: any) {
+      console.error('Careers Drive upload failed:', driveError?.message)
+    }
+
     // --- SMTP config ---
     const smtpHost = process.env.SMTP_HOST
     const smtpPort = parseInt(process.env.SMTP_PORT || '587')
@@ -55,25 +79,14 @@ export default defineEventHandler(async (event) => {
     const smtpUser = process.env.SMTP_USER
     const smtpPass = process.env.SMTP_PASS
     const smtpFrom = process.env.SMTP_FROM || smtpUser
-    // Split comma-separated addresses into an array so Nodemailer handles each recipient correctly
-    const careersEmail = (process.env.CAREERS_EMAIL || process.env.CONTACT_EMAIL || 'hr@dragonelectronics.net')
-      .split(',')
-      .map(e => e.trim())
-      .filter(Boolean)
+    // External Gmail inbox — Apps Script in this account forwards to internal HR staff
+    const careersEmail = process.env.CAREERS_EMAIL || 'dragonelectronics.hr@gmail.com'
     const noReplyFrom = process.env.SMTP_NOREPLY || `"Dragon Electronics" <noreply@dragonelectronics.mu>`
     const siteName = process.env.SITE_NAME || 'Dragon Electronics'
-    const now = new Date()
     const submittedAt = now.toLocaleString('en-GB', { timeZone: 'Indian/Mauritius' })
 
     if (!smtpHost || !smtpUser || !smtpPass) {
-      console.warn('SMTP not configured — application logged only:', {
-        fullName: body.fullName,
-        email: body.email,
-        phone: body.phone,
-        position: body.position,
-        attachments: body.attachments.map(a => a.filename),
-        timestamp: now.toISOString()
-      })
+      console.warn('SMTP not configured — emails skipped. Drive folder:', folderLink)
       return { success: true, message: 'Application received. We will review and contact you soon.' }
     }
 
@@ -85,6 +98,11 @@ export default defineEventHandler(async (event) => {
     })
 
     const emailSubject = `[Careers] Job Application: ${body.position} – ${body.fullName}`
+
+    const messageRow = body.message?.trim()
+      ? `<tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;width:180px;vertical-align:top;">Message</td><td style="padding:8px;border:1px solid #ddd;white-space:pre-wrap;">${body.message.trim()}</td></tr>`
+      : ''
+
     const emailHtml = `
       <h2 style="color:#CC0044;">New Job Application</h2>
       <table style="border-collapse:collapse;width:100%;max-width:600px;margin-bottom:20px;">
@@ -92,23 +110,35 @@ export default defineEventHandler(async (event) => {
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Full Name</td><td style="padding:8px;border:1px solid #ddd;">${body.fullName}</td></tr>
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Email</td><td style="padding:8px;border:1px solid #ddd;"><a href="mailto:${body.email}">${body.email}</a></td></tr>
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Phone</td><td style="padding:8px;border:1px solid #ddd;"><a href="tel:${body.phone}">${body.phone}</a></td></tr>
-        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Attachments</td><td style="padding:8px;border:1px solid #ddd;">${body.attachments.map(a => a.filename).join(', ')}</td></tr>
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Files</td><td style="padding:8px;border:1px solid #ddd;">${body.attachments.map(a => a.filename).join(', ')}</td></tr>
+        ${messageRow}
       </table>
-      <p style="margin-top:20px;color:#999;font-size:11px;border-top:1px solid #eee;padding-top:10px;">
+      ${folderLink
+        ? `<a href="${folderLink}" target="_blank" style="display:inline-block;padding:12px 24px;background:#CC0044;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;font-size:14px;">View CV &amp; Documents in Google Drive</a>`
+        : '<p style="color:#cc0000;">⚠ Drive upload failed — please check server logs.</p>'
+      }
+      <p style="margin-top:30px;color:#999;font-size:11px;border-top:1px solid #eee;padding-top:10px;">
         Submitted via ${siteName} careers page on ${submittedAt}
       </p>
     `
 
-    const emailText = `New Job Application\n\nPosition: ${body.position}\nFull Name: ${body.fullName}\nEmail: ${body.email}\nPhone: ${body.phone}\nAttachments: ${body.attachments.map(a => a.filename).join(', ')}\n\n---\nSubmitted via ${siteName} careers page on ${submittedAt}`
+    const emailText = [
+      'New Job Application',
+      '',
+      `Position:  ${body.position}`,
+      `Full Name: ${body.fullName}`,
+      `Email:     ${body.email}`,
+      `Phone:     ${body.phone}`,
+      `Files:     ${body.attachments.map(a => a.filename).join(', ')}`,
+      body.message?.trim() ? `\nMessage:\n${body.message.trim()}` : '',
+      '',
+      folderLink ? `View CV & Documents: ${folderLink}` : 'Drive upload failed — check server logs.',
+      '',
+      '---',
+      `Submitted via ${siteName} careers page on ${submittedAt}`
+    ].filter(Boolean).join('\n')
 
-    const mailAttachments = body.attachments.map(attachment => ({
-      filename: attachment.filename,
-      content: Buffer.from(attachment.content, 'base64'),
-      contentType: attachment.contentType
-    }))
-
-    // --- Internal notification with CV attachments ---
-    // TEMP DEBUG: attachments disabled to test whether the recipient server is stripping them
+    // --- Internal notification → careers Gmail → Apps Script forwards to HR staff ---
     try {
       const info = await transporter.sendMail({
         from: smtpFrom,
@@ -116,12 +146,11 @@ export default defineEventHandler(async (event) => {
         subject: emailSubject,
         text: emailText,
         html: emailHtml,
-        replyTo: body.email,
-        // attachments: mailAttachments
+        replyTo: body.email
       })
-      console.log('Career application email sent:', { messageId: info.messageId, to: careersEmail, accepted: info.accepted, rejected: info.rejected })
+      console.log('Career notification sent to Gmail:', { messageId: info.messageId, accepted: info.accepted, rejected: info.rejected })
     } catch (mailError: any) {
-      console.error('Career application email failed:', mailError?.message)
+      console.error('Career notification email failed:', mailError?.message)
     }
 
     // --- Applicant confirmation ---
@@ -172,6 +201,7 @@ export default defineEventHandler(async (event) => {
       fullName: body.fullName,
       email: body.email,
       position: body.position,
+      driveFolder: folderLink,
       timestamp: now.toISOString()
     })
 

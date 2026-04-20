@@ -90,7 +90,7 @@ const jobPositions: JobPosition[] = [
       'Maintain vehicle cleanliness and follow safety regulations'
     ],
     requirements: [
-      'Form 3',
+      'Form 3 / Grade 9',
       'Valid and clean private vehicle driving licence (2.5T)',
       'Previous delivery experience is an advantage',
       'Good communication and customer service skills',
@@ -114,7 +114,7 @@ const jobPositions: JobPosition[] = [
       'Maintain vehicle condition and follow health and safety rules'
     ],
     requirements: [
-      'Form 3',
+      'Form 3 / Grade 9',
       'Valid, clean goods vehicle driving licence',
       'Experience in a similar role preferred',
       'Good sense of responsibility and time management',
@@ -202,7 +202,8 @@ const form = reactive({
   fullName: '',
   email: '',
   phone: '',
-  position: ''
+  position: '',
+  message: ''
 });
 
 onMounted(async () => {
@@ -391,6 +392,7 @@ const handleSubmit = async () => {
         email: form.email,
         phone: form.phone,
         position: positionTitle,
+        message: form.message,
         attachments
       }
     })
@@ -402,6 +404,7 @@ const handleSubmit = async () => {
     form.email = ''
     form.phone = ''
     form.position = ''
+    form.message = ''
     files.value = []
     fileError.value = ''
 
@@ -674,6 +677,20 @@ const handleSubmit = async () => {
                   <p v-if="form.position === 'spontaneous'" class="text-xs text-gray-500 mt-1">
                     We'll keep your CV on file and contact you when a suitable position opens
                   </p>
+                </div>
+
+                <!-- Message -->
+                <div>
+                  <label for="message" class="block text-sm font-medium mb-1">
+                    Additional Message <span class="text-gray-400 font-normal">(optional)</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    v-model="form.message"
+                    rows="4"
+                    placeholder="Anything you'd like to add — availability, motivation, questions..."
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white resize-y text-sm"
+                  />
                 </div>
 
                 <!-- File Upload -->

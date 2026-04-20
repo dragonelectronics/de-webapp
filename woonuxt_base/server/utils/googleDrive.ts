@@ -1,25 +1,37 @@
 import { google } from 'googleapis'
 import { Readable } from 'stream'
 
-function getAuthClient() {
-  const clientId = process.env.GOOGLE_CLIENT_ID
-  const clientSecret = process.env.GOOGLE_CLIENT_SECRET
-  const refreshToken = process.env.GOOGLE_REFRESH_TOKEN
-
-  if (!clientId || !clientSecret || !refreshToken) {
-    throw new Error('Missing GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, or GOOGLE_REFRESH_TOKEN env vars.')
-  }
-
+function getAuthClient(clientId: string, clientSecret: string, refreshToken: string) {
   const auth = new google.auth.OAuth2(clientId, clientSecret)
   auth.setCredentials({ refresh_token: refreshToken })
   return auth
+}
+
+function getServiceAuthClient() {
+  const clientId = process.env.GOOGLE_CLIENT_ID
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET
+  const refreshToken = process.env.GOOGLE_REFRESH_TOKEN
+  if (!clientId || !clientSecret || !refreshToken) {
+    throw new Error('Missing GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, or GOOGLE_REFRESH_TOKEN env vars.')
+  }
+  return getAuthClient(clientId, clientSecret, refreshToken)
+}
+
+function getCareersAuthClient() {
+  const clientId = process.env.GOOGLE_CAREERS_CLIENT_ID
+  const clientSecret = process.env.GOOGLE_CAREERS_CLIENT_SECRET
+  const refreshToken = process.env.GOOGLE_CAREERS_REFRESH_TOKEN
+  if (!clientId || !clientSecret || !refreshToken) {
+    throw new Error('Missing GOOGLE_CAREERS_CLIENT_ID, GOOGLE_CAREERS_CLIENT_SECRET, or GOOGLE_CAREERS_REFRESH_TOKEN env vars.')
+  }
+  return getAuthClient(clientId, clientSecret, refreshToken)
 }
 
 export async function createRequestFolder(folderName: string): Promise<{ folderId: string; folderLink: string }> {
   const parentFolderId = process.env.GOOGLE_DRIVE_FOLDER_ID
   if (!parentFolderId) throw new Error('Missing GOOGLE_DRIVE_FOLDER_ID env var.')
 
-  const auth = getAuthClient()
+  const auth = getServiceAuthClient()
   const drive = google.drive({ version: 'v3', auth })
 
   const folder = await drive.files.create({
@@ -49,7 +61,61 @@ export async function uploadFileToDrive(
   contentType: string,
   base64Content: string
 ): Promise<void> {
-  const auth = getAuthClient()
+  const auth = getServiceAuthClient()
+  const drive = google.drive({ version: 'v3', auth })
+
+  const buffer = Buffer.from(base64Content, 'base64')
+  const stream = Readable.from(buffer)
+
+  await drive.files.create({
+    requestBody: {
+      name: filename,
+      parents: [folderId]
+    },
+    media: {
+      mimeType: contentType,
+      body: stream
+    },
+    fields: 'id'
+  })
+}
+
+// --- Careers Drive (separate Google account) ---
+
+export async function createCareersFolder(folderName: string): Promise<{ folderId: string; folderLink: string }> {
+  const parentFolderId = process.env.GOOGLE_DRIVE_CAREERS_FOLDER_ID
+  if (!parentFolderId) throw new Error('Missing GOOGLE_DRIVE_CAREERS_FOLDER_ID env var.')
+
+  const auth = getCareersAuthClient()
+  const drive = google.drive({ version: 'v3', auth })
+
+  const folder = await drive.files.create({
+    requestBody: {
+      name: folderName,
+      mimeType: 'application/vnd.google-apps.folder',
+      parents: [parentFolderId]
+    },
+    fields: 'id'
+  })
+
+  const folderId = folder.data.id!
+
+  await drive.permissions.create({
+    fileId: folderId,
+    requestBody: { role: 'reader', type: 'anyone' }
+  })
+
+  const folderLink = `https://drive.google.com/drive/folders/${folderId}`
+  return { folderId, folderLink }
+}
+
+export async function uploadFileToCareersDrive(
+  folderId: string,
+  filename: string,
+  contentType: string,
+  base64Content: string
+): Promise<void> {
+  const auth = getCareersAuthClient()
   const drive = google.drive({ version: 'v3', auth })
 
   const buffer = Buffer.from(base64Content, 'base64')
