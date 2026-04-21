@@ -9,20 +9,20 @@
               <!-- Slide 1: September Pick -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/nwb_styler.avif')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/UA8F1CX_BUYNOW.avif')"></div>
               </div>
 
               <!-- Slide 2: Air Conditioner Promo -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/nwb_dehumidifier.avif')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/T21H7MAUR_BUYNOW.avif')"></div>
               </div>
 
               <!-- Slide 3: WhatsApp Support -->
-              <div class="swiper-slide relative">
+              <!-- <div class="swiper-slide relative"> -->
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/nwb_vc.avif')"></div>
-              </div>
+                <!-- <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/nwb_vc.avif')"></div> -->
+              <!-- </div> -->
             </div>
           </div>
           
@@ -30,14 +30,8 @@
           <div class="bg-black rounded-b-[60px] px-8 py-8">
             <div class="flex justify-center justify-center items-center gap-3">
               <!-- Progress indicators -->
-              <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
-                <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[0] + '%' }"></div>
-              </div>
-              <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
-                <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[1] + '%' }"></div>
-              </div>
-              <div class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
-                <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: slideProgress[2] + '%' }"></div>
+              <div v-for="(_, i) in slideCount" :key="i" class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
+                <div class="h-full bg-accent rounded-full transition-all duration-100 ease-linear" :style="{ width: (slideProgress[i] ?? 0) + '%' }"></div>
               </div>
 
               <!-- Control buttons -->
@@ -99,15 +93,12 @@
           <!-- Bottom: WhatsApp Banner -->
           <div class="flex-1">
             <Banner
-              image-src="/images/hero/xboomwilliam.avif"
+              image-src="/images/hero/monitor_BUYNOW.avif"
               alt="LG xboom Stage 301 - Now Available"
-              button-text="Shop Now"
               content-position="left"
               content-alignment="left"
               verticalAlign="bottom"
               text-color="light"
-              button-variant="accent"
-              @button-click="handleXboomClick"
             />
           </div>
         </div>
@@ -121,7 +112,8 @@ const swiperContainer = ref<HTMLElement>()
 const swiper = ref<any>(null)
 const swiperId = ref<string>('')
 const isPaused = ref(false)
-const slideProgress = ref<[number, number, number]>([0, 0, 0])
+const slideCount = ref(0)
+const slideProgress = ref<number[]>([])
 const currentSlide = ref(0)
 const progressInterval = ref<any>(null)
 
@@ -130,13 +122,11 @@ const startProgressAnimation = () => {
     clearInterval(progressInterval.value)
   }
   
-  // Ensure currentSlide is within bounds
-  if (currentSlide.value < 0 || currentSlide.value >= 3) {
+  if (currentSlide.value < 0 || currentSlide.value >= slideCount.value) {
     currentSlide.value = 0
   }
   
-  // Reset all progress bars
-  slideProgress.value = [0, 0, 0]
+  slideProgress.value = Array(slideCount.value).fill(0)
   
   // Start progress animation for current slide
   const slideDuration = 7000 // 5 seconds
@@ -145,7 +135,7 @@ const startProgressAnimation = () => {
   
   progressInterval.value = setInterval(() => {
     if (!isPaused.value) {
-      const idx = (Math.max(0, Math.min(2, Number(currentSlide.value) || 0)) as 0 | 1 | 2)
+      const idx = Math.max(0, Math.min(slideCount.value - 1, Number(currentSlide.value) || 0))
       slideProgress.value[idx] = (slideProgress.value[idx] ?? 0) + progressIncrement
       
       if ((slideProgress.value[idx] ?? 0) >= 100) {
@@ -192,6 +182,9 @@ onMounted(async () => {
   if (result) {
     swiper.value = result.swiper;
     swiperId.value = result.id;
+    const total = swiperContainer.value?.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length ?? 0
+    slideCount.value = total
+    slideProgress.value = Array(total).fill(0)
   }
 })
 

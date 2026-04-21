@@ -5,6 +5,7 @@ interface Props {
   // Fetching options - if products not provided, fetch using these
   categorySlug?: string | string[];
   featured?: boolean;
+  include?: number[];
   first?: number;
   limit?: number;
   orderby?: string;
@@ -55,12 +56,15 @@ const swiperId = ref<string>('');
 const fetchedProducts = ref<any[]>([]);
 
 // Only fetch if products are not provided
-if (!props.products && (props.featured || props.categorySlug)) {
+if (!props.products && (props.featured || props.categorySlug || props.include?.length)) {
   const queryParams: any = {
     orderby: props.orderby || 'DATE'
   };
 
-  if (props.featured) {
+  if (props.include?.length) {
+    queryParams.include = props.include;
+    queryParams.first = props.include.length;
+  } else if (props.featured) {
     queryParams.featured = true;
     queryParams.limit = props.limit || 8;
   } else if (props.categorySlug) {

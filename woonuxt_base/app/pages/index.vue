@@ -105,8 +105,8 @@ useHead({
   </section>
 
     <Banner 
-      image-src="/images/banners/SolardomBannerDesktop.avif"
-      alt="SolarDom Banner"
+      image-src="/images/hero/S65TR_BUYNOW.avif"
+      alt="S65TR"
       class="rounded-[140px]"
     />
     <section class="py-16 container gap-y-4">
@@ -117,76 +117,42 @@ useHead({
         card-type="alternate"
       /> -->
 <ProductCarousel
-  category-slug="microwave"
-  :first="8"
-  orderby="DATE"
+  :include="[700, 720, 717, 724]"
   card-type="alternate"
 />
     </section>
 
-    <!-- Promotional Deals Section -->
-  <!-- <section class="container mb-8">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-8 md:mb-12">
-        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 text-gray-900">Special Offers</h2>
-        <p class="text-base md:text-lg text-gray-600">Don't miss out on our latest deals and promotions</p>
-      </div>
-       -->
-      <!-- Promo Cards Grid -->
-      <!-- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-
-        <PromoCard
-          image-src="/images/callout-cards/aristonhobpromo.avif"
-          heading="Save up to 40% on select LG monitors"
-          button-text="Shop Now"
-          link="/products"
-        />
-        
-        <PromoCard
-          image-src="/images/callout-cards/magicremotefeatures.avif"
-          heading="Save up to 40% on select LG monitors"
-          button-text="Shop Now"
-          link="/products"
-        />
-        
-        <PromoCard
-          image-src="/images/callout-cards/wearehiring.avif"
-          heading="Save up to 40% on select ultra-large 2025 LG TVs"
-          button-text="Shop Now"
-          link="/products"
-        />
-
-        <PromoCard
-          image-src="/images/callout-cards/CARE&MAINTENACE.avif"
-          heading="Save 30-56% on select home appliances"
-          button-text="Shop Now"
-          link="/products"
-        />
-      </div>
-    </div>
-  </section> -->
     <!-- Category Carousels -->
     <section class="container gap-y-4">
       <ProductCarousel
-        category-slug="vacuum-cleaner"
-        :first="8"
-        orderby="DATE"
+        :include="[734, 615, 607, 583]"
         card-type="alternate"
-        :slidesPerView="4"
       />
     </section>
     
-    <!-- Add more carousels easily - just copy the section above and change the category-slug! -->
-    <!-- Example for microwave:
-    <section class="container gap-y-4">
+ <!-- Category Carousels -->
+ <section class="container gap-y-4">
       <ProductCarousel
-        category-slug="microwave"
-        :first="8"
-        orderby="DATE"
+        :include="[693, 2007, 2058]"
         card-type="alternate"
       />
     </section>
-    -->
+
+    <!-- Category Carousels -->
+ <section class="container gap-y-4">
+      <ProductCarousel
+        :include="[174, 587, 555]"
+        card-type="alternate"
+      />
+    </section>
+
+     <!-- Category Carousels -->
+ <section class="container gap-y-4">
+      <ProductCarousel
+        :include="[538, 2521, 2501, 682]"
+        card-type="alternate"
+      />
+    </section>
 
         </main>
 </template>
