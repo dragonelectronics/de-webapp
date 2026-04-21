@@ -688,7 +688,7 @@ const handleSubmit = async () => {
                     id="message"
                     v-model="form.message"
                     rows="4"
-                    placeholder="Anything you'd like to add — availability, motivation, questions..."
+                    placeholder="Anything you'd like to add - cover letter, availability, motivation, questions..."
                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white resize-y text-sm"
                   />
                 </div>

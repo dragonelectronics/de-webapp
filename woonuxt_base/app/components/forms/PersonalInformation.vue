@@ -19,7 +19,10 @@
       </div>
 
       <div class="w-full">
-        <label for="username" class="block text-sm font-medium mb-1">{{ $t('messages.account.username') }} ({{ $t('messages.general.readOnly') }})</label>
+        <label for="username" class="block text-sm font-medium mb-1">
+          {{ $t('messages.account.username') }}
+          <span class="ml-1 text-xs font-normal text-gray-400">({{ $t('messages.general.readOnly') }})</span>
+        </label>
         <input id="username" v-model="customer.username" placeholder="johndoe" autocomplete="username" type="text" readonly class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-500 cursor-not-allowed" />
       </div>
 

@@ -92,7 +92,7 @@ useHead({
           v-for="brand in brands"
           :key="brand.name"
           :href="`/brand/${brand.slug}`"
-          class="bg-stone-50 rounded-lg shadow-sm p-6 md:p-8 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 flex items-center justify-center"
+          class="bg-white rounded-lg shadow-sm p-6 md:p-8 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 flex items-center justify-center"
         >
           <img
             :src="brand.logo"
