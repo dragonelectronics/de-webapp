@@ -422,7 +422,7 @@ const handleSubmit = async () => {
         <div class="container mx-auto px-4 text-center text-white">
           <p class="text-xs md:text-sm uppercase tracking-widest text-white/70 mb-3">Dragon Electronics Service Centre</p>
           <h1 class="text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg leading-tight">
-            Expert Appliance Service,<br class="hidden sm:block" /> Your Way
+            Expert Appliance Support,<br class="hidden sm:block" /> Your Way
           </h1>
           <p class="text-sm md:text-lg max-w-xl mx-auto mb-8 text-white/90 drop-shadow-md">
             Bring your appliances to us or let our team come to you. Choose the service that suits you best.

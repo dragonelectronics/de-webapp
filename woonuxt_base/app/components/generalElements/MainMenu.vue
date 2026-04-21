@@ -304,8 +304,8 @@ const closeBusinessDropdown = () => {
                   </svg>
                 </div>
                 <div>
-                  <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Care Support</span>
-                  <p class="text-xs text-gray-500">Get help with your care needs</p>
+                  <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Service Request</span>
+                  <p class="text-xs text-gray-500">Get expert appliance support</p>
                 </div>
               </NuxtLink>
             </div>
