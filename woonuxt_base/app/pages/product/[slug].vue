@@ -143,7 +143,7 @@ const handleAddToCartSticky = async () => {
     const hasAccessories = selectedAccessories.value.length > 0;
     const hasAirconInstallation = installationFeeAmount.value > 0;
     const hasFlatInstallation = deliveryInstallationFee.value > 0;
-    const hasDelivery = deliveryFeeAmount.value > 0 && !hideDeliverySection.value;
+    const hasDelivery = deliveryFeeAmount.value > 0;
     const hasRemovalCartAway = removalCartAwayFees.value.length > 0;
     
     if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery || hasRemovalCartAway) {
@@ -222,7 +222,7 @@ const handleAddToCartForm = async () => {
     const hasAccessories = selectedAccessories.value.length > 0;
     const hasAirconInstallation = installationFeeAmount.value > 0;
     const hasFlatInstallation = deliveryInstallationFee.value > 0;
-    const hasDelivery = deliveryFeeAmount.value > 0 && !hideDeliverySection.value;
+    const hasDelivery = deliveryFeeAmount.value > 0;
     const hasRemovalCartAway = removalCartAwayFees.value.length > 0;
     
     if (hasAccessories || hasAirconInstallation || hasFlatInstallation || hasDelivery || hasRemovalCartAway) {
@@ -446,35 +446,15 @@ const showInstallationCalculator = computed(() => {
   return isAirConditioner(product.value) && productExtensions.value?.installation_fee;
 });
 
-// Hide delivery floor section when user opted for installation (aircon or kitchen hood)
-const hideDeliverySection = computed(() => {
-  const isAircon = isAirConditioner(product.value);
-  const isKitchenHood = getProductCategorySlug(product.value) === 'kitchen-hood';
-  const hasAirconInstallation = installationFeeAmount.value > 0;
-  const hasFlatInstallation = deliveryInstallationFee.value > 0;
-  return (isAircon && hasAirconInstallation) || (isKitchenHood && hasFlatInstallation);
-});
-
 // Show removal/cart away fee notice for aircons (both fees) and all appliances except small appliance (cart away only)
 const showRemovalCartAwaySection = computed(() => {
   return product.value && !isSmallAppliance(product.value);
 });
 
-// Hide entire delivery options when user has both "wall bracket" and "installation" in selected accessories (TV bundle)
-const hasWallBracketAndInstallationAccessories = computed(() => {
-  if (!selectedAccessories.value?.length) return false;
-  const wallBracketPattern = /wall\s*(bracket|mount|mounting)/i;
-  const installationPattern = /installation/i;
-  const hasWallBracket = selectedAccessories.value.some(acc => wallBracketPattern.test(acc.name));
-  const hasInstallation = selectedAccessories.value.some(acc => installationPattern.test(acc.name));
-  return hasWallBracket && hasInstallation;
-});
-
 // Check if this product requires delivery options and/or flat installation
 const showDeliveryOptions = computed(() => {
   return requiresDeliveryOptions(product.value) &&
-         (productExtensions.value?.flat_installation_fee || productExtensions.value?.delivery_options) &&
-         !hasWallBracketAndInstallationAccessories.value;
+         (productExtensions.value?.flat_installation_fee || productExtensions.value?.delivery_options);
 });
 
 // Check if this is an EOL (End of Life) product - Mobile or Laptop
@@ -524,7 +504,7 @@ const totalPrice = computed(() => {
   const accessoriesTotal = selectedAccessories.value.reduce((sum, acc) => sum + acc.price, 0);
   const installationTotal = installationFeeAmount.value || 0;
   const deliveryInstallTotal = deliveryInstallationFee.value || 0;
-  const deliveryTotal = hideDeliverySection.value ? 0 : (deliveryFeeAmount.value || 0);
+  const deliveryTotal = deliveryFeeAmount.value || 0;
   const removalCartAwayTotal = removalCartAwayFees.value.reduce((sum, item) => sum + item.price, 0);
   return basePrice + accessoriesTotal + installationTotal + deliveryInstallTotal + deliveryTotal + removalCartAwayTotal;
 });
@@ -890,7 +870,6 @@ onMounted(async () => {
                 v-if="showDeliveryOptions"
                 :installation-fee="productExtensions.flat_installation_fee"
                 :delivery-options="productExtensions.delivery_options"
-                :show-delivery-section="!hideDeliverySection"
                 @delivery-changed="handleDeliveryChange"
                 class="mb-6 md:mb-8"
               />
