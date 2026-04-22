@@ -1,13 +1,9 @@
 export default defineNuxtPlugin(async (nuxtApp) => {
-  // Pre-import dependencies to prevent cart button reloads
   if (!import.meta.env.SSR) {
     try {
-      // Pre-import @vueuse/core to prevent optimization reloads
       await import('@vueuse/core');
-      // Pre-import @stripe/stripe-js to prevent optimization reloads  
-      await import('@stripe/stripe-js');
     } catch (error) {
-      console.warn('Failed to pre-import dependencies:', error);
+      console.warn('Failed to pre-import @vueuse/core:', error);
     }
   }
 

@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { loadStripe } from '@stripe/stripe-js';
-import type { Stripe, StripeElements, CreateSourceData, StripeCardElement } from '@stripe/stripe-js';
-
 const { t } = useI18n();
 const { query } = useRoute();
 const { cart, isUpdatingCart, paymentGateways, refreshCart } = useCart();
@@ -10,8 +7,6 @@ const { orderInput, isProcessingOrder, processCheckout } = useCheckout();
 const rcfPhone = ref('');
 const isRCFValid = ref(false);
 const locationPin = ref('');
-const runtimeConfig = useRuntimeConfig();
-const stripeKey = typeof runtimeConfig.public?.STRIPE_PUBLISHABLE_KEY === 'string' ? runtimeConfig.public.STRIPE_PUBLISHABLE_KEY : null;
 
 // Ensure cart & payment gateways are loaded on checkout (handles client-side navigation)
 onMounted(async () => {
@@ -39,10 +34,6 @@ const isCheckoutDisabled = computed(() => {
 });
 
 const isInvalidEmail = ref(false);
-// DISABLED STRIPE FOR TESTING
-// const stripe: Stripe | null = stripeKey ? await loadStripe(stripeKey) : null;
-const stripe: Stripe | null = null;
-const elements = ref();
 const isPaid = ref(false);
 
 const hasShippingMethods = computed(() => {
@@ -121,16 +112,8 @@ const payNow = async () => {
       isPaid.value = false;
       orderInput.value.transactionId = `rcf_${new Date().getTime()}`;
     } else {
-      // DISABLED STRIPE PROCESSING FOR TESTING
-      // Skip Stripe payment intent and processing
-      console.log('Stripe processing disabled for testing');
-      
-      // Set default values for non-Stripe payments
       isPaid.value = false;
       orderInput.value.transactionId = new Date().getTime().toString();
-      
-      // Add a note that this is a test order
-      orderInput.value.metaData.push({ key: '_test_order', value: 'true' });
     }
 
     if (locationPin.value.trim()) {
@@ -149,10 +132,6 @@ const payNow = async () => {
     const errorMessage = error?.message || error?.gqlErrors?.[0]?.message || 'There was an error processing your order. Please try again.';
     alert(errorMessage);
   }
-};
-
-const handleStripeElement = (stripeElements: StripeElements): void => {
-  elements.value = stripeElements;
 };
 
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
@@ -244,10 +223,6 @@ useSeoMeta({
           <div v-if="filteredPaymentGateways?.nodes?.length" class="mt-2 col-span-full">
             <h2 class="mb-4 text-xl font-semibold">{{ t('messages.billing.paymentOptions') }}</h2>
             <PaymentOptions v-model="orderInput.paymentMethod" class="mb-4" :paymentGateways="filteredPaymentGateways" />
-            <!-- DISABLED STRIPE ELEMENT FOR TESTING -->
-            <!-- <StripeElement v-if="stripe" v-show="orderInput.paymentMethod?.id === 'stripe'" :stripe="stripe" @updateElement="handleStripeElement" /> -->
-            
-            <!-- Rogers Capital Payment Form -->
             <RogersCapitalPayment 
               v-if="cart?.total && orderInput.paymentMethod?.id"
               :selected-payment-method="orderInput.paymentMethod"
@@ -307,8 +282,7 @@ useSeoMeta({
 .checkout-form input[type='tel'],
 .checkout-form input[type='password'],
 .checkout-form textarea,
-.checkout-form select,
-.checkout-form .StripeElement {
+.checkout-form select {
   @apply bg-white border rounded-md outline-none border-gray-300 shadow-sm w-full py-2 px-4;
 }
 
@@ -321,7 +295,4 @@ useSeoMeta({
   @apply block text-sm font-medium mb-1;
 }
 
-.checkout-form .StripeElement {
-  padding: 1rem 0.75rem;
-}
 </style>

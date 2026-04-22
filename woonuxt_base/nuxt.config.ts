@@ -25,7 +25,6 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon/android-chrome-192x192.png' },
         { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/favicon/android-chrome-512x512.png' },
         { rel: 'manifest', href: '/favicon/site.webmanifest' },
-        { rel: 'stylesheet', href: '/fonts/fonts.css' }
       ],
     },
     pageTransition: { name: 'page', mode: 'default' },
@@ -44,8 +43,21 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@nuxt/icon',
     '@nuxt/image',
-    '@nuxtjs/i18n'
+    '@nuxtjs/i18n',
+    '@nuxtjs/google-fonts'
   ],
+
+  googleFonts: {
+    families: {
+      Manrope: { wght: '200..800' },
+      Orbitron: { wght: '400..900' },
+    },
+    display: 'swap',
+    preload: true,
+    prefetch: true,
+    download: true,
+    inject: true,
+  },
 
   /**
    * Image optimization configuration
