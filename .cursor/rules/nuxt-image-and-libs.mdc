@@ -1,0 +1,16 @@
+---
+description: 
+alwaysApply: true
+---
+
+Project-specific constraints:
+
+1. Do NOT use `<NuxtImg>` for local static files in `public/` (`.avif`, `.png`, etc.) — the `ipx` provider fails on these. Use native `<img>` with `loading`, `decoding`, `fetchpriority` attributes instead. `NuxtImg` is fine for remote WordPress images.
+
+2. Do NOT remove the SmoothScroll CDN (`smoothscroll/1.5.1`). It provides global scroll physics, not just anchor navigation. Removing it breaks scroll feel site-wide.
+
+3. Only `ProductCardAlternate.vue` is used in production. `ProductCard.vue` exists but is unused.
+
+4. `allProducts` in `useProducts.ts` uses `useState()` for SSR safety — do not change it back to a module-level variable.
+
+5. Homepage data fetches (categories, brands, carousels) are parallelized via `Promise.all` in `index.vue`. When adding new carousels, add the fetch to the existing `Promise.all` block and pass products as props.

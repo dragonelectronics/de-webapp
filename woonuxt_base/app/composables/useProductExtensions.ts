@@ -80,6 +80,7 @@ export function useProductExtensions() {
     let maxDistance = null;
     let firstFloorFee = null;
     let secondFloorFee = null;
+    let isShopPickup = false;
 
     product.metaData.forEach((meta: any) => {
       if ((meta.key === 'product_accessories' || meta.key === '_product_accessories') && meta.value) {
@@ -170,6 +171,11 @@ export function useProductExtensions() {
         }
       }
 
+      // Shop pickup products have no delivery — backend contract mirrors this via delivery_options: null
+      if (meta.key === '_shop_pickup' && meta.value === 'yes') {
+        isShopPickup = true;
+      }
+
       // Handle delivery fees (include option when key exists, even if value is 0 so it shows as FREE)
       if (meta.key === '_delivery_fee_1st_floor') {
         const val = parseFloat(meta.value);
@@ -205,8 +211,8 @@ export function useProductExtensions() {
       };
     }
 
-    // Build delivery options if we have floor fees
-    if (firstFloorFee !== null || secondFloorFee !== null) {
+    // Build delivery options if we have floor fees and the product is not shop-pickup only
+    if (!isShopPickup && (firstFloorFee !== null || secondFloorFee !== null)) {
       deliveryOptions = {};
       if (firstFloorFee !== null) {
         deliveryOptions.firstFloor = { floor: '1st Floor', price: firstFloorFee };
