@@ -73,21 +73,6 @@ const isLimitedStock = computed(() => {
   return props.node.stockStatus === 'LOW_STOCK' || props.node.stockQuantity < 10;
 });
 
-// Feature tags - extracted from product attributes
-const featureTags = computed(() => {
-  const attributes = props.node?.attributes?.nodes;
-  if (!attributes || !attributes.length) {
-    // Fallback to mock data if no attributes available (matching ProductCard behavior)
-    return ['1.5 Ton', 'Dual Inverter', 'Energy Star'];
-  }
-  
-  // Get visible attributes or first 4 attributes
-  return attributes
-    .filter((attr: any) => attr && attr.name)
-    .slice(0, 4)
-    .map((attr: any) => attr.name);
-});
-
 // Model number - extracted from WooCommerce meta data
 const modelNumber = computed(() => {
   const metaData = props.node?.metaData;
@@ -216,16 +201,6 @@ const isAircon = computed(() => isAirConditioner(props.node));
       <p v-if="modelNumber" class="text-gray-700 font-bold uppercase tracking-wide text-center mb-2" style="font-size: 0.7rem;">
         Model {{ modelNumber }}
       </p>
-      
-      <!-- Feature Tags
-      <div v-if="featureTags.length > 0" class="flex flex-wrap gap-2 mb-2 mt-2">
-        <span 
-          v-for="tag in featureTags" 
-          :key="tag"
-          class="product-card-feature-tags bg-gray-200 text-gray-700 text-xs sm:text-sm px-2 sm:px-3 py-1 sm:py-1.5 rounded-full font-medium">
-          {{ tag }}
-        </span>
-      </div> -->
       
       <!-- Pricing Section -->
       <div class="mb-4 sm:mb-2">

@@ -33,11 +33,10 @@ const availableBrands = computed(() => {
   })) || [];
   
   // On category pages, filter brands to only show those with products in current category
-  if (hideCategories && currentCategorySlug && allProducts?.length > 0) {
-    // Get unique brands from products in current category (use allProducts for accurate counts)
+  if (hideCategories && currentCategorySlug && allProducts.value?.length > 0) {
     const brandsInCategory = new Map<string, { name: string; slug: string; count: number }>();
     
-    allProducts.forEach((product: Product) => {
+    allProducts.value.forEach((product: Product) => {
       const brandTerm = product.terms?.nodes?.find((term: any) => 
         term.taxonomyName === 'product_brand' || term.taxonomyName === '_product_brand'
       );

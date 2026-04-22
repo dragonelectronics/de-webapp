@@ -1,17 +1,8 @@
 export default defineNuxtPlugin(async (nuxtApp) => {
   if (!import.meta.env.SSR) {
-    try {
-      await import('@vueuse/core');
-    } catch (error) {
-      console.warn('Failed to pre-import @vueuse/core:', error);
-    }
-  }
-
-  if (!import.meta.env.SSR) {
     const { storeSettings } = useAppConfig();
     const { clearAllCookies, clearAllLocalStorage, getDomain } = useHelpers();
     
-    // Helper function to refresh session token
     const refreshSessionToken = async () => {
       try {
         const { refreshCart } = useCart();
@@ -27,27 +18,22 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       }
     };
     
-    // Set initial session token
     const sessionToken = useCookie('woocommerce-session', { domain: getDomain(window.location.href) });
     if (sessionToken.value) useGqlHeaders({ 'woocommerce-session': `Session ${sessionToken.value}` });
 
-    // Initialize SmoothScroll with custom settings
     if (typeof window !== 'undefined' && (window as any).SmoothScroll) {
       new (window as any).SmoothScroll('a[href*="#"]', {
-        // Custom easing function for smooth acceleration and slower deceleration
         easing: function (t: number) {
-          // Custom easing: starts slow, accelerates, then decelerates smoothly
           return t < 0.5 
-            ? 2 * t * t * t * t  // Smooth acceleration
-            : 1 - Math.pow(-2 * t + 2, 4) / 2; // Slower deceleration
+            ? 2 * t * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 4) / 2;
         },
-        speed: 900, // 900ms duration
+        speed: 900,
         speedAsDuration: true,
         updateURL: false,
         offset: function (anchor: any, toggle: any) {
-          // Account for fixed header if needed
           const headerHeight = document.querySelector('header')?.offsetHeight || 0;
-          return headerHeight + 20; // 20px additional offset
+          return headerHeight + 20;
         }
       });
     }

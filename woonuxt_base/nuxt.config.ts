@@ -51,6 +51,7 @@ export default defineNuxtConfig({
     families: {
       Manrope: { wght: '200..800' },
       Orbitron: { wght: '400..900' },
+      Inter: { wght: '100..900', ital: '100..900' },
     },
     display: 'swap',
     preload: true,

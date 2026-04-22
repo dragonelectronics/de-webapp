@@ -95,7 +95,6 @@ interface UserInfo {
   username: string;
 }
 
-// SmoothScroll library types
 declare global {
   interface Window {
     SmoothScroll: any;
@@ -117,3 +116,4 @@ declare module 'smoothscroll' {
 
   export = SmoothScroll;
 }
+

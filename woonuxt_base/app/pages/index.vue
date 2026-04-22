@@ -1,16 +1,39 @@
 <script lang="ts" setup>
 const { siteName, description, shortDescription, siteImage } = useAppConfig();
 
-const { data, error: categoriesError } = await useAsyncGql('getProductCategories', { first: 6 });
+// Fire all data fetches in parallel (categories, brands, 5 carousels)
+const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
+const brandsPromise = useAsyncGql('getProductBrands');
+const carousel1Promise = useAsyncGql('getProducts', { include: [700, 720, 717, 724], first: 4 });
+const carousel2Promise = useAsyncGql('getProducts', { include: [734, 615, 607, 583], first: 4 });
+const carousel3Promise = useAsyncGql('getProducts', { include: [693, 2007, 2058], first: 3 });
+const carousel4Promise = useAsyncGql('getProducts', { include: [174, 587, 555], first: 3 });
+const carousel5Promise = useAsyncGql('getProducts', { include: [538, 2521, 2501, 682], first: 4 });
+
+const [
+  { data, error: categoriesError },
+  { data: brandsData },
+  { data: c1Data },
+  { data: c2Data },
+  { data: c3Data },
+  { data: c4Data },
+  { data: c5Data },
+] = await Promise.all([
+  categoriesPromise, brandsPromise,
+  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise, carousel5Promise,
+]);
+
 const productCategories = data.value?.productCategories?.nodes || [];
+const carousel1 = computed(() => c1Data.value?.products?.nodes || []);
+const carousel2 = computed(() => c2Data.value?.products?.nodes || []);
+const carousel3 = computed(() => c3Data.value?.products?.nodes || []);
+const carousel4 = computed(() => c4Data.value?.products?.nodes || []);
+const carousel5 = computed(() => c5Data.value?.products?.nodes || []);
 
 if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
 }
 
-
-// Fetch brands from GraphQL
-const { data: brandsData } = await useAsyncGql('getProductBrands');
 const allBrands = brandsData.value?.productBrands?.nodes || [];
 
 // Map brand names (with variations) to their logos
@@ -73,7 +96,14 @@ useHead({
 <template>
   <main>
     <div class="container mx-auto w-full mt-8 md:mt-0">
- <img src="/images/banners/OPTSSEPPICKV2.png" alt="FAQ Image" class="mt-6 h-full object-cover flex justify-center items-center">
+ <img
+        src="/images/banners/OPTSSEPPICKV2.png"
+        alt="Dragon Electronics Special Offers"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="mt-6 h-full object-cover flex justify-center items-center"
+      >
   </div>
   <HeroBannerCarouselV2 />
 
@@ -97,8 +127,10 @@ useHead({
           <img
             :src="brand.logo"
             :alt="brand.name"
+            loading="lazy"
+            decoding="async"
             class="w-full h-20 md:h-24 object-contain"
-          />
+          >
         </a>
       </div>
     </div>
@@ -112,48 +144,23 @@ useHead({
       />
     </NuxtLink>
     <section class="py-16 container gap-y-4">
-      <!-- <ProductCarousel
-        featured
-        :limit="8"
-        orderby="RATING"
-        card-type="alternate"
-      /> -->
-<ProductCarousel
-  :include="[700, 720, 717, 724]"
-  card-type="alternate"
-/>
+      <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
 
-    <!-- Category Carousels -->
     <section class="container gap-y-4">
-      <ProductCarousel
-        :include="[734, 615, 607, 583]"
-        card-type="alternate"
-      />
+      <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
     
- <!-- Category Carousels -->
- <section class="container gap-y-4">
-      <ProductCarousel
-        :include="[693, 2007, 2058]"
-        card-type="alternate"
-      />
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
-    <!-- Category Carousels -->
- <section class="container gap-y-4">
-      <ProductCarousel
-        :include="[174, 587, 555]"
-        card-type="alternate"
-      />
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel4" card-type="alternate" />
     </section>
 
-     <!-- Category Carousels -->
- <section class="container gap-y-4">
-      <ProductCarousel
-        :include="[538, 2521, 2501, 682]"
-        card-type="alternate"
-      />
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel5" card-type="alternate" />
     </section>
 
         </main>

@@ -646,75 +646,70 @@ onMounted(async () => {
         style="padding: 20px 20px 0px 0px; margin-left: 5%; width: 90%;" />
     </ClientOnly>
 
-    <!-- New Sticky Title Bar - Hidden on mobile/tablet, visible on desktop (1024px+) -->
+    <!-- Sticky Title Bar — visible at 1000px+ (custom breakpoint, see scoped CSS) -->
     <ClientOnly>
-      <div 
-          class="hidden lg:flex flex-col md:flex-row md:items-center justify-between mb-4 mx-4 md:mx-auto"
-          style="
-            background-color: #f5f5f5;
-            padding: 22px;
-            border-radius: 60px;
-            position: sticky;
-            top: 0;
-            width: 90%;
-            align-self: center;
-            z-index: 39;
-          ">
-        <!-- Product Title - Full width on mobile, flex-1 on desktop -->
-        <div class="flex-1 mb-4 md:mb-0">
-          <h1 class="flex flex-wrap items-center gap-2 mb-1 text-lg md:text-2xl font-sesmibold">
+      <div
+        class="sticky-title-bar items-center justify-between"
+        style="
+          background-color: #f5f5f5;
+          padding: 10px 24px;
+          border-radius: 60px;
+          position: sticky;
+          top: 10px;
+          width: 100%;
+          z-index: 39;
+          margin-bottom: 16px;
+          margin-top: 10px;
+        ">
+        <!-- Product Title -->
+        <div class="flex-1 min-w-0 mr-6">
+          <h1 class="sticky-bar-heading text-base font-semibold leading-snug truncate">
             {{ type.name }}
             <LazyWPAdminLink :link="`/wp-admin/post.php?post=${product.databaseId}&action=edit`">Edit</LazyWPAdminLink>
           </h1>
-          <div v-if="productModel" class="text-sm text-gray-500 uppercase font-bold" style="line-height: 0.25rem;">
+          <div v-if="productModel" class="sticky-bar-model text-xs text-gray-500 uppercase font-bold mt-0.5">
             MODEL {{ productModel }}
           </div>
         </div>
-        
-        <!-- Pricing and Add to Cart - Stacked on mobile, side by side on desktop -->
-        <div class="flex flex-col md:flex-row items-center gap-4">
-          <!-- Price layout matching ProductCardAlternate -->
-          <div class="flex items-center gap-2 md:gap-3">
-                <!-- Savings and crossed out price (only for sale items) -->
-                <div v-if="type.salePrice && type.regularPrice" style="font-size: 1.2em;" class="flex flex-col gap-0 pt-0.5">
+
+        <!-- Pricing and Add to Cart -->
+        <div class="flex items-center gap-4 flex-shrink-0">
+          <div class="flex items-center gap-3">
+            <!-- Savings block (sale items only) -->
+            <div v-if="type.salePrice && type.regularPrice" class="sticky-bar-savings flex flex-col gap-0 text-sm">
               <span
                 v-if="discountPercent"
-                class="inline-block w-fit px-2 py-0.5 text-xs font-bold text-white rounded mb-0.5"
+                class="inline-block w-fit px-1.5 py-0.5 text-xs font-bold text-white rounded mb-0.5"
                 style="background-color: #ff0000;"
               >
                 -{{ discountPercent }}%
               </span>
-              <span style="color: rgb(255, 0, 0)" class="font-semibold leading-tight">
-              Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+              <span class="font-semibold leading-tight" style="color: #ff0000;">
+                Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
-              <span class="text-right text-gray-500 font-semibold leading-tight whitespace-nowrap">Retail Price <span style="font-weight: 600;" class="line-through">Rs </span><span class="font-semibold line-through">{{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
-            </span>
-                
+              <span class="text-gray-500 font-semibold leading-tight whitespace-nowrap">
+                Retail <span class="line-through">Rs {{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
+              </span>
             </div>
-            <!-- Main price with VAT INC underneath -->
+            <!-- Main price -->
             <div class="flex flex-col">
-              <span v-if="type.salePrice" class="text-2xl font-semibold uppercase tracking-wide" style="color: #ff0000;">Promo</span>
-              <span 
-                class="text-2xl md:text-3xl leading-none"
+              <span v-if="type.salePrice" class="sticky-bar-promo text-xs font-bold uppercase tracking-wide leading-tight" style="color: #ff0000;">Promo</span>
+              <span
+                class="sticky-bar-main-price text-xl font-bold leading-none"
                 :style="{ color: type.salePrice ? '#ff0000' : '#1f2937' }">
-                <span style="font-weight: 600;">Rs </span><span class="font-bold">{{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}</span>
+                Rs {{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
-              <!-- <span class="text-xs text-gray-600 font-medium uppercase tracking-wide text-right -mt-[2px]">
-                VAT INC
-              </span> -->
             </div>
-            
-        
           </div>
-           <button 
-             v-if="isVariableProduct || isSimpleProduct"
-             type="button"
-             @click="handleAddToCartSticky"
-             class="rounded-full bg-accent hover:bg-accent-dark text-white flex items-center justify-center aspect-square w-12 h-12 md:w-14 md:h-14 focus:outline-none disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:scale-100 transition-all duration-200 active:scale-95 hover:scale-105 shadow-md hover:shadow-lg relative" 
-             :disabled="disabledAddToCart || isAddingToCartSticky">
-             <Icon v-if="!isAddingToCartSticky" name="mdi:cart-plus" size="24" class="md:w-7 md:h-7" />
-             <LoadingIcon v-if="isAddingToCartSticky" stroke="4" size="20" color="#fff" class="absolute" />
-           </button>
+          <button
+            v-if="isVariableProduct || isSimpleProduct"
+            type="button"
+            @click="handleAddToCartSticky"
+            class="rounded-full bg-accent hover:bg-accent-dark text-white flex items-center justify-center w-11 h-11 flex-shrink-0 focus:outline-none disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed transition-all duration-200 active:scale-95 hover:scale-105 shadow-md hover:shadow-lg relative"
+            :disabled="disabledAddToCart || isAddingToCartSticky">
+            <Icon v-if="!isAddingToCartSticky" name="mdi:cart-plus" size="22" />
+            <LoadingIcon v-if="isAddingToCartSticky" stroke="4" size="18" color="#fff" class="absolute" />
+          </button>
         </div>
       </div>
     </ClientOnly>
@@ -751,6 +746,12 @@ onMounted(async () => {
 
           <!-- Product Details - Full width on mobile, constrained on desktop -->
           <div class="w-full md:lg:max-w-md xl:max-w-lg md:py-2">
+            <!-- Product title — only shown below 1000px (sticky title handles 1000px+) -->
+            <div class="mobile-product-title mb-3 px-1">
+              <h1 class="text-xl font-semibold leading-snug">{{ type.name }}</h1>
+              <div v-if="productModel" class="text-xs text-gray-500 uppercase font-bold mt-0.5">MODEL {{ productModel }}</div>
+            </div>
+
             <!-- SKU - Mobile optimized -->
             <div class="grid gap-2 text-sm empty:hidden" style="padding-left: 0.65rem;">
               <div class="flex items-center gap-2" v-if="storeSettings.showSKU && product.sku">
@@ -932,19 +933,40 @@ onMounted(async () => {
                 </template>
               </div>
               
-              <!-- Mobile: Fixed bottom bar, Desktop: Static -->
+              <!-- Mobile/Tablet: Fixed bottom bar (< 1000px), Desktop: Static (see scoped CSS) -->
               <div
                 v-if="isVariableProduct || isSimpleProduct"
-                class="fixed bottom-0 left-0 z-10 flex items-center w-full gap-4 p-4 mt-12 bg-white md:static md:bg-transparent bg-opacity-90 md:p-0 md:mt-0">
+                class="bottom-bar-container fixed bottom-0 left-0 z-10 flex items-center w-full gap-3 p-4 mt-12 bg-white bg-opacity-90">
+
+                <!-- Price block — hidden at 1000px+ via scoped CSS -->
+                <div class="bottom-bar-price flex flex-col flex-1 min-w-0">
+                  <!-- Sale / Promo -->
+                  <template v-if="type.salePrice && type.regularPrice">
+                    <span class="text-xs font-bold uppercase tracking-wide leading-tight" style="color: #ff0000;">Promo</span>
+                    <span class="text-sm font-bold leading-none" style="color: #ff0000;">
+                      Rs {{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+                    </span>
+                    <span class="text-xs text-gray-400 line-through leading-none">
+                      Rs {{ parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+                    </span>
+                  </template>
+                  <!-- Regular price -->
+                  <template v-else>
+                    <span class="text-sm font-bold leading-none text-gray-900">
+                      Rs {{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+                    </span>
+                  </template>
+                </div>
+
                 <input
                   v-model="quantity"
                   type="number"
                   min="1"
                   aria-label="Quantity"
-                  class="bg-white border rounded-lg flex text-left p-2.5 w-20 gap-4 items-center justify-center focus:outline-none" />
+                  class="bg-white border rounded-lg flex text-left p-2.5 w-16 items-center justify-center focus:outline-none flex-shrink-0" />
                 <button 
                   type="submit"
-                  class="flex-1 w-full md:max-w-xs rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center p-2.5 gap-4 items-center justify-center focus:outline-none disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200"
+                  class="w-36 flex-shrink-0 rounded-full flex font-bold bg-accent hover:bg-accent-dark text-white text-center p-2.5 gap-2 items-center justify-center focus:outline-none disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200"
                   :disabled="disabledAddToCart || isAddingToCartForm">
                   <span>{{ addToCartButtonTextForm }}</span>
                   <LoadingIcon v-if="isAddingToCartForm" stroke="4" size="12" color="#fff" />
@@ -1004,6 +1026,55 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+/* ── Sticky title / bottom bar breakpoints ────────────────────────────────── */
+.sticky-title-bar {
+  display: none;
+}
+
+/* 999px – 1199px : compact design */
+@media (min-width: 999px) {
+  .sticky-title-bar {
+    display: flex;
+  }
+  .bottom-bar-container {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+  }
+  .bottom-bar-price {
+    display: none !important;
+  }
+  .mobile-product-title {
+    display: none;
+  }
+}
+
+/* 1200px+ : restore original spacious design */
+@media (min-width: 1200px) {
+  .sticky-title-bar {
+    padding: 18px 28px !important;
+  }
+  .sticky-bar-heading {
+    font-size: 1.25rem !important;
+    line-height: 1.75rem !important;
+  }
+  .sticky-bar-model {
+    font-size: 0.8125rem !important;
+  }
+  .sticky-bar-savings {
+    font-size: 0.9375rem !important;
+  }
+  .sticky-bar-promo {
+    font-size: 1rem !important;
+  }
+  .sticky-bar-main-price {
+    font-size: 1.75rem !important;
+    line-height: 1 !important;
+  }
+}
+/* ─────────────────────────────────────────────────────────────────────────── */
+
 .product-categories > a:last-child .comma {
   display: none;
 }

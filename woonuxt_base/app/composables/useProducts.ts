@@ -1,16 +1,11 @@
-let allProducts = [] as Product[];
 export function useProducts() {
-  // Declare the state variables and the setter functions
   const products = useState<Product[]>('products');
+  const allProducts = useState<Product[]>('allProducts', () => []);
 
-  /**
-   * Sets the products state variable and the allProducts variable.
-   * @param {Product[]} newProducts - The new products to set.
-   */
   function setProducts(newProducts: Product[]): void {
     if (!Array.isArray(newProducts)) throw new Error('Products must be an array.');
     products.value = [...newProducts];
-    allProducts = JSON.parse(JSON.stringify(newProducts));
+    allProducts.value = JSON.parse(JSON.stringify(newProducts));
   }
 
   const updateProductList = async (): Promise<void> => {
@@ -19,18 +14,15 @@ export function useProducts() {
     const { isFiltersActive, filterProducts } = useFiltering();
     const { isSearchActive, searchProducts } = useSearching();
 
-    // scroll to top of page
     scrollToTop();
 
-    // return all products if no filters are active
     if (!isFiltersActive.value && !isSearchActive.value && !isSortingActive.value) {
-      products.value = allProducts;
+      products.value = allProducts.value;
       return;
     }
 
-    // otherwise, apply filter, search and sorting in that order
     try {
-      let newProducts = [...allProducts];
+      let newProducts = [...allProducts.value];
       if (isFiltersActive.value) newProducts = filterProducts(newProducts);
       if (isSearchActive.value) newProducts = searchProducts(newProducts);
       if (isSortingActive.value) newProducts = sortProducts(newProducts);
