@@ -29,17 +29,16 @@ const reset = () => {
   searchQuery.value = '';
 };
 
-// Handle input changes
+let debounceTimer = null;
+
+// Handle input changes with debounce to avoid firing on every keystroke
 const onInput = (event) => {
   const value = event.target.value;
   searchQuery.value = value;
-  handleSearchInput(value);
-};
-
-// Handle suggestion click
-const selectSuggestion = (suggestion) => {
-  setSearchQuery(suggestion.name);
-  searchQuery.value = suggestion.name;
+  if (debounceTimer) clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => {
+    handleSearchInput(value);
+  }, 250);
 };
 
 // Handle form submit

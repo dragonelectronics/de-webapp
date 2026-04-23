@@ -4,13 +4,11 @@ export function useSearching() {
   const router = useRouter();
 
   const isShowingSearch = useState<boolean>('isShowingSearch', () => false);
-  const searchQuery = useState<string>('searchQuery', () => '');
+  const searchQuery = useState<string>('searchQuery', () => (route.query.search as string) || '');
   const suggestions = useState<Product[]>('searchSuggestions', () => []);
   const isLoadingSuggestions = useState<boolean>('isLoadingSuggestions', () => false);
   const showSuggestions = useState<boolean>('showSuggestions', () => false);
   const isSearchActive = computed<boolean>(() => !!searchQuery.value);
-
-  searchQuery.value = route.query.search as string;
 
   function getSearchQuery(): string {
     return route.query.search as string;
@@ -39,7 +37,6 @@ export function useSearching() {
     showSuggestions.value = false;
   }
 
-  // Simple search using existing products data
   async function handleSearchInput(query: string): Promise<void> {
     if (!query || query.length < 2) {
       suggestions.value = [];
@@ -49,11 +46,11 @@ export function useSearching() {
 
     try {
       isLoadingSuggestions.value = true;
-      
+
       const { products } = await GqlGetProductsForSearch({ search: query, first: 6 });
-      const searchResults = products?.nodes || [];
-      
-      suggestions.value = searchResults;
+      const searchResults = products?.nodes ?? [];
+
+      suggestions.value = searchResults as Product[];
       showSuggestions.value = searchResults.length > 0;
     } catch (error) {
       console.error('Error searching products:', error);
@@ -66,13 +63,19 @@ export function useSearching() {
 
   function searchProducts(products: Product[]): Product[] {
     const search = getSearchQuery();
-    return search
-      ? products.filter((product: Product) => {
-          const name = product.name?.toLowerCase();
-          const query = search.toLowerCase();
-          return name?.includes(query);
-        })
-      : products;
+    if (!search) return products;
+
+    const query = search.toLowerCase();
+    return products.filter((product: Product) => {
+      if (product.name?.toLowerCase().includes(query)) return true;
+      if ((product as any).sku?.toLowerCase().includes(query)) return true;
+
+      // Check product_model custom meta field
+      const modelMeta = (product as any).metaData?.find((m: { key: string; value: string }) => m.key === 'product_model');
+      if (modelMeta?.value?.toLowerCase().includes(query)) return true;
+
+      return false;
+    });
   }
 
   const toggleSearch = (): void => {
