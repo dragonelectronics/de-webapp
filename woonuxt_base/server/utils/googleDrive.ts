@@ -1,8 +1,8 @@
-import { google } from 'googleapis'
+import { drive as createDriveClient, auth as googleAuth } from '@googleapis/drive'
 import { Readable } from 'stream'
 
 function getAuthClient(clientId: string, clientSecret: string, refreshToken: string) {
-  const auth = new google.auth.OAuth2(clientId, clientSecret)
+  const auth = new googleAuth.OAuth2(clientId, clientSecret)
   auth.setCredentials({ refresh_token: refreshToken })
   return auth
 }
@@ -32,7 +32,7 @@ export async function createRequestFolder(folderName: string): Promise<{ folderI
   if (!parentFolderId) throw new Error('Missing GOOGLE_DRIVE_FOLDER_ID env var.')
 
   const auth = getServiceAuthClient()
-  const drive = google.drive({ version: 'v3', auth })
+  const drive = createDriveClient({ version: 'v3', auth })
 
   const folder = await drive.files.create({
     requestBody: {
@@ -62,7 +62,7 @@ export async function uploadFileToDrive(
   base64Content: string
 ): Promise<void> {
   const auth = getServiceAuthClient()
-  const drive = google.drive({ version: 'v3', auth })
+  const drive = createDriveClient({ version: 'v3', auth })
 
   const buffer = Buffer.from(base64Content, 'base64')
   const stream = Readable.from(buffer)
@@ -87,7 +87,7 @@ export async function createCareersFolder(folderName: string): Promise<{ folderI
   if (!parentFolderId) throw new Error('Missing GOOGLE_DRIVE_CAREERS_FOLDER_ID env var.')
 
   const auth = getCareersAuthClient()
-  const drive = google.drive({ version: 'v3', auth })
+  const drive = createDriveClient({ version: 'v3', auth })
 
   const folder = await drive.files.create({
     requestBody: {
@@ -116,7 +116,7 @@ export async function uploadFileToCareersDrive(
   base64Content: string
 ): Promise<void> {
   const auth = getCareersAuthClient()
-  const drive = google.drive({ version: 'v3', auth })
+  const drive = createDriveClient({ version: 'v3', auth })
 
   const buffer = Buffer.from(base64Content, 'base64')
   const stream = Readable.from(buffer)

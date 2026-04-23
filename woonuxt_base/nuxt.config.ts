@@ -2,7 +2,7 @@ import { createResolver } from '@nuxt/kit'
 const { resolve } = createResolver(import.meta.url)
 
 export default defineNuxtConfig({
-  devtools: { enabled: true },
+  devtools: { enabled: process.env.NODE_ENV === 'development' },
   compatibilityDate: '2026-03-25',
 
   dev: process.env.NODE_ENV === 'development',
@@ -136,7 +136,8 @@ export default defineNuxtConfig({
       include: ['swiper', 'swiper/modules']
     },
     build: {
-      chunkSizeWarningLimit: 1200 // Avoid noisy warnings on large builds
+      sourcemap: false,
+      chunkSizeWarningLimit: 1200,
     },
     server: {
       fs: {

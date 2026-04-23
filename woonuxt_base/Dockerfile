@@ -1,0 +1,33 @@
+FROM node:22.14-alpine AS builder
+
+WORKDIR /app
+
+ARG GQL_HOST=https://be.dragonelectronics.net/graphql
+ARG APP_HOST=https://dragonelectronics.net
+ENV GQL_HOST=$GQL_HOST
+ENV APP_HOST=$APP_HOST
+
+COPY package.json package-lock.json ./
+
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --no-audit --no-fund --ignore-scripts
+
+COPY . .
+
+RUN npx nuxt prepare
+RUN npm run build
+
+# --- Production ---
+FROM node:22.14-alpine AS runner
+
+WORKDIR /app
+
+COPY --from=builder /app/.output .output
+
+ENV NODE_ENV=production
+ENV NUXT_HOST=0.0.0.0
+ENV NUXT_PORT=3000
+
+EXPOSE 3000
+
+CMD ["node", ".output/server/index.mjs"]

@@ -1,0 +1,8 @@
+node_modules
+.nuxt
+.output
+.cache
+.data
+*.log
+.env
+.env.*
