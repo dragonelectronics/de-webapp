@@ -10,7 +10,8 @@ ENV APP_HOST=$APP_HOST
 COPY package.json package-lock.json ./
 
 RUN --mount=type=cache,target=/root/.npm \
-    npm ci --no-audit --no-fund --ignore-scripts
+    npm ci --no-audit --no-fund --ignore-scripts && \
+    npm rebuild sharp
 
 COPY . .
 
