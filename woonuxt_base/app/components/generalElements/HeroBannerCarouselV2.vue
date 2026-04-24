@@ -9,7 +9,7 @@
               <!-- Slide 1: September Pick -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/UA8F1CX_BUYNOW.avif')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/FALCON_BUYNOW.avif')"></div>
               </div>
 
               <!-- Slide 2: Air Conditioner Promo -->
@@ -19,10 +19,11 @@
               </div>
 
               <!-- Slide 3: WhatsApp Support -->
-              <!-- <div class="swiper-slide relative"> -->
+              <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <!-- <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/nwb_vc.avif')"></div> -->
-              <!-- </div> -->
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/UA8F1CX_BUYNOW.avif')"></div>
+                
+              </div>
             </div>
           </div>
           

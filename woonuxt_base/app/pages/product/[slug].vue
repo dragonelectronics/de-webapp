@@ -682,7 +682,7 @@ onMounted(async () => {
                 class="inline-block w-fit px-1.5 py-0.5 text-xs font-bold text-white rounded mb-0.5"
                 style="background-color: #ff0000;"
               >
-                -{{ discountPercent }}%
+                -{{ discountPercent }}
               </span>
               <span class="font-semibold leading-tight" style="color: #ff0000;">
                 Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
@@ -1056,14 +1056,14 @@ onMounted(async () => {
     padding: 18px 28px !important;
   }
   .sticky-bar-heading {
-    font-size: 1.25rem !important;
+    font-size: 2rem !important;
     line-height: 1.75rem !important;
   }
   .sticky-bar-model {
-    font-size: 0.8125rem !important;
+    font-size: 1rem !important;
   }
   .sticky-bar-savings {
-    font-size: 0.9375rem !important;
+    font-size: 1rem !important;
   }
   .sticky-bar-promo {
     font-size: 1rem !important;
