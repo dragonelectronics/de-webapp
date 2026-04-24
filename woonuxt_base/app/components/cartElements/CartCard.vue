@@ -98,7 +98,7 @@ const moveToWishList = () => {
     <div v-if="item.deliveryFee">
       <div class="text-xs text-gray-500 mb-1 font-medium">Delivery:</div>
       <div class="flex justify-between text-xs text-gray-600">
-        <span>+ {{ item.deliveryFee.floor }} Floor Delivery</span>
+        <span>+ {{ item.deliveryFee.floor }} Delivery</span>
         <span>Rs {{ item.deliveryFee.fee.toLocaleString() }}</span>
       </div>
     </div>

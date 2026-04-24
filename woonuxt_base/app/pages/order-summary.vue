@@ -228,7 +228,7 @@ useSeoMeta({
               <div v-if="item.deliveryFee" class="mt-3 pl-[4.75rem] sm:ml-20 sm:pl-0">
                 <div class="text-xs text-gray-500 mb-2">Delivery:</div>
                 <div class="flex justify-between text-sm text-gray-600">
-                  <span>+ {{ item.deliveryFee.floor }} Floor Delivery</span>
+                  <span>+ {{ item.deliveryFee.floor }} Delivery</span>
                   <span>Rs {{ item.deliveryFee.price.toLocaleString() }}</span>
                 </div>
               </div>
