@@ -1,11 +1,10 @@
 <script setup lang="ts">
 const { toggleMobileMenu, wooNuxtVersionInfo } = useHelpers();
-const { wishlistLink } = useAuth();
 const activeTab = ref<'shop' | 'more'>('shop');
 </script>
 
 <template>
-  <div class="bg-white flex flex-col w-full h-full top-0 bottom-0 left-0 z-50 fixed overflow-y-auto relative">
+  <div class="bg-white flex flex-col inset-0 z-50 fixed overflow-y-auto">
     <CloseIcon
       class="absolute top-4 right-4 z-10 bg-white rounded-xl shadow-xl p-1.5 cursor-pointer"
       @click="toggleMobileMenu(false)"
@@ -271,14 +270,6 @@ const activeTab = ref<'shop' | 'more'>('shop');
             @click="toggleMobileMenu(false)"
           >
             <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.general.contact') }}</span>
-          </NuxtLink>
-          <NuxtLink
-            :to="wishlistLink"
-            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-            :prefetch="false"
-            @click="toggleMobileMenu(false)"
-          >
-            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.shop.wishlist') }}</span>
           </NuxtLink>
           <NuxtLink
             to="/my-account"

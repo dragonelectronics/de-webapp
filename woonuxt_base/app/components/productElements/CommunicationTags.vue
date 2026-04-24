@@ -45,7 +45,7 @@ const tags = computed(() => getCommunicationTags(props.metaData));
 .communication-tag--best-seller { background-color: #666666; color: #ffffff; }
 .communication-tag--trending { background-color: #666666; color: #ffffff; }
 .communication-tag--no-stock { background-color: #fbbf24; color: #dc2626; }
-.communication-tag--sold { background-color: #6b7280; color: #dc2626; }
+.communication-tag--sold { background-color: #6b7280; color: #ffffff; }
 .communication-tag--shop-pickup { background-color: #f97316; color: #ffffff; }
 .communication-tag--no-stock-until { background-color: #fbbf24; color: #dc2626; }
 .communication-tag--last-on-display { background-color: #dc2626; color: #ffffff; }

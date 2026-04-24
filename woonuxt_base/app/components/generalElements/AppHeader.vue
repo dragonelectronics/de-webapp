@@ -73,16 +73,16 @@ const toggleBusinessDropdown = () => {
     <!-- Mobile Header -->
     <div class="lg:hidden px-4">
       <div class="flex items-center justify-between py-2">
-        <!-- Left: Menu Trigger -->
-        <MenuTrigger />
-        
-        <!-- Center: Logo -->
-        <Logo class="mr-1.5 lg:mr-0" />
+        <!-- Left: Logo -->
+        <Logo />
         
         <!-- Right: Icons -->
-        <div class="flex gap-1 lg:gap-4 items-center">
-          <WishlistTrigger />
+        <div class="flex gap-1 items-center">
+          <NuxtLink to="/my-account" title="My Account" class="inline-flex aspect-square items-center">
+            <Icon name="ion:person-outline" size="22" />
+          </NuxtLink>
           <CartTrigger />
+          <MenuTrigger />
         </div>
       </div>
       

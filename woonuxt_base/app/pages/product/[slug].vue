@@ -682,7 +682,7 @@ onMounted(async () => {
                 class="inline-block w-fit px-1.5 py-0.5 text-xs font-bold text-white rounded mb-0.5"
                 style="background-color: #ff0000;"
               >
-                -{{ discountPercent }}
+                {{ discountPercent }}%
               </span>
               <span class="font-semibold leading-tight" style="color: #ff0000;">
                 Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
