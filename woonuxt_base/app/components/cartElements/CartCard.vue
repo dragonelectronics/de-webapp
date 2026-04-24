@@ -69,7 +69,7 @@ const moveToWishList = () => {
   </SwipeCard>
   
   <!-- Separate container for accessories and installation fee -->
-  <div v-if="(item.accessories && item.accessories.length > 0) || item.installationFee" class="mt-2 p-3 bg-gray-50 rounded-lg">
+  <div v-if="(item.accessories && item.accessories.length > 0) || item.installationFee || item.deliveryFee" class="mt-2 p-3 bg-gray-50 rounded-lg">
     <!-- Display accessories if any -->
     <div v-if="item.accessories && item.accessories.length > 0" class="mb-2">
       <div class="text-xs text-gray-500 mb-1 font-medium">Accessories:</div>
@@ -91,6 +91,15 @@ const moveToWishList = () => {
       <div class="flex justify-between text-xs text-gray-600">
         <span>+ Installation Service ({{ item.installationFee.meters }}m cable)</span>
         <span>Rs {{ item.installationFee.totalFee.toLocaleString() }}</span>
+      </div>
+    </div>
+
+    <!-- Display delivery fee if any -->
+    <div v-if="item.deliveryFee">
+      <div class="text-xs text-gray-500 mb-1 font-medium">Delivery:</div>
+      <div class="flex justify-between text-xs text-gray-600">
+        <span>+ {{ item.deliveryFee.floor }} Floor Delivery</span>
+        <span>Rs {{ item.deliveryFee.fee.toLocaleString() }}</span>
       </div>
     </div>
   </div>

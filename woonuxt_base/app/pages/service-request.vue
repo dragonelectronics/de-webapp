@@ -370,8 +370,8 @@ const handleSubmit = async () => {
     })
 
     submitMessage.value = bookingType.value === 'appointment'
-      ? 'Thank you! Your carry-in service request has been submitted. Please bring your appliances to our service centre. Our team will contact you within 24-48 hours to confirm.'
-      : 'Thank you! Your in-home service request has been submitted. Our team will contact you within 24-48 hours to schedule an appointment.'
+      ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+      : 'Thank you for contacting Dragon Electronics Service Centre.  Your request for In-Home Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
 
     // Reset form
     form.firstName = customer.value?.firstName || ''

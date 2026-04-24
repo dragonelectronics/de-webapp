@@ -68,6 +68,10 @@ fragment Cart on Cart {
         additionalCost
         totalFee
       }
+      deliveryFee {
+        floor
+        fee
+      }
     }
   }
 }

@@ -223,6 +223,15 @@ useSeoMeta({
                   <span>Rs {{ item.installationFee.price.toLocaleString() }}</span>
                 </div>
               </div>
+
+              <!-- Display delivery fee if any -->
+              <div v-if="item.deliveryFee" class="mt-3 pl-[4.75rem] sm:ml-20 sm:pl-0">
+                <div class="text-xs text-gray-500 mb-2">Delivery:</div>
+                <div class="flex justify-between text-sm text-gray-600">
+                  <span>+ {{ item.deliveryFee.floor }} Floor Delivery</span>
+                  <span>Rs {{ item.deliveryFee.price.toLocaleString() }}</span>
+                </div>
+              </div>
             </div>
           </div>
         </template>
@@ -234,10 +243,23 @@ useSeoMeta({
           <hr class="my-8" />
         </div>
 
-        <div>
+        <div class="grid gap-2 text-sm text-gray-600">
           <div class="flex justify-between">
+            <span>Subtotal</span>
+            <span class="tabular-nums" v-html="order.subtotal" />
+          </div>
+          <div v-if="order.shippingTotal && parseFloat(order.shippingTotal.replace(/[^\d.-]/g, ''))" class="flex justify-between">
+            <span>Delivery Fee</span>
+            <span class="tabular-nums" v-html="order.shippingTotal" />
+          </div>
+          <div v-if="hasDiscount" class="flex justify-between text-green-600">
+            <span>Discount</span>
+            <span class="tabular-nums">-<span v-html="order.discountTotal" /></span>
+          </div>
+          <hr class="my-1" />
+          <div class="flex justify-between text-base text-gray-800 font-semibold">
             <span>{{ $t('messages.shop.total') }} <span class="text-xs text-gray-400">(VAT incl.)</span></span>
-            <span class="font-semibold">{{ formatPrice(order.rawTotal!) }}</span>
+            <span class="tabular-nums">{{ formatPrice(order.rawTotal!) }}</span>
           </div>
         </div>
       </div>
