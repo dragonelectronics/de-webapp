@@ -79,8 +79,10 @@ export default defineEventHandler(async (event) => {
     const smtpUser = process.env.SMTP_USER
     const smtpPass = process.env.SMTP_PASS
     const smtpFrom = process.env.SMTP_FROM || smtpUser
-    // External Gmail inbox — Apps Script in this account forwards to internal HR staff
-    const careersEmail = process.env.CAREERS_EMAIL || 'dragonelectronics.hr@gmail.com'
+    const careersEmail = (process.env.CAREERS_EMAIL || 'dragonelectronics.hr@gmail.com')
+      .split(',')
+      .map(e => e.trim())
+      .filter(Boolean)
     const noReplyFrom = process.env.SMTP_NOREPLY || `"Dragon Electronics" <noreply@dragonelectronics.mu>`
     const siteName = process.env.SITE_NAME || 'Dragon Electronics'
     const submittedAt = now.toLocaleString('en-GB', { timeZone: 'Indian/Mauritius' })
@@ -138,7 +140,7 @@ export default defineEventHandler(async (event) => {
       `Submitted via ${siteName} careers page on ${submittedAt}`
     ].filter(Boolean).join('\n')
 
-    // --- Internal notification → careers Gmail → Apps Script forwards to HR staff ---
+    // --- Internal notification ---
     try {
       const info = await transporter.sendMail({
         from: smtpFrom,
@@ -148,7 +150,7 @@ export default defineEventHandler(async (event) => {
         html: emailHtml,
         replyTo: body.email
       })
-      console.log('Career notification sent to Gmail:', { messageId: info.messageId, accepted: info.accepted, rejected: info.rejected })
+      console.log('Career notification sent:', { messageId: info.messageId, to: careersEmail, accepted: info.accepted, rejected: info.rejected })
     } catch (mailError: any) {
       console.error('Career notification email failed:', mailError?.message)
     }
@@ -187,6 +189,11 @@ export default defineEventHandler(async (event) => {
     try {
       await transporter.sendMail({
         from: noReplyFrom,
+        sender: smtpUser,
+        envelope: {
+          from: smtpUser,
+          to: body.email
+        },
         to: body.email,
         subject: 'Your application at Dragon Electronics',
         text: `Hello ${body.fullName},\n\nThank you for your application for the position of ${body.position}. We have received your documents and will review your profile.\n\nIf your application meets our current requirements, we will get in touch with you shortly.\n\nBest Regards,\nDragon Electronics HR Team`,

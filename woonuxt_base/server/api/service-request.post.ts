@@ -285,6 +285,11 @@ Submitted via ${siteName} on ${submittedAt}
     try {
       await transporter.sendMail({
         from: noReplyFrom,
+        sender: smtpUser,
+        envelope: {
+          from: smtpUser,
+          to: body.email
+        },
         to: body.email,
         subject: confirmationSubject,
         text: confirmationText,

@@ -3,9 +3,9 @@ const { baseUrl } = useAppConfig();
 
 useSeoMeta({
   title: 'Contact Us',
-  description: 'Get in touch with Dragon Electronics. Visit our stores across Mauritius or contact us via phone, email, or contact form.',
+  description: 'Get in touch with Dragon Electronics. Visit our shops across Mauritius or contact us via phone, email, or contact form.',
   ogTitle: 'Contact Us',
-  ogDescription: 'Get in touch with Dragon Electronics. Visit our stores across Mauritius or contact us via phone, email, or contact form.',
+  ogDescription: 'Get in touch with Dragon Electronics. Visit our shops across Mauritius or contact us via phone, email, or contact form.',
   twitterCard: 'summary_large_image',
 });
 useHead({
@@ -85,7 +85,7 @@ const handleSubmit = async () => {
       <section class="text-center mb-12">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">Find Us</h1>
         <p class="text-lg text-gray-500 max-w-2xl mx-auto">
-          Visit any of our 9 stores across Mauritius or get in touch with us.
+          Visit any of our 9 shops across Mauritius or get in touch with us.
         </p>
       </section>
 
@@ -446,8 +446,8 @@ const handleSubmit = async () => {
             <h3 class="text-lg font-semibold">Extended Holiday Hours</h3>
           </div>
           <p class="text-gray-500">
-            During public holidays and special events, some stores may have extended hours. 
-            Please call your nearest store to confirm opening times before visiting.
+            During public holidays and special events, some shops may have extended hours. 
+            Please call your nearest shop to confirm opening times before visiting.
           </p>
         </div>
       </div>
