@@ -76,6 +76,7 @@ export default defineEventHandler(async (event) => {
     const smtpHost = process.env.SMTP_HOST
     const smtpPort = parseInt(process.env.SMTP_PORT || '587')
     const smtpSecure = process.env.SMTP_SECURE === 'true'
+    const smtpRequireTLS = process.env.SMTP_REQUIRE_TLS === 'true'
     const smtpUser = process.env.SMTP_USER
     const smtpPass = process.env.SMTP_PASS
     const smtpFrom = process.env.SMTP_FROM || smtpUser
@@ -96,6 +97,7 @@ export default defineEventHandler(async (event) => {
       host: smtpHost,
       port: smtpPort,
       secure: smtpSecure,
+      requireTLS: smtpRequireTLS,
       auth: { user: smtpUser, pass: smtpPass }
     })
 
