@@ -2,7 +2,7 @@
   <section class="py-16 bg-stone-50">
     <div class="container mx-auto px-4">
       <div class="text-center mb-8 md:mb-12">
-        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop Top Appliances and Electronics</h2>
+        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop Premium Appliances and Electronics</h2>
       </div>
       
       <!-- Carousel Container -->

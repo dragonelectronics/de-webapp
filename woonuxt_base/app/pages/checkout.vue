@@ -36,6 +36,14 @@ const isCheckoutDisabled = computed(() => {
 const isInvalidEmail = ref(false);
 const isPaid = ref(false);
 
+const isAllShopPickup = computed(() => {
+  const items = cart.value?.contents?.nodes;
+  if (!items?.length) return false;
+  return items.every((item: any) =>
+    item.product?.node?.metaData?.some((m: any) => m.key === '_shop_pickup' && m.value === 'yes')
+  );
+});
+
 const hasShippingMethods = computed(() => {
   return Boolean(
     cart.value?.availableShippingMethods && 
@@ -165,6 +173,7 @@ useSeoMeta({
       </div>
 
       <form v-else class="container flex flex-wrap items-start gap-8 my-16 justify-evenly lg:gap-20" @submit.prevent="payNow">
+
         <div class="grid w-full max-w-2xl gap-8 checkout-form md:flex-1">
           <!-- Customer details -->
           <div v-if="!viewer && customer?.billing">
@@ -247,6 +256,10 @@ useSeoMeta({
 
         <div class="flex flex-col gap-4 w-full md:max-w-md md:top-32 md:sticky self-start">
           <OrderSummary>
+            <div v-if="isAllShopPickup" class="flex items-start gap-2 mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
+              <Icon name="ion:storefront-outline" class="w-4 h-4 flex-shrink-0 mt-0.5" />
+              <p><span class="font-medium text-gray-700">Shop Pickup Only</span> - We'll contact you when your order is ready for collection.</p>
+            </div>
             <label v-if="!viewer" class="flex items-start gap-2 mt-4 text-sm text-gray-600 cursor-pointer">
               <input v-model="hasAcceptedCheckoutTerms" type="checkbox" class="mt-0.5 shrink-0" />
               <span>

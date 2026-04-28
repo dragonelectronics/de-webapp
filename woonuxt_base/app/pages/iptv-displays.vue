@@ -122,24 +122,6 @@
             <p class="text-gray-600 leading-relaxed">
               Premium hospitality displays crafted for hotels, delivering vibrant 4K NanoCell visuals alongside advanced, customizable guest management software. Supports Netflix, Amazon Prime, Chromecast, AirPlay, and features conformal coating.
             </p>
-            <ul class="space-y-2">
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Customisable hotel welcome screen & interactive menu</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Supports major streaming apps out of the box</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">NanoCell technology for vivid, accurate colours</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Remote device management for all rooms</span>
-              </li>
-            </ul>
             <!-- Size Options -->
             <div class="pt-2">
               <p class="text-sm font-semibold text-gray-700 mb-3">Available Sizes</p>
@@ -172,24 +154,6 @@
             <p class="text-gray-600 leading-relaxed">
               For the Pro:Centric Server, we offer an in-house specialized team for hotels that handles content management setup and also provides on-call support whenever needed.
             </p>
-            <ul class="space-y-2">
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Centralised content & channel management</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">On-premise or hybrid deployment options</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Supports thousands of rooms from a single server</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Local expert installation & ongoing support</span>
-              </li>
-            </ul>
             <NuxtLink
               to="/contact"
               class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
@@ -228,24 +192,6 @@
             <p class="text-gray-600 leading-relaxed">
               A specialized hardware solution designed for the hospitality industry to deliver interactive guest services and premium content to televisions that do not have built-in Pro:Centric capabilities.
             </p>
-            <ul class="space-y-2">
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Upgrades existing TVs with Pro:Centric features</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Compact form factor, easy to install in any room</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Full interactive guest service portal</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <Icon name="ion:checkmark-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                <span class="text-gray-600">Seamlessly managed via Pro:Centric Server</span>
-              </li>
-            </ul>
             <NuxtLink
               to="/contact"
               class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"

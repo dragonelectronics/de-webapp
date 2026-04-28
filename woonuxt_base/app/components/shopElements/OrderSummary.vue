@@ -15,10 +15,6 @@ const { cart, isUpdatingCart } = useCart();
         <span>Subtotal</span>
         <span class="tabular-nums" v-html="cart.subtotal" />
       </div>
-      <div v-if="cart.shippingTotal && cart.shippingTotal !== '₨0.00'" class="flex justify-between">
-        <span>Delivery Fee</span>
-        <span class="tabular-nums" v-html="cart.shippingTotal" />
-      </div>
       <div v-if="cart.discountTotal && cart.rawDiscountTotal && parseFloat(cart.rawDiscountTotal)" class="flex justify-between text-green-600">
         <span>Discount</span>
         <span class="tabular-nums">-<span v-html="cart.discountTotal" /></span>
