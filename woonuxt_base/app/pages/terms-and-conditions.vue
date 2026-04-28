@@ -115,13 +115,12 @@ Should You have any query about Your order, please contact Us on the details bel
         <h2 id="online-purchase" class="text-xl font-semibold mt-8">7. Online Purchase</h2>
         <pre class="whitespace-pre-wrap leading-relaxed">7.1 You must be a registered customer to be able to make online purchases and payments. Payment for DE Products must be made by You in Mauritian Rupees, net of bank charges.
 
-7.2 You must effect payment of the full price or agreed price of the DE Products to DE on the following bank details:
-
-Banks Details
-7.3 You may have the option to finance the purchase of Your DE Product by availing yourself of finance facilities from Rogers Capital Credit Ltd. Such finance facilities will have to be considered and if appropriate, approved by Rogers Capital Credit Ltd. The applicable annual percentage rate [‘APR’] will be the present rate as from 15% or such other applicable rate as at the time of Your Purchase.</pre>
+7.2 You must effect payment of the full price or agreed price of the DE Products to DE on the following bank details:</pre>
+        <img src="/images/tc/DE_B_details(1).jpg" alt="DE Bank Details" class="my-4 max-w-full" loading="lazy" decoding="async" />
+        <pre class="whitespace-pre-wrap leading-relaxed">7.3 You may have the option to finance the purchase of Your DE Product by availing yourself of finance facilities from Rogers Capital Credit Ltd. Such finance facilities will have to be considered and if appropriate, approved by Rogers Capital Credit Ltd. The applicable annual percentage rate [‘APR’] will be the present rate as from 15% or such other applicable rate as at the time of Your Purchase.</pre>
 
         <h2 id="home-delivery" class="text-xl font-semibold mt-8">8. Home Delivery</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed">8.1 Upon Your request and upon Your full payment for Your DE Product, We will arrange for the delivery, free of charge of Your DE Product at Your residential or other address [‘Home Delivery’]. However : 1. An additional charge will be applicable for heavy appliances and oversized DE products if delivery is above Ground Floor. 2. Home Delivery will not apply to the purchase of hand-carried DE Products including, without limitation, small domestic appliances [together, ‘Small Domestic Appliances’ or ‘SDA’].
+        <pre class="whitespace-pre-wrap leading-relaxed">8.1 Upon Your request and upon Your full payment for Your DE Product, We will arrange for the delivery, free of charge of Your DE Product at Your residential or other address [‘Home Delivery’]. However: <br>1. An additional charge will be applicable for heavy appliances and oversized DE products if delivery is above Ground Floor. <br>2. Home Delivery will not apply to the purchase of hand-carried DE Products including, without limitation, small domestic appliances [together, ‘Small Domestic Appliances’ or ‘SDA’].
 
 8.2 For SDA, upon Your request, We will arrange for You to collect Your DE Product at any one of Our DE pick-up points in the mainland of Mauritius [the ‘DE Pick Up Point’].
 
@@ -158,9 +157,9 @@ Banks Details
 
 9.7 The delivery of Your DE Products will be made to You at the address provided by You.
 
-9.8 However, if You request Us to deliver Your DE Products to a third party or a representative appointed by You [the ‘Representative’], You must make the request in writing and provide Us with a copy of the NIC of the Third Party in advance. Upon the delivery of Your DE Products to the Representative, the Representative will have to show his | her own NIC and receipt as proof of purchase to our DE Delivery Team before delivery can be made.
-
-9.9 The collection of Your DE Product must be made by You or Your Representative at a DE Collection Point.
+9.8 However, if You request Us to deliver Your DE Products to a third party or a representative appointed by You [the ‘Representative’], You must make the request in writing and provide Us with a copy of the NIC of the Third Party in advance. Upon the delivery of Your DE Products to the Representative, the Representative will have to show his | her own NIC and receipt as proof of purchase to our DE Delivery Team before delivery can be made.</pre>
+        <p class="underline leading-relaxed my-2">Collection at DE Pick Up Point</p>
+        <pre class="whitespace-pre-wrap leading-relaxed">9.9 The collection of Your DE Product must be made by You or Your Representative at a DE Collection Point.
 
 9.10 If You wish another person to collect Your DE Product from any DE Pick Up Point, You must make the request in writing and provide Us with a copy of the NIC of that Third Party in advance. Our Shop Representative at the Pick Up Point will check the Third Party’s NIC and Your receipt or Invoice as proof of purchase to match the name.
 

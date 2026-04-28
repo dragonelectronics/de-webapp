@@ -131,7 +131,7 @@ Submitted via ${siteName} on ${submittedAt}
         </tr>
         <tr>
           <td style="padding:32px;color:#333333;font-size:15px;line-height:1.7;">
-            <p style="margin:0 0 16px;">Hello ${body.firstName},</p>
+            <p style="margin:0 0 16px;">Hello ${body.firstName} ${body.lastName},</p>
             <p style="margin:0 0 16px;">Thank you for reaching out to Dragon Electronics. We have received your message and our team will get back to you as soon as possible.</p>
             <p style="margin:0 0 16px;">Messages received during weekends or public holidays will be addressed on the next business day.</p>
             <p style="margin:24px 0 0;">Thank you and Best Regards,<br>

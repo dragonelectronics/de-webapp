@@ -132,12 +132,22 @@
                 </span>
               </div>
             </div>
-            <NuxtLink
-              to="/contact"
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Enquire Now
-            </NuxtLink>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href="/B2Bdatasheets/IPTV/NanocellSmart/UK762H(MEA)_Datasheet(low)_LG Commercial TV_250714[20250923_161741].pdf"
+                download
+                class="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
+              >
+                <Icon name="ion:download-outline" class="w-5 h-5" />
+                Download Datasheet
+              </a>
+              <NuxtLink
+                to="/contact"
+                class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+              >
+                Enquire Now
+              </NuxtLink>
+            </div>
           </div>
         </div>
       </div>
@@ -154,12 +164,22 @@
             <p class="text-gray-600 leading-relaxed">
               For the Pro:Centric Server, we offer an in-house specialized team for hotels that handles content management setup and also provides on-call support whenever needed.
             </p>
-            <NuxtLink
-              to="/contact"
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Learn More
-            </NuxtLink>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href="/B2Bdatasheets/IPTV/ProcentricServer/LG ProCentric Direct(V6.0)_Brochure(low)_251103.pdf"
+                download
+                class="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
+              >
+                <Icon name="ion:download-outline" class="w-5 h-5" />
+                Download Brochure
+              </a>
+              <NuxtLink
+                to="/contact"
+                class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+              >
+                Learn More
+              </NuxtLink>
+            </div>
           </div>
           <div class="aspect-[4/3] overflow-hidden">
             <NuxtImg
@@ -192,12 +212,22 @@
             <p class="text-gray-600 leading-relaxed">
               A specialized hardware solution designed for the hospitality industry to deliver interactive guest services and premium content to televisions that do not have built-in Pro:Centric capabilities.
             </p>
-            <NuxtLink
-              to="/contact"
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Learn More
-            </NuxtLink>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href="/B2Bdatasheets/IPTV/ProcentricSTB/STB-6500(EU_MEA)_Datasheet(low)_ProCentric Set Top Box_210111.pdf"
+                download
+                class="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
+              >
+                <Icon name="ion:download-outline" class="w-5 h-5" />
+                Download Datasheet
+              </a>
+              <NuxtLink
+                to="/contact"
+                class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+              >
+                Learn More
+              </NuxtLink>
+            </div>
           </div>
         </div>
       </div>

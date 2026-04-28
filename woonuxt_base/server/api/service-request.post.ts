@@ -263,7 +263,7 @@ Submitted via ${siteName} on ${submittedAt}
         </tr>
         <tr>
           <td style="padding:32px;color:#333333;font-size:15px;line-height:1.7;">
-            <p style="margin:0 0 16px;">Hello ${body.firstName},</p>
+            <p style="margin:0 0 16px;">Hello ${body.firstName} ${body.lastName},</p>
             <p style="margin:0 0 16px;">Thank you for contacting Dragon Electronics Service Centre. One of our representatives will get in touch with you at the earliest convenience to schedule the appointment date.</p>
             ${isCarryIn ? `<p style="margin:0 0 16px;">Here is our Service Centre Location:<br>
             <a href="https://maps.app.goo.gl/6259scT7eDf82bcQ9" style="color:#CC0044;">https://maps.app.goo.gl/6259scT7eDf82bcQ9</a></p>` : ''}

@@ -200,12 +200,43 @@
             <p class="text-gray-600 leading-relaxed">
               LG's Standard series digital signage offers a range of models with UHD 4K resolution, screen sizes from 43 to 110 inches, and brightness levels up to 500 nits.
             </p>
-            <NuxtLink 
-              to="/contact" 
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Product Sheet
-            </NuxtLink>
+            <div class="space-y-3 pt-2">
+              <p class="text-sm font-semibold text-gray-700">Download Datasheet by Size:</p>
+              <div class="flex flex-wrap gap-3">
+                <a
+                  href="/B2Bdatasheets/Signage/Standard_Signage/43-65UH5Q Datasheet.pdf"
+                  download
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+                >
+                  <Icon name="ion:download-outline" class="w-4 h-4" />
+                  43" – 65"
+                </a>
+                <a
+                  href="/B2Bdatasheets/Signage/Standard_Signage/75-86UH5Q Datasheet.pdf"
+                  download
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+                >
+                  <Icon name="ion:download-outline" class="w-4 h-4" />
+                  75" – 86"
+                </a>
+                <a
+                  href="/B2Bdatasheets/Signage/Standard_Signage/98-110UH5Q Datasheet.pdf"
+                  download
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+                >
+                  <Icon name="ion:download-outline" class="w-4 h-4" />
+                  98" – 110"
+                </a>
+                <a
+                  href="/B2Bdatasheets/Signage/Standard_Signage/110UM5K Datasheet.pdf"
+                  download
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+                >
+                  <Icon name="ion:download-outline" class="w-4 h-4" />
+                  110" UM5K
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -225,12 +256,27 @@
             <p class="text-gray-600 leading-relaxed">
               LG offers advanced technical solutions for cost-effective operations. The window facing display can maintain an astonishing brightness of 4,000 nits, yet has lower power consumption compared to RGB panels at the same brightness level.
             </p>
-            <NuxtLink 
-              to="/contact" 
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Product Sheet
-            </NuxtLink>
+            <div class="space-y-3 pt-2">
+              <p class="text-sm font-semibold text-gray-700">Download Datasheet by Size:</p>
+              <div class="flex flex-wrap gap-3">
+                <a
+                  href="/B2Bdatasheets/Signage/Window_Facing/49-55XS4P Datasheet.pdf"
+                  download
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+                >
+                  <Icon name="ion:download-outline" class="w-4 h-4" />
+                  49" – 55"
+                </a>
+                <a
+                  href="/B2Bdatasheets/Signage/Window_Facing/75XS4P Datasheet.pdf"
+                  download
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+                >
+                  <Icon name="ion:download-outline" class="w-4 h-4" />
+                  75"
+                </a>
+              </div>
+            </div>
           </div>
           <div class="aspect-[4/3] overflow-hidden">
             <NuxtImg 
@@ -263,12 +309,14 @@
             <p class="text-gray-600 leading-relaxed">
               Discover LG's Indoor LED screen and display solutions, featuring super fine-pitch and standard pitch LED signage displays for diverse commercial indoor applications.
             </p>
-            <NuxtLink 
-              to="/contact" 
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+            <a
+              href="/B2Bdatasheets/Signage/Indoor_Led/LSCC_Datasheet(low)_LG Ultra Slim LED Signage_241108.pdf"
+              download
+              class="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
             >
-              Learn More
-            </NuxtLink>
+              <Icon name="ion:download-outline" class="w-5 h-5" />
+              Download Datasheet
+            </a>
           </div>
         </div>
       </div>
@@ -285,12 +333,27 @@
             <p class="text-gray-600 leading-relaxed">
               Discover LG's outdoor LED screen and display solutions, delivering superior brightness and durability for impactful outdoor advertising and public LED displays including stadiums.
             </p>
-            <NuxtLink 
-              to="/contact" 
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Learn More
-            </NuxtLink>
+            <div class="space-y-3 pt-2">
+              <p class="text-sm font-semibold text-gray-700">Download Datasheet by Series:</p>
+              <div class="flex flex-wrap gap-3">
+                <a
+                  href="/B2Bdatasheets/Signage/Outdoor_Led/GSCA Series_Datasheet_LG Versatile LED Signage_200428.pdf"
+                  download
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+                >
+                  <Icon name="ion:download-outline" class="w-4 h-4" />
+                  Versatile LED
+                </a>
+                <a
+                  href="/B2Bdatasheets/Signage/Outdoor_Led/GSCD Series_Datasheet(web)_LG Ultra Light LED Signage_2012.pdf"
+                  download
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+                >
+                  <Icon name="ion:download-outline" class="w-4 h-4" />
+                  Ultra Light LED
+                </a>
+              </div>
+            </div>
           </div>
           <div class="aspect-[4/3] overflow-hidden">
             <NuxtImg 
@@ -323,12 +386,14 @@
             <p class="text-gray-600 leading-relaxed">
               LG's Video Wall offers synchronized content and video playback customized for your space, with narrow bezels for a seamless viewing experience.
             </p>
-            <NuxtLink 
-              to="/contact" 
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+            <a
+              href="/B2Bdatasheets/Signage/Video_Wall/VL5PJ_Datasheet(low)_LG Video Wall_211203[20211220_140913].pdf"
+              download
+              class="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
             >
-              Learn More
-            </NuxtLink>
+              <Icon name="ion:download-outline" class="w-5 h-5" />
+              Download Datasheet
+            </a>
           </div>
         </div>
       </div>
@@ -345,12 +410,14 @@
             <p class="text-gray-600 leading-relaxed">
               The WP602 may be applied towards any type of LG digital signages. The webOS box provides user-friendly functions with dedicated menus essential for business use. This way, users are able to easily manage and distribute content or develop web-based applications for multiple signages simultaneously. Moreover, the WP602 has expanded its versatile ability to control displays.
             </p>
-            <NuxtLink 
-              to="/contact" 
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+            <a
+              href="/B2Bdatasheets/Signage/Web_OS/WP601_Datasheet(low)_LG webOS Box_250910.pdf"
+              download
+              class="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
             >
-              Learn More
-            </NuxtLink>
+              <Icon name="ion:download-outline" class="w-5 h-5" />
+              Download Datasheet
+            </a>
           </div>
           <div class="aspect-[4/3] overflow-hidden">
             <NuxtImg 
@@ -383,12 +450,24 @@
             <p class="text-gray-600 leading-relaxed">
               LG SuperSign CMS is an all-in-one solution for content management that simplifies the process with its comprehensive range of features. With LG SuperSign CMS, users can create, edit, and schedule content with ease, and distribute it across a variety of LG devices. In addition, LG SuperSign CMS can monitor and control devices on which it is installed, allowing for centralized management and troubleshooting.
             </p>
-            <NuxtLink 
-              to="/contact" 
-              class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Learn More
-            </NuxtLink>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href="/B2Bdatasheets/Signage/SuperSign_CMS/LG SuperSign CMS_Brochure(low)_230823.pdf"
+                download
+                class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+              >
+                <Icon name="ion:download-outline" class="w-4 h-4" />
+                SuperSign CMS
+              </a>
+              <a
+                href="/B2Bdatasheets/Signage/SuperSign_CMS/lg-supersign-cloud-25r6-brochure-low-251218.pdf"
+                download
+                class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
+              >
+                <Icon name="ion:download-outline" class="w-4 h-4" />
+                SuperSign Cloud
+              </a>
+            </div>
           </div>
         </div>
       </div>
