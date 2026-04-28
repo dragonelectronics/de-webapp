@@ -22,7 +22,6 @@ type JobPosition = {
   description: string;
   keyResponsibilities: string[];
   requirements: string[];
-  jdFile: string;
 };
 
 // Available job positions (aligned with /public/positions/*.docx)
@@ -32,7 +31,6 @@ const jobPositions: JobPosition[] = [
     title: 'Sales Demonstrator',
     location: 'Multiple Locations',
     type: 'Full Time | Part Time',
-    jdFile: 'Sales Demonstrator.docx',
     description:
       'We are looking for a dynamic and customer-focused Sales Demonstrator to join our team.',
     keyResponsibilities: [
@@ -56,7 +54,6 @@ const jobPositions: JobPosition[] = [
     title: 'Air Conditioning Helper',
     location: 'On-site (Mauritius)',
     type: 'Full Time',
-    jdFile: 'Air Conditioning Helper.docx',
     description:
       'We are looking for a motivated and physically fit Air Conditioning Helper to support our technicians in installation, maintenance and repair of air conditioning systems.',
     keyResponsibilities: [
@@ -79,7 +76,6 @@ const jobPositions: JobPosition[] = [
     title: 'Delivery Driver – 2.5T Lorry',
     location: 'Mauritius',
     type: 'Full Time',
-    jdFile: 'Delivery Driver - 2.5T Lorry.docx',
     description:
       'We are looking for a reliable and customer-focused Delivery Driver to handle deliveries and basic installations at customer sites.',
     keyResponsibilities: [
@@ -103,7 +99,6 @@ const jobPositions: JobPosition[] = [
     title: 'Goods Vehicle Driver',
     location: 'Mauritius',
     type: 'Full Time',
-    jdFile: 'Goods Vehicle Driver.docx',
     description:
       'We are looking for an experienced Goods Vehicle Driver to ensure safe and timely delivery of products across different locations.',
     keyResponsibilities: [
@@ -127,7 +122,6 @@ const jobPositions: JobPosition[] = [
     title: 'Technician – Home Appliances',
     location: 'Service Centre & customer sites',
     type: 'Full Time',
-    jdFile: 'Technician - Home Appliances.docx',
     description:
       'We are looking for a skilled and reliable Home Appliances Technician to join our Service Centre team.',
     keyResponsibilities: [
@@ -150,7 +144,6 @@ const jobPositions: JobPosition[] = [
     title: 'Warehouse & Lorry Attendant',
     location: 'Warehouse & deliveries (Mauritius)',
     type: 'Full Time',
-    jdFile: 'Warehouse & Lorry Attendant.docx',
     description:
       'We are looking for a reliable and physically fit Warehouse & Lorry Attendant to support our daily warehouse and delivery operations.',
     keyResponsibilities: [
@@ -169,7 +162,7 @@ const jobPositions: JobPosition[] = [
   }
 ];
 
-const jdDownloadUrl = (filename: string) => `/positions/${encodeURIComponent(filename)}`;
+const CLOSING_DATE = 'Friday 15th May 2026';
 
 const openJobId = ref<string | null>(null);
 
@@ -577,14 +570,10 @@ const handleSubmit = async () => {
                   </ul>
                 </div>
                 <div class="flex flex-col gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <a
-                    :href="jdDownloadUrl(job.jdFile)"
-                    download
-                    class="inline-flex items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 transition-colors hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  >
-                    <Icon name="ion:document-attach-outline" class="h-5 w-5" aria-hidden="true" />
-                    Download job description
-                  </a>
+                  <span class="inline-flex items-center gap-1.5 text-sm text-gray-500">
+                    <Icon name="ion:calendar-outline" class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    Closing date: <span class="font-medium text-gray-700">{{ CLOSING_DATE }}</span>
+                  </span>
                   <button
                     type="button"
                     class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"

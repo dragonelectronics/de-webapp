@@ -102,7 +102,8 @@ useHead({
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        class="mt-6 h-full object-cover flex justify-center items-center"
+        class="mt-6 h-full object-cover flex justify-center items-center rounded-[50px]"
+   
       >
   </div>
   <HeroBannerCarouselV2 />

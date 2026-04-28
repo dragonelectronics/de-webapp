@@ -124,19 +124,19 @@ const depositOptions = [
 // Period options with their corresponding monthly rate multipliers
 // These rates represent the monthly payment factor
 const periodOptions = [
-  { months: 6, rate: 0.175, label: '6 Months' },
-  { months: 12, rate: 0.095, label: '12 Months' },
-  { months: 18, rate: 0.067, label: '18 Months' },
-  { months: 24, rate: 0.053, label: '24 Months' },
-  { months: 30, rate: 0.044, label: '30 Months' },
-  { months: 36, rate: 0.038, label: '36 Months' },
-  { months: 48, rate: 0.030, label: '48 Months' },
+  { months: 6, rate: 0.17403, label: '6 Months' },
+  { months: 12, rate: 0.09026, label: '12 Months' },
+  { months: 18, rate: 0.06237, label: '18 Months' },
+  { months: 24, rate: 0.04849, label: '24 Months' },
+  { months: 30, rate: 0.04017, label: '30 Months' },
+  { months: 36, rate: 0.03466, label: '36 Months' },
+  { months: 48, rate: 0.02783, label: '48 Months' },
 ];
 
 const isExpanded = ref(false); // Start collapsed by default
 
 const selectedDepositPercent = ref(0); // Default Zero Deposit
-const selectedPeriod = ref(0.030); // Default 48 months
+const selectedPeriod = ref(0.02783); // Default 48 months
 
 const calculatedDeposit = ref(0);
 const monthlyPayment = ref(0);

@@ -101,7 +101,7 @@ export default defineEventHandler(async (event) => {
       auth: { user: smtpUser, pass: smtpPass }
     })
 
-    const emailSubject = `[Careers] Job Application: ${body.position} – ${body.fullName}`
+    const emailSubject = `Careers - Job Application: ${body.position} – ${body.fullName}`
 
     const messageRow = body.message?.trim()
       ? `<tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;width:180px;vertical-align:top;">Message</td><td style="padding:8px;border:1px solid #ddd;white-space:pre-wrap;">${body.message.trim()}</td></tr>`

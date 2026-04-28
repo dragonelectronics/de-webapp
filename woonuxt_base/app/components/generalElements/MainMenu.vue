@@ -178,22 +178,6 @@ const closeBusinessDropdown = () => {
                   </div>
                   <div>
                     <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Commercial Aircon</span>
-                    <p class="text-xs text-gray-500">Commercial air conditioning solutions</p>
-                  </div>
-                </NuxtLink>
-                <NuxtLink
-                  to="/commercial-laundry"
-                  class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-                  @click="closeBusinessDropdown"
-                >
-                  <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                    <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M20.78 8H3m13-2.5h2m-9.464 11a1.91 1.91 0 0 1 .584-2.536l.001-.001a1.91 1.91 0 0 1 2.193.037l1.372.999c.65.473 1.527.488 2.193.037l.001-.001a1.91 1.91 0 0 0 .584-2.536M5 21h13.779a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Commercial Laundry</span>
-                    <p class="text-xs text-gray-500">Commercial laundry solutions</p>
                   </div>
                 </NuxtLink>
                 <NuxtLink
@@ -207,10 +191,34 @@ const closeBusinessDropdown = () => {
                     </svg>
                   </div>
                   <div>
-                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Digital Signage & Displays</span>
-                    <p class="text-xs text-gray-500">Interactive displays & signage</p>
+                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Digital Signage Solutions</span>
                   </div>
                 </NuxtLink>
+                <NuxtLink
+                  to="/iptv-displays"
+                  class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+                  @click="closeBusinessDropdown"
+                >
+                  <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">IPTV Solutions</span>
+                  </div>
+                </NuxtLink>
+                <div class="relative flex items-center gap-3 p-3 rounded-lg cursor-not-allowed opacity-50">
+                  <span class="absolute -top-1 left-2 text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded">Coming Soon</span>
+                  <div class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20.78 8H3m13-2.5h2m-9.464 11a1.91 1.91 0 0 1 .584-2.536l.001-.001a1.91 1.91 0 0 1 2.193.037l1.372.999c.65.473 1.527.488 2.193.037l.001-.001a1.91 1.91 0 0 0 .584-2.536M5 21h13.779a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-sm font-medium text-gray-500">Industrial Laundry</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

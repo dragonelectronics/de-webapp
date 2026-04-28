@@ -282,7 +282,7 @@ Submitted via ${siteName} on ${submittedAt}
   </table>
 </body></html>`
 
-    const confirmationText = `Hello ${body.firstName},\n\nThank you for contacting Dragon Electronics Service Centre. One of our representatives will get in touch with you at the earliest convenience to schedule the appointment date.\n\n${isCarryIn ? 'Here is our Service Centre Location:\nhttps://maps.app.goo.gl/6259scT7eDf82bcQ9\n\n' : ''}Thank you and Best Regards,\nDragon Electronics Service Team\n+230 5961-1888\nDragon Electronics | OUR PROMISE THE SERVICE`
+    const confirmationText = `Hello ${body.firstName} ${body.lastName},\n\nThank you for contacting Dragon Electronics Service Centre. One of our representatives will get in touch with you at the earliest convenience to schedule the appointment date.\n\n${isCarryIn ? 'Here is our Service Centre Location:\nhttps://maps.app.goo.gl/6259scT7eDf82bcQ9\n\n' : ''}Thank you and Best Regards,\nDragon Electronics Service Team\n+230 5961-1888\nDragon Electronics | OUR PROMISE THE SERVICE`
 
     try {
       await transporter.sendMail({

@@ -245,11 +245,11 @@ const activeTab = ref<'shop' | 'more'>('shop');
       </div>
     </div>
 
-    <!-- Tab: More (left: site + account links | right: Powered by Care) -->
+    <!-- Tab: More (2 columns) -->
     <div v-show="activeTab === 'more'" class="px-6 pb-6 pt-4">
-      <div class="flex flex-row gap-4">
-        <!-- Left: Home, About, Contact, My Account, Wishlist, Login -->
-        <div class="min-w-0 flex-1 space-y-1">
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Column 1: Site + account links -->
+        <div class="space-y-1">
           <NuxtLink
             to="/"
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
@@ -287,62 +287,67 @@ const activeTab = ref<'shop' | 'more'>('shop');
           >
             <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.account.login') }}</span>
           </NuxtLink>
+          <NuxtLink
+            to="/careers"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Careers</span>
+          </NuxtLink>
         </div>
-        <!-- Center: Business + sub-links -->
-        <div class="min-w-0 flex-1 space-y-1">
-          <!-- <span class="inline-block text-sm font-semibold text-gray-900 mb-2">Business</span> -->
-          <div class="space-y-1">
-            <NuxtLink
-              to="/commercial-aircon"
-              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-              @click="toggleMobileMenu(false)"
-            >
-              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Aircon</span>
-            </NuxtLink>
-            <NuxtLink
-              to="/commercial-laundry"
-              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-              @click="toggleMobileMenu(false)"
-            >
-              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Laundry</span>
-            </NuxtLink>
-            <NuxtLink
-              to="/digital-signage-displays"
-              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-              @click="toggleMobileMenu(false)"
-            >
-              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Digital Signage & Displays</span>
-            </NuxtLink>
-          </div>
-        </div>
-        <!-- Right: Powered by Care™ + sub-links -->
-        <div class="flex-shrink-0 w-36">
-          <span class="inline-block bg-accent text-white text-sm font-medium px-3 py-1.5 rounded-lg mb-2">
-            Powered by Care<sup class="text-[0.65em] opacity-90">™</sup>
-          </span>
-          <div class="space-y-1">
-            <!-- Care Service - hidden for now -->
-            <!-- <NuxtLink
-              to="#"
-              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-              @click="toggleMobileMenu(false)"
-            >
-              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care Service</span>
-            </NuxtLink> -->
-            <NuxtLink
-              to="/care-maintenance"
-              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-              @click="toggleMobileMenu(false)"
-            >
-              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care & Maintenance</span>
-            </NuxtLink>
-            <NuxtLink
-              to="/service-request"
-              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-              @click="toggleMobileMenu(false)"
-            >
-              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Service Support</span>
-            </NuxtLink>
+
+        <!-- Column 2: Commercial links + Powered by Care -->
+        <div class="space-y-1">
+          <NuxtLink
+            to="/commercial-aircon"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Aircon</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/commercial-laundry"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Laundry</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/digital-signage-displays"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Digital Signage & Displays</span>
+          </NuxtLink>
+
+          <div class="pt-3">
+            <span class="inline-block bg-accent text-white text-sm font-medium px-3 py-1.5 rounded-lg mb-2">
+              Powered by Care<sup class="text-[0.65em] opacity-90">™</sup>
+            </span>
+            <div class="space-y-1">
+              <!-- Care Service - hidden for now -->
+              <!-- <NuxtLink
+                to="#"
+                class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="toggleMobileMenu(false)"
+              >
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care Service</span>
+              </NuxtLink> -->
+              <NuxtLink
+                to="/care-maintenance"
+                class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="toggleMobileMenu(false)"
+              >
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care & Maintenance</span>
+              </NuxtLink>
+              <NuxtLink
+                to="/service-request"
+                class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+                @click="toggleMobileMenu(false)"
+              >
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Service Support</span>
+              </NuxtLink>
+            </div>
           </div>
         </div>
       </div>
