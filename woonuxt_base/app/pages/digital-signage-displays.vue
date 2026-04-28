@@ -21,7 +21,7 @@
                 <Icon name="ion:arrow-forward" class="ml-2 w-5 h-5" />
               </NuxtLink>
               <a 
-                href="https://wa.me/23058781234" 
+                href="https://wa.me/23055193941" 
                 target="_blank"
                 class="inline-flex items-center px-6 py-3 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
               >
@@ -408,7 +408,7 @@
               webOS Box
             </h2>
             <p class="text-gray-600 leading-relaxed">
-              The WP602 may be applied towards any type of LG digital signages. The webOS box provides user-friendly functions with dedicated menus essential for business use. This way, users are able to easily manage and distribute content or develop web-based applications for multiple signages simultaneously. Moreover, the WP602 has expanded its versatile ability to control displays.
+              The WP601 may be applied towards any type of LG digital signages. The webOS box provides user-friendly functions with dedicated menus essential for business use. This way, users are able to easily manage and distribute content or develop web-based applications for multiple signages simultaneously. Moreover, the WP601 has expanded its versatile ability to control displays.
             </p>
             <a
               href="/B2Bdatasheets/Signage/Web_OS/WP601_Datasheet(low)_LG webOS Box_250910.pdf"
@@ -484,7 +484,7 @@
           Get expert consultation on the perfect digital signage solution for your business. Our team is ready to help you create impactful visual experiences.
         </p>
         <a 
-          href="https://wa.me/23058781234" 
+          href="https://wa.me/23055193941" 
           target="_blank"
           class="inline-flex items-center px-8 py-4 bg-white text-green-700 font-bold rounded-full hover:bg-green-50 transition-colors text-lg"
         >

@@ -14,15 +14,8 @@
               Explore LG's IP TV solutions with NanoCell Smart TV. Elevate interactive guest experience with LG hospitality TV displays designed for comfort, convenience, and engagement.
             </p>
             <div class="flex flex-wrap gap-4">
-              <NuxtLink
-                to="/contact"
-                class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-              >
-                Get Started
-                <Icon name="ion:arrow-forward" class="ml-2 w-5 h-5" />
-              </NuxtLink>
               <a
-                href="https://wa.me/23058781234"
+                href="https://wa.me/23055193941"
                 target="_blank"
                 class="inline-flex items-center px-6 py-3 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
               >
@@ -249,7 +242,7 @@
           If you'd like to know more about our IP TV solutions, our team is always happy to assist you.
         </p>
         <a
-          href="https://wa.me/23058781234"
+          href="https://wa.me/23055193941"
           target="_blank"
           class="inline-flex items-center px-8 py-4 bg-white text-green-700 font-bold rounded-full hover:bg-green-50 transition-colors text-lg shadow-xl"
         >

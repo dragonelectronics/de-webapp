@@ -57,7 +57,7 @@ const faqData = ref<FAQItem[]>([
   {
     id: '5',
     question: 'How long does a repair usually take?',
-    answer: 'Repair times vary depending on the complexity of the issue and parts availability. Please <a href="/contact">contact our service centre</a> for an estimated timeline for your specific repair.',
+    answer: 'Repair times vary depending on the complexity of the issue and parts availability. Please <a href="https://api.whatsapp.com/send/?phone=23059611888&text&type=phone_number&app_absent=0">contact our service centre</a> for an estimated timeline for your specific repair.',
     category: 'After Sales Support'
   },
   // Delivery and Shipping
@@ -71,14 +71,14 @@ const faqData = ref<FAQItem[]>([
   {
     id: '7',
     question: 'What payment method do you accept?',
-    answer: 'We accept various payment methods both online and in-store. Please <a href="/contact">contact us</a> or visit our <a href="/contact">Contact page</a> for detailed payment options available.',
+    answer: 'We accept multiple payment methods both online and in-store. You can pay via Juice, Internet Banking [SBM and MCB], as well as credit facilities through Rogers Capital.For more details, please <a href="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0"> Customer Relationship Team</a>.',
     category: 'Order & Payment'
   },
   // Return and Exchange
   {
     id: '8',
     question: 'What is your return policy?',
-    answer: 'We have a comprehensive returns policy in place. Please <a href="/contact">contact our Customer Relationship Team</a> for specific details regarding returns and exchanges.',
+    answer: 'We have a comprehensive returns policy in place. Please <a href="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0">contact our Customer Relationship Team</a> for specific details regarding returns and exchanges.',
     category: 'Return & Exchange'
   },
   // Warranty
@@ -97,21 +97,21 @@ const faqData = ref<FAQItem[]>([
   },
   {
     id: '11',
-    question: 'Where are your stores located?',
-    answer: 'We operate multiple showrooms across Mauritius. Visit our <a href="/contact">Contact page</a> to find the nearest location.',
+    question: 'Where are your Shops located?',
+    answer: 'We operate multiple Shops across Mauritius. Visit our <a href="/contact">Contact page</a> to find the nearest location.',
     category: 'Customer Support'
   },
   {
     id: '12',
     question: 'Can I get advice before purchasing a product?',
-    answer: 'Of course. We have a Customer Relationship Team to help you choose the right product for your needs. Feel free to <a href="/contact">contact us</a> for a personalised recommendation.',
+    answer: 'Of course. We have a Customer Relationship Team to help you choose the right product for your needs. Feel free to <a href="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0">contact us</a> for a personalised recommendation.',
     category: 'Customer Support'
   },
   // Urgent Repair
   {
     id: '13',
     question: 'I need an urgent repair. What should I do?',
-    answer: '<a href="/contact">Contact our service centre</a> directly for urgent repair requests. We will do our best to accommodate emergency situations, subject to technician availability and parts stock.',
+    answer: '<a href="https://api.whatsapp.com/send/?phone=23059611888&text&type=phone_number&app_absent=0">Contact our service centre</a> directly for urgent repair requests. We will do our best to accommodate emergency situations, subject to technician availability and parts stock.',
     category: 'Urgent Repair'
   },
   // Business and Corporate
@@ -143,14 +143,14 @@ const faqData = ref<FAQItem[]>([
   {
     id: '18',
     question: 'What are your operating hours?',
-    answer: 'Operating hours vary by location. Please visit our <a href="/contact">Contact page</a> or <a href="/contact">Contact page</a> for specific hours for each showroom, service centre, and warehouse.',
+    answer: 'Operating hours vary by location. Please visit our <a href="/contact">Contact page</a> for specific hours for each Shops, Service Centre and Warehouse.',
     category: 'Operating Hours'
   },
   // Career and Opportunity
   {
     id: '19',
     question: 'Are you ready to be part of Dragon Electronics\' team?',
-    answer: 'We\'re always looking for talented individuals to join our team. Please visit our <a href="/careers">Careers page</a> or <a href="/contact">contact our HR department</a> for current opportunities.',
+    answer: 'We\'re always looking for talented individuals to join our team. Please visit our <a href="/careers">Careers page</a> or <a href="https://api.whatsapp.com/send/?phone=23059193978&text&type=phone_number&app_absent=0">contact our HR department</a> for current opportunities.',
     category: 'Career & Opportunity'
   }
 ]);

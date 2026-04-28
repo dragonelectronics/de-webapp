@@ -40,3 +40,21 @@ These override the hardcoded defaults at runtime — update in Dokploy dashboard
 - [ ] WordPress DB: Update `siteurl` and `home` options (`wp_options` table)
 - [ ] WordPress CORS: Update allowed origins to accept `dragonelectronics.mu`
 - [ ] Dokploy build args: Update `GQL_HOST` and `APP_HOST` if not using env vars
+
+## Legacy Assets (added 2026-04-28)
+
+Product description images from the old site use hardcoded URLs like `domain.mu/assets/img/{category}/{model}/file.avif`. These are served by a separate Dokploy Compose service ("Legacy Assets" project) — an `nginx:alpine` container that serves static files from the host.
+
+### How it works
+- 2.8GB of images live on the VPS at `/var/www/de-legacy-assets/assets/img/...`
+- An `nginx:alpine` container mounts `/var/www/de-legacy-assets` as `/usr/share/nginx/html` (read-only)
+- Traefik routes `Host + PathPrefix(/assets)` to this container
+- ~3MB RAM overhead
+
+### When switching .net → .mu
+- [ ] Update the Traefik label `Host()` in the Legacy Assets compose from `dragonelectronics.net` to `dragonelectronics.mu`
+- The compose is in Dokploy under the "Legacy Assets" project — edit the `traefik.http.routers.legacy-assets.rule` label
+- No file/folder changes needed — only the host rule
+
+### Why Nitro bind mount didn't work
+Nuxt/Nitro pre-indexes public assets at build time. Files mounted into `.output/public/` after the build are invisible to Nitro's static file server. That's why a separate nginx container was needed.

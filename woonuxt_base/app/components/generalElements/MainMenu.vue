@@ -177,7 +177,7 @@ const closeBusinessDropdown = () => {
                     </svg>
                   </div>
                   <div>
-                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Commercial Aircon</span>
+                    <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Commercial Air Conditioner</span>
                   </div>
                 </NuxtLink>
                 <NuxtLink
