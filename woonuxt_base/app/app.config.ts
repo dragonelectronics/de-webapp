@@ -10,7 +10,7 @@ export default defineAppConfig({
   baseUrl: 'https://dragonelectronics.mu',
   siteImage: 'https://dragonelectronics.mu/assets/img/banner/banner-about_D.png',
   storeSettings: {
-    autoOpenCart: false,
+    autoOpenCart: true,
     showReviews: false,
     showFilters: true,
     showOrderByDropdown: true,
