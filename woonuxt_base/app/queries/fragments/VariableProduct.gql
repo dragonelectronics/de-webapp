@@ -19,6 +19,8 @@ fragment VariableProduct on VariableProduct {
   rawRegularPrice: regularPrice(format: RAW)
   salePrice
   rawSalePrice: salePrice(format: RAW)
+  dateOnSaleFrom
+  dateOnSaleTo
   stockStatus
   totalSales
   stockQuantity

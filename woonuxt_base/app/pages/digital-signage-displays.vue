@@ -13,15 +13,8 @@
               LG allows you to take advantage of Digital Signage to increase the power and reach of your brand. Move your business to the next level.
             </p>
             <div class="flex flex-wrap gap-4">
-              <NuxtLink 
-                to="/contact" 
-                class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
-              >
-                Get Started
-                <Icon name="ion:arrow-forward" class="ml-2 w-5 h-5" />
-              </NuxtLink>
               <a 
-                href="https://wa.me/23055193941" 
+                href="https://wa.me/23059193941" 
                 target="_blank"
                 class="inline-flex items-center px-6 py-3 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"
               >
@@ -225,7 +218,7 @@
                   class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
                 >
                   <Icon name="ion:download-outline" class="w-4 h-4" />
-                  98" – 110"
+                  98"
                 </a>
                 <a
                   href="/B2Bdatasheets/Signage/Standard_Signage/110UM5K Datasheet.pdf"
@@ -484,7 +477,7 @@
           Get expert consultation on the perfect digital signage solution for your business. Our team is ready to help you create impactful visual experiences.
         </p>
         <a 
-          href="https://wa.me/23055193941" 
+          href="https://wa.me/23059193941" 
           target="_blank"
           class="inline-flex items-center px-8 py-4 bg-white text-green-700 font-bold rounded-full hover:bg-green-50 transition-colors text-lg"
         >

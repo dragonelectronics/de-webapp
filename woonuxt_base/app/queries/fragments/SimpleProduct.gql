@@ -9,6 +9,8 @@ fragment SimpleProduct on SimpleProduct {
   rawRegularPrice: regularPrice(format: RAW)
   salePrice
   rawSalePrice: salePrice(format: RAW)
+  dateOnSaleFrom
+  dateOnSaleTo
   stockStatus
   stockQuantity
   lowStockAmount
