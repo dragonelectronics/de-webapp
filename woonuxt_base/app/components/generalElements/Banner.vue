@@ -3,7 +3,7 @@
     <img 
       :src="imageSrc" 
       :alt="alt"
-      class="rounded-[60px] container w-full h-auto object-cover"
+      class="container w-full h-auto object-cover"
     />
     
     <!-- Optional Content Overlay -->
