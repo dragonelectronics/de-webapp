@@ -53,7 +53,7 @@
         </label>
       </div>
       <p class="text-xs text-gray-500 mt-3">
-        Old unit removal and/or cart away can be arranged upon request. Fee applies if selected.
+        We offer a cart away service for the removal of your old appliance. This service is optional and fees apply when selected.
       </p>
     </div>
   </div>
