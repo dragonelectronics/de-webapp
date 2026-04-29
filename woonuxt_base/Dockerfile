@@ -4,8 +4,10 @@ WORKDIR /app
 
 ARG GQL_HOST=https://be.dragonelectronics.net/graphql
 ARG APP_HOST=https://dragonelectronics.net
+ARG GTAG_ID=G-GNZ2S6L13B
 ENV GQL_HOST=$GQL_HOST
 ENV APP_HOST=$APP_HOST
+ENV GTAG_ID=$GTAG_ID
 
 COPY package.json package-lock.json ./
 

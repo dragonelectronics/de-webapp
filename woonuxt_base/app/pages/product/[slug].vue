@@ -718,7 +718,7 @@ onMounted(async () => {
                 Rs {{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
               <span v-if="formattedSaleEndDate" class="text-xs text-accent font-bold leading-tight mt-0.5">
-                Valid until {{ formattedSaleEndDate }} or while stock lasts
+                Valid until {{ formattedSaleEndDate }} <br> or while stock lasts
               </span>
             </div>
           </div>

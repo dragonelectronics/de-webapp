@@ -44,8 +44,15 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@nuxt/image',
     '@nuxtjs/i18n',
-    '@nuxtjs/google-fonts'
+    '@nuxtjs/google-fonts',
+    'nuxt-gtag',
   ],
+
+  gtag: {
+    id: process.env.GTAG_ID,
+    enabled: process.env.NODE_ENV === 'production',
+    initialConsent: false,
+  },
 
   googleFonts: {
     families: {
