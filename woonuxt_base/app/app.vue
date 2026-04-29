@@ -48,6 +48,7 @@ useHead({
       <div v-if="isShowingCart || isShowingMobileMenu" class="bg-black opacity-25 inset-0 z-40 fixed" @click="closeCartAndMenu" />
     </Transition>
 
+    <WhatsAppFloat />
     <LazyAppFooter hydrate-on-visible />
   </div>
 </template>
