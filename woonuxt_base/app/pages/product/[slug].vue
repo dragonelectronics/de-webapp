@@ -971,7 +971,7 @@ onMounted(async () => {
                       Rs {{ parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
                     </span>
                     <span v-if="formattedSaleEndDate" class="text-[10px] text-accent font-bold leading-tight">
-                      Valid until {{ formattedSaleEndDate }} or while stock lasts
+                      Valid until {{ formattedSaleEndDate }} <br> or while stock lasts
                     </span>
                   </template>
                   <!-- Regular price -->
