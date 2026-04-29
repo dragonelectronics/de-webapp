@@ -15,13 +15,13 @@
               <!-- Slide 2: Air Conditioner Promo -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/T21H7MAUR_BUYNOW.avif')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/55QNED70A6A_BUYNOW.avif')"></div>
               </div>
 
               <!-- Slide 3: WhatsApp Support -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/UA8F1CX_BUYNOW.avif')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/T21H7MAUR_BUYNOW.avif')"></div>
                 
               </div>
             </div>

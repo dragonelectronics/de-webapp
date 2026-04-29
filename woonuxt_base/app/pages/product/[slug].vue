@@ -717,7 +717,7 @@ onMounted(async () => {
                 :style="{ color: type.salePrice ? '#ff0000' : '#1f2937' }">
                 Rs {{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
-              <span v-if="formattedSaleEndDate" class="text-xs text-gray-500 leading-tight mt-0.5">
+              <span v-if="formattedSaleEndDate" class="text-xs text-accent font-bold leading-tight mt-0.5">
                 Valid until {{ formattedSaleEndDate }} or while stock lasts
               </span>
             </div>
@@ -970,7 +970,7 @@ onMounted(async () => {
                     <span class="text-xs text-gray-400 line-through leading-none">
                       Rs {{ parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
                     </span>
-                    <span v-if="formattedSaleEndDate" class="text-[10px] text-gray-500 leading-tight">
+                    <span v-if="formattedSaleEndDate" class="text-[10px] text-accent font-bold leading-tight">
                       Valid until {{ formattedSaleEndDate }} or while stock lasts
                     </span>
                   </template>
