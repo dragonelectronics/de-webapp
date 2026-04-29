@@ -85,13 +85,14 @@
                 It delivers an ideal balance of compact design, modern aesthetics, and energy efficiency.
               </p>
               <div class="pt-2">
-                <NuxtLink
-                  to="/contact"
+                <a
+                  href="/B2Bdatasheets/Commercial_Aircon/R32 Multi F brochure.pdf"
+                  download
                   class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors"
                 >
-                  <Icon name="ion:book-outline" class="w-5 h-5" />
+                  <Icon name="ion:download-outline" class="w-5 h-5" />
                   Explore the Catalogue
-                </NuxtLink>
+                </a>
               </div>
             </div>
             <div class="order-1 lg:order-2 aspect-[4/3] lg:aspect-auto overflow-hidden">
