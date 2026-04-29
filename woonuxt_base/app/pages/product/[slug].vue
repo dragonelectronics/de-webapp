@@ -1087,7 +1087,7 @@ onMounted(async () => {
     font-size: 1rem !important;
   }
   .sticky-bar-savings {
-    font-size: 1rem !important;
+    font-size: 1.2rem !important;
   }
   .sticky-bar-promo {
     font-size: 1rem !important;
