@@ -233,14 +233,15 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
+      '/**': { swr: 300 },
+      '/my-account/**': { swr: false },
+      '/checkout/**': { swr: false },
       '/checkout/order-received/**': { ssr: false },
       '/order-summary/**': { ssr: false },
+      '/cart': { swr: false },
+      '/api/**': { swr: false },
     },
-    /**
-     * FIX 3: Faster Nitro builds in dev
-     */
     preset: 'node-server',
-    // Development optimizations
     dev: process.env.NODE_ENV === 'development',
     minify: process.env.NODE_ENV !== 'development'
   },
