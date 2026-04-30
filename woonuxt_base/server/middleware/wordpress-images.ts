@@ -88,14 +88,11 @@ export default defineEventHandler(async (event) => {
     const contentType = response.headers.get('content-type') || 
                         getContentTypeFromUrl(imagePath);
 
-    // Write directly to Node.js response, bypassing Nitro's pipeline
-    // so SWR caching never touches binary image data
-    event.node.res.writeHead(200, {
-      'Content-Type': contentType,
-      'Cache-Control': 'public, max-age=31536000, immutable',
-      'X-Content-Type-Options': 'nosniff',
-    });
-    event.node.res.end(Buffer.from(imageBuffer));
+    setHeader(event, 'Content-Type', contentType);
+    setHeader(event, 'Cache-Control', 'public, max-age=31536000, immutable');
+    setHeader(event, 'X-Content-Type-Options', 'nosniff');
+    
+    return new Uint8Array(imageBuffer);
   } catch (error: any) {
     // If it's already a createError, rethrow it
     if (error.statusCode) {
