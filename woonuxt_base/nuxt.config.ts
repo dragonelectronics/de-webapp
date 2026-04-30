@@ -233,7 +233,12 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
-      '/': { swr: 300 },
+      '/_ipx/**': { swr: false },
+      '/**': { swr: 300 },
+      '/my-account/**': { swr: false },
+      '/checkout/**': { swr: false },
+      '/cart': { swr: false },
+      '/api/**': { swr: false },
       '/checkout/order-received/**': { ssr: false },
       '/order-summary/**': { ssr: false },
     },
