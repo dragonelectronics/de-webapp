@@ -71,10 +71,6 @@ export default defineNuxtConfig({
    * Image optimization configuration
    */
   image: {
-    provider: 'ipx',
-    ipx: {
-      maxAge: 86400,
-    },
     quality: 80,
     format: ['webp', 'avif'],
     screens: {
@@ -236,7 +232,6 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
-      '/_ipx/**': { swr: false, cache: false },
       '/**': { swr: 300 },
       '/my-account/**': { swr: false },
       '/checkout/**': { swr: false },
