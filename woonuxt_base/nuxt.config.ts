@@ -71,7 +71,10 @@ export default defineNuxtConfig({
    * Image optimization configuration
    */
   image: {
-    // Enable automatic image optimization
+    provider: 'ipx',
+    ipx: {
+      maxAge: 86400,
+    },
     quality: 80,
     format: ['webp', 'avif'],
     screens: {
