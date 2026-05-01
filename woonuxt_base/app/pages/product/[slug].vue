@@ -1080,7 +1080,7 @@ onMounted(async () => {
     padding: 18px 28px !important;
   }
   .sticky-bar-heading {
-    font-size: 2rem !important;
+    font-size: 1.8rem !important;
     line-height: 1.75rem !important;
   }
   .sticky-bar-model {
