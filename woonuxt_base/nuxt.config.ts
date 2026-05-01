@@ -240,6 +240,12 @@ export default defineNuxtConfig({
       '/checkout/order-received/**': { ssr: false },
       '/order-summary/**': { ssr: false },
     },
+    storage: {
+      cache: {
+        driver: 'lruCache',
+        max: 500,
+      },
+    },
     preset: 'node-server',
     dev: process.env.NODE_ENV === 'development',
     minify: process.env.NODE_ENV !== 'development'
