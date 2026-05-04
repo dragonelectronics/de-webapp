@@ -137,7 +137,7 @@ useHead({
     </div>
   </section>
 
-    <NuxtLink to="/audio/sound-bar/lg-5-1-channel-600w-sound-bar">
+    <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
       <Banner 
         image-src="/images/hero/SOLARDOM_AFBUYNOW.avif"
         alt="S65TR"
