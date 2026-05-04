@@ -9,19 +9,19 @@
               <!-- Slide 1: September Pick -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/FALCON_BUYNOW.avif')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/VENEZIA_AFBUYNOW.avif')"></div>
               </div>
 
               <!-- Slide 2: Air Conditioner Promo -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/55QNED70A6A_BUYNOW.avif')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/GENIUS_AFBUYNOW.avif')"></div>
               </div>
 
               <!-- Slide 3: WhatsApp Support -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/T21H7MAUR_BUYNOW.avif')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/MD16GQSA1_AFBUYNOW.avif')"></div>
                 
               </div>
             </div>
@@ -94,12 +94,16 @@
           <!-- Bottom: WhatsApp Banner -->
           <div class="flex-1">
             <Banner
-              image-src="/images/hero/monitor_BUYNOW.avif"
-              alt="LG xboom Stage 301 - Now Available"
-              content-position="left"
-              content-alignment="left"
-              verticalAlign="bottom"
+              image-src="/images/hero/CAREANDMAINTENANCE_AFBUYNOW.avif"
+              alt="Care and Maintenance videos — extend your appliances' lifespan"
+              content-position="center"
+              vertical-align="bottom"
               text-color="light"
+              full-width-content
+              paragraph-dark
+              paragraph="Discover our Care & Maintenance videos and learn how to extend your appliances lifespan and maintain smooth performance."
+              button-text="Explore Now"
+              @button-click="handleCareMaintenanceClick"
             />
           </div>
         </div>
@@ -224,6 +228,10 @@ const handleXboomClick = () => {
 const handleServiceClick = () => {
   // Navigate to service/support page
   navigateTo('/contact')
+}
+
+const handleCareMaintenanceClick = () => {
+  navigateTo('/care-maintenance')
 }
 
 onUnmounted(() => {

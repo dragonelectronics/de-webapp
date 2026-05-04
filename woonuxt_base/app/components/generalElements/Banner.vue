@@ -12,10 +12,10 @@
       class="absolute inset-0 flex"
       :class="[contentPosition, verticalAlignment]"
     >
-      <div class="container mx-auto">
+      <div class="container mx-auto w-full">
         <div 
-          class="max-w-md space-y-4 px-10"
-          :class="contentAlignment"
+          class="space-y-4 px-10"
+          :class="[contentAlignment, contentWidthClass, overlayBottomPaddingClass]"
         >
           <h2 
             v-if="heading"
@@ -27,16 +27,16 @@
           
           <p 
             v-if="paragraph"
-            class="text-lg"
-            :class="paragraphColor"
+            class="text-base leading-relaxed sm:text-sm font-bold"
+            :class="[effectiveParagraphColor, paragraphAlignClass]"
           >
             {{ paragraph }}
           </p>
           
           <button 
             v-if="buttonText"
-            class="px-6 py-3 font-semibold rounded-lg transition-colors duration-200 mb-8"
-            :class="buttonClass"
+            class="px-6 py-3 font-semibold rounded-lg transition-colors duration-200"
+            :class="[buttonClass, buttonSpacingClass]"
             @click="handleButtonClick"
           >
             {{ buttonText }}
@@ -65,6 +65,12 @@ interface BannerProps {
   // Styling
   textColor?: 'light' | 'dark'
   buttonVariant?: 'primary' | 'accent' | 'outline'
+  /** When true, overlay copy spans full container width instead of max-w-md */
+  fullWidthContent?: boolean
+  /** When true, paragraph uses dark text regardless of textColor (e.g. light headline + black body) */
+  paragraphDark?: boolean
+  /** Override text alignment for the paragraph only (heading/button follow contentPosition) */
+  paragraphAlign?: 'left' | 'center' | 'right'
 }
 
 const props = withDefaults(defineProps<BannerProps>(), {
@@ -72,7 +78,9 @@ const props = withDefaults(defineProps<BannerProps>(), {
   contentPosition: 'left',
   verticalAlign: 'center',
   textColor: 'light',
-  buttonVariant: 'accent'
+  buttonVariant: 'accent',
+  fullWidthContent: false,
+  paragraphDark: false
 })
 
 const emit = defineEmits<{
@@ -114,6 +122,33 @@ const headingColor = computed(() => {
 const paragraphColor = computed(() => {
   return props.textColor === 'light' ? 'text-white/90' : 'text-gray-700'
 })
+
+const contentWidthClass = computed(() =>
+  props.fullWidthContent ? 'w-full max-w-none' : 'max-w-md'
+)
+
+const effectiveParagraphColor = computed(() =>
+  props.paragraphDark ? 'text-black' : paragraphColor.value
+)
+
+const paragraphAlignClass = computed(() => {
+  if (!props.paragraphAlign) return ''
+  const map = {
+    left: 'text-left',
+    center: 'text-center',
+    right: 'text-right'
+  } as const
+  return map[props.paragraphAlign]
+})
+
+/** Breathing room above the image edge when content is bottom-aligned */
+const overlayBottomPaddingClass = computed(() =>
+  props.verticalAlign === 'bottom' ? 'pb-5 sm:pb-5 md:pb-5' : ''
+)
+
+const buttonSpacingClass = computed(() =>
+  props.verticalAlign === 'bottom' ? 'mb-0' : 'mb-8'
+)
 
 const buttonClass = computed(() => {
   const variants = {

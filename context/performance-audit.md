@@ -11,7 +11,7 @@
 - Removed dead `featureTags` computed from `ProductCardAlternate.vue`
 
 ### What Was Reverted / Avoided
-- **SmoothScroll CDN removal** — reverted. The library (`smoothscroll/1.5.1`) provides global smooth scroll physics, not just anchor navigation. Removing it kills scroll feel across the entire app. Keep it.
+- **SmoothScroll CDN removal** — reverted. The library (`smoothscroll/1.5.1`) provides global smooth scroll physics, not just anchor navigation. Removing it kills scroll feel across the entire app. Keeping it.
 - **NuxtImg for static images** — reverted. The `ipx` provider can't process already-optimized `.avif` files (renders black squares) and guessed dimensions distort the banner. Use native `<img>` with `loading`/`fetchpriority`/`decoding` attributes instead for static assets.
 - **Server-side pagination on category pages** — was tried before this audit and didn't work. Skipped.
 - **Duplicate favicon links** — ignored, low impact.

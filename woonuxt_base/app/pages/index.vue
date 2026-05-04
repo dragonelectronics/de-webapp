@@ -139,7 +139,7 @@ useHead({
 
     <NuxtLink to="/audio/sound-bar/lg-5-1-channel-600w-sound-bar">
       <Banner 
-        image-src="/images/hero/S65TR_BUYNOW.avif"
+        image-src="/images/hero/SOLARDOM_AFBUYNOW.avif"
         alt="S65TR"
         class="rounded-[140px]"
       />
