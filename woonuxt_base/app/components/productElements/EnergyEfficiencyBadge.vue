@@ -18,19 +18,10 @@ const energyRating = computed(() => {
 // Extract energy efficiency certificate URL
 const certificateUrl = computed(() => {
   const metaData = props.product?.metaData;
-  if (!metaData) {
-    console.log('No metaData found');
-    return null;
-  }
-  
-  // Log all metadata keys to help debug
-  console.log('Available metadata keys:', metaData.map((m: any) => m.key));
+  if (!metaData) return null;
   
   const urlMeta = metaData.find((meta: any) => meta.key === 'EEI_image_url');
-  const url = urlMeta?.value || null;
-  
-  console.log('EEI_image_url value:', url);
-  return url;
+  return urlMeta?.value || null;
 });
 
 // Map rating to icon filename

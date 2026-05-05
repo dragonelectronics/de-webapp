@@ -576,9 +576,6 @@ onMounted(async () => {
   // 2b. Extract product documents from metaData
   if (product.value?.metaData) {
     try {
-      // Debug: Log all metaData with values
-      console.log('All metaData:', product.value.metaData.filter((m: any) => m.value).map((m: any) => ({ key: m.key, value: m.value })));
-      
       // Owner manual
       const ownerManualSource = product.value.metaData.find((m: any) => m.key === '_owner_manual_source')?.value;
       const ownerManualExternalUrl = product.value.metaData.find((m: any) => m.key === '_owner_manual_external_url')?.value;
@@ -588,9 +585,7 @@ onMounted(async () => {
       
       // Energy efficiency label (EEI_image_url)
       const energyLabelUrl = product.value.metaData.find((m: any) => m.key === 'EEI_image_url')?.value;
-      
-      console.log('Document sources:', { ownerManualSource, ownerManualExternalUrl, energyCertificateId, energyLabelUrl });
-      
+
       const documents: any = {};
       
       // Handle owner manual - external URL
@@ -615,9 +610,7 @@ onMounted(async () => {
       if (energyLabelUrl) {
         documents.energyEfficiencyLabel = { url: energyLabelUrl };
       }
-      
-      console.log('Final documents object:', documents);
-      
+
       // Only set if we have at least one document
       if (Object.keys(documents).length > 0) {
         productDocuments.value = documents;
