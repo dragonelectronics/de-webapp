@@ -63,7 +63,17 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const body = await readBody<ServiceRequestData>(event)
+    const rawBody = await readRawBody(event, 'utf-8')
+    if (!rawBody) {
+      throw createError({ statusCode: 400, message: 'Request body is empty. Please try again.' })
+    }
+
+    let body: ServiceRequestData
+    try {
+      body = JSON.parse(rawBody)
+    } catch {
+      throw createError({ statusCode: 400, message: 'Invalid request format. Please try again.' })
+    }
 
     // --- Validation ---
     if (!body.firstName || !body.lastName || !body.email || !body.phoneNumber || !body.productType || !body.model || !body.requestType) {
