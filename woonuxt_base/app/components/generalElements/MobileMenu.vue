@@ -303,14 +303,7 @@ const activeTab = ref<'shop' | 'more'>('shop');
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
             @click="toggleMobileMenu(false)"
           >
-            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Aircon</span>
-          </NuxtLink>
-          <NuxtLink
-            to="/commercial-laundry"
-            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
-            @click="toggleMobileMenu(false)"
-          >
-            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Laundry</span>
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Commercial Air Conditioner</span>
           </NuxtLink>
           <NuxtLink
             to="/digital-signage-displays"
@@ -318,6 +311,13 @@ const activeTab = ref<'shop' | 'more'>('shop');
             @click="toggleMobileMenu(false)"
           >
             <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Digital Signage & Displays</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/iptv-displays"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+            @click="toggleMobileMenu(false)"
+          >
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">IPTV Solutions</span>
           </NuxtLink>
 
           <div class="pt-3">
