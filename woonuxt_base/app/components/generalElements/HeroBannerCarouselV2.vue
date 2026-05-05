@@ -101,6 +101,7 @@
               text-color="light"
               full-width-content
               paragraph-dark
+              content-below-on-mobile
               paragraph="Discover our Care & Maintenance videos and learn how to extend your appliances lifespan and maintain smooth performance."
               button-text="Explore Now"
               @button-click="handleCareMaintenanceClick"

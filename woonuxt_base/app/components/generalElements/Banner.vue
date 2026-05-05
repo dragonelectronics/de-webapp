@@ -4,13 +4,14 @@
       :src="imageSrc" 
       :alt="alt"
       class="container w-full h-auto object-cover rounded-[3rem]"
+      :class="contentBelowOnMobile ? 'rounded-b-none md:rounded-[3rem]' : ''"
     />
     
-    <!-- Optional Content Overlay -->
+    <!-- Desktop overlay (hidden on mobile when contentBelowOnMobile) -->
     <div 
-      v-if="heading || paragraph || buttonText"
+      v-if="(heading || paragraph || buttonText) && (!contentBelowOnMobile || !isMobileView)"
       class="absolute inset-0 flex"
-      :class="[contentPosition, verticalAlignment]"
+      :class="[contentPosition, verticalAlignment, contentBelowOnMobile ? 'hidden md:flex' : '']"
     >
       <div class="container mx-auto w-full">
         <div 
@@ -44,6 +45,35 @@
         </div>
       </div>
     </div>
+
+    <!-- Mobile content below image (only when contentBelowOnMobile) -->
+    <div 
+      v-if="contentBelowOnMobile && (heading || paragraph || buttonText)"
+      class="md:hidden bg-[#f5f0eb] rounded-b-[3rem] px-6 py-5 space-y-3 text-center"
+    >
+      <h2 
+        v-if="heading"
+        class="text-xl font-bold text-gray-900"
+      >
+        {{ heading }}
+      </h2>
+      
+      <p 
+        v-if="paragraph"
+        class="text-sm leading-relaxed text-gray-700 font-medium"
+      >
+        {{ paragraph }}
+      </p>
+      
+      <button 
+        v-if="buttonText"
+        class="px-6 py-2.5 font-semibold rounded-lg transition-colors duration-200"
+        :class="buttonClass"
+        @click="handleButtonClick"
+      >
+        {{ buttonText }}
+      </button>
+    </div>
   </section>
 </template>
 
@@ -71,6 +101,8 @@ interface BannerProps {
   paragraphDark?: boolean
   /** Override text alignment for the paragraph only (heading/button follow contentPosition) */
   paragraphAlign?: 'left' | 'center' | 'right'
+  /** On mobile, render content below image instead of overlaying it */
+  contentBelowOnMobile?: boolean
 }
 
 const props = withDefaults(defineProps<BannerProps>(), {
@@ -80,7 +112,24 @@ const props = withDefaults(defineProps<BannerProps>(), {
   textColor: 'light',
   buttonVariant: 'accent',
   fullWidthContent: false,
-  paragraphDark: false
+  paragraphDark: false,
+  contentBelowOnMobile: false
+})
+
+const isMobileView = ref(false)
+const updateMobileView = () => { isMobileView.value = window.innerWidth < 768 }
+
+onMounted(() => {
+  if (props.contentBelowOnMobile) {
+    updateMobileView()
+    window.addEventListener('resize', updateMobileView)
+  }
+})
+
+onUnmounted(() => {
+  if (props.contentBelowOnMobile) {
+    window.removeEventListener('resize', updateMobileView)
+  }
 })
 
 const emit = defineEmits<{
