@@ -33,6 +33,9 @@ export default defineNuxtConfig({
       interval: 1000,
       failOnError: false,
     },
-    minify: true
+    minify: true,
+    routeRules: {
+      '/api/**': { swr: false, cache: false },
+    },
   },
 });

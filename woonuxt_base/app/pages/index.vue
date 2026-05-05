@@ -4,11 +4,11 @@ const { siteName, description, shortDescription, siteImage } = useAppConfig();
 // Fire all data fetches in parallel (categories, brands, 5 carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: [700, 720, 717, 724], first: 4 });
+const carousel1Promise = useAsyncGql('getProducts', { include: [724, 717, 720, 700], first: 4 });
 const carousel2Promise = useAsyncGql('getProducts', { include: [734, 615, 607, 583], first: 4 });
-const carousel3Promise = useAsyncGql('getProducts', { include: [693, 2007, 2058], first: 3 });
+const carousel3Promise = useAsyncGql('getProducts', { include: [40, 44, 2058], first: 3 });
 const carousel4Promise = useAsyncGql('getProducts', { include: [174, 587, 555], first: 3 });
-const carousel5Promise = useAsyncGql('getProducts', { include: [538, 2521, 2501, 682], first: 4 });
+const carousel5Promise = useAsyncGql('getProducts', { include: [682, 2521, 538], first: 3 });
 
 const [
   { data, error: categoriesError },
