@@ -63,7 +63,16 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const body = await readBody<ServiceRequestData>(event)
+    const contentType = getHeader(event, 'content-type')
+    const contentLength = getHeader(event, 'content-length')
+    console.log('[service-request] headers:', { contentType, contentLength, ip: clientIp })
+
+    let body: any = await readBody(event)
+    console.log('[service-request] readBody result:', { type: typeof body, isNull: body === null, isUndefined: body === undefined })
+
+    if (typeof body === 'string') {
+      try { body = JSON.parse(body) } catch { /* not JSON */ }
+    }
 
     if (!body || typeof body !== 'object') {
       throw createError({ statusCode: 400, message: 'Request body could not be parsed. The payload may be too large for the server or proxy.' })
