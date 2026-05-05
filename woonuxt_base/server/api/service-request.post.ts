@@ -63,16 +63,10 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const rawBody = await readRawBody(event, 'utf-8')
-    if (!rawBody) {
-      throw createError({ statusCode: 400, message: 'Request body is empty. Please try again.' })
-    }
+    const body = await readBody<ServiceRequestData>(event)
 
-    let body: ServiceRequestData
-    try {
-      body = JSON.parse(rawBody)
-    } catch {
-      throw createError({ statusCode: 400, message: 'Invalid request format. Please try again.' })
+    if (!body || typeof body !== 'object') {
+      throw createError({ statusCode: 400, message: 'Request body could not be parsed. The payload may be too large for the server or proxy.' })
     }
 
     // --- Validation ---
