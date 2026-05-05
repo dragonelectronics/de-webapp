@@ -360,7 +360,6 @@ const handleSubmit = async () => {
     await $fetch('/api/careers', {
       method: 'POST',
       body: fd
-      }
     })
 
     submitMessage.value = 'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
