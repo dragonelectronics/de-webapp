@@ -1,78 +1,80 @@
 <template>
   <section class="relative w-full">
-    <img 
-      :src="imageSrc" 
-      :alt="alt"
-      class="container w-full h-auto object-cover rounded-[3rem]"
-      :class="contentBelowOnMobile ? 'rounded-b-none md:rounded-[3rem]' : ''"
-    />
-    
-    <!-- Desktop overlay (hidden on mobile when contentBelowOnMobile) -->
-    <div 
-      v-if="(heading || paragraph || buttonText) && (!contentBelowOnMobile || !isMobileView)"
-      class="absolute inset-0 flex"
-      :class="[contentPosition, verticalAlignment, contentBelowOnMobile ? 'hidden md:flex' : '']"
-    >
-      <div class="container mx-auto w-full">
-        <div 
-          class="space-y-4 px-10"
-          :class="[contentAlignment, contentWidthClass, overlayBottomPaddingClass]"
-        >
-          <h2 
-            v-if="heading"
-            class="text-3xl lg:text-4xl font-bold"
-            :class="headingColor"
+    <div :class="contentBelowOnMobile ? 'container mx-auto' : ''">
+      <img 
+        :src="imageSrc" 
+        :alt="alt"
+        class="w-full h-auto object-cover rounded-[3rem]"
+        :class="[contentBelowOnMobile ? 'rounded-b-none md:rounded-[3rem]' : 'container']"
+      />
+      
+      <!-- Desktop overlay (hidden on mobile when contentBelowOnMobile) -->
+      <div 
+        v-if="(heading || paragraph || buttonText) && (!contentBelowOnMobile || !isMobileView)"
+        class="absolute inset-0 flex"
+        :class="[contentPosition, verticalAlignment, contentBelowOnMobile ? 'hidden md:flex' : '']"
+      >
+        <div class="container mx-auto w-full">
+          <div 
+            class="space-y-4 px-10"
+            :class="[contentAlignment, contentWidthClass, overlayBottomPaddingClass]"
           >
-            {{ heading }}
-          </h2>
-          
-          <p 
-            v-if="paragraph"
-            class="text-base leading-relaxed sm:text-sm font-bold"
-            :class="[effectiveParagraphColor, paragraphAlignClass]"
-          >
-            {{ paragraph }}
-          </p>
-          
-          <button 
-            v-if="buttonText"
-            class="px-6 py-3 font-semibold rounded-lg transition-colors duration-200"
-            :class="[buttonClass, buttonSpacingClass]"
-            @click="handleButtonClick"
-          >
-            {{ buttonText }}
-          </button>
+            <h2 
+              v-if="heading"
+              class="text-3xl lg:text-4xl font-bold"
+              :class="headingColor"
+            >
+              {{ heading }}
+            </h2>
+            
+            <p 
+              v-if="paragraph"
+              class="text-base leading-relaxed sm:text-sm font-bold"
+              :class="[effectiveParagraphColor, paragraphAlignClass]"
+            >
+              {{ paragraph }}
+            </p>
+            
+            <button 
+              v-if="buttonText"
+              class="px-6 py-3 font-semibold rounded-lg transition-colors duration-200"
+              :class="[buttonClass, buttonSpacingClass]"
+              @click="handleButtonClick"
+            >
+              {{ buttonText }}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Mobile content below image (only when contentBelowOnMobile) -->
-    <div 
-      v-if="contentBelowOnMobile && (heading || paragraph || buttonText)"
-      class="md:hidden bg-[#f5f0eb] rounded-b-[3rem] px-6 py-5 space-y-3 text-center"
-    >
-      <h2 
-        v-if="heading"
-        class="text-xl font-bold text-gray-900"
+      <!-- Mobile content below image (only when contentBelowOnMobile) -->
+      <div 
+        v-if="contentBelowOnMobile && (heading || paragraph || buttonText)"
+        class="md:hidden bg-[#f5f0eb] rounded-b-[3rem] px-6 pt-0 pb-5 space-y-2.5 text-center -mt-[50px]"
       >
-        {{ heading }}
-      </h2>
-      
-      <p 
-        v-if="paragraph"
-        class="text-sm leading-relaxed text-gray-700 font-medium"
-      >
-        {{ paragraph }}
-      </p>
-      
-      <button 
-        v-if="buttonText"
-        class="px-6 py-2.5 font-semibold rounded-lg transition-colors duration-200"
-        :class="buttonClass"
-        @click="handleButtonClick"
-      >
-        {{ buttonText }}
-      </button>
+        <h2 
+          v-if="heading"
+          class="text-xl font-bold text-gray-900"
+        >
+          {{ heading }}
+        </h2>
+        
+        <p 
+          v-if="paragraph"
+          class="text-sm leading-relaxed text-gray-700 font-bold"
+        >
+          {{ paragraph }}
+        </p>
+        
+        <button 
+          v-if="buttonText"
+          class="px-6 py-2.5 font-semibold rounded-lg transition-colors duration-200"
+          :class="buttonClass"
+          @click="handleButtonClick"
+        >
+          {{ buttonText }}
+        </button>
+      </div>
     </div>
   </section>
 </template>

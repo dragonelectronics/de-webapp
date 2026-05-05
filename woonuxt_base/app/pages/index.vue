@@ -102,8 +102,15 @@ useHead({
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        class="mt-6 h-full object-cover flex justify-center items-center rounded-[50px]"
-   
+        class="hidden md:block mt-6 h-full object-cover flex justify-center items-center rounded-[50px]"
+      >
+      <img
+        src="/images/hero/OPTSMOBVER.webp"
+        alt="Dragon Electronics Special Offers"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
   </div>
   <HeroBannerCarouselV2 />
