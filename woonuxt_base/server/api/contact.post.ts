@@ -19,7 +19,23 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const body = await readBody<ContactFormData>(event)
+    const rawBody = await new Promise<string>((resolve, reject) => {
+      let data = ''
+      event.node.req.on('data', (chunk: Buffer) => { data += chunk.toString() })
+      event.node.req.on('end', () => resolve(data))
+      event.node.req.on('error', reject)
+    })
+
+    if (!rawBody) {
+      throw createError({ statusCode: 400, message: 'Request body is empty. Please try again.' })
+    }
+
+    let body: ContactFormData
+    try {
+      body = JSON.parse(rawBody)
+    } catch {
+      throw createError({ statusCode: 400, message: 'Invalid request format. Please try again.' })
+    }
 
     if (!body.firstName || !body.lastName || !body.email || !body.subject || !body.message) {
       throw createError({ statusCode: 400, message: 'Missing required fields. Please fill in all required information.' })

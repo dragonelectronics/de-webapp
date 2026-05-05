@@ -63,27 +63,22 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const req = event.node.req
-    console.log('[service-request] RAW NODE HEADERS:', JSON.stringify(req.headers))
-    console.log('[service-request] method:', req.method)
-
-    const rawBody = await new Promise<string>((resolve) => {
+    const rawBody = await new Promise<string>((resolve, reject) => {
       let data = ''
-      req.on('data', (chunk: Buffer) => { data += chunk.toString() })
-      req.on('end', () => resolve(data))
-      setTimeout(() => resolve(data), 3000)
+      event.node.req.on('data', (chunk: Buffer) => { data += chunk.toString() })
+      event.node.req.on('end', () => resolve(data))
+      event.node.req.on('error', reject)
     })
-    console.log('[service-request] RAW BODY:', rawBody.substring(0, 500))
 
-    let body: any = rawBody ? JSON.parse(rawBody) : await readBody(event)
-    console.log('[service-request] body parsed:', typeof body)
-
-    if (typeof body === 'string') {
-      try { body = JSON.parse(body) } catch { /* not JSON */ }
+    if (!rawBody) {
+      throw createError({ statusCode: 400, message: 'Request body is empty. Please try again.' })
     }
 
-    if (!body || typeof body !== 'object') {
-      throw createError({ statusCode: 400, message: 'Request body could not be parsed. The payload may be too large for the server or proxy.' })
+    let body: ServiceRequestData
+    try {
+      body = JSON.parse(rawBody)
+    } catch {
+      throw createError({ statusCode: 400, message: 'Invalid request format. Please try again.' })
     }
 
     // --- Validation ---

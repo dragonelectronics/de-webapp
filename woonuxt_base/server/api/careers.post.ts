@@ -29,7 +29,23 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const body = await readBody<CareerFormData>(event)
+    const rawBody = await new Promise<string>((resolve, reject) => {
+      let data = ''
+      event.node.req.on('data', (chunk: Buffer) => { data += chunk.toString() })
+      event.node.req.on('end', () => resolve(data))
+      event.node.req.on('error', reject)
+    })
+
+    if (!rawBody) {
+      throw createError({ statusCode: 400, message: 'Request body is empty. Please try again.' })
+    }
+
+    let body: CareerFormData
+    try {
+      body = JSON.parse(rawBody)
+    } catch {
+      throw createError({ statusCode: 400, message: 'Invalid request format. Please try again.' })
+    }
 
     // --- Validation ---
     if (!body.fullName || !body.email || !body.phone || !body.position) {
