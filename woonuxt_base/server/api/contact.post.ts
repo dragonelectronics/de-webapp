@@ -53,7 +53,7 @@ export default defineEventHandler(async (event) => {
     const smtpUser = process.env.SMTP_USER
     const smtpPass = process.env.SMTP_PASS
     const smtpFrom = process.env.SMTP_FROM || smtpUser
-    const contactEmail = (process.env.CONTACT_EMAIL || 'support@dragonelectronics.net')
+    const contactEmail = (process.env.CONTACT_EMAIL || 'dragonelectronicsmarketing@gmail.com')
       .split(',')
       .map(e => e.trim())
       .filter(Boolean)
