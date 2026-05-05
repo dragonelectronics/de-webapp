@@ -146,7 +146,7 @@ useHead({
 
     <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
       <Banner 
-        image-src="/images/hero/SOLARDOM_AFBUYNOW.avif"
+        image-src="/images/hero/SOLARDOM_AFBUYNOW.webp"
         alt="S65TR"
         class="rounded-[140px]"
       />

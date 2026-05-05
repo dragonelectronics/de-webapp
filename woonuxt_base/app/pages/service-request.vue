@@ -116,8 +116,8 @@ const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024
 const MAX_LABEL_FILES = 3
 const MAX_MEDIA_FILES = 5
 const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
-const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf']
-const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
+const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/heic', 'image/heif', 'application/pdf']
+const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm', 'video/quicktime']
 
 // Per-step validation
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
@@ -320,23 +320,6 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-const fileToBase64 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.readAsDataURL(file)
-    reader.onload = () => {
-      const result = reader.result as string
-      const base64Parts = result.split(',')
-      if (base64Parts.length > 1 && base64Parts[1]) {
-        resolve(base64Parts[1])
-      } else {
-        reject(new Error('Failed to convert file to base64'))
-      }
-    }
-    reader.onerror = error => reject(error)
-  })
-}
-
 const handleSubmit = async () => {
   if (!isFormValid.value) {
     submitError.value = 'Please fill in all required fields correctly.'
@@ -348,26 +331,28 @@ const handleSubmit = async () => {
   submitMessage.value = ''
 
   try {
-    const attachments = []
-    for (const file of labelFiles.value) {
-      const base64 = await fileToBase64(file)
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'label' as const })
-    }
-    for (const file of mediaFiles.value) {
-      const base64 = await fileToBase64(file)
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'media' as const })
-    }
-
     const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
-    await $fetch('/api/service-request', {
-      method: 'POST',
-      body: {
-        ...form,
-        productType: productTypeDisplay,
-        requestType: bookingType.value,
-        attachments
-      }
-    })
+
+    const fd = new FormData()
+    fd.append('firstName', form.firstName)
+    fd.append('lastName', form.lastName)
+    fd.append('email', form.email)
+    fd.append('phoneNumber', form.phoneNumber)
+    fd.append('alternativePhone', form.alternativePhone)
+    fd.append('address', form.address)
+    fd.append('locationPin', form.locationPin)
+    fd.append('productType', productTypeDisplay)
+    fd.append('model', form.model)
+    fd.append('serialNumber', form.serialNumber)
+    fd.append('dateOfPurchase', form.dateOfPurchase)
+    fd.append('faultDescription', form.faultDescription)
+    fd.append('errorCode', form.errorCode)
+    fd.append('requestType', bookingType.value!)
+
+    for (const file of labelFiles.value) fd.append('labelFiles', file)
+    for (const file of mediaFiles.value) fd.append('mediaFiles', file)
+
+    await $fetch('/api/service-request', { method: 'POST', body: fd })
 
     submitMessage.value = bookingType.value === 'appointment'
       ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
@@ -759,7 +744,7 @@ const handleSubmit = async () => {
                     <input
                       ref="labelFileInput"
                       type="file"
-                      accept="image/jpeg,image/jpg,image/png,application/pdf"
+                      accept="image/jpeg,image/jpg,image/png,image/heic,image/heif,application/pdf"
                       multiple
                       @change="handleLabelFileSelect"
                       class="hidden"
@@ -779,7 +764,7 @@ const handleSubmit = async () => {
                       <p class="text-sm text-gray-600 mb-0.5">
                         {{ labelDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
                       </p>
-                      <p class="text-xs text-gray-500">JPEG, PNG, PDF · Max {{ MAX_LABEL_FILES }} files · 10MB each</p>
+                      <p class="text-xs text-gray-500">JPEG, PNG, HEIC, PDF · Max {{ MAX_LABEL_FILES }} files · 10MB each</p>
                     </label>
 
                     <Transition name="scale-y" mode="out-in">
@@ -818,7 +803,7 @@ const handleSubmit = async () => {
                     <input
                       ref="mediaFileInput"
                       type="file"
-                      accept="image/jpeg,image/jpg,image/png,application/pdf,video/mp4,video/webm"
+                      accept="image/jpeg,image/jpg,image/png,image/heic,image/heif,application/pdf,video/mp4,video/webm,video/quicktime"
                       multiple
                       @change="handleMediaFileSelect"
                       class="hidden"
@@ -838,7 +823,7 @@ const handleSubmit = async () => {
                       <p class="text-sm text-gray-600 mb-0.5">
                         {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
                       </p>
-                      <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM · Max {{ MAX_MEDIA_FILES }} files · 20MB each</p>
+                      <p class="text-xs text-gray-500">JPEG, PNG, HEIC, PDF, MP4, MOV · Max {{ MAX_MEDIA_FILES }} files · 20MB each</p>
                     </label>
 
                     <Transition name="scale-y" mode="out-in">

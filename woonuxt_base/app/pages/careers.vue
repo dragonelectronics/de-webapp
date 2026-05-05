@@ -334,24 +334,6 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-// Convert file to base64
-const fileToBase64 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.readAsDataURL(file)
-    reader.onload = () => {
-      const result = reader.result as string
-      const base64Parts = result.split(',')
-      if (base64Parts.length > 1 && base64Parts[1]) {
-        resolve(base64Parts[1])
-      } else {
-        reject(new Error('Failed to convert file to base64'))
-      }
-    }
-    reader.onerror = error => reject(error)
-  })
-}
-
 // Form submit handler
 const handleSubmit = async () => {
   if (!isFormValid.value) {
@@ -364,29 +346,20 @@ const handleSubmit = async () => {
   submitMessage.value = ''
 
   try {
-    // Convert files to base64
-    const attachments = await Promise.all(
-      files.value.map(async (file) => ({
-        filename: file.name,
-        content: await fileToBase64(file),
-        contentType: file.type
-      }))
-    )
-
-    // Get position title for submission
     const selectedPosition = positionOptions.value.find(p => p.id === form.position)
     const positionTitle = selectedPosition?.title || form.position
 
-    // Call the API endpoint
+    const fd = new FormData()
+    fd.append('fullName', form.fullName)
+    fd.append('email', form.email)
+    fd.append('phone', form.phone)
+    fd.append('position', positionTitle)
+    fd.append('message', form.message)
+    for (const file of files.value) fd.append('files', file)
+
     await $fetch('/api/careers', {
       method: 'POST',
-      body: {
-        fullName: form.fullName,
-        email: form.email,
-        phone: form.phone,
-        position: positionTitle,
-        message: form.message,
-        attachments
+      body: fd
       }
     })
 
