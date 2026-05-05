@@ -5,7 +5,6 @@
  * The Apps Script in that Gmail inbox forwards to internal HR staff.
  * Confirmation email is sent directly to the applicant.
  */
-import { Readable } from 'stream'
 import nodemailer from 'nodemailer'
 import { createCareersFolder, uploadFileToCareersDrive } from '../utils/googleDrive'
 
@@ -15,20 +14,13 @@ interface Attachment {
   contentType: string
 }
 
-async function parseFormDataFromRequest(event: any): Promise<FormData> {
-  const req = event.node.req
-  const headers = new Headers()
-  for (const [key, val] of Object.entries(req.headers as Record<string, string | string[]>)) {
-    if (val) headers.set(key, Array.isArray(val) ? val.join(', ') : val)
-  }
-  const webReq = new Request(`http://localhost${req.url || '/'}`, {
-    method: 'POST',
-    headers,
-    body: Readable.toWeb(req) as ReadableStream,
-    // @ts-expect-error duplex required for streaming body in Node.js
-    duplex: 'half'
-  })
-  return webReq.formData()
+interface CareerFormData {
+  fullName: string
+  email: string
+  phone: string
+  position: string
+  message?: string
+  attachments: Attachment[]
 }
 
 export default defineEventHandler(async (event) => {
@@ -37,43 +29,45 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const formData = await parseFormDataFromRequest(event)
+    const rawBody = await new Promise<string>((resolve, reject) => {
+      let data = ''
+      event.node.req.on('data', (chunk: Buffer) => { data += chunk.toString() })
+      event.node.req.on('end', () => resolve(data))
+      event.node.req.on('error', reject)
+    })
 
-    const fullName = (formData.get('fullName') as string || '').trim()
-    const email = (formData.get('email') as string || '').trim()
-    const phone = (formData.get('phone') as string || '').trim()
-    const position = (formData.get('position') as string || '').trim()
-    const message = (formData.get('message') as string || '').trim()
-    const fileEntries = formData.getAll('files') as File[]
+    if (!rawBody) {
+      throw createError({ statusCode: 400, message: 'Request body is empty. Please try again.' })
+    }
+
+    let body: CareerFormData
+    try {
+      body = JSON.parse(rawBody)
+    } catch {
+      throw createError({ statusCode: 400, message: 'Invalid request format. Please try again.' })
+    }
 
     // --- Validation ---
-    if (!fullName || !email || !phone || !position) {
+    if (!body.fullName || !body.email || !body.phone || !body.position) {
       throw createError({ statusCode: 400, message: 'Missing required fields. Please fill in all required information.' })
     }
 
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(body.email)) {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
     }
 
-    if (fileEntries.length === 0) {
+    if (!body.attachments || body.attachments.length === 0) {
       throw createError({ statusCode: 400, message: 'Please upload at least one document (CV).' })
     }
 
     const MAX_FILE_SIZE = 10 * 1024 * 1024
-    for (const file of fileEntries) {
-      if (file.size > MAX_FILE_SIZE) {
-        throw createError({ statusCode: 400, message: `File "${file.name}" exceeds the 10MB size limit.` })
+    for (const attachment of body.attachments) {
+      const decodedSize = (attachment.content.length * 3) / 4
+      if (decodedSize > MAX_FILE_SIZE) {
+        throw createError({ statusCode: 400, message: `File "${attachment.filename}" exceeds the 10MB size limit.` })
       }
     }
-
-    const attachments: Attachment[] = []
-    for (const file of fileEntries) {
-      const base64 = Buffer.from(await file.arrayBuffer()).toString('base64')
-      attachments.push({ filename: file.name, content: base64, contentType: file.type })
-    }
-
-    const body = { fullName, email, phone, position, message, attachments }
 
     // --- Google Drive upload (Careers account) ---
     const now = new Date()

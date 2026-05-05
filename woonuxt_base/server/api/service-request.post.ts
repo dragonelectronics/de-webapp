@@ -2,7 +2,6 @@
  * Service Request API Endpoint
  * Files are uploaded to Google Drive; email contains only form data + a folder link.
  */
-import { Readable } from 'stream'
 import nodemailer from 'nodemailer'
 import { createRequestFolder, uploadFileToDrive } from '../utils/googleDrive'
 
@@ -28,20 +27,22 @@ interface Attachment {
   type: 'label' | 'media'
 }
 
-async function parseFormDataFromRequest(event: any): Promise<FormData> {
-  const req = event.node.req
-  const headers = new Headers()
-  for (const [key, val] of Object.entries(req.headers as Record<string, string | string[]>)) {
-    if (val) headers.set(key, Array.isArray(val) ? val.join(', ') : val)
-  }
-  const webReq = new Request(`http://localhost${req.url || '/'}`, {
-    method: 'POST',
-    headers,
-    body: Readable.toWeb(req) as ReadableStream,
-    // @ts-expect-error duplex required for streaming body in Node.js
-    duplex: 'half'
-  })
-  return webReq.formData()
+interface ServiceRequestData {
+  firstName: string
+  lastName: string
+  email: string
+  address?: string
+  locationPin?: string
+  phoneNumber: string
+  alternativePhone?: string
+  productType: string
+  model: string
+  serialNumber?: string
+  dateOfPurchase?: string
+  faultDescription?: string
+  errorCode?: string
+  requestType: 'appointment' | 'collection'
+  attachments: Attachment[]
 }
 
 export default defineEventHandler(async (event) => {
@@ -62,30 +63,31 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const formData = await parseFormDataFromRequest(event)
+    const rawBody = await new Promise<string>((resolve, reject) => {
+      let data = ''
+      event.node.req.on('data', (chunk: Buffer) => { data += chunk.toString() })
+      event.node.req.on('end', () => resolve(data))
+      event.node.req.on('error', reject)
+    })
 
-    const firstName = (formData.get('firstName') as string || '').trim()
-    const lastName = (formData.get('lastName') as string || '').trim()
-    const email = (formData.get('email') as string || '').trim()
-    const phoneNumber = (formData.get('phoneNumber') as string || '').trim()
-    const alternativePhone = (formData.get('alternativePhone') as string || '').trim()
-    const address = (formData.get('address') as string || '').trim()
-    const locationPin = (formData.get('locationPin') as string || '').trim()
-    const productType = (formData.get('productType') as string || '').trim()
-    const model = (formData.get('model') as string || '').trim()
-    const serialNumber = (formData.get('serialNumber') as string || '').trim()
-    const dateOfPurchase = (formData.get('dateOfPurchase') as string || '').trim()
-    const faultDescription = (formData.get('faultDescription') as string || '').trim()
-    const errorCode = (formData.get('errorCode') as string || '').trim()
-    const requestType = (formData.get('requestType') as string || '').trim() as 'appointment' | 'collection'
+    if (!rawBody) {
+      throw createError({ statusCode: 400, message: 'Request body is empty. Please try again.' })
+    }
+
+    let body: ServiceRequestData
+    try {
+      body = JSON.parse(rawBody)
+    } catch {
+      throw createError({ statusCode: 400, message: 'Invalid request format. Please try again.' })
+    }
 
     // --- Validation ---
-    if (!firstName || !lastName || !email || !phoneNumber || !productType || !model || !requestType) {
+    if (!body.firstName || !body.lastName || !body.email || !body.phoneNumber || !body.productType || !body.model || !body.requestType) {
       throw createError({ statusCode: 400, message: 'Missing required fields. Please fill in all required information.' })
     }
 
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(body.email)) {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
     }
 
@@ -95,49 +97,34 @@ export default defineEventHandler(async (event) => {
     const MAX_MEDIA_FILES = 5
     const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
 
-    const labelFileEntries = formData.getAll('labelFiles') as File[]
-    const mediaFileEntries = formData.getAll('mediaFiles') as File[]
-    const allFiles = [...labelFileEntries, ...mediaFileEntries]
-
-    if (requestType === 'collection') {
-      if (allFiles.length === 0) {
+    if (body.requestType === 'collection') {
+      if (!body.attachments || body.attachments.length === 0) {
         throw createError({ statusCode: 400, message: 'Please upload at least one attachment (label picture or photo/video).' })
       }
-      if (labelFileEntries.length > MAX_LABEL_FILES) {
+
+      for (const attachment of body.attachments) {
+        const decodedSize = (attachment.content.length * 3) / 4
+        const maxSize = attachment.type === 'label' ? MAX_LABEL_FILE_SIZE : MAX_MEDIA_FILE_SIZE
+        const maxSizeMB = attachment.type === 'label' ? 10 : 20
+        if (decodedSize > maxSize) {
+          throw createError({ statusCode: 400, message: `File "${attachment.filename}" exceeds the ${maxSizeMB}MB size limit.` })
+        }
+      }
+
+      const labelCount = body.attachments.filter(a => a.type === 'label').length
+      const mediaCount = body.attachments.filter(a => a.type === 'media').length
+
+      if (labelCount > MAX_LABEL_FILES) {
         throw createError({ statusCode: 400, message: `Too many label files. Maximum ${MAX_LABEL_FILES} allowed.` })
       }
-      if (mediaFileEntries.length > MAX_MEDIA_FILES) {
+      if (mediaCount > MAX_MEDIA_FILES) {
         throw createError({ statusCode: 400, message: `Too many media files. Maximum ${MAX_MEDIA_FILES} allowed.` })
       }
-      for (const file of labelFileEntries) {
-        if (file.size > MAX_LABEL_FILE_SIZE)
-          throw createError({ statusCode: 400, message: `File "${file.name}" exceeds the 10MB limit.` })
-      }
-      for (const file of mediaFileEntries) {
-        if (file.size > MAX_MEDIA_FILE_SIZE)
-          throw createError({ statusCode: 400, message: `File "${file.name}" exceeds the 20MB limit.` })
-      }
-      const totalSize = allFiles.reduce((sum, f) => sum + f.size, 0)
-      if (totalSize > MAX_TOTAL_ATTACHMENT_SIZE) {
+
+      const totalAttachmentSize = body.attachments.reduce((sum, a) => sum + (a.content.length * 3) / 4, 0)
+      if (totalAttachmentSize > MAX_TOTAL_ATTACHMENT_SIZE) {
         throw createError({ statusCode: 400, message: 'Total attachment size exceeds the 30MB limit. Please reduce the number or size of your files.' })
       }
-    }
-
-    // Convert files to base64 for Google Drive upload
-    const attachments: Attachment[] = []
-    for (const file of labelFileEntries) {
-      const base64 = Buffer.from(await file.arrayBuffer()).toString('base64')
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'label' })
-    }
-    for (const file of mediaFileEntries) {
-      const base64 = Buffer.from(await file.arrayBuffer()).toString('base64')
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'media' })
-    }
-
-    const body = {
-      firstName, lastName, email, phoneNumber, alternativePhone,
-      address, locationPin, productType, model, serialNumber,
-      dateOfPurchase, faultDescription, errorCode, requestType, attachments
     }
 
     // --- Google Drive upload (collection only) ---
