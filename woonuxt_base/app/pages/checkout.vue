@@ -5,6 +5,7 @@ const { cart, isUpdatingCart, paymentGateways, refreshCart } = useCart();
 const { customer, viewer } = useAuth();
 const { orderInput, isProcessingOrder, processCheckout } = useCheckout();
 const rcfPhone = ref('');
+const rcfNic = ref('');
 const isRCFValid = ref(false);
 const locationPin = ref('');
 
@@ -95,25 +96,26 @@ const payNow = async () => {
 
     // Rogers Capital Finance payment processing
     if (isRCFSelected) {
-      console.log('RCF Phone value:', rcfPhone.value);
-      console.log('RCF Valid state:', isRCFValid.value);
-      
+      if (!rcfNic.value || !rcfNic.value.trim()) {
+        throw new Error('National ID (NIC) is required for Rogers Capital Finance');
+      }
+
       if (!rcfPhone.value || rcfPhone.value.length !== 8) {
         throw new Error('Phone number is required for Rogers Capital Finance');
       }
 
       if (!isRCFValid.value) {
-        throw new Error('Please enter a valid 8-digit phone number starting with 5');
+        throw new Error('Please complete all required Rogers Capital Finance fields');
       }
 
-      // Clean phone number and validate
       const cleanPhone = rcfPhone.value.replace(/[^0-9]/g, '');
       
-      // Remove existing rcf_phone if present
-      orderInput.value.metaData = orderInput.value.metaData.filter(meta => meta.key !== 'rcf_phone');
+      orderInput.value.metaData = orderInput.value.metaData.filter(
+        meta => meta.key !== 'rcf_phone' && meta.key !== 'rcf_nic'
+      );
       
-      // Add Rogers Capital metadata with clean phone
       orderInput.value.metaData.push({ key: 'rcf_phone', value: cleanPhone });
+      orderInput.value.metaData.push({ key: 'rcf_nic', value: rcfNic.value.trim() });
       orderInput.value.metaData.push({ key: 'payment_type', value: 'rogers_capital' });
       
       // Set to not paid initially, RCF will handle payment completion
@@ -236,8 +238,9 @@ useSeoMeta({
               v-if="cart?.total && orderInput.paymentMethod?.id"
               :selected-payment-method="orderInput.paymentMethod"
               :order-total="parseFloat(cart.total.replace(/[^\d.-]/g, '') || '0')"
-              @update:phone="(value) => { console.log('Phone event received:', value); rcfPhone = value; }"
-              @validation-change="(valid) => { console.log('Validation event received:', valid); isRCFValid = valid; }"
+              @update:phone="(value) => { rcfPhone = value; }"
+              @update:nic="(value) => { rcfNic = value; }"
+              @validation-change="(valid) => { isRCFValid = valid; }"
             />
           </div>
 

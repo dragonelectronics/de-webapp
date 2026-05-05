@@ -9,6 +9,27 @@
         </div>
       </div>
       
+      <!-- NIC Field -->
+      <div class="form-group mb-4">
+        <label for="rcf_nic" class="block text-sm font-medium text-gray-700 mb-2">
+          National ID (NIC) <span class="text-red-500">*</span>
+        </label>
+        <input 
+          id="rcf_nic"
+          v-model="nic"
+          type="text"
+          placeholder="Enter your National ID"
+          class="form-control w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+          :class="{ 'border-red-500 ring-red-500': nicError }"
+          @input="validateNicField"
+          @blur="validateNicField"
+          required
+        />
+        <div v-if="nicError" class="text-red-500 text-sm mt-1">
+          {{ nicError }}
+        </div>
+      </div>
+
       <!-- Phone Number Field -->
       <div class="form-group">
         <label for="rcf_phone" class="block text-sm font-medium text-gray-700 mb-2">
@@ -53,12 +74,14 @@ const props = defineProps<{
 
 const emits = defineEmits<{
   'update:phone': [value: string];
+  'update:nic': [value: string];
   'validation-change': [isValid: boolean];
 }>();
 
-const { phone, errors, validatePhone } = useRogersCapital();
+const { phone, nic, errors, validatePhone, validateNIC } = useRogersCapital();
 const { customer } = useAuth();
 const phoneError = ref('');
+const nicError = ref('');
 
 // Pre-populate phone number from customer data if available
 onMounted(() => {
@@ -92,24 +115,30 @@ const isAvailable = computed(() => {
   return props.orderTotal >= paymentMethod.minAmount;
 });
 
-// Validate phone number on input
-const validatePhoneNumber = () => {
-  phoneError.value = validatePhone(phone.value) || '';
-  const isValid = !phoneError.value && phone.value.length === 8;
-  console.log('Validating phone:', phone.value, 'Error:', phoneError.value, 'Valid:', isValid);
-  emits('update:phone', phone.value);
-  emits('validation-change', isValid);
+const emitValidation = () => {
+  const phoneValid = !phoneError.value && phone.value.length === 8;
+  const nicValid = !nicError.value && nic.value.trim().length > 0;
+  emits('validation-change', phoneValid && nicValid);
 };
 
-// Watch for phone changes
-watch(phone, () => {
-  validatePhoneNumber();
-});
+const validatePhoneNumber = () => {
+  phoneError.value = validatePhone(phone.value) || '';
+  emits('update:phone', phone.value);
+  emitValidation();
+};
 
-// Initialize validation state
+const validateNicField = () => {
+  nicError.value = validateNIC(nic.value) || '';
+  emits('update:nic', nic.value.trim());
+  emitValidation();
+};
+
+watch(phone, () => validatePhoneNumber());
+watch(nic, () => validateNicField());
+
 onMounted(() => {
-  console.log('RogersCapitalPayment mounted');
   validatePhoneNumber();
+  validateNicField();
 });
 </script>
 

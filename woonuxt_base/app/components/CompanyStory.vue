@@ -3,9 +3,18 @@
       <!-- Hero Banner -->
       <section class="relative h-screen w-full overflow-hidden">
         <img 
-          src="https://dragonelectronics.mu/assets/img/banner/banner-about_D.png" 
+          src="/images/about-us/banner-about_Mobile.png" 
           alt="Dragon Electronics"
-          class="w-full h-full object-cover hero-image"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full h-full object-cover hero-image md:hidden"
+        >
+        <img 
+          src="/images/about-us/banner-about_Desktop.jpg" 
+          alt="Dragon Electronics"
+          loading="eager"
+          fetchpriority="high"
+          class="hidden md:block w-full h-full object-cover hero-image"
         >
       <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 flex items-center justify-center">
         <div class="text-center text-white px-4 animate-fade-in">

@@ -20,6 +20,7 @@ export function useRogersCapital() {
     
     const isProcessing = ref(false)
     const phone = ref('')
+    const nic = ref('')
     const errors = ref([])
     
     /**
@@ -44,6 +45,16 @@ export function useRogersCapital() {
         return 'Mobile Number must start with 5'
       }
       
+      return null
+    }
+    
+    /**
+     * Validate NIC (National ID Card) — just non-empty check, backend validates format
+     */
+    const validateNIC = (nicValue: string) => {
+      if (!nicValue || !nicValue.trim()) {
+        return 'National ID (NIC) is required for Rogers Capital Finance'
+      }
       return null
     }
     
@@ -120,9 +131,11 @@ export function useRogersCapital() {
     
     return {
       phone,
+      nic,
       errors,
       isProcessing,
       validatePhone,
+      validateNIC,
       checkMinimumAmount,
       processPayment
     }

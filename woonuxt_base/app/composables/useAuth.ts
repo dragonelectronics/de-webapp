@@ -37,6 +37,13 @@ export const useAuth = () => {
 
       useGqlToken(login.authToken);
 
+      const sessionToken = login?.sessionToken || login?.customer?.sessionToken;
+      if (sessionToken) {
+        useGqlHeaders({ 'woocommerce-session': `Session ${sessionToken}` });
+        const wooSessionCookie = useCookie('woocommerce-session');
+        wooSessionCookie.value = sessionToken;
+      }
+
       // Small delay to ensure token is set before next request
       await new Promise(resolve => setTimeout(resolve, 500));
 
