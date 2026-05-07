@@ -12,6 +12,9 @@ const forwardWithTimeout = async (url: string, appToken: string, body: FormData,
     clearTimeout(timer)
   }
 }
+const isFileLike = (value: unknown): value is { name?: string } => {
+  return !!value && typeof value === 'object' && 'arrayBuffer' in value
+}
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Connection', 'close')
@@ -34,19 +37,28 @@ export default defineEventHandler(async (event) => {
 
   const outbound = new FormData()
   const fields = new Map<string, string[]>()
-  const formData = await readFormData(event)
-  const entries = Array.from(formData.entries())
+  let entries: Array<[string, any]> = []
+
+  try {
+    const formData = await readFormData(event)
+    entries = Array.from(formData.entries())
+  } catch (error: any) {
+    throw createError({
+      statusCode: 400,
+      message: error?.message || 'Invalid multipart/form-data request body.'
+    })
+  }
 
   if (!entries.length) {
     throw createError({ statusCode: 400, message: 'Expected multipart/form-data request body.' })
   }
 
   for (const [key, value] of entries) {
-    if (value instanceof File) {
-      outbound.append('file', value, value.name || 'upload.bin')
+    if (isFileLike(value)) {
+      outbound.append('file', value as any, (value as any).name || 'upload.bin')
     } else {
       const existing = fields.get(key) || []
-      existing.push(value)
+      existing.push(String(value))
       fields.set(key, existing)
     }
   }
