@@ -7,7 +7,7 @@ const getIncomingContentType = (event: any): string => {
   return ''
 }
 
-const forwardWithTimeout = async (url: string, appToken: string, event: any, timeoutMs = 45000) => {
+const forwardWithTimeout = async (url: string, appToken: string, event: any, timeoutMs = 180000) => {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
