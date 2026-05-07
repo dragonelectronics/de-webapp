@@ -104,6 +104,10 @@ const mediaFiles = ref<File[]>([])
 const labelFileInput = ref<HTMLInputElement | null>(null)
 const mediaFileInput = ref<HTMLInputElement | null>(null)
 const isSubmitting = ref(false)
+const isPreparingFiles = ref(false)
+const submitPhase = ref<'idle' | 'preparing' | 'sending'>('idle')
+const submitProgressTotal = ref(0)
+const submitProgressDone = ref(0)
 const submitMessage = ref('')
 const submitError = ref('')
 const labelFileError = ref('')
@@ -118,6 +122,7 @@ const MAX_MEDIA_FILES = 5
 const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf']
 const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
+let preparedAttachmentMap = new WeakMap<File, string>()
 
 // Per-step validation
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
@@ -145,6 +150,21 @@ const isStep3Valid = computed(() =>
 const isFormValid = computed(() => {
   if (bookingType.value === 'appointment') return isStep1Valid.value && isStep2Valid.value
   return isStep1Valid.value && isStep2Valid.value && isStep3Valid.value
+})
+
+const submitProgressPercent = computed(() => {
+  if (submitProgressTotal.value === 0) return 0
+  return Math.min(100, Math.round((submitProgressDone.value / submitProgressTotal.value) * 100))
+})
+
+const submitProgressText = computed(() => {
+  if (submitPhase.value === 'preparing') {
+    return `Preparing attachments (${submitProgressDone.value}/${submitProgressTotal.value})...`
+  }
+  if (submitPhase.value === 'sending') {
+    return 'Sending service request and uploading files...'
+  }
+  return ''
 })
 
 const canGoNext = computed(() => {
@@ -180,6 +200,11 @@ const resetBookingType = () => {
   form.productTypeOther = ''
   labelFiles.value = []
   mediaFiles.value = []
+  preparedAttachmentMap = new WeakMap<File, string>()
+  isPreparingFiles.value = false
+  submitPhase.value = 'idle'
+  submitProgressTotal.value = 0
+  submitProgressDone.value = 0
   submitMessage.value = ''
   submitError.value = ''
   scrollToBookingSection()
@@ -200,7 +225,7 @@ const prevStep = () => {
 }
 
 // File handlers - label files
-const handleLabelFileSelect = (event: Event) => {
+const handleLabelFileSelect = async (event: Event) => {
   const input = event.target as HTMLInputElement
   if (!input.files) return
   labelFileError.value = ''
@@ -228,14 +253,21 @@ const handleLabelFileSelect = (event: Event) => {
     input.value = ''
     return
   }
+  const previousCount = labelFiles.value.length
   labelFiles.value = [...labelFiles.value, ...newFiles]
   input.value = ''
+  try {
+    await prepareFilesInBackground(newFiles)
+  } catch {
+    labelFiles.value = labelFiles.value.slice(0, previousCount)
+    labelFileError.value = 'Failed to process selected files. Please try again.'
+  }
 }
 
 const handleLabelDragEnter = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); labelDragOver.value = true }
 const handleLabelDragLeave = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); labelDragOver.value = false }
 const handleLabelDragOver = (e: DragEvent) => { e.preventDefault(); e.stopPropagation() }
-const handleLabelDrop = (e: DragEvent) => {
+const handleLabelDrop = async (e: DragEvent) => {
   e.preventDefault(); e.stopPropagation(); labelDragOver.value = false
   const files = e.dataTransfer?.files
   if (!files || files.length === 0) return
@@ -252,11 +284,18 @@ const handleLabelDrop = (e: DragEvent) => {
   if (newLabelDropTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
     labelFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`; return
   }
+  const previousCount = labelFiles.value.length
   labelFiles.value = [...labelFiles.value, ...newFiles]
+  try {
+    await prepareFilesInBackground(newFiles)
+  } catch {
+    labelFiles.value = labelFiles.value.slice(0, previousCount)
+    labelFileError.value = 'Failed to process selected files. Please try again.'
+  }
 }
 
 // File handlers - media files
-const handleMediaFileSelect = (event: Event) => {
+const handleMediaFileSelect = async (event: Event) => {
   const input = event.target as HTMLInputElement
   if (!input.files) return
   mediaFileError.value = ''
@@ -284,14 +323,21 @@ const handleMediaFileSelect = (event: Event) => {
     input.value = ''
     return
   }
+  const previousCount = mediaFiles.value.length
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
   input.value = ''
+  try {
+    await prepareFilesInBackground(newFiles)
+  } catch {
+    mediaFiles.value = mediaFiles.value.slice(0, previousCount)
+    mediaFileError.value = 'Failed to process selected files. Please try again.'
+  }
 }
 
 const handleMediaDragEnter = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); mediaDragOver.value = true }
 const handleMediaDragLeave = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); mediaDragOver.value = false }
 const handleMediaDragOver = (e: DragEvent) => { e.preventDefault(); e.stopPropagation() }
-const handleMediaDrop = (e: DragEvent) => {
+const handleMediaDrop = async (e: DragEvent) => {
   e.preventDefault(); e.stopPropagation(); mediaDragOver.value = false
   const files = e.dataTransfer?.files
   if (!files || files.length === 0) return
@@ -308,7 +354,14 @@ const handleMediaDrop = (e: DragEvent) => {
   if (newMediaDropTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
     mediaFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`; return
   }
+  const previousCount = mediaFiles.value.length
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
+  try {
+    await prepareFilesInBackground(newFiles)
+  } catch {
+    mediaFiles.value = mediaFiles.value.slice(0, previousCount)
+    mediaFileError.value = 'Failed to process selected files. Please try again.'
+  }
 }
 
 const removeLabelFile = (index: number) => { labelFiles.value = labelFiles.value.filter((_, i) => i !== index); labelFileError.value = '' }
@@ -337,6 +390,32 @@ const fileToBase64 = (file: File): Promise<string> => {
   })
 }
 
+const prepareFilesInBackground = async (files: File[]) => {
+  if (files.length === 0) return
+
+  isPreparingFiles.value = true
+  submitPhase.value = 'preparing'
+  submitProgressTotal.value = files.length
+  submitProgressDone.value = 0
+
+  try {
+    for (const file of files) {
+      if (!preparedAttachmentMap.has(file)) {
+        const base64 = await fileToBase64(file)
+        preparedAttachmentMap.set(file, base64)
+      }
+      submitProgressDone.value += 1
+    }
+  } finally {
+    isPreparingFiles.value = false
+    if (!isSubmitting.value) {
+      submitPhase.value = 'idle'
+      submitProgressTotal.value = 0
+      submitProgressDone.value = 0
+    }
+  }
+}
+
 const handleSubmit = async () => {
   if (!isFormValid.value) {
     submitError.value = 'Please fill in all required fields correctly.'
@@ -344,21 +423,30 @@ const handleSubmit = async () => {
   }
 
   isSubmitting.value = true
+  submitPhase.value = 'preparing'
   submitError.value = ''
   submitMessage.value = ''
 
   try {
     const attachments = []
+    const allFiles = [...labelFiles.value, ...mediaFiles.value]
+    submitProgressTotal.value = allFiles.length
+    submitProgressDone.value = 0
     for (const file of labelFiles.value) {
-      const base64 = await fileToBase64(file)
+      const base64 = preparedAttachmentMap.get(file) || await fileToBase64(file)
+      preparedAttachmentMap.set(file, base64)
       attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'label' as const })
+      submitProgressDone.value += 1
     }
     for (const file of mediaFiles.value) {
-      const base64 = await fileToBase64(file)
+      const base64 = preparedAttachmentMap.get(file) || await fileToBase64(file)
+      preparedAttachmentMap.set(file, base64)
       attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'media' as const })
+      submitProgressDone.value += 1
     }
 
     const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
+    submitPhase.value = 'sending'
     await $fetch('/api/service-request', {
       method: 'POST',
       body: {
@@ -390,6 +478,7 @@ const handleSubmit = async () => {
     form.errorCode = ''
     labelFiles.value = []
     mediaFiles.value = []
+    preparedAttachmentMap = new WeakMap<File, string>()
     labelFileError.value = ''
     mediaFileError.value = ''
     bookingType.value = null
@@ -401,6 +490,9 @@ const handleSubmit = async () => {
     submitError.value = error?.data?.message || error?.message || 'Failed to submit service request. Please try again later.'
   } finally {
     isSubmitting.value = false
+    submitPhase.value = 'idle'
+    submitProgressTotal.value = 0
+    submitProgressDone.value = 0
   }
 }
 </script>
@@ -911,13 +1003,27 @@ const handleSubmit = async () => {
                   <button
                     v-else
                     type="submit"
-                    :disabled="!isFormValid || isSubmitting"
+                    :disabled="!isFormValid || isSubmitting || isPreparingFiles"
                     class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm font-semibold"
                   >
                     <LoadingIcon v-if="isSubmitting" size="16" color="#fff" />
-                    <span>{{ isSubmitting ? 'Submitting...' : 'Submit Request' }}</span>
+                    <span>{{ isSubmitting ? 'Submitting...' : (isPreparingFiles ? 'Preparing files...' : 'Submit Request') }}</span>
                   </button>
                 </div>
+
+                <Transition name="scale-y" mode="out-in">
+                  <div
+                    v-if="submitPhase !== 'idle'"
+                    class="mt-4 p-3 rounded-md border border-blue-200 bg-blue-50"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <p class="text-sm text-blue-800 font-medium">{{ submitProgressText }}</p>
+                    <div v-if="submitPhase === 'preparing'" class="mt-2 h-2 bg-blue-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-primary transition-all duration-300" :style="{ width: `${submitProgressPercent}%` }" />
+                    </div>
+                  </div>
+                </Transition>
 
               </form>
             </div>
