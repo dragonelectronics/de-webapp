@@ -6,7 +6,9 @@
  * Confirmation email is sent directly to the applicant.
  */
 import nodemailer from 'nodemailer'
-import { createCareersFolder, uploadFileToCareersDrive } from '../utils/googleDrive'
+import { createCareersFolder, renameCareersDriveItem, uploadFileToCareersDrive } from '../utils/googleDrive'
+import { finalizeCareersUploadSession, getCareersUploadSession } from '../utils/careersUploadSession'
+import { validateCareerAttachmentFile } from '../utils/careersAttachmentRules'
 
 interface Attachment {
   filename: string
@@ -20,7 +22,8 @@ interface CareerFormData {
   phone: string
   position: string
   message?: string
-  attachments: Attachment[]
+  uploadSessionId?: string
+  attachments?: Attachment[]
 }
 
 export default defineEventHandler(async (event) => {
@@ -57,16 +60,46 @@ export default defineEventHandler(async (event) => {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
     }
 
-    if (!body.attachments || body.attachments.length === 0) {
+    let resolvedAttachments: Array<{
+      filename: string
+      contentType: string
+      size: number
+      content?: string
+    }> = []
+    let reusedSessionFolder: { folderId: string; folderLink: string } | null = null
+
+    if (body.uploadSessionId) {
+      const uploadSession = getCareersUploadSession(body.uploadSessionId)
+      if (!uploadSession) {
+        throw createError({ statusCode: 410, message: 'Your upload session expired. Please re-add your files.' })
+      }
+      if (uploadSession.files.length === 0) {
+        throw createError({ statusCode: 400, message: 'Please upload at least one document (CV).' })
+      }
+      reusedSessionFolder = { folderId: uploadSession.folderId, folderLink: uploadSession.folderLink }
+      resolvedAttachments = uploadSession.files.map(file => ({
+        filename: file.filename,
+        contentType: file.contentType,
+        size: file.size
+      }))
+    } else if (body.attachments?.length) {
+      resolvedAttachments = body.attachments.map(attachment => ({
+        filename: attachment.filename,
+        contentType: attachment.contentType,
+        size: (attachment.content.length * 3) / 4,
+        content: attachment.content
+      }))
+    } else {
       throw createError({ statusCode: 400, message: 'Please upload at least one document (CV).' })
     }
 
-    const MAX_FILE_SIZE = 10 * 1024 * 1024
-    for (const attachment of body.attachments) {
-      const decodedSize = (attachment.content.length * 3) / 4
-      if (decodedSize > MAX_FILE_SIZE) {
-        throw createError({ statusCode: 400, message: `File "${attachment.filename}" exceeds the 10MB size limit.` })
-      }
+    for (const attachment of resolvedAttachments) {
+      const fileError = validateCareerAttachmentFile({
+        filename: attachment.filename,
+        size: attachment.size,
+        contentType: attachment.contentType
+      })
+      if (fileError) throw createError({ statusCode: 400, message: fileError })
     }
 
     // --- Google Drive upload (Careers account) ---
@@ -78,12 +111,21 @@ export default defineEventHandler(async (event) => {
     let folderLink: string | undefined
 
     try {
-      const { folderId, folderLink: link } = await createCareersFolder(folderName)
-      folderLink = link
-      await Promise.all(
-        body.attachments.map(a => uploadFileToCareersDrive(folderId, a.filename, a.contentType, a.content))
-      )
-      console.log('Career files uploaded to Drive:', { folderName, folderLink, files: body.attachments.map(a => a.filename) })
+      if (reusedSessionFolder) {
+        await renameCareersDriveItem(reusedSessionFolder.folderId, folderName)
+        folderLink = reusedSessionFolder.folderLink
+        if (body.uploadSessionId) {
+          finalizeCareersUploadSession(body.uploadSessionId)
+        }
+        console.log('Using pre-uploaded career files:', { folderName, folderLink, files: resolvedAttachments.map(a => a.filename) })
+      } else {
+        const { folderId, folderLink: link } = await createCareersFolder(folderName)
+        folderLink = link
+        await Promise.all(
+          resolvedAttachments.map(a => uploadFileToCareersDrive(folderId, a.filename, a.contentType, a.content || ''))
+        )
+        console.log('Career files uploaded to Drive:', { folderName, folderLink, files: resolvedAttachments.map(a => a.filename) })
+      }
     } catch (driveError: any) {
       console.error('Careers Drive upload failed:', driveError?.message)
     }
@@ -130,7 +172,7 @@ export default defineEventHandler(async (event) => {
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Full Name</td><td style="padding:8px;border:1px solid #ddd;">${body.fullName}</td></tr>
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Email</td><td style="padding:8px;border:1px solid #ddd;"><a href="mailto:${body.email}">${body.email}</a></td></tr>
         <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Phone</td><td style="padding:8px;border:1px solid #ddd;"><a href="tel:${body.phone}">${body.phone}</a></td></tr>
-        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Files</td><td style="padding:8px;border:1px solid #ddd;">${body.attachments.map(a => a.filename).join(', ')}</td></tr>
+        <tr><td style="padding:8px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;">Files</td><td style="padding:8px;border:1px solid #ddd;">${resolvedAttachments.map(a => a.filename).join(', ')}</td></tr>
         ${messageRow}
       </table>
       ${folderLink
@@ -149,7 +191,7 @@ export default defineEventHandler(async (event) => {
       `Full Name: ${body.fullName}`,
       `Email:     ${body.email}`,
       `Phone:     ${body.phone}`,
-      `Files:     ${body.attachments.map(a => a.filename).join(', ')}`,
+      `Files:     ${resolvedAttachments.map(a => a.filename).join(', ')}`,
       body.message?.trim() ? `\nMessage:\n${body.message.trim()}` : '',
       '',
       folderLink ? `View CV & Documents: ${folderLink}` : 'Drive upload failed — check server logs.',

@@ -1,10 +1,17 @@
 import { createRequestFolder } from '../../utils/googleDrive'
+import { isRateLimited } from '../../utils/inMemoryRateLimiter'
+import { extractClientIp } from '../../utils/requestIdentity'
 import { createUploadSession } from '../../utils/serviceRequestUploadSession'
 
+const INIT_RATE_LIMIT_MAX = 20
+const INIT_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000
+
 export default defineEventHandler(async (event) => {
-  const clientIp = (getHeader(event, 'x-forwarded-for') ?? '').split(',').at(0)?.trim()
-    || event.node.req.socket?.remoteAddress?.toString()
-    || 'unknown'
+  const clientIp = extractClientIp(event)
+
+  if (isRateLimited('service-request-upload-init', clientIp, INIT_RATE_LIMIT_MAX, INIT_RATE_LIMIT_WINDOW_MS)) {
+    throw createError({ statusCode: 429, message: 'Too many upload attempts. Please wait a few minutes and try again.' })
+  }
 
   const now = new Date()
   const dateStr = now.toLocaleDateString('en-GB', { timeZone: 'Indian/Mauritius' }).split('/').reverse().join('-')

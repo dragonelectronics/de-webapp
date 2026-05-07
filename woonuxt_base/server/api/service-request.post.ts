@@ -5,23 +5,23 @@
 import nodemailer from 'nodemailer'
 import { createRequestFolder, renameDriveItem, uploadFileToDrive } from '../utils/googleDrive'
 import { finalizeUploadSession, getUploadSession } from '../utils/serviceRequestUploadSession'
+import { isRateLimited } from '../utils/inMemoryRateLimiter'
+import { extractClientIp, isLikelySharedProxyIp } from '../utils/requestIdentity'
 import {
   validateServiceAttachmentTotals
 } from '../utils/serviceRequestAttachmentRules'
 
-// In-memory rate limiter — resets on server restart, sufficient for low-traffic service forms
-const rateLimitStore = new Map<string, number[]>()
 const RATE_LIMIT_MAX = 5
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000 // 15 minutes
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now()
-  const windowStart = now - RATE_LIMIT_WINDOW_MS
-  const recent = (rateLimitStore.get(ip) || []).filter(t => t > windowStart)
-  if (recent.length >= RATE_LIMIT_MAX) return true
-  recent.push(now)
-  rateLimitStore.set(ip, recent)
-  return false
+function resolveClientIdentityKey(event: any, body: ServiceRequestData): string {
+  const candidateIp = extractClientIp(event)
+
+  if (!isLikelySharedProxyIp(candidateIp)) return `ip:${candidateIp}`
+
+  const email = body.email?.trim().toLowerCase() || 'unknown-email'
+  const phone = body.phoneNumber?.replace(/\s+/g, '') || 'unknown-phone'
+  return `fallback:${email}:${phone}`
 }
 
 interface Attachment {
@@ -55,18 +55,6 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 405, message: 'Method not allowed' })
   }
 
-  // Rate limiting — 5 submissions per IP per 15 minutes
-  const clientIp = (getHeader(event, 'x-forwarded-for') ?? '').split(',').at(0)?.trim()
-    || event.node.req.socket?.remoteAddress?.toString()
-    || 'unknown'
-
-  if (isRateLimited(clientIp)) {
-    throw createError({
-      statusCode: 429,
-      message: 'Too many requests. Please wait 15 minutes before submitting another service request.'
-    })
-  }
-
   try {
     const rawBody = await new Promise<string>((resolve, reject) => {
       let data = ''
@@ -94,6 +82,15 @@ export default defineEventHandler(async (event) => {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
     if (!emailRegex.test(body.email)) {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
+    }
+
+    // Rate limiting — 5 submissions per identity key per 15 minutes
+    const rateLimitKey = resolveClientIdentityKey(event, body)
+    if (isRateLimited('service-request-submit', rateLimitKey, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)) {
+      throw createError({
+        statusCode: 429,
+        message: 'Too many requests. Please wait 15 minutes before submitting another service request.'
+      })
     }
 
     let resolvedAttachments: Array<{

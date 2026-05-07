@@ -3,10 +3,14 @@ import {
   addFileToUploadSession,
   getUploadSession
 } from '../../utils/serviceRequestUploadSession'
+import { isRateLimited } from '../../utils/inMemoryRateLimiter'
 import {
   validateServiceAttachmentFile,
   validateServiceAttachmentTotals
 } from '../../utils/serviceRequestAttachmentRules'
+
+const FILE_RATE_LIMIT_MAX = 50
+const FILE_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000
 
 export default defineEventHandler(async (event) => {
   const rawBody = await new Promise<string>((resolve, reject) => {
@@ -46,6 +50,10 @@ export default defineEventHandler(async (event) => {
   const session = getUploadSession(sessionId)
   if (!session) {
     throw createError({ statusCode: 410, message: 'Upload session expired. Please re-add your files.' })
+  }
+
+  if (isRateLimited('service-request-upload-file', sessionId, FILE_RATE_LIMIT_MAX, FILE_RATE_LIMIT_WINDOW_MS)) {
+    throw createError({ statusCode: 429, message: 'Too many upload attempts. Please wait a few minutes and try again.' })
   }
 
   const fileError = validateServiceAttachmentFile({
