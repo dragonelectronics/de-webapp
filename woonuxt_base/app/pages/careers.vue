@@ -368,10 +368,20 @@ const handleSubmit = async () => {
     }
 
     // Call the API endpoint
-    await $fetch('/api/careers', {
+    const response = await fetch('/api/careers', {
       method: 'POST',
       body: payload
     })
+    if (!response.ok) {
+      let errorMessage = 'Failed to submit application. Please try again later'
+      try {
+        const errorBody = await response.json()
+        errorMessage = errorBody?.message || errorMessage
+      } catch {
+        // keep fallback message
+      }
+      throw new Error(errorMessage)
+    }
 
     submitMessage.value = 'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
     

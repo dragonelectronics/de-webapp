@@ -393,10 +393,20 @@ const handleSubmit = async () => {
       }
     }
 
-    await $fetch('/api/service-request', {
+    const response = await fetch('/api/service-request', {
       method: 'POST',
       body: payload
     })
+    if (!response.ok) {
+      let errorMessage = 'Failed to submit service request. Please try again later.'
+      try {
+        const errorBody = await response.json()
+        errorMessage = errorBody?.message || errorMessage
+      } catch {
+        // keep fallback message
+      }
+      throw new Error(errorMessage)
+    }
 
     submitMessage.value = bookingType.value === 'appointment'
       ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
