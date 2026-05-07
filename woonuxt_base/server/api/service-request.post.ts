@@ -1,14 +1,16 @@
-type MultipartPart = {
-  name?: string
-  filename?: string
-  type?: string
-  data?: Buffer
-}
-
-const toUtf8 = (part: MultipartPart): string => (part.data || Buffer.from('')).toString('utf8')
-const toArrayBuffer = (part: MultipartPart): ArrayBuffer => {
-  const bytes = part.data ? Uint8Array.from(part.data) : new Uint8Array()
-  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
+const forwardWithTimeout = async (url: string, appToken: string, body: FormData, timeoutMs = 45000) => {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    return await $fetch.raw(url, {
+      method: 'POST',
+      headers: { 'X-App-Token': appToken },
+      body,
+      signal: controller.signal
+    })
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export default defineEventHandler(async (event) => {
@@ -30,25 +32,23 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, message: 'App token is not configured.' })
   }
 
-  const parts = (await readMultipartFormData(event)) as MultipartPart[] | undefined
-  if (!parts?.length) {
+  const outbound = new FormData()
+  const fields = new Map<string, string[]>()
+  const formData = await readFormData(event)
+  const entries = Array.from(formData.entries())
+
+  if (!entries.length) {
     throw createError({ statusCode: 400, message: 'Expected multipart/form-data request body.' })
   }
 
-  const outbound = new FormData()
-  const fields = new Map<string, string[]>()
-
-  for (const part of parts) {
-    if (!part.name) continue
-    if (part.filename) {
-      const blob = new Blob([toArrayBuffer(part)], { type: part.type || 'application/octet-stream' })
-      outbound.append('file', blob, part.filename)
-      continue
+  for (const [key, value] of entries) {
+    if (value instanceof File) {
+      outbound.append('file', value, value.name || 'upload.bin')
+    } else {
+      const existing = fields.get(key) || []
+      existing.push(value)
+      fields.set(key, existing)
     }
-    const value = toUtf8(part)
-    const existing = fields.get(part.name) || []
-    existing.push(value)
-    fields.set(part.name, existing)
   }
 
   const incomingFormType = (fields.get('form_type')?.[0] || '').trim()
@@ -71,17 +71,17 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const response = await $fetch.raw(wordpressSubmitUrl, {
-      method: 'POST',
-      headers: {
-        'X-App-Token': appToken
-      },
-      body: outbound
-    })
+    const response = await forwardWithTimeout(wordpressSubmitUrl, appToken, outbound)
 
     setResponseStatus(event, response.status, response.statusText)
     return response._data
   } catch (error: any) {
+    if (error?.name === 'AbortError') {
+      throw createError({
+        statusCode: 504,
+        message: 'WordPress form handler timed out. Please try again.'
+      })
+    }
     const statusCode = error?.response?.status || error?.statusCode || 502
     const wpMessage = error?.response?._data?.message || error?.data?.message || error?.message
     throw createError({
