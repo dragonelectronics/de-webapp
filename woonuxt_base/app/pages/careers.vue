@@ -221,11 +221,6 @@ const files = ref<File[]>([])
 const fileInput = ref<HTMLInputElement | null>(null);
 const fileInputId = 'careers-cv-upload';
 const isSubmitting = ref(false)
-const isUploadingFiles = ref(false)
-const useLegacySubmitUpload = ref(false)
-const uploadSessionId = ref('')
-type UploadedCareerAttachment = { fileId: string; filename: string; contentType: string; size: number }
-const uploadedAttachments = ref<UploadedCareerAttachment[]>([])
 const submitMessage = ref('')
 const submitError = ref('')
 const fileError = ref('')
@@ -248,12 +243,12 @@ const isFormValid = computed(() => {
     emailRegex.test(form.email) &&
     form.phone.trim() &&
     form.position &&
-    (uploadedAttachments.value.length > 0 || (useLegacySubmitUpload.value && files.value.length > 0))
+    files.value.length > 0
   )
 })
 
 // File handling
-const handleFileSelect = async (event: Event) => {
+const handleFileSelect = (event: Event) => {
   const input = event.target as HTMLInputElement
   if (!input.files) return
 
@@ -275,17 +270,11 @@ const handleFileSelect = async (event: Event) => {
     }
   }
 
-  const previousCount = files.value.length
   files.value = [...files.value, ...newFiles]
   
   // Reset input to allow selecting same file again
   input.value = ''
 
-  try {
-    await uploadFilesToSession(newFiles)
-  } catch {
-    files.value = files.value.slice(0, previousCount)
-  }
 }
 
 // Drag and drop handlers
@@ -308,7 +297,7 @@ const handleDragOver = (e: DragEvent) => {
   e.stopPropagation()
 }
 
-const handleDrop = async (e: DragEvent) => {
+const handleDrop = (e: DragEvent) => {
   e.preventDefault()
   e.stopPropagation()
   dragOver.value = false
@@ -332,29 +321,10 @@ const handleDrop = async (e: DragEvent) => {
     }
   }
 
-  const previousCount = files.value.length
   files.value = [...files.value, ...newFiles]
-  try {
-    await uploadFilesToSession(newFiles)
-  } catch {
-    files.value = files.value.slice(0, previousCount)
-  }
 }
 
-const removeFile = async (index: number) => {
-  const uploaded = uploadedAttachments.value[index]
-  if (uploaded && uploadSessionId.value && !useLegacySubmitUpload.value) {
-    try {
-      await $fetch('/api/careers-upload/remove', {
-        method: 'POST',
-        body: { uploadSessionId: uploadSessionId.value, fileId: uploaded.fileId }
-      })
-      uploadedAttachments.value = uploadedAttachments.value.filter((_, i) => i !== index)
-    } catch {
-      fileError.value = 'Could not remove this file right now. Please try again.'
-      return
-    }
-  }
+const removeFile = (index: number) => {
   files.value = files.value.filter((_, i) => i !== index)
   fileError.value = ''
 }
@@ -365,106 +335,8 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-// Convert file to base64
-const fileToBase64 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.readAsDataURL(file)
-    reader.onload = () => {
-      const result = reader.result as string
-      const base64Parts = result.split(',')
-      if (base64Parts.length > 1 && base64Parts[1]) {
-        resolve(base64Parts[1])
-      } else {
-        reject(new Error('Failed to convert file to base64'))
-      }
-    }
-    reader.onerror = error => reject(error)
-  })
-}
-
-const fetchWithTimeout = async <T>(url: string, options: any, timeoutMs = 120000): Promise<T> => {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    return await $fetch<T>(url, { ...options, signal: controller.signal })
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
-const ensureUploadSession = async (): Promise<string> => {
-  if (uploadSessionId.value) return uploadSessionId.value
-  const response = await fetchWithTimeout<{ success: boolean; uploadSessionId: string }>(
-    '/api/careers-upload/init',
-    { method: 'POST' }
-  )
-  uploadSessionId.value = response.uploadSessionId
-  return uploadSessionId.value
-}
-
-const uploadFilesToSession = async (newFiles: File[]) => {
-  if (!newFiles.length || useLegacySubmitUpload.value) return
-  isUploadingFiles.value = true
-  const uploadedInBatch: UploadedCareerAttachment[] = []
-
-  try {
-    const sessionId = await ensureUploadSession()
-    for (const file of newFiles) {
-      const content = await fileToBase64(file)
-      const uploadPayload = {
-        method: 'POST',
-        body: {
-          uploadSessionId: sessionId,
-          filename: file.name,
-          contentType: file.type,
-          content
-        }
-      }
-      let response: { success: boolean; file: UploadedCareerAttachment }
-      try {
-        response = await fetchWithTimeout<{ success: boolean; file: UploadedCareerAttachment }>(
-          '/api/careers-upload/file',
-          uploadPayload,
-          120000
-        )
-      } catch {
-        response = await fetchWithTimeout<{ success: boolean; file: UploadedCareerAttachment }>(
-          '/api/careers-upload/file',
-          uploadPayload,
-          120000
-        )
-      }
-      uploadedAttachments.value = [...uploadedAttachments.value, response.file]
-      uploadedInBatch.push(response.file)
-    }
-  } catch (error) {
-    for (const uploaded of uploadedInBatch) {
-      try {
-        await $fetch('/api/careers-upload/remove', {
-          method: 'POST',
-          body: { uploadSessionId: uploadSessionId.value, fileId: uploaded.fileId }
-        })
-      } catch {
-        // Ignore cleanup failure and rely on session expiry fallback.
-      }
-    }
-    if (uploadedInBatch.length > 0) {
-      uploadedAttachments.value = uploadedAttachments.value.slice(0, uploadedAttachments.value.length - uploadedInBatch.length)
-    }
-    useLegacySubmitUpload.value = true
-    uploadSessionId.value = ''
-    uploadedAttachments.value = []
-    console.warn('Careers live upload unavailable. Falling back to submit-time upload.')
-    submitError.value = 'File upload is taking longer than expected. You can continue and submit the form.'
-  } finally {
-    isUploadingFiles.value = false
-  }
-}
-
 const getFileStatus = (index: number): 'uploaded' | 'uploading' | 'pending' => {
-  if (uploadedAttachments.value[index]) return 'uploaded'
-  if (isUploadingFiles.value && !useLegacySubmitUpload.value) return 'uploading'
+  void index
   return 'pending'
 }
 
@@ -480,34 +352,25 @@ const handleSubmit = async () => {
   submitMessage.value = ''
 
   try {
-    const attachments = []
-    if (useLegacySubmitUpload.value) {
-      const converted = await Promise.all(
-        files.value.map(async (file) => ({
-          filename: file.name,
-          content: await fileToBase64(file),
-          contentType: file.type
-        }))
-      )
-      attachments.push(...converted)
-    }
-
     // Get position title for submission
     const selectedPosition = positionOptions.value.find(p => p.id === form.position)
     const positionTitle = selectedPosition?.title || form.position
+    const payload = new FormData()
+    payload.append('form_type', 'career')
+    payload.append('website', '')
+    payload.append('fullName', form.fullName)
+    payload.append('email', form.email)
+    payload.append('phone', form.phone)
+    payload.append('position', positionTitle)
+    if (form.message.trim()) payload.append('message', form.message)
+    for (const file of files.value) {
+      payload.append('file', file, file.name)
+    }
 
     // Call the API endpoint
     await $fetch('/api/careers', {
       method: 'POST',
-      body: {
-        fullName: form.fullName,
-        email: form.email,
-        phone: form.phone,
-        position: positionTitle,
-        message: form.message,
-        uploadSessionId: useLegacySubmitUpload.value ? undefined : uploadSessionId.value,
-        attachments: useLegacySubmitUpload.value ? attachments : undefined
-      }
+      body: payload
     })
 
     submitMessage.value = 'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
@@ -519,9 +382,6 @@ const handleSubmit = async () => {
     form.position = ''
     form.message = ''
     files.value = []
-    uploadedAttachments.value = []
-    useLegacySubmitUpload.value = false
-    uploadSessionId.value = ''
     fileError.value = ''
 
     // Clear success message after 8 seconds
@@ -909,11 +769,11 @@ const handleSubmit = async () => {
                 
                 <button 
                   type="submit" 
-                  :disabled="!isFormValid || isSubmitting || isUploadingFiles"
+                  :disabled="!isFormValid || isSubmitting"
                   class="w-full px-4 py-3 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   <LoadingIcon v-if="isSubmitting" size="18" color="#fff" />
-                  <span>{{ isSubmitting ? 'Submitting...' : (isUploadingFiles ? 'Uploading files...' : 'Submit Application') }}</span>
+                  <span>{{ isSubmitting ? 'Submitting...' : 'Submit Application' }}</span>
                 </button>
               </form>
             </div>
