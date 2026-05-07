@@ -6,6 +6,21 @@ const inferMultipartContentType = (rawBody: string): string | null => {
   return `multipart/form-data; boundary=${boundary}`
 }
 
+const readIncomingBody = async (event: any): Promise<string> => {
+  const req = event?.node?.req
+  if (!req) return ''
+  const chunks: Buffer[] = []
+  return await new Promise((resolve, reject) => {
+    req.on('data', (chunk: Buffer | string) => {
+      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
+    })
+    req.on('end', () => {
+      resolve(Buffer.concat(chunks).toString('utf8'))
+    })
+    req.on('error', reject)
+  })
+}
+
 const forwardWithTimeout = async (url: string, appToken: string, body: string, requestContentType: string, timeoutMs = 45000) => {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
@@ -53,7 +68,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, message: 'App token is not configured.' })
   }
 
-  const rawBody = await readRawBody(event, 'utf8')
+  const rawBody = await readIncomingBody(event)
   if (!rawBody) {
     throw createError({ statusCode: 400, message: 'Empty request body.' })
   }
