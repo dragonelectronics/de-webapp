@@ -68,15 +68,52 @@ export async function uploadFileToDrive(
   const stream = Readable.from(buffer)
 
   await drive.files.create({
-    requestBody: {
-      name: filename,
-      parents: [folderId]
-    },
-    media: {
-      mimeType: contentType,
-      body: stream
-    },
+    requestBody: { name: filename, parents: [folderId] },
+    media: { mimeType: contentType, body: stream },
     fields: 'id'
+  })
+}
+
+/**
+ * Upload a raw Buffer directly to Drive — used by the pre-upload endpoint.
+ * Returns the Drive file ID so it can be stored in the token map.
+ */
+export async function uploadFileBufferToDrive(
+  folderId: string,
+  filename: string,
+  contentType: string,
+  buffer: Buffer
+): Promise<string> {
+  const auth = getServiceAuthClient()
+  const drive = createDriveClient({ version: 'v3', auth })
+
+  const stream = Readable.from(buffer)
+  const response = await drive.files.create({
+    requestBody: { name: filename, parents: [folderId] },
+    media: { mimeType: contentType, body: stream },
+    fields: 'id'
+  })
+
+  return response.data.id!
+}
+
+/**
+ * Move a Drive file from its current parent folder into a new named folder.
+ * Used at submit time to organise pre-uploaded staging files.
+ */
+export async function moveFileToDriveFolder(
+  fileId: string,
+  targetFolderId: string,
+  sourceFolderId: string
+): Promise<void> {
+  const auth = getServiceAuthClient()
+  const drive = createDriveClient({ version: 'v3', auth })
+
+  await drive.files.update({
+    fileId,
+    addParents: targetFolderId,
+    removeParents: sourceFolderId,
+    requestBody: {}
   })
 }
 

@@ -98,26 +98,14 @@ watch(() => form.productType, (newVal) => {
   if (newVal !== 'Other') form.productTypeOther = ''
 })
 
-// File state
-const labelFiles = ref<File[]>([])
-const mediaFiles = ref<File[]>([])
-const labelFileInput = ref<HTMLInputElement | null>(null)
-const mediaFileInput = ref<HTMLInputElement | null>(null)
+// Token state — files are uploaded eagerly; these hold the server tokens
+const labelTokens = ref<string[]>([])
+const mediaTokens = ref<string[]>([])
+const isLabelUploading = ref(false)
+const isMediaUploading = ref(false)
 const isSubmitting = ref(false)
 const submitMessage = ref('')
 const submitError = ref('')
-const labelFileError = ref('')
-const mediaFileError = ref('')
-const labelDragOver = ref(false)
-const mediaDragOver = ref(false)
-
-const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024
-const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024
-const MAX_LABEL_FILES = 3
-const MAX_MEDIA_FILES = 5
-const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
-const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf']
-const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
 
 // Per-step validation
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
@@ -132,14 +120,10 @@ const isStep2Valid = computed(() => {
   return productTypeValid && !!form.model.trim()
 })
 
-const totalAttachmentSize = computed(() =>
-  [...labelFiles.value, ...mediaFiles.value].reduce((sum, f) => sum + f.size, 0)
-)
-
 const isStep3Valid = computed(() =>
   !!(form.faultDescription.trim() &&
-    (labelFiles.value.length > 0 || mediaFiles.value.length > 0) &&
-    totalAttachmentSize.value <= MAX_TOTAL_ATTACHMENT_SIZE)
+    (labelTokens.value.length > 0 || mediaTokens.value.length > 0) &&
+    !isLabelUploading.value && !isMediaUploading.value)
 )
 
 const isFormValid = computed(() => {
@@ -152,6 +136,9 @@ const canGoNext = computed(() => {
   if (currentStep.value === 2) return isStep2Valid.value
   return false
 })
+
+// Prevent submit while any file is still uploading
+const hasActiveUploads = computed(() => isLabelUploading.value || isMediaUploading.value)
 
 // Slide direction for step transitions
 const stepDirection = ref<'forward' | 'backward'>('forward')
@@ -178,8 +165,8 @@ const resetBookingType = () => {
   currentStep.value = 1
   form.productType = ''
   form.productTypeOther = ''
-  labelFiles.value = []
-  mediaFiles.value = []
+  labelTokens.value = []
+  mediaTokens.value = []
   submitMessage.value = ''
   submitError.value = ''
   scrollToBookingSection()
@@ -199,165 +186,14 @@ const prevStep = () => {
   }
 }
 
-// File handlers - label files
-const handleLabelFileSelect = (event: Event) => {
-  const input = event.target as HTMLInputElement
-  if (!input.files) return
-  labelFileError.value = ''
-  const newFiles = Array.from(input.files)
-  for (const file of newFiles) {
-    if (file.size > MAX_LABEL_FILE_SIZE) {
-      labelFileError.value = `File "${file.name}" exceeds the 10MB limit. Please select a smaller file.`
-      input.value = ''
-      return
-    }
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      labelFileError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, or PDF files only.`
-      input.value = ''
-      return
-    }
-  }
-  if (labelFiles.value.length + newFiles.length > MAX_LABEL_FILES) {
-    labelFileError.value = `You can add a maximum of ${MAX_LABEL_FILES} label files.`
-    input.value = ''
-    return
-  }
-  const newLabelTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
-  if (newLabelTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
-    labelFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`
-    input.value = ''
-    return
-  }
-  labelFiles.value = [...labelFiles.value, ...newFiles]
-  input.value = ''
-}
-
-const handleLabelDragEnter = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); labelDragOver.value = true }
-const handleLabelDragLeave = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); labelDragOver.value = false }
-const handleLabelDragOver = (e: DragEvent) => { e.preventDefault(); e.stopPropagation() }
-const handleLabelDrop = (e: DragEvent) => {
-  e.preventDefault(); e.stopPropagation(); labelDragOver.value = false
-  const files = e.dataTransfer?.files
-  if (!files || files.length === 0) return
-  labelFileError.value = ''
-  const newFiles = Array.from(files)
-  for (const file of newFiles) {
-    if (file.size > MAX_LABEL_FILE_SIZE) { labelFileError.value = `File "${file.name}" exceeds the 10MB limit.`; return }
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) { labelFileError.value = `File "${file.name}" is not a supported format.`; return }
-  }
-  if (labelFiles.value.length + newFiles.length > MAX_LABEL_FILES) {
-    labelFileError.value = `You can add a maximum of ${MAX_LABEL_FILES} label files.`; return
-  }
-  const newLabelDropTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
-  if (newLabelDropTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
-    labelFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`; return
-  }
-  labelFiles.value = [...labelFiles.value, ...newFiles]
-}
-
-// File handlers - media files
-const handleMediaFileSelect = (event: Event) => {
-  const input = event.target as HTMLInputElement
-  if (!input.files) return
-  mediaFileError.value = ''
-  const newFiles = Array.from(input.files)
-  for (const file of newFiles) {
-    if (file.size > MAX_MEDIA_FILE_SIZE) {
-      mediaFileError.value = `File "${file.name}" exceeds the 20MB limit. Please select a smaller file.`
-      input.value = ''
-      return
-    }
-    if (!ALLOWED_MEDIA_TYPES.includes(file.type)) {
-      mediaFileError.value = `File "${file.name}" is not a supported format. Please upload JPEG, PNG, PDF, MP4, or WEBM files only.`
-      input.value = ''
-      return
-    }
-  }
-  if (mediaFiles.value.length + newFiles.length > MAX_MEDIA_FILES) {
-    mediaFileError.value = `You can add a maximum of ${MAX_MEDIA_FILES} media files.`
-    input.value = ''
-    return
-  }
-  const newMediaTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
-  if (newMediaTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
-    mediaFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`
-    input.value = ''
-    return
-  }
-  mediaFiles.value = [...mediaFiles.value, ...newFiles]
-  input.value = ''
-}
-
-const handleMediaDragEnter = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); mediaDragOver.value = true }
-const handleMediaDragLeave = (e: DragEvent) => { e.preventDefault(); e.stopPropagation(); mediaDragOver.value = false }
-const handleMediaDragOver = (e: DragEvent) => { e.preventDefault(); e.stopPropagation() }
-const handleMediaDrop = (e: DragEvent) => {
-  e.preventDefault(); e.stopPropagation(); mediaDragOver.value = false
-  const files = e.dataTransfer?.files
-  if (!files || files.length === 0) return
-  mediaFileError.value = ''
-  const newFiles = Array.from(files)
-  for (const file of newFiles) {
-    if (file.size > MAX_MEDIA_FILE_SIZE) { mediaFileError.value = `File "${file.name}" exceeds the 20MB limit.`; return }
-    if (!ALLOWED_MEDIA_TYPES.includes(file.type)) { mediaFileError.value = `File "${file.name}" is not a supported format.`; return }
-  }
-  if (mediaFiles.value.length + newFiles.length > MAX_MEDIA_FILES) {
-    mediaFileError.value = `You can add a maximum of ${MAX_MEDIA_FILES} media files.`; return
-  }
-  const newMediaDropTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
-  if (newMediaDropTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
-    mediaFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`; return
-  }
-  mediaFiles.value = [...mediaFiles.value, ...newFiles]
-}
-
-const removeLabelFile = (index: number) => { labelFiles.value = labelFiles.value.filter((_, i) => i !== index); labelFileError.value = '' }
-const removeMediaFile = (index: number) => { mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index); mediaFileError.value = '' }
-
-const formatFileSize = (bytes: number): string => {
-  if (bytes < 1024) return bytes + ' B'
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
-  return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
-}
-
-const fileToBase64 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.readAsDataURL(file)
-    reader.onload = () => {
-      const result = reader.result as string
-      const base64Parts = result.split(',')
-      if (base64Parts.length > 1 && base64Parts[1]) {
-        resolve(base64Parts[1])
-      } else {
-        reject(new Error('Failed to convert file to base64'))
-      }
-    }
-    reader.onerror = error => reject(error)
-  })
-}
-
 const handleSubmit = async () => {
-  if (!isFormValid.value) {
-    submitError.value = 'Please fill in all required fields correctly.'
-    return
-  }
+  if (!isFormValid.value || hasActiveUploads.value) return
 
   isSubmitting.value = true
   submitError.value = ''
   submitMessage.value = ''
 
   try {
-    const attachments = []
-    for (const file of labelFiles.value) {
-      const base64 = await fileToBase64(file)
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'label' as const })
-    }
-    for (const file of mediaFiles.value) {
-      const base64 = await fileToBase64(file)
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'media' as const })
-    }
-
     const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
     await $fetch('/api/service-request', {
       method: 'POST',
@@ -365,13 +201,14 @@ const handleSubmit = async () => {
         ...form,
         productType: productTypeDisplay,
         requestType: bookingType.value,
-        attachments
+        labelTokens: labelTokens.value,
+        mediaTokens: mediaTokens.value,
       }
     })
 
     submitMessage.value = bookingType.value === 'appointment'
-      ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
-      : 'Thank you for contacting Dragon Electronics Service Centre.  Your request for In-Home Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+      ? 'Thank you! Your Carry-In Service request has been submitted. One of our representatives will contact you at the earliest convenience.'
+      : 'Thank you! Your In-Home Service request has been submitted. One of our representatives will contact you at the earliest convenience.'
 
     // Reset form
     form.firstName = customer.value?.firstName || ''
@@ -388,14 +225,12 @@ const handleSubmit = async () => {
     form.dateOfPurchase = ''
     form.faultDescription = ''
     form.errorCode = ''
-    labelFiles.value = []
-    mediaFiles.value = []
-    labelFileError.value = ''
-    mediaFileError.value = ''
+    labelTokens.value = []
+    mediaTokens.value = []
     bookingType.value = null
     currentStep.value = 1
 
-    setTimeout(() => { submitMessage.value = '' }, 10000)
+    setTimeout(() => { submitMessage.value = '' }, 12000)
     scrollToBookingSection()
   } catch (error: any) {
     submitError.value = error?.data?.message || error?.message || 'Failed to submit service request. Please try again later.'
@@ -403,6 +238,7 @@ const handleSubmit = async () => {
     isSubmitting.value = false
   }
 }
+
 </script>
 
 <template>
@@ -563,7 +399,7 @@ const handleSubmit = async () => {
                 </div>
               </div>
 
-              <form @submit.prevent="handleSubmit" class="p-5 md:p-6">
+              <div class="p-5 md:p-6">
 
                 <div class="overflow-hidden">
                   <Transition :name="stepDirection === 'forward' ? 'slide-forward' : 'slide-backward'" mode="out-in">
@@ -723,7 +559,6 @@ const handleSubmit = async () => {
                       v-model="form.faultDescription"
                       placeholder="Please describe the issue in detail..."
                       rows="5"
-                      required
                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                     />
                   </div>
@@ -739,144 +574,47 @@ const handleSubmit = async () => {
                   </div>
 
                   <!-- Attachments -->
-                  <div class="mb-1 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                      <Icon name="ion:image" class="w-4 h-4 text-primary" />
-                      <span class="text-sm font-semibold text-gray-700">Attachments</span>
-                    </div>
-                    <span :class="['text-xs font-medium tabular-nums', totalAttachmentSize > MAX_TOTAL_ATTACHMENT_SIZE * 0.9 ? 'text-amber-500' : 'text-gray-400']">
-                      {{ formatFileSize(totalAttachmentSize) }} / 30 MB
-                    </span>
+                  <div class="flex items-center gap-2 mb-1">
+                    <Icon name="ion:attach" class="w-4 h-4 text-primary" />
+                    <span class="text-sm font-semibold text-gray-700">Attachments</span>
                   </div>
-                  <p class="text-xs text-gray-500 mb-4">* At least one attachment is required (label picture or photo/video)</p>
+                  <p class="text-xs text-gray-500 mb-4">* At least one attachment is required. Files upload immediately when selected.</p>
 
-                  <!-- Label Picture Upload -->
                   <div class="mb-4">
-                    <div class="flex items-center justify-between mb-2">
-                      <label class="text-sm font-medium">Label Picture (Product Label/Sticker)</label>
-                      <span class="text-xs text-gray-400">{{ labelFiles.length }}/{{ MAX_LABEL_FILES }} files</span>
-                    </div>
-                    <input
-                      ref="labelFileInput"
-                      type="file"
-                      accept="image/jpeg,image/jpg,image/png,application/pdf"
-                      multiple
-                      @change="handleLabelFileSelect"
-                      class="hidden"
+                    <p class="text-sm font-medium mb-2">Label Picture <span class="text-gray-400 font-normal">(Product Label/Sticker)</span></p>
+                    <FileUploadZone
+                      file-type="label"
+                      :max-files="3"
+                      :max-file-size-mb="10"
+                      @update:tokens="labelTokens = $event"
+                      @update:uploading="isLabelUploading = $event"
                     />
-                    <label
-                      :class="[
-                        'block border-2 border-dashed rounded-lg p-5 text-center transition-all cursor-pointer',
-                        labelDragOver ? 'border-primary bg-primary/5 scale-105' : 'border-gray-300 hover:border-primary'
-                      ]"
-                      @click="labelFileInput?.click()"
-                      @dragenter.prevent.stop="handleLabelDragEnter"
-                      @dragleave.prevent.stop="handleLabelDragLeave"
-                      @dragover.prevent.stop="handleLabelDragOver"
-                      @drop.prevent.stop="handleLabelDrop"
-                    >
-                      <Icon name="ion:cloud-upload" class="w-7 h-7 text-gray-400 mx-auto mb-1" />
-                      <p class="text-sm text-gray-600 mb-0.5">
-                        {{ labelDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
-                      </p>
-                      <p class="text-xs text-gray-500">JPEG, PNG, PDF · Max {{ MAX_LABEL_FILES }} files · 10MB each</p>
-                    </label>
-
-                    <Transition name="scale-y" mode="out-in">
-                      <div v-if="labelFileError" class="mt-2 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
-                        <Icon name="ion:alert-circle" class="w-4 h-4 flex-shrink-0 mt-0.5" />
-                        <span>{{ labelFileError }}</span>
-                      </div>
-                    </Transition>
-
-                    <div v-if="labelFiles.length > 0" class="mt-2 space-y-2">
-                      <div
-                        v-for="(file, index) in labelFiles"
-                        :key="`label-${index}`"
-                        class="flex items-center justify-between p-3 bg-gray-50 rounded-md"
-                      >
-                        <div class="flex items-center gap-3">
-                          <Icon name="ion:document" class="w-5 h-5 text-primary" />
-                          <div>
-                            <p class="text-sm font-medium">{{ file.name }}</p>
-                            <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
-                          </div>
-                        </div>
-                        <button type="button" @click="removeLabelFile(index)" class="text-red-500 hover:text-red-700">
-                          <Icon name="ion:close-circle" class="w-5 h-5" />
-                        </button>
-                      </div>
-                    </div>
                   </div>
 
-                  <!-- Media Upload -->
-                  <div class="mb-6">
-                    <div class="flex items-center justify-between mb-2">
-                      <label class="text-sm font-medium">Video/Photo (Additional Photos or Videos)</label>
-                      <span class="text-xs text-gray-400">{{ mediaFiles.length }}/{{ MAX_MEDIA_FILES }} files</span>
-                    </div>
-                    <input
-                      ref="mediaFileInput"
-                      type="file"
-                      accept="image/jpeg,image/jpg,image/png,application/pdf,video/mp4,video/webm"
-                      multiple
-                      @change="handleMediaFileSelect"
-                      class="hidden"
+                  <div class="mb-5">
+                    <p class="text-sm font-medium mb-2">Photos / Videos <span class="text-gray-400 font-normal">(Additional media)</span></p>
+                    <FileUploadZone
+                      file-type="media"
+                      :max-files="5"
+                      :max-file-size-mb="20"
+                      @update:tokens="mediaTokens = $event"
+                      @update:uploading="isMediaUploading = $event"
                     />
-                    <label
-                      :class="[
-                        'block border-2 border-dashed rounded-lg p-5 text-center transition-all cursor-pointer',
-                        mediaDragOver ? 'border-primary bg-primary/5 scale-105' : 'border-gray-300 hover:border-primary'
-                      ]"
-                      @click="mediaFileInput?.click()"
-                      @dragenter.prevent.stop="handleMediaDragEnter"
-                      @dragleave.prevent.stop="handleMediaDragLeave"
-                      @dragover.prevent.stop="handleMediaDragOver"
-                      @drop.prevent.stop="handleMediaDrop"
-                    >
-                      <Icon name="ion:videocam" class="w-7 h-7 text-gray-400 mx-auto mb-1" />
-                      <p class="text-sm text-gray-600 mb-0.5">
-                        {{ mediaDragOver ? 'Drop files here' : 'Click to upload or drag and drop' }}
-                      </p>
-                      <p class="text-xs text-gray-500">JPEG, PNG, PDF, MP4, WEBM · Max {{ MAX_MEDIA_FILES }} files · 20MB each</p>
-                    </label>
-
-                    <Transition name="scale-y" mode="out-in">
-                      <div v-if="mediaFileError" class="mt-2 text-sm text-red-600 p-3 bg-red-50 rounded-md border border-red-200 flex items-start gap-2">
-                        <Icon name="ion:alert-circle" class="w-4 h-4 flex-shrink-0 mt-0.5" />
-                        <span>{{ mediaFileError }}</span>
-                      </div>
-                    </Transition>
-
-                    <div v-if="mediaFiles.length > 0" class="mt-2 space-y-2">
-                      <div
-                        v-for="(file, index) in mediaFiles"
-                        :key="`media-${index}`"
-                        class="flex items-center justify-between p-3 bg-gray-50 rounded-md"
-                      >
-                        <div class="flex items-center gap-3">
-                          <Icon
-                            :name="file.type.startsWith('video') ? 'ion:videocam' : 'ion:image'"
-                            class="w-5 h-5 text-primary"
-                          />
-                          <div>
-                            <p class="text-sm font-medium">{{ file.name }}</p>
-                            <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
-                          </div>
-                        </div>
-                        <button type="button" @click="removeMediaFile(index)" class="text-red-500 hover:text-red-700">
-                          <Icon name="ion:close-circle" class="w-5 h-5" />
-                        </button>
-                      </div>
-                    </div>
                   </div>
 
-                  <!-- Notice -->
-                  <div class="p-3 bg-blue-50 rounded-md">
+                  <!-- Upload in-progress guard -->
+                  <Transition name="scale-y" mode="out-in">
+                    <div v-if="hasActiveUploads" class="flex items-center gap-2 p-3 bg-amber-50 rounded-md border border-amber-200 text-sm text-amber-700">
+                      <LoadingIcon size="14" />
+                      <span>Please wait for all files to finish uploading before submitting.</span>
+                    </div>
+                  </Transition>
+
+                  <!-- Note -->
+                  <div class="mt-4 p-3 bg-blue-50 rounded-md">
                     <p class="text-sm text-blue-800">
                       <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
-                      <strong>Note:</strong>
-                      Our team will contact you to schedule an appointment subject to availability.
+                      <strong>Note:</strong> Our team will contact you to schedule an appointment subject to availability.
                     </p>
                   </div>
                 </div>
@@ -910,8 +648,9 @@ const handleSubmit = async () => {
 
                   <button
                     v-else
-                    type="submit"
-                    :disabled="!isFormValid || isSubmitting"
+                    type="button"
+                    :disabled="!isFormValid || isSubmitting || hasActiveUploads"
+                    @click="handleSubmit"
                     class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm font-semibold"
                   >
                     <LoadingIcon v-if="isSubmitting" size="16" color="#fff" />
@@ -919,7 +658,7 @@ const handleSubmit = async () => {
                   </button>
                 </div>
 
-              </form>
+              </div>
             </div>
           </div>
 
