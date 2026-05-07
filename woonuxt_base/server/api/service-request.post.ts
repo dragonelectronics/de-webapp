@@ -1,16 +1,27 @@
-const forwardWithTimeout = async (url: string, appToken: string, body: FormData, timeoutMs = 45000) => {
+const inferMultipartContentType = (rawBody: string): string | null => {
+  const firstLine = rawBody.split('\r\n', 1)[0] || ''
+  if (!firstLine.startsWith('--') || firstLine.length < 4) return null
+  const boundary = firstLine.slice(2)
+  if (!boundary) return null
+  return `multipart/form-data; boundary=${boundary}`
+}
+
+const forwardWithTimeout = async (url: string, appToken: string, body: string, requestContentType: string, timeoutMs = 45000) => {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'X-App-Token': appToken },
+      headers: {
+        'X-App-Token': appToken,
+        'Content-Type': requestContentType
+      },
       body,
       signal: controller.signal
     })
-    const contentType = response.headers.get('content-type') || ''
+    const responseContentType = response.headers.get('content-type') || ''
     let data: any = null
-    if (contentType.includes('application/json')) {
+    if (responseContentType.includes('application/json')) {
       data = await response.json().catch(() => null)
     } else {
       const text = await response.text().catch(() => '')
@@ -20,9 +31,6 @@ const forwardWithTimeout = async (url: string, appToken: string, body: FormData,
   } finally {
     clearTimeout(timer)
   }
-}
-const isFileLike = (value: unknown): value is { name?: string } => {
-  return !!value && typeof value === 'object' && 'arrayBuffer' in value
 }
 
 export default defineEventHandler(async (event) => {
@@ -45,55 +53,20 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, message: 'App token is not configured.' })
   }
 
-  const outbound = new FormData()
-  const fields = new Map<string, string[]>()
-  let entries: Array<[string, any]> = []
-
-  try {
-    const formData = await readFormData(event)
-    entries = Array.from(formData.entries())
-  } catch (error: any) {
+  const rawBody = await readRawBody(event, 'utf8')
+  if (!rawBody) {
+    throw createError({ statusCode: 400, message: 'Empty request body.' })
+  }
+  const resolvedContentType = incomingContentType || inferMultipartContentType(rawBody) || ''
+  if (!resolvedContentType.includes('multipart/form-data') && !resolvedContentType.includes('application/x-www-form-urlencoded')) {
     throw createError({
       statusCode: 400,
-      message: `${error?.message || 'Invalid multipart/form-data request body.'} (incoming content-type: ${incomingContentType || 'none'})`
+      message: `Expected form request body. (incoming content-type: ${incomingContentType || 'none'})`
     })
   }
 
-  if (!entries.length) {
-    throw createError({ statusCode: 400, message: 'Expected multipart/form-data request body.' })
-  }
-
-  for (const [key, value] of entries) {
-    if (isFileLike(value)) {
-      outbound.append('file', value as any, (value as any).name || 'upload.bin')
-    } else {
-      const existing = fields.get(key) || []
-      existing.push(String(value))
-      fields.set(key, existing)
-    }
-  }
-
-  const incomingFormType = (fields.get('form_type')?.[0] || '').trim()
-  if (incomingFormType && incomingFormType !== 'service') {
-    throw createError({ statusCode: 400, message: 'Invalid form_type for service request.' })
-  }
-  outbound.append('form_type', 'service')
-
-  const honeypot = (fields.get('website')?.[0] || '').trim()
-  if (honeypot) {
-    throw createError({ statusCode: 400, message: 'Invalid submission.' })
-  }
-  outbound.append('website', '')
-
-  for (const [key, values] of fields.entries()) {
-    if (key === 'form_type' || key === 'website') continue
-    for (const value of values) {
-      outbound.append(key, value)
-    }
-  }
-
   try {
-    const response = await forwardWithTimeout(wordpressSubmitUrl, appToken, outbound)
+    const response = await forwardWithTimeout(wordpressSubmitUrl, appToken, rawBody, resolvedContentType)
 
     setResponseStatus(event, response.status, response.statusText)
     if (response.status >= 400) {
