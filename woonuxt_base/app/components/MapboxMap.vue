@@ -222,8 +222,8 @@ const stores = [
   },
   {
     id: 10,
-    name: "Service Center",
-    markerLabel: "Service Center",
+    name: "Service Centre",
+    markerLabel: "Service Centre",
     address: "Ground Floor Dragon House, Pump Road, Roche Bois, Mauritius 11601",
     phone: "+230 206-1888",
     whatsapp: "+230 5961-1888",

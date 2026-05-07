@@ -233,8 +233,6 @@ export default defineNuxtConfig({
   nitro: {
     routeRules: {
       '/**': { swr: 300 },
-      '/service-request': { swr: false },
-      '/careers': { swr: false }, // never cache — form must always be fresh
       '/my-account/**': { swr: false },
       '/checkout/**': { swr: false },
       '/cart': { swr: false },
