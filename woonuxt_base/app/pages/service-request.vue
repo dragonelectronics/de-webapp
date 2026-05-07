@@ -117,8 +117,6 @@ const useLegacySubmitUpload = ref(false)
 const uploadSessionId = ref('')
 const uploadedLabelAttachments = ref<UploadedAttachment[]>([])
 const uploadedMediaAttachments = ref<UploadedAttachment[]>([])
-const uploadProgressTotal = ref(0)
-const uploadProgressDone = ref(0)
 const submitMessage = ref('')
 const submitError = ref('')
 const labelFileError = ref('')
@@ -162,19 +160,31 @@ const isFormValid = computed(() => {
   return isStep1Valid.value && isStep2Valid.value && isStep3Valid.value
 })
 
-const uploadProgressPercent = computed(() => {
-  if (uploadProgressTotal.value === 0) return 0
-  return Math.min(100, Math.round((uploadProgressDone.value / uploadProgressTotal.value) * 100))
-})
-
 const hasAnyUploadedAttachment = computed(() =>
   uploadedLabelAttachments.value.length > 0 || uploadedMediaAttachments.value.length > 0
 )
 
-const uploadProgressText = computed(() => {
-  if (!isUploadingFiles.value || uploadProgressTotal.value === 0) return ''
-  return `Uploading attachments (${uploadProgressDone.value}/${uploadProgressTotal.value})...`
-})
+const getFileUploadStatus = (type: 'label' | 'media', index: number): 'uploaded' | 'uploading' | 'pending' => {
+  const uploaded = type === 'label' ? uploadedLabelAttachments.value[index] : uploadedMediaAttachments.value[index]
+  if (uploaded) return 'uploaded'
+  if (useLegacySubmitUpload.value) return 'pending'
+  if (isUploadingFiles.value) return 'uploading'
+  return 'pending'
+}
+
+const getFileUploadStatusLabel = (type: 'label' | 'media', index: number): string => {
+  const status = getFileUploadStatus(type, index)
+  if (status === 'uploaded') return 'Uploaded'
+  if (status === 'uploading') return 'Uploading...'
+  return ''
+}
+
+const getFileUploadStatusClass = (type: 'label' | 'media', index: number): string => {
+  const status = getFileUploadStatus(type, index)
+  if (status === 'uploaded') return 'text-green-600'
+  if (status === 'uploading') return 'text-blue-600'
+  return 'text-gray-500'
+}
 
 const canGoNext = computed(() => {
   if (currentStep.value === 1) return isStep1Valid.value
@@ -214,8 +224,6 @@ const resetBookingType = () => {
   useLegacySubmitUpload.value = false
   uploadSessionId.value = ''
   isUploadingFiles.value = false
-  uploadProgressTotal.value = 0
-  uploadProgressDone.value = 0
   submitMessage.value = ''
   submitError.value = ''
   scrollToBookingSection()
@@ -478,8 +486,6 @@ const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
   if (!files.length || useLegacySubmitUpload.value) return
 
   isUploadingFiles.value = true
-  uploadProgressTotal.value = files.length
-  uploadProgressDone.value = 0
 
   const uploadedInBatch: UploadedAttachment[] = []
   try {
@@ -509,7 +515,6 @@ const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
       }
       uploadedInBatch.push(response.file)
 
-      uploadProgressDone.value += 1
     }
   } catch (error) {
     for (const uploaded of uploadedInBatch) {
@@ -533,14 +538,13 @@ const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
       }
     }
     useLegacySubmitUpload.value = true
+    console.warn('Service request live upload unavailable. Falling back to submit-time upload.')
     uploadSessionId.value = ''
     uploadedLabelAttachments.value = []
     uploadedMediaAttachments.value = []
-    submitError.value = 'Live upload is currently unavailable. Files will be uploaded when you submit the form.'
+    submitError.value = 'File upload is taking longer than expected. You can continue and submit the form.'
   } finally {
     isUploadingFiles.value = false
-    uploadProgressTotal.value = 0
-    uploadProgressDone.value = 0
   }
 }
 
@@ -1022,7 +1026,26 @@ const handleSubmit = async () => {
                           <Icon name="ion:document" class="w-5 h-5 text-primary" />
                           <div>
                             <p class="text-sm font-medium">{{ file.name }}</p>
-                            <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
+                            <div class="flex items-center gap-2 text-xs">
+                              <span class="text-gray-500">{{ formatFileSize(file.size) }}</span>
+                              <span
+                                v-if="getFileUploadStatus('label', index) === 'uploaded' || getFileUploadStatus('label', index) === 'uploading'"
+                                :class="getFileUploadStatusClass('label', index)"
+                                class="inline-flex items-center gap-1 font-medium"
+                              >
+                                <Icon
+                                  v-if="getFileUploadStatus('label', index) === 'uploaded'"
+                                  name="ion:checkmark-circle"
+                                  class="w-3.5 h-3.5"
+                                />
+                                <LoadingIcon
+                                  v-else-if="getFileUploadStatus('label', index) === 'uploading'"
+                                  size="12"
+                                  color="#2563eb"
+                                />
+                                <span>{{ getFileUploadStatusLabel('label', index) }}</span>
+                              </span>
+                            </div>
                           </div>
                         </div>
                         <button type="button" @click="removeLabelFile(index)" class="text-red-500 hover:text-red-700">
@@ -1084,7 +1107,26 @@ const handleSubmit = async () => {
                           />
                           <div>
                             <p class="text-sm font-medium">{{ file.name }}</p>
-                            <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
+                            <div class="flex items-center gap-2 text-xs">
+                              <span class="text-gray-500">{{ formatFileSize(file.size) }}</span>
+                              <span
+                                v-if="getFileUploadStatus('media', index) === 'uploaded' || getFileUploadStatus('media', index) === 'uploading'"
+                                :class="getFileUploadStatusClass('media', index)"
+                                class="inline-flex items-center gap-1 font-medium"
+                              >
+                                <Icon
+                                  v-if="getFileUploadStatus('media', index) === 'uploaded'"
+                                  name="ion:checkmark-circle"
+                                  class="w-3.5 h-3.5"
+                                />
+                                <LoadingIcon
+                                  v-else-if="getFileUploadStatus('media', index) === 'uploading'"
+                                  size="12"
+                                  color="#2563eb"
+                                />
+                                <span>{{ getFileUploadStatusLabel('media', index) }}</span>
+                              </span>
+                            </div>
                           </div>
                         </div>
                         <button type="button" @click="removeMediaFile(index)" class="text-red-500 hover:text-red-700">
@@ -1141,20 +1183,6 @@ const handleSubmit = async () => {
                     <span>{{ isSubmitting ? 'Submitting...' : (isUploadingFiles ? 'Uploading files...' : 'Submit Request') }}</span>
                   </button>
                 </div>
-
-                <Transition name="scale-y" mode="out-in">
-                  <div
-                    v-if="isUploadingFiles"
-                    class="mt-4 p-3 rounded-md border border-blue-200 bg-blue-50"
-                    role="status"
-                    aria-live="polite"
-                  >
-                    <p class="text-sm text-blue-800 font-medium">{{ uploadProgressText }}</p>
-                    <div class="mt-2 h-2 bg-blue-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-primary transition-all duration-300" :style="{ width: `${uploadProgressPercent}%` }" />
-                    </div>
-                  </div>
-                </Transition>
 
               </form>
             </div>
