@@ -1,39 +1,37 @@
-const inferMultipartContentType = (rawBody: string): string | null => {
-  const firstLine = rawBody.split('\r\n', 1)[0] || ''
-  if (!firstLine.startsWith('--') || firstLine.length < 4) return null
-  const boundary = firstLine.slice(2)
-  if (!boundary) return null
-  return `multipart/form-data; boundary=${boundary}`
+const getIncomingContentType = (event: any): string => {
+  const direct = String(event?.node?.req?.headers?.['content-type'] || '').trim()
+  if (direct) return direct
+  const rawHeaders = (event?.node?.req?.rawHeaders || []) as string[]
+  const idx = rawHeaders.findIndex(h => String(h).toLowerCase() === 'content-type')
+  if (idx >= 0 && rawHeaders[idx + 1]) return String(rawHeaders[idx + 1]).trim()
+  return ''
 }
 
-const readIncomingBody = async (event: any): Promise<string> => {
-  const req = event?.node?.req
-  if (!req) return ''
-  const chunks: Buffer[] = []
-  return await new Promise((resolve, reject) => {
-    req.on('data', (chunk: Buffer | string) => {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
-    })
-    req.on('end', () => {
-      resolve(Buffer.concat(chunks).toString('utf8'))
-    })
-    req.on('error', reject)
-  })
-}
-
-const forwardWithTimeout = async (url: string, appToken: string, body: string, requestContentType: string, timeoutMs = 45000) => {
+const forwardWithTimeout = async (url: string, appToken: string, event: any, timeoutMs = 45000) => {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
+    const contentType = getIncomingContentType(event)
+    if (!contentType) {
+      throw createError({
+        statusCode: 400,
+        message: 'Missing Content-Type header on incoming request.'
+      })
+    }
+    const contentLength = String(event?.node?.req?.headers?.['content-length'] || '').trim()
+    const headers: Record<string, string> = {
+      'X-App-Token': appToken,
+      'Content-Type': contentType
+    }
+    if (contentLength) headers['Content-Length'] = contentLength
+
     const response = await fetch(url, {
       method: 'POST',
-      headers: {
-        'X-App-Token': appToken,
-        'Content-Type': requestContentType
-      },
-      body,
-      signal: controller.signal
-    })
+      headers,
+      body: event.node.req as any,
+      signal: controller.signal,
+      duplex: 'half' as any
+    } as any)
     const responseContentType = response.headers.get('content-type') || ''
     let data: any = null
     if (responseContentType.includes('application/json')) {
@@ -56,7 +54,6 @@ export default defineEventHandler(async (event) => {
   }
 
   const runtimeConfig = useRuntimeConfig(event)
-  const incomingContentType = String(getHeader(event, 'content-type') || '')
   const wordpressBaseUrl = (process.env.WORDPRESS_BACKEND_URL || runtimeConfig.public.WORDPRESS_URL || '').trim()
   const wordpressSubmitUrl = `${wordpressBaseUrl.replace(/\/$/, '')}/wp-json/custom/v1/submit-form`
   const appToken = String(runtimeConfig.WP_APP_TOKEN || process.env.WP_APP_TOKEN || '').trim()
@@ -68,20 +65,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, message: 'App token is not configured.' })
   }
 
-  const rawBody = await readIncomingBody(event)
-  if (!rawBody) {
-    throw createError({ statusCode: 400, message: 'Empty request body.' })
-  }
-  const resolvedContentType = incomingContentType || inferMultipartContentType(rawBody) || ''
-  if (!resolvedContentType.includes('multipart/form-data') && !resolvedContentType.includes('application/x-www-form-urlencoded')) {
-    throw createError({
-      statusCode: 400,
-      message: `Expected form request body. (incoming content-type: ${incomingContentType || 'none'})`
-    })
-  }
-
   try {
-    const response = await forwardWithTimeout(wordpressSubmitUrl, appToken, rawBody, resolvedContentType)
+    const response = await forwardWithTimeout(wordpressSubmitUrl, appToken, event)
 
     setResponseStatus(event, response.status, response.statusText)
     if (response.status >= 400) {
