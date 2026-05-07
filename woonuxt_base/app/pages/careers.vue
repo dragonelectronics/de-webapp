@@ -383,7 +383,7 @@ const fileToBase64 = (file: File): Promise<string> => {
   })
 }
 
-const fetchWithTimeout = async <T>(url: string, options: any, timeoutMs = 25000): Promise<T> => {
+const fetchWithTimeout = async <T>(url: string, options: any, timeoutMs = 120000): Promise<T> => {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
@@ -412,18 +412,29 @@ const uploadFilesToSession = async (newFiles: File[]) => {
     const sessionId = await ensureUploadSession()
     for (const file of newFiles) {
       const content = await fileToBase64(file)
-      const response = await fetchWithTimeout<{ success: boolean; file: UploadedCareerAttachment }>(
-        '/api/careers-upload/file',
-        {
-          method: 'POST',
-          body: {
-            uploadSessionId: sessionId,
-            filename: file.name,
-            contentType: file.type,
-            content
-          }
+      const uploadPayload = {
+        method: 'POST',
+        body: {
+          uploadSessionId: sessionId,
+          filename: file.name,
+          contentType: file.type,
+          content
         }
-      )
+      }
+      let response: { success: boolean; file: UploadedCareerAttachment }
+      try {
+        response = await fetchWithTimeout<{ success: boolean; file: UploadedCareerAttachment }>(
+          '/api/careers-upload/file',
+          uploadPayload,
+          120000
+        )
+      } catch {
+        response = await fetchWithTimeout<{ success: boolean; file: UploadedCareerAttachment }>(
+          '/api/careers-upload/file',
+          uploadPayload,
+          120000
+        )
+      }
       uploadedAttachments.value = [...uploadedAttachments.value, response.file]
       uploadedInBatch.push(response.file)
     }

@@ -461,7 +461,7 @@ const fileToBase64 = (file: File): Promise<string> => {
   })
 }
 
-const fetchWithTimeout = async <T>(url: string, options: any, timeoutMs = 25000): Promise<T> => {
+const fetchWithTimeout = async <T>(url: string, options: any, timeoutMs = 120000): Promise<T> => {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
@@ -493,20 +493,30 @@ const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
 
     for (const file of files) {
       const base64Content = await fileToBase64(file)
-
-      const response = await fetchWithTimeout<{ success: boolean; file: UploadedAttachment }>(
-        '/api/service-request-upload/file',
-        {
-          method: 'POST',
-          body: {
-            uploadSessionId: sessionId,
-            type,
-            filename: file.name,
-            contentType: file.type,
-            content: base64Content
-          }
+      const uploadPayload = {
+        method: 'POST',
+        body: {
+          uploadSessionId: sessionId,
+          type,
+          filename: file.name,
+          contentType: file.type,
+          content: base64Content
         }
-      )
+      }
+      let response: { success: boolean; file: UploadedAttachment }
+      try {
+        response = await fetchWithTimeout<{ success: boolean; file: UploadedAttachment }>(
+          '/api/service-request-upload/file',
+          uploadPayload,
+          120000
+        )
+      } catch {
+        response = await fetchWithTimeout<{ success: boolean; file: UploadedAttachment }>(
+          '/api/service-request-upload/file',
+          uploadPayload,
+          120000
+        )
+      }
 
       if (type === 'label') {
         uploadedLabelAttachments.value = [...uploadedLabelAttachments.value, response.file]
