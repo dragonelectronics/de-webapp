@@ -95,11 +95,20 @@ const doUpload = async (entry: UploadedFileEntry) => {
     formData.append('file', entry.file)
     formData.append('type', props.fileType)
 
-    const result = await $fetch<{ token: string; filename: string }>('/api/service-request-upload', {
+    // Use native fetch — $fetch/ofetch can corrupt the multipart/form-data
+    // Content-Type boundary. The browser sets it correctly when you let it.
+    const response = await fetch('/api/service-request-upload', {
       method: 'POST',
       body: formData
+      // ⚠️ Do NOT set Content-Type — browser must auto-set it with the boundary
     })
 
+    if (!response.ok) {
+      const errBody = await response.json().catch(() => ({}))
+      throw new Error(errBody?.message || `Upload failed (${response.status})`)
+    }
+
+    const result: { token: string; filename: string } = await response.json()
     entry.token = result.token
     entry.status = 'uploaded'
   } catch (err: any) {
