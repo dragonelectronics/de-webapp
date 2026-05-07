@@ -346,6 +346,20 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
+const submitWithTimeout = async (url: string, body: FormData, timeoutMs = 180000): Promise<Response> => {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    return await fetch(url, {
+      method: 'POST',
+      body,
+      signal: controller.signal
+    })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 
 const handleSubmit = async () => {
   if (!isFormValid.value) {
@@ -393,10 +407,7 @@ const handleSubmit = async () => {
       }
     }
 
-    const response = await fetch('/api/service-request', {
-      method: 'POST',
-      body: payload
-    })
+    const response = await submitWithTimeout('/api/service-request', payload)
     if (!response.ok) {
       let errorMessage = 'Failed to submit service request. Please try again later.'
       try {
@@ -437,6 +448,10 @@ const handleSubmit = async () => {
     setTimeout(() => { submitMessage.value = '' }, 10000)
     scrollToBookingSection()
   } catch (error: any) {
+    if (error?.name === 'AbortError') {
+      submitError.value = 'Submission timed out. Please try again in a few moments.'
+      return
+    }
     if (error?.statusCode === 429 || error?.data?.statusCode === 429) {
       submitError.value = 'Too many attempts in a short time. Please wait around 15 minutes before trying again.'
     } else {

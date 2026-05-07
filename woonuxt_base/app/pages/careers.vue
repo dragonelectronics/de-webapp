@@ -335,6 +335,20 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
+const submitWithTimeout = async (url: string, body: FormData, timeoutMs = 180000): Promise<Response> => {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    return await fetch(url, {
+      method: 'POST',
+      body,
+      signal: controller.signal
+    })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 const getFileStatus = (index: number): 'uploaded' | 'uploading' | 'pending' => {
   void index
   return 'pending'
@@ -368,10 +382,7 @@ const handleSubmit = async () => {
     }
 
     // Call the API endpoint
-    const response = await fetch('/api/careers', {
-      method: 'POST',
-      body: payload
-    })
+    const response = await submitWithTimeout('/api/careers', payload)
     if (!response.ok) {
       let errorMessage = 'Failed to submit application. Please try again later'
       try {
@@ -399,6 +410,10 @@ const handleSubmit = async () => {
       submitMessage.value = ''
     }, 8000)
   } catch (error: any) {
+    if (error?.name === 'AbortError') {
+      submitError.value = 'Submission timed out. Please try again in a few moments.'
+      return
+    }
     submitError.value = error?.data?.message || error?.message || 'Failed to submit application. Please try again later'
   } finally {
     isSubmitting.value = false
