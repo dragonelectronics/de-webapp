@@ -14,6 +14,14 @@ useHead({
 
 const { customer } = useAuth()
 
+interface UploadedAttachment {
+  fileId: string
+  filename: string
+  contentType: string
+  type: 'label' | 'media'
+  size: number
+}
+
 // Booking type & step state
 const bookingType = ref<'appointment' | 'collection' | null>(null)
 const currentStep = ref(1)
@@ -104,10 +112,12 @@ const mediaFiles = ref<File[]>([])
 const labelFileInput = ref<HTMLInputElement | null>(null)
 const mediaFileInput = ref<HTMLInputElement | null>(null)
 const isSubmitting = ref(false)
-const isPreparingFiles = ref(false)
-const submitPhase = ref<'idle' | 'preparing' | 'sending'>('idle')
-const submitProgressTotal = ref(0)
-const submitProgressDone = ref(0)
+const isUploadingFiles = ref(false)
+const uploadSessionId = ref('')
+const uploadedLabelAttachments = ref<UploadedAttachment[]>([])
+const uploadedMediaAttachments = ref<UploadedAttachment[]>([])
+const uploadProgressTotal = ref(0)
+const uploadProgressDone = ref(0)
 const submitMessage = ref('')
 const submitError = ref('')
 const labelFileError = ref('')
@@ -122,7 +132,6 @@ const MAX_MEDIA_FILES = 5
 const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf']
 const ALLOWED_MEDIA_TYPES = [...ALLOWED_IMAGE_TYPES, 'video/mp4', 'video/webm']
-let preparedAttachmentMap = new WeakMap<File, string>()
 
 // Per-step validation
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
@@ -143,7 +152,7 @@ const totalAttachmentSize = computed(() =>
 
 const isStep3Valid = computed(() =>
   !!(form.faultDescription.trim() &&
-    (labelFiles.value.length > 0 || mediaFiles.value.length > 0) &&
+    hasAnyUploadedAttachment.value &&
     totalAttachmentSize.value <= MAX_TOTAL_ATTACHMENT_SIZE)
 )
 
@@ -152,19 +161,18 @@ const isFormValid = computed(() => {
   return isStep1Valid.value && isStep2Valid.value && isStep3Valid.value
 })
 
-const submitProgressPercent = computed(() => {
-  if (submitProgressTotal.value === 0) return 0
-  return Math.min(100, Math.round((submitProgressDone.value / submitProgressTotal.value) * 100))
+const uploadProgressPercent = computed(() => {
+  if (uploadProgressTotal.value === 0) return 0
+  return Math.min(100, Math.round((uploadProgressDone.value / uploadProgressTotal.value) * 100))
 })
 
-const submitProgressText = computed(() => {
-  if (submitPhase.value === 'preparing') {
-    return `Preparing attachments (${submitProgressDone.value}/${submitProgressTotal.value})...`
-  }
-  if (submitPhase.value === 'sending') {
-    return 'Sending service request and uploading files...'
-  }
-  return ''
+const hasAnyUploadedAttachment = computed(() =>
+  uploadedLabelAttachments.value.length > 0 || uploadedMediaAttachments.value.length > 0
+)
+
+const uploadProgressText = computed(() => {
+  if (!isUploadingFiles.value || uploadProgressTotal.value === 0) return ''
+  return `Uploading attachments (${uploadProgressDone.value}/${uploadProgressTotal.value})...`
 })
 
 const canGoNext = computed(() => {
@@ -200,11 +208,12 @@ const resetBookingType = () => {
   form.productTypeOther = ''
   labelFiles.value = []
   mediaFiles.value = []
-  preparedAttachmentMap = new WeakMap<File, string>()
-  isPreparingFiles.value = false
-  submitPhase.value = 'idle'
-  submitProgressTotal.value = 0
-  submitProgressDone.value = 0
+  uploadedLabelAttachments.value = []
+  uploadedMediaAttachments.value = []
+  uploadSessionId.value = ''
+  isUploadingFiles.value = false
+  uploadProgressTotal.value = 0
+  uploadProgressDone.value = 0
   submitMessage.value = ''
   submitError.value = ''
   scrollToBookingSection()
@@ -257,10 +266,10 @@ const handleLabelFileSelect = async (event: Event) => {
   labelFiles.value = [...labelFiles.value, ...newFiles]
   input.value = ''
   try {
-    await prepareFilesInBackground(newFiles)
-  } catch {
+    await uploadFilesToSession(newFiles, 'label')
+  } catch (error: any) {
     labelFiles.value = labelFiles.value.slice(0, previousCount)
-    labelFileError.value = 'Failed to process selected files. Please try again.'
+    labelFileError.value = error?.data?.message || error?.message || 'Failed to upload selected files. Please try again.'
   }
 }
 
@@ -287,10 +296,10 @@ const handleLabelDrop = async (e: DragEvent) => {
   const previousCount = labelFiles.value.length
   labelFiles.value = [...labelFiles.value, ...newFiles]
   try {
-    await prepareFilesInBackground(newFiles)
-  } catch {
+    await uploadFilesToSession(newFiles, 'label')
+  } catch (error: any) {
     labelFiles.value = labelFiles.value.slice(0, previousCount)
-    labelFileError.value = 'Failed to process selected files. Please try again.'
+    labelFileError.value = error?.data?.message || error?.message || 'Failed to upload selected files. Please try again.'
   }
 }
 
@@ -327,10 +336,10 @@ const handleMediaFileSelect = async (event: Event) => {
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
   input.value = ''
   try {
-    await prepareFilesInBackground(newFiles)
-  } catch {
+    await uploadFilesToSession(newFiles, 'media')
+  } catch (error: any) {
     mediaFiles.value = mediaFiles.value.slice(0, previousCount)
-    mediaFileError.value = 'Failed to process selected files. Please try again.'
+    mediaFileError.value = error?.data?.message || error?.message || 'Failed to upload selected files. Please try again.'
   }
 }
 
@@ -357,15 +366,57 @@ const handleMediaDrop = async (e: DragEvent) => {
   const previousCount = mediaFiles.value.length
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
   try {
-    await prepareFilesInBackground(newFiles)
-  } catch {
+    await uploadFilesToSession(newFiles, 'media')
+  } catch (error: any) {
     mediaFiles.value = mediaFiles.value.slice(0, previousCount)
-    mediaFileError.value = 'Failed to process selected files. Please try again.'
+    mediaFileError.value = error?.data?.message || error?.message || 'Failed to upload selected files. Please try again.'
+  }
+}
+const removeLabelFile = async (index: number) => {
+  const file = labelFiles.value[index]
+  const uploaded = uploadedLabelAttachments.value[index]
+  if (!file || !uploaded) return
+
+  try {
+    if (uploadSessionId.value && uploaded.fileId) {
+      await $fetch('/api/service-request-upload/remove', {
+        method: 'POST',
+        body: {
+          uploadSessionId: uploadSessionId.value,
+          fileId: uploaded.fileId
+        }
+      })
+    }
+    labelFiles.value = labelFiles.value.filter((_, i) => i !== index)
+    uploadedLabelAttachments.value = uploadedLabelAttachments.value.filter((_, i) => i !== index)
+    labelFileError.value = ''
+  } catch (error: any) {
+    labelFileError.value = error?.data?.message || error?.message || 'Could not remove this file right now. Please try again.'
   }
 }
 
-const removeLabelFile = (index: number) => { labelFiles.value = labelFiles.value.filter((_, i) => i !== index); labelFileError.value = '' }
-const removeMediaFile = (index: number) => { mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index); mediaFileError.value = '' }
+const removeMediaFile = async (index: number) => {
+  const file = mediaFiles.value[index]
+  const uploaded = uploadedMediaAttachments.value[index]
+  if (!file || !uploaded) return
+
+  try {
+    if (uploadSessionId.value && uploaded.fileId) {
+      await $fetch('/api/service-request-upload/remove', {
+        method: 'POST',
+        body: {
+          uploadSessionId: uploadSessionId.value,
+          fileId: uploaded.fileId
+        }
+      })
+    }
+    mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index)
+    uploadedMediaAttachments.value = uploadedMediaAttachments.value.filter((_, i) => i !== index)
+    mediaFileError.value = ''
+  } catch (error: any) {
+    mediaFileError.value = error?.data?.message || error?.message || 'Could not remove this file right now. Please try again.'
+  }
+}
 
 const formatFileSize = (bytes: number): string => {
   if (bytes < 1024) return bytes + ' B'
@@ -373,46 +424,73 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-const fileToBase64 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.readAsDataURL(file)
-    reader.onload = () => {
-      const result = reader.result as string
-      const base64Parts = result.split(',')
-      if (base64Parts.length > 1 && base64Parts[1]) {
-        resolve(base64Parts[1])
-      } else {
-        reject(new Error('Failed to convert file to base64'))
-      }
-    }
-    reader.onerror = error => reject(error)
+const ensureUploadSession = async (): Promise<string> => {
+  if (uploadSessionId.value) return uploadSessionId.value
+
+  const response = await $fetch<{ success: boolean; uploadSessionId: string }>('/api/service-request-upload/init', {
+    method: 'POST'
   })
+  uploadSessionId.value = response.uploadSessionId
+  return uploadSessionId.value
 }
 
-const prepareFilesInBackground = async (files: File[]) => {
-  if (files.length === 0) return
+const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
+  if (!files.length) return
 
-  isPreparingFiles.value = true
-  submitPhase.value = 'preparing'
-  submitProgressTotal.value = files.length
-  submitProgressDone.value = 0
+  isUploadingFiles.value = true
+  uploadProgressTotal.value = files.length
+  uploadProgressDone.value = 0
 
+  const uploadedInBatch: UploadedAttachment[] = []
   try {
+    const sessionId = await ensureUploadSession()
+
     for (const file of files) {
-      if (!preparedAttachmentMap.has(file)) {
-        const base64 = await fileToBase64(file)
-        preparedAttachmentMap.set(file, base64)
+      const formData = new FormData()
+      formData.append('uploadSessionId', sessionId)
+      formData.append('type', type)
+      formData.append('file', file)
+
+      const response = await $fetch<{ success: boolean; file: UploadedAttachment }>('/api/service-request-upload/file', {
+        method: 'POST',
+        body: formData
+      })
+
+      if (type === 'label') {
+        uploadedLabelAttachments.value = [...uploadedLabelAttachments.value, response.file]
+      } else {
+        uploadedMediaAttachments.value = [...uploadedMediaAttachments.value, response.file]
       }
-      submitProgressDone.value += 1
+      uploadedInBatch.push(response.file)
+
+      uploadProgressDone.value += 1
     }
+  } catch (error) {
+    for (const uploaded of uploadedInBatch) {
+      try {
+        await $fetch('/api/service-request-upload/remove', {
+          method: 'POST',
+          body: {
+            uploadSessionId: uploadSessionId.value,
+            fileId: uploaded.fileId
+          }
+        })
+      } catch {
+        // Ignore cleanup failure and rely on session expiry fallback.
+      }
+    }
+    if (uploadedInBatch.length > 0) {
+      if (type === 'label') {
+        uploadedLabelAttachments.value = uploadedLabelAttachments.value.slice(0, uploadedLabelAttachments.value.length - uploadedInBatch.length)
+      } else {
+        uploadedMediaAttachments.value = uploadedMediaAttachments.value.slice(0, uploadedMediaAttachments.value.length - uploadedInBatch.length)
+      }
+    }
+    throw error
   } finally {
-    isPreparingFiles.value = false
-    if (!isSubmitting.value) {
-      submitPhase.value = 'idle'
-      submitProgressTotal.value = 0
-      submitProgressDone.value = 0
-    }
+    isUploadingFiles.value = false
+    uploadProgressTotal.value = 0
+    uploadProgressDone.value = 0
   }
 }
 
@@ -422,38 +500,24 @@ const handleSubmit = async () => {
     return
   }
 
+  if (bookingType.value === 'collection' && !hasAnyUploadedAttachment.value) {
+    submitError.value = 'Please upload at least one attachment before submitting.'
+    return
+  }
+
   isSubmitting.value = true
-  submitPhase.value = 'preparing'
   submitError.value = ''
   submitMessage.value = ''
 
   try {
-    const attachments = []
-    const allFiles = [...labelFiles.value, ...mediaFiles.value]
-    submitProgressTotal.value = allFiles.length
-    submitProgressDone.value = 0
-    for (const file of labelFiles.value) {
-      const base64 = preparedAttachmentMap.get(file) || await fileToBase64(file)
-      preparedAttachmentMap.set(file, base64)
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'label' as const })
-      submitProgressDone.value += 1
-    }
-    for (const file of mediaFiles.value) {
-      const base64 = preparedAttachmentMap.get(file) || await fileToBase64(file)
-      preparedAttachmentMap.set(file, base64)
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'media' as const })
-      submitProgressDone.value += 1
-    }
-
     const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
-    submitPhase.value = 'sending'
     await $fetch('/api/service-request', {
       method: 'POST',
       body: {
         ...form,
         productType: productTypeDisplay,
         requestType: bookingType.value,
-        attachments
+        uploadSessionId: bookingType.value === 'collection' ? uploadSessionId.value : undefined
       }
     })
 
@@ -478,7 +542,9 @@ const handleSubmit = async () => {
     form.errorCode = ''
     labelFiles.value = []
     mediaFiles.value = []
-    preparedAttachmentMap = new WeakMap<File, string>()
+    uploadedLabelAttachments.value = []
+    uploadedMediaAttachments.value = []
+    uploadSessionId.value = ''
     labelFileError.value = ''
     mediaFileError.value = ''
     bookingType.value = null
@@ -487,12 +553,13 @@ const handleSubmit = async () => {
     setTimeout(() => { submitMessage.value = '' }, 10000)
     scrollToBookingSection()
   } catch (error: any) {
-    submitError.value = error?.data?.message || error?.message || 'Failed to submit service request. Please try again later.'
+    if (error?.statusCode === 429 || error?.data?.statusCode === 429) {
+      submitError.value = 'Too many attempts in a short time. Please wait around 15 minutes before trying again.'
+    } else {
+      submitError.value = error?.data?.message || error?.message || 'Failed to submit service request. Please try again later.'
+    }
   } finally {
     isSubmitting.value = false
-    submitPhase.value = 'idle'
-    submitProgressTotal.value = 0
-    submitProgressDone.value = 0
   }
 }
 </script>
@@ -1003,24 +1070,24 @@ const handleSubmit = async () => {
                   <button
                     v-else
                     type="submit"
-                    :disabled="!isFormValid || isSubmitting || isPreparingFiles"
+                    :disabled="!isFormValid || isSubmitting || isUploadingFiles"
                     class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm font-semibold"
                   >
                     <LoadingIcon v-if="isSubmitting" size="16" color="#fff" />
-                    <span>{{ isSubmitting ? 'Submitting...' : (isPreparingFiles ? 'Preparing files...' : 'Submit Request') }}</span>
+                    <span>{{ isSubmitting ? 'Submitting...' : (isUploadingFiles ? 'Uploading files...' : 'Submit Request') }}</span>
                   </button>
                 </div>
 
                 <Transition name="scale-y" mode="out-in">
                   <div
-                    v-if="submitPhase !== 'idle'"
+                    v-if="isUploadingFiles"
                     class="mt-4 p-3 rounded-md border border-blue-200 bg-blue-50"
                     role="status"
                     aria-live="polite"
                   >
-                    <p class="text-sm text-blue-800 font-medium">{{ submitProgressText }}</p>
-                    <div v-if="submitPhase === 'preparing'" class="mt-2 h-2 bg-blue-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-primary transition-all duration-300" :style="{ width: `${submitProgressPercent}%` }" />
+                    <p class="text-sm text-blue-800 font-medium">{{ uploadProgressText }}</p>
+                    <div class="mt-2 h-2 bg-blue-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-primary transition-all duration-300" :style="{ width: `${uploadProgressPercent}%` }" />
                     </div>
                   </div>
                 </Transition>

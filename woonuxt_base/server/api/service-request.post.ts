@@ -3,7 +3,11 @@
  * Files are uploaded to Google Drive; email contains only form data + a folder link.
  */
 import nodemailer from 'nodemailer'
-import { createRequestFolder, uploadFileToDrive } from '../utils/googleDrive'
+import { createRequestFolder, renameDriveItem, uploadFileToDrive } from '../utils/googleDrive'
+import { finalizeUploadSession, getUploadSession } from '../utils/serviceRequestUploadSession'
+import {
+  validateServiceAttachmentTotals
+} from '../utils/serviceRequestAttachmentRules'
 
 // In-memory rate limiter — resets on server restart, sufficient for low-traffic service forms
 const rateLimitStore = new Map<string, number[]>()
@@ -42,7 +46,8 @@ interface ServiceRequestData {
   faultDescription?: string
   errorCode?: string
   requestType: 'appointment' | 'collection'
-  attachments: Attachment[]
+  uploadSessionId?: string
+  attachments?: Attachment[]
 }
 
 export default defineEventHandler(async (event) => {
@@ -91,39 +96,48 @@ export default defineEventHandler(async (event) => {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
     }
 
-    const MAX_LABEL_FILE_SIZE = 10 * 1024 * 1024
-    const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024
-    const MAX_LABEL_FILES = 3
-    const MAX_MEDIA_FILES = 5
-    const MAX_TOTAL_ATTACHMENT_SIZE = 30 * 1024 * 1024
+    let resolvedAttachments: Array<{
+      filename: string
+      contentType: string
+      type: 'label' | 'media'
+      size: number
+      content?: string
+    }> = []
+    let reusedSessionFolder: { folderId: string; folderLink: string } | null = null
 
     if (body.requestType === 'collection') {
-      if (!body.attachments || body.attachments.length === 0) {
+      if (body.uploadSessionId) {
+        const uploadSession = getUploadSession(body.uploadSessionId)
+        if (!uploadSession) {
+          throw createError({ statusCode: 410, message: 'Your upload session expired. Please re-add your attachments.' })
+        }
+        if (uploadSession.files.length === 0) {
+          throw createError({ statusCode: 400, message: 'Please upload at least one attachment (label picture or photo/video).' })
+        }
+        reusedSessionFolder = { folderId: uploadSession.folderId, folderLink: uploadSession.folderLink }
+        resolvedAttachments = uploadSession.files.map(file => ({
+          filename: file.filename,
+          contentType: file.contentType,
+          type: file.type,
+          size: file.size
+        }))
+      } else if (body.attachments?.length) {
+        resolvedAttachments = body.attachments.map(attachment => ({
+          filename: attachment.filename,
+          contentType: attachment.contentType,
+          type: attachment.type,
+          size: (attachment.content.length * 3) / 4,
+          content: attachment.content
+        }))
+      } else {
         throw createError({ statusCode: 400, message: 'Please upload at least one attachment (label picture or photo/video).' })
       }
 
-      for (const attachment of body.attachments) {
-        const decodedSize = (attachment.content.length * 3) / 4
-        const maxSize = attachment.type === 'label' ? MAX_LABEL_FILE_SIZE : MAX_MEDIA_FILE_SIZE
-        const maxSizeMB = attachment.type === 'label' ? 10 : 20
-        if (decodedSize > maxSize) {
-          throw createError({ statusCode: 400, message: `File "${attachment.filename}" exceeds the ${maxSizeMB}MB size limit.` })
-        }
-      }
-
-      const labelCount = body.attachments.filter(a => a.type === 'label').length
-      const mediaCount = body.attachments.filter(a => a.type === 'media').length
-
-      if (labelCount > MAX_LABEL_FILES) {
-        throw createError({ statusCode: 400, message: `Too many label files. Maximum ${MAX_LABEL_FILES} allowed.` })
-      }
-      if (mediaCount > MAX_MEDIA_FILES) {
-        throw createError({ statusCode: 400, message: `Too many media files. Maximum ${MAX_MEDIA_FILES} allowed.` })
-      }
-
-      const totalAttachmentSize = body.attachments.reduce((sum, a) => sum + (a.content.length * 3) / 4, 0)
-      if (totalAttachmentSize > MAX_TOTAL_ATTACHMENT_SIZE) {
-        throw createError({ statusCode: 400, message: 'Total attachment size exceeds the 30MB limit. Please reduce the number or size of your files.' })
+      const totalsError = validateServiceAttachmentTotals(
+        resolvedAttachments.map(file => ({ type: file.type, size: file.size }))
+      )
+      if (totalsError) {
+        throw createError({ statusCode: 400, message: totalsError })
       }
     }
 
@@ -135,13 +149,26 @@ export default defineEventHandler(async (event) => {
 
     let folderLink: string | undefined
 
-    if (body.requestType === 'collection' && body.attachments?.length > 0) {
-      const { folderId, folderLink: link } = await createRequestFolder(folderName)
-      folderLink = link
-      await Promise.all(
-        body.attachments.map(a => uploadFileToDrive(folderId, a.filename, a.contentType, a.content))
-      )
-      console.log('Files uploaded to Drive:', { folderName, folderLink, files: body.attachments.map(a => a.filename) })
+    if (body.requestType === 'collection' && resolvedAttachments.length > 0) {
+      if (reusedSessionFolder) {
+        await renameDriveItem(reusedSessionFolder.folderId, folderName)
+        folderLink = reusedSessionFolder.folderLink
+        if (body.uploadSessionId) {
+          finalizeUploadSession(body.uploadSessionId)
+        }
+        console.log('Using pre-uploaded Drive files:', {
+          folderName,
+          folderLink,
+          files: resolvedAttachments.map(a => a.filename)
+        })
+      } else {
+        const { folderId, folderLink: link } = await createRequestFolder(folderName)
+        folderLink = link
+        await Promise.all(
+          resolvedAttachments.map(a => uploadFileToDrive(folderId, a.filename, a.contentType, a.content || ''))
+        )
+        console.log('Files uploaded to Drive:', { folderName, folderLink, files: resolvedAttachments.map(a => a.filename) })
+      }
     }
 
     // --- Email notification ---
@@ -168,8 +195,8 @@ export default defineEventHandler(async (event) => {
     const emailSubject = `[${body.requestType === 'appointment' ? 'Appointment' : 'Collection'}] Service Request: ${body.productType} - ${body.model}`
     const submittedAt = now.toLocaleString('en-GB', { timeZone: 'Indian/Mauritius' })
 
-    const labelFiles = body.attachments.filter(a => a.type === 'label')
-    const mediaFiles = body.attachments.filter(a => a.type === 'media')
+    const labelFiles = resolvedAttachments.filter(a => a.type === 'label')
+    const mediaFiles = resolvedAttachments.filter(a => a.type === 'media')
     const attachmentSummary = [
       labelFiles.length > 0 ? `${labelFiles.length} label picture(s): ${labelFiles.map(f => f.filename).join(', ')}` : '',
       mediaFiles.length > 0 ? `${mediaFiles.length} photo/video(s): ${mediaFiles.map(f => f.filename).join(', ')}` : ''
