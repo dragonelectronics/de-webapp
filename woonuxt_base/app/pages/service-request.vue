@@ -113,6 +113,7 @@ const labelFileInput = ref<HTMLInputElement | null>(null)
 const mediaFileInput = ref<HTMLInputElement | null>(null)
 const isSubmitting = ref(false)
 const isUploadingFiles = ref(false)
+const useLegacySubmitUpload = ref(false)
 const uploadSessionId = ref('')
 const uploadedLabelAttachments = ref<UploadedAttachment[]>([])
 const uploadedMediaAttachments = ref<UploadedAttachment[]>([])
@@ -152,7 +153,7 @@ const totalAttachmentSize = computed(() =>
 
 const isStep3Valid = computed(() =>
   !!(form.faultDescription.trim() &&
-    hasAnyUploadedAttachment.value &&
+    (hasAnyUploadedAttachment.value || (useLegacySubmitUpload.value && (labelFiles.value.length > 0 || mediaFiles.value.length > 0))) &&
     totalAttachmentSize.value <= MAX_TOTAL_ATTACHMENT_SIZE)
 )
 
@@ -210,6 +211,7 @@ const resetBookingType = () => {
   mediaFiles.value = []
   uploadedLabelAttachments.value = []
   uploadedMediaAttachments.value = []
+  useLegacySubmitUpload.value = false
   uploadSessionId.value = ''
   isUploadingFiles.value = false
   uploadProgressTotal.value = 0
@@ -375,7 +377,12 @@ const handleMediaDrop = async (e: DragEvent) => {
 const removeLabelFile = async (index: number) => {
   const file = labelFiles.value[index]
   const uploaded = uploadedLabelAttachments.value[index]
-  if (!file || !uploaded) return
+  if (!file) return
+  if (!uploaded || useLegacySubmitUpload.value) {
+    labelFiles.value = labelFiles.value.filter((_, i) => i !== index)
+    labelFileError.value = ''
+    return
+  }
 
   try {
     if (uploadSessionId.value && uploaded.fileId) {
@@ -398,7 +405,12 @@ const removeLabelFile = async (index: number) => {
 const removeMediaFile = async (index: number) => {
   const file = mediaFiles.value[index]
   const uploaded = uploadedMediaAttachments.value[index]
-  if (!file || !uploaded) return
+  if (!file) return
+  if (!uploaded || useLegacySubmitUpload.value) {
+    mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index)
+    mediaFileError.value = ''
+    return
+  }
 
   try {
     if (uploadSessionId.value && uploaded.fileId) {
@@ -441,18 +453,29 @@ const fileToBase64 = (file: File): Promise<string> => {
   })
 }
 
+const fetchWithTimeout = async <T>(url: string, options: any, timeoutMs = 25000): Promise<T> => {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    return await $fetch<T>(url, { ...options, signal: controller.signal })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 const ensureUploadSession = async (): Promise<string> => {
   if (uploadSessionId.value) return uploadSessionId.value
 
-  const response = await $fetch<{ success: boolean; uploadSessionId: string }>('/api/service-request-upload/init', {
-    method: 'POST'
-  })
+  const response = await fetchWithTimeout<{ success: boolean; uploadSessionId: string }>(
+    '/api/service-request-upload/init',
+    { method: 'POST' }
+  )
   uploadSessionId.value = response.uploadSessionId
   return uploadSessionId.value
 }
 
 const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
-  if (!files.length) return
+  if (!files.length || useLegacySubmitUpload.value) return
 
   isUploadingFiles.value = true
   uploadProgressTotal.value = files.length
@@ -465,16 +488,19 @@ const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
     for (const file of files) {
       const base64Content = await fileToBase64(file)
 
-      const response = await $fetch<{ success: boolean; file: UploadedAttachment }>('/api/service-request-upload/file', {
-        method: 'POST',
-        body: {
-          uploadSessionId: sessionId,
-          type,
-          filename: file.name,
-          contentType: file.type,
-          content: base64Content
+      const response = await fetchWithTimeout<{ success: boolean; file: UploadedAttachment }>(
+        '/api/service-request-upload/file',
+        {
+          method: 'POST',
+          body: {
+            uploadSessionId: sessionId,
+            type,
+            filename: file.name,
+            contentType: file.type,
+            content: base64Content
+          }
         }
-      })
+      )
 
       if (type === 'label') {
         uploadedLabelAttachments.value = [...uploadedLabelAttachments.value, response.file]
@@ -506,7 +532,11 @@ const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
         uploadedMediaAttachments.value = uploadedMediaAttachments.value.slice(0, uploadedMediaAttachments.value.length - uploadedInBatch.length)
       }
     }
-    throw error
+    useLegacySubmitUpload.value = true
+    uploadSessionId.value = ''
+    uploadedLabelAttachments.value = []
+    uploadedMediaAttachments.value = []
+    submitError.value = 'Live upload is currently unavailable. Files will be uploaded when you submit the form.'
   } finally {
     isUploadingFiles.value = false
     uploadProgressTotal.value = 0
@@ -520,7 +550,7 @@ const handleSubmit = async () => {
     return
   }
 
-  if (bookingType.value === 'collection' && !hasAnyUploadedAttachment.value) {
+  if (bookingType.value === 'collection' && !hasAnyUploadedAttachment.value && !useLegacySubmitUpload.value) {
     submitError.value = 'Please upload at least one attachment before submitting.'
     return
   }
@@ -531,13 +561,26 @@ const handleSubmit = async () => {
 
   try {
     const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
+    const attachments = []
+    if (bookingType.value === 'collection' && useLegacySubmitUpload.value) {
+      for (const file of labelFiles.value) {
+        const content = await fileToBase64(file)
+        attachments.push({ filename: file.name, contentType: file.type, content, type: 'label' as const })
+      }
+      for (const file of mediaFiles.value) {
+        const content = await fileToBase64(file)
+        attachments.push({ filename: file.name, contentType: file.type, content, type: 'media' as const })
+      }
+    }
+
     await $fetch('/api/service-request', {
       method: 'POST',
       body: {
         ...form,
         productType: productTypeDisplay,
         requestType: bookingType.value,
-        uploadSessionId: bookingType.value === 'collection' ? uploadSessionId.value : undefined
+        uploadSessionId: bookingType.value === 'collection' && !useLegacySubmitUpload.value ? uploadSessionId.value : undefined,
+        attachments: bookingType.value === 'collection' && useLegacySubmitUpload.value ? attachments : undefined
       }
     })
 
@@ -564,6 +607,7 @@ const handleSubmit = async () => {
     mediaFiles.value = []
     uploadedLabelAttachments.value = []
     uploadedMediaAttachments.value = []
+    useLegacySubmitUpload.value = false
     uploadSessionId.value = ''
     labelFileError.value = ''
     mediaFileError.value = ''
