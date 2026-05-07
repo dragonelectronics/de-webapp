@@ -1,17 +1,11 @@
 import { createCareersFolder } from '../../utils/googleDrive'
-import { isRateLimited } from '../../utils/inMemoryRateLimiter'
-import { extractClientIp } from '../../utils/requestIdentity'
 import { createCareersUploadSession } from '../../utils/careersUploadSession'
 
-const CAREERS_INIT_RATE_LIMIT_MAX = 20
-const CAREERS_INIT_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000
-
 export default defineEventHandler(async (event) => {
-  const clientIp = extractClientIp(event)
-
-  if (isRateLimited('careers-upload-init', clientIp, CAREERS_INIT_RATE_LIMIT_MAX, CAREERS_INIT_RATE_LIMIT_WINDOW_MS)) {
-    throw createError({ statusCode: 429, message: 'Too many upload attempts. Please wait a few minutes and try again.' })
-  }
+  const clientIp = (getHeader(event, 'x-forwarded-for') ?? '').split(',').at(0)?.trim()
+    || (getHeader(event, 'x-real-ip') ?? '').trim()
+    || event.node.req.socket?.remoteAddress?.toString()
+    || 'unknown'
 
   const now = new Date()
   const dateStr = now.toLocaleDateString('en-GB', { timeZone: 'Indian/Mauritius' }).split('/').reverse().join('-')

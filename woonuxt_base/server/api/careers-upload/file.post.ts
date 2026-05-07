@@ -3,11 +3,7 @@ import {
   addFileToCareersUploadSession,
   getCareersUploadSession
 } from '../../utils/careersUploadSession'
-import { isRateLimited } from '../../utils/inMemoryRateLimiter'
 import { validateCareerAttachmentFile } from '../../utils/careersAttachmentRules'
-
-const CAREERS_FILE_RATE_LIMIT_MAX = 50
-const CAREERS_FILE_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000
 
 export default defineEventHandler(async (event) => {
   const rawBody = await new Promise<string>((resolve, reject) => {
@@ -45,10 +41,6 @@ export default defineEventHandler(async (event) => {
   const session = getCareersUploadSession(sessionId)
   if (!session) {
     throw createError({ statusCode: 410, message: 'Upload session expired. Please re-add your files.' })
-  }
-
-  if (isRateLimited('careers-upload-file', sessionId, CAREERS_FILE_RATE_LIMIT_MAX, CAREERS_FILE_RATE_LIMIT_WINDOW_MS)) {
-    throw createError({ statusCode: 429, message: 'Too many upload attempts. Please wait a few minutes and try again.' })
   }
 
   const size = (base64Content.length * 3) / 4
