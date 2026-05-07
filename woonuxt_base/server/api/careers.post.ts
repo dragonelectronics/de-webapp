@@ -2,12 +2,21 @@ const forwardWithTimeout = async (url: string, appToken: string, body: FormData,
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
-    return await $fetch.raw(url, {
+    const response = await fetch(url, {
       method: 'POST',
       headers: { 'X-App-Token': appToken },
       body,
       signal: controller.signal
     })
+    const contentType = response.headers.get('content-type') || ''
+    let data: any = null
+    if (contentType.includes('application/json')) {
+      data = await response.json().catch(() => null)
+    } else {
+      const text = await response.text().catch(() => '')
+      data = text ? { message: text } : null
+    }
+    return { status: response.status, statusText: response.statusText, data }
   } finally {
     clearTimeout(timer)
   }
@@ -86,7 +95,13 @@ export default defineEventHandler(async (event) => {
     const response = await forwardWithTimeout(wordpressSubmitUrl, appToken, outbound)
 
     setResponseStatus(event, response.status, response.statusText)
-    return response._data
+    if (response.status >= 400) {
+      throw createError({
+        statusCode: response.status,
+        message: response.data?.message || 'Failed to submit career application to WordPress.'
+      })
+    }
+    return response.data
   } catch (error: any) {
     if (error?.name === 'AbortError') {
       throw createError({
