@@ -9,6 +9,12 @@ import nodemailer from 'nodemailer'
 import { createCareersFolder, renameCareersDriveItem, uploadFileToCareersDrive } from '../utils/googleDrive'
 import { finalizeCareersUploadSession, getCareersUploadSession } from '../utils/careersUploadSession'
 import { validateCareerAttachmentFile } from '../utils/careersAttachmentRules'
+import { isRateLimited } from '../utils/inMemoryRateLimiter'
+import { extractClientIp, isLikelySharedProxyIp } from '../utils/requestIdentity'
+
+const RATE_LIMIT_ENABLED = process.env.CAREERS_RATE_LIMIT_ENABLED !== 'false'
+const RATE_LIMIT_MAX = parseInt(process.env.CAREERS_RATE_LIMIT_MAX || '20', 10)
+const RATE_LIMIT_WINDOW_MS = parseInt(process.env.CAREERS_RATE_LIMIT_WINDOW_MS || `${15 * 60 * 1000}`, 10)
 
 interface Attachment {
   filename: string
@@ -24,6 +30,16 @@ interface CareerFormData {
   message?: string
   uploadSessionId?: string
   attachments?: Attachment[]
+}
+
+function resolveCareersIdentityKey(event: any, body: CareerFormData): string {
+  const candidateIp = extractClientIp(event)
+  if (!isLikelySharedProxyIp(candidateIp)) return `ip:${candidateIp}`
+
+  const email = body.email?.trim().toLowerCase() || 'unknown-email'
+  const phone = body.phone?.replace(/\s+/g, '') || 'unknown-phone'
+  const userAgent = (getHeader(event, 'user-agent') ?? '').trim() || 'unknown-agent'
+  return `fallback:${email}:${phone}:${userAgent}`
 }
 
 export default defineEventHandler(async (event) => {
@@ -58,6 +74,16 @@ export default defineEventHandler(async (event) => {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
     if (!emailRegex.test(body.email)) {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
+    }
+
+    if (RATE_LIMIT_ENABLED) {
+      const rateLimitKey = resolveCareersIdentityKey(event, body)
+      if (isRateLimited('careers-submit', rateLimitKey, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)) {
+        throw createError({
+          statusCode: 429,
+          message: 'Too many requests. Please wait a few minutes before submitting another application.'
+        })
+      }
     }
 
     let resolvedAttachments: Array<{

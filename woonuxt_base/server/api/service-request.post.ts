@@ -11,8 +11,9 @@ import {
   validateServiceAttachmentTotals
 } from '../utils/serviceRequestAttachmentRules'
 
-const RATE_LIMIT_MAX = 5
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000 // 15 minutes
+const RATE_LIMIT_ENABLED = process.env.SERVICE_REQUEST_RATE_LIMIT_ENABLED !== 'false'
+const RATE_LIMIT_MAX = parseInt(process.env.SERVICE_REQUEST_RATE_LIMIT_MAX || '20', 10)
+const RATE_LIMIT_WINDOW_MS = parseInt(process.env.SERVICE_REQUEST_RATE_LIMIT_WINDOW_MS || `${15 * 60 * 1000}`, 10)
 
 function resolveClientIdentityKey(event: any, body: ServiceRequestData): string {
   const candidateIp = extractClientIp(event)
@@ -21,7 +22,8 @@ function resolveClientIdentityKey(event: any, body: ServiceRequestData): string 
 
   const email = body.email?.trim().toLowerCase() || 'unknown-email'
   const phone = body.phoneNumber?.replace(/\s+/g, '') || 'unknown-phone'
-  return `fallback:${email}:${phone}`
+  const userAgent = (getHeader(event, 'user-agent') ?? '').trim() || 'unknown-agent'
+  return `fallback:${email}:${phone}:${userAgent}`
 }
 
 interface Attachment {
@@ -84,13 +86,15 @@ export default defineEventHandler(async (event) => {
       throw createError({ statusCode: 400, message: 'Invalid email address format.' })
     }
 
-    // Rate limiting — 5 submissions per identity key per 15 minutes
-    const rateLimitKey = resolveClientIdentityKey(event, body)
-    if (isRateLimited('service-request-submit', rateLimitKey, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)) {
-      throw createError({
-        statusCode: 429,
-        message: 'Too many requests. Please wait 15 minutes before submitting another service request.'
-      })
+    // Rate limiting — configurable for production tuning behind proxies
+    if (RATE_LIMIT_ENABLED) {
+      const rateLimitKey = resolveClientIdentityKey(event, body)
+      if (isRateLimited('service-request-submit', rateLimitKey, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)) {
+        throw createError({
+          statusCode: 429,
+          message: 'Too many requests. Please wait a few minutes before submitting another service request.'
+        })
+      }
     }
 
     let resolvedAttachments: Array<{
