@@ -424,6 +424,23 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
+const fileToBase64 = (file: File): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.readAsDataURL(file)
+    reader.onload = () => {
+      const result = reader.result as string
+      const base64Parts = result.split(',')
+      if (base64Parts.length > 1 && base64Parts[1]) {
+        resolve(base64Parts[1])
+      } else {
+        reject(new Error('Failed to convert file to base64'))
+      }
+    }
+    reader.onerror = error => reject(error)
+  })
+}
+
 const ensureUploadSession = async (): Promise<string> => {
   if (uploadSessionId.value) return uploadSessionId.value
 
@@ -446,14 +463,17 @@ const uploadFilesToSession = async (files: File[], type: 'label' | 'media') => {
     const sessionId = await ensureUploadSession()
 
     for (const file of files) {
-      const formData = new FormData()
-      formData.append('uploadSessionId', sessionId)
-      formData.append('type', type)
-      formData.append('file', file)
+      const base64Content = await fileToBase64(file)
 
       const response = await $fetch<{ success: boolean; file: UploadedAttachment }>('/api/service-request-upload/file', {
         method: 'POST',
-        body: formData
+        body: {
+          uploadSessionId: sessionId,
+          type,
+          filename: file.name,
+          contentType: file.type,
+          content: base64Content
+        }
       })
 
       if (type === 'label') {

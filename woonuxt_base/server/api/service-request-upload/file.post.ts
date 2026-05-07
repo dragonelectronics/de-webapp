@@ -9,16 +9,21 @@ import {
 } from '../../utils/serviceRequestAttachmentRules'
 
 export default defineEventHandler(async (event) => {
-  const parts = await readMultipartFormData(event)
-  if (!parts || parts.length === 0) {
-    throw createError({ statusCode: 400, message: 'No upload data received.' })
-  }
+  const body = await readBody<{
+    uploadSessionId?: string
+    type?: 'label' | 'media'
+    filename?: string
+    contentType?: string
+    content?: string
+  }>(event)
 
-  const sessionId = parts.find(p => p.name === 'uploadSessionId')?.data?.toString('utf8') || ''
-  const type = parts.find(p => p.name === 'type')?.data?.toString('utf8') as 'label' | 'media' | ''
-  const filePart = parts.find(p => p.name === 'file' && p.filename && p.data)
+  const sessionId = body?.uploadSessionId?.trim() || ''
+  const type = body?.type || ''
+  const filename = body?.filename?.trim() || ''
+  const contentType = body?.contentType?.trim() || ''
+  const base64Content = body?.content?.trim() || ''
 
-  if (!sessionId || (type !== 'label' && type !== 'media') || !filePart?.filename || !filePart.type || !filePart.data) {
+  if (!sessionId || (type !== 'label' && type !== 'media') || !filename || !contentType || !base64Content) {
     throw createError({ statusCode: 400, message: 'Invalid upload payload.' })
   }
 
@@ -28,9 +33,9 @@ export default defineEventHandler(async (event) => {
   }
 
   const fileError = validateServiceAttachmentFile({
-    filename: filePart.filename,
-    size: filePart.data.length,
-    contentType: filePart.type,
+    filename,
+    size: (base64Content.length * 3) / 4,
+    contentType,
     type
   })
   if (fileError) {
@@ -39,34 +44,33 @@ export default defineEventHandler(async (event) => {
 
   const totalsError = validateServiceAttachmentTotals([
     ...session.files.map(f => ({ type: f.type, size: f.size })),
-    { type, size: filePart.data.length }
+    { type, size: (base64Content.length * 3) / 4 }
   ])
   if (totalsError) {
     throw createError({ statusCode: 400, message: totalsError })
   }
 
-  const base64Content = filePart.data.toString('base64')
-  const fileId = await uploadFileToDrive(session.folderId, filePart.filename, filePart.type, base64Content)
+  const fileId = await uploadFileToDrive(session.folderId, filename, contentType, base64Content)
   if (!fileId) {
     throw createError({ statusCode: 500, message: 'File upload failed. Please try again.' })
   }
 
   addFileToUploadSession(sessionId, {
     fileId,
-    filename: filePart.filename,
-    contentType: filePart.type,
+    filename,
+    contentType,
     type,
-    size: filePart.data.length
+    size: (base64Content.length * 3) / 4
   })
 
   return {
     success: true,
     file: {
       fileId,
-      filename: filePart.filename,
-      contentType: filePart.type,
+      filename,
+      contentType,
       type,
-      size: filePart.data.length
+      size: (base64Content.length * 3) / 4
     }
   }
 })
