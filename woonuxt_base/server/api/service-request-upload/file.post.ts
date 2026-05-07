@@ -9,13 +9,29 @@ import {
 } from '../../utils/serviceRequestAttachmentRules'
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<{
+  const rawBody = await new Promise<string>((resolve, reject) => {
+    let data = ''
+    event.node.req.on('data', (chunk: Buffer) => { data += chunk.toString() })
+    event.node.req.on('end', () => resolve(data))
+    event.node.req.on('error', reject)
+  })
+
+  if (!rawBody) {
+    throw createError({ statusCode: 400, message: 'Request body is empty. Please try again.' })
+  }
+
+  let body: {
     uploadSessionId?: string
     type?: 'label' | 'media'
     filename?: string
     contentType?: string
     content?: string
-  }>(event)
+  }
+  try {
+    body = JSON.parse(rawBody)
+  } catch {
+    throw createError({ statusCode: 400, message: 'Invalid request format. Please try again.' })
+  }
 
   const sessionId = body?.uploadSessionId?.trim() || ''
   const type = body?.type || ''
