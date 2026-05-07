@@ -33,6 +33,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const runtimeConfig = useRuntimeConfig(event)
+  const incomingContentType = String(getHeader(event, 'content-type') || '')
   const wordpressBaseUrl = (process.env.WORDPRESS_BACKEND_URL || runtimeConfig.public.WORDPRESS_URL || '').trim()
   const wordpressSubmitUrl = `${wordpressBaseUrl.replace(/\/$/, '')}/wp-json/custom/v1/submit-form`
   const appToken = String(runtimeConfig.WP_APP_TOKEN || process.env.WP_APP_TOKEN || '').trim()
@@ -54,7 +55,7 @@ export default defineEventHandler(async (event) => {
   } catch (error: any) {
     throw createError({
       statusCode: 400,
-      message: error?.message || 'Invalid multipart/form-data request body.'
+      message: `${error?.message || 'Invalid multipart/form-data request body.'} (incoming content-type: ${incomingContentType || 'none'})`
     })
   }
 
