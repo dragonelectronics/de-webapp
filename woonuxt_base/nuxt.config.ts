@@ -189,6 +189,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Private keys (only available on server-side)
     CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'support@dragonelectronics.net',
+    WP_APP_TOKEN: process.env.WP_APP_TOKEN || '',
     public: {
       'graphql-client': {
         clients: {
@@ -233,6 +234,8 @@ export default defineNuxtConfig({
   nitro: {
     routeRules: {
       '/**': { swr: 300 },
+      '/service-request': { swr: false },
+      '/careers': { swr: false },
       '/my-account/**': { swr: false },
       '/checkout/**': { swr: false },
       '/cart': { swr: false },

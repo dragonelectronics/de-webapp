@@ -74,7 +74,7 @@ const props = withDefaults(defineProps<Props>(), {
 const runtimeConfig = useRuntimeConfig()
 const envToken = runtimeConfig.public?.MAPBOX_TOKEN || ''
 
-// Store locations data (Dragon Electronics – 9 shops)
+// Store locations data (Dragon Electronics – 10 locations)
 const stores = [
   {
     id: 1,
@@ -85,7 +85,12 @@ const stores = [
     whatsapp: "+230 5919-3085",
     mapUrl: "https://maps.google.com/?cid=4236127799569432368&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.4960, -20.2248] as [number, number],
-    imageUrl: "/images/storefronts/DB/DB.jpg"
+    imageUrl: "/images/storefronts/DB/DB.jpg",
+    openingHours: [
+      "Mon to Thu: 09:30 – 20:30",
+      "Fri to Sat: 09:30 – 22:00",
+      "Sun: 09:30 – 17:00"
+    ]
   },
   {
     id: 2,
@@ -96,7 +101,12 @@ const stores = [
     whatsapp: "+230 5252-6711",
     mapUrl: "https://maps.google.com/?cid=737594575173818187&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.5233, -20.3162] as [number, number],
-    imageUrl: "/images/storefronts/DC/DC.jpg"
+    imageUrl: "/images/storefronts/DC/DC.jpg",
+    openingHours: [
+      "Mon to Wed & Fri to Sat: 09:30 – 17:00",
+      "Thu: 09:30 – 13:00",
+      "Sun & Public Holidays: Closed"
+    ]
   },
   {
     id: 3,
@@ -107,7 +117,12 @@ const stores = [
     whatsapp: "+230 5943-9678",
     mapUrl: "https://maps.google.com/?cid=4503788630288412466&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.7236, -20.1848] as [number, number],
-    imageUrl: "/images/storefronts/DF/DF.jpg"
+    imageUrl: "/images/storefronts/DF/DF.jpg",
+    openingHours: [
+      "Mon to Thu: 10:00 – 19:00",
+      "Fri to Sat: 10:00 – 20:00",
+      "Sun: 10:00 – 14:00"
+    ]
   },
   {
     id: 4,
@@ -118,7 +133,12 @@ const stores = [
     whatsapp: "+230 5256-2818",
     mapUrl: "https://maps.google.com/?cid=6221938802532359996&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.5792, -20.0222] as [number, number],
-    imageUrl: "/images/storefronts/DG/DG.jpg"
+    imageUrl: "/images/storefronts/DG/DG.jpg",
+    openingHours: [
+      "Mon to Thu: 09:30 – 19:30",
+      "Fri to Sat: 09:30 – 20:30",
+      "Sun & Public Holidays: 09:30 – 16:00"
+    ]
   },
   {
     id: 5,
@@ -129,7 +149,12 @@ const stores = [
     whatsapp: "+230 5919-3163",
     mapUrl: "https://maps.google.com/?cid=16370522324637172789&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.4908, -20.2941] as [number, number],
-    imageUrl: "/images/storefronts/DV/DV.jpg"
+    imageUrl: "/images/storefronts/DV/DV.jpg",
+    openingHours: [
+      "Mon to Thu: 09:30 – 20:00",
+      "Fri to Sat: 09:30 – 21:00",
+      "Sun & Public Holidays: 09:30 – 15:00"
+    ]
   },
   {
     id: 6,
@@ -140,7 +165,12 @@ const stores = [
     whatsapp: "+230 5252-6724",
     mapUrl: "https://maps.google.com/?cid=5597454597796503857&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.5012, -20.1636] as [number, number],
-    imageUrl: "/images/storefronts/DP/DP.jpg"
+    imageUrl: "/images/storefronts/DP/DP.jpg",
+    openingHours: [
+      "Mon to Fri: 09:00 – 17:00",
+      "Sat: 09:00 – 14:00",
+      "Sun & Public Holidays: Closed"
+    ]
   },
   {
     id: 7,
@@ -151,18 +181,28 @@ const stores = [
     whatsapp: "+230 5862-7998",
     mapUrl: "https://maps.google.com/?cid=5865540276327401711&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.3681, -20.3419] as [number, number],
-    imageUrl: "/images/storefronts/DRC/DRC.jpg"
+    imageUrl: "/images/storefronts/DRC/DRC.jpg",
+    openingHours: [
+      "Mon to Fri: 09:30 – 17:00",
+      "Sat: 09:00 – 17:00",
+      "Sun & Public Holidays: Closed"
+    ]
   },
   {
     id: 8,
-    name: "Roche Bois Shop | Service Centre",
-    markerLabel: "Roche Bois Shop | Service Centre",
+    name: "Roche Bois Shop",
+    markerLabel: "Roche Bois Shop",
     address: "Dragon House, Pump Road, Roche Bois",
     phone: "+230 241-3127",
     whatsapp: "+230 5509-4094",
     mapUrl: "https://maps.google.com/?cid=14871269533085756616&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
-    coordinates: [ 57.506348642255745, -20.153605029837227] as [number, number],
-    imageUrl: "/images/storefronts/DH/DH.jpg"
+    coordinates: [ 57.506350066708514, -20.15363501531366] as [number, number],
+    imageUrl: "/images/storefronts/DH/DH.jpg",
+    openingHours: [
+      "Mon to Fri: 08:15 – 16:45",
+      "Sat: 08:30 – 12:00",
+      "Sun & Public Holidays: Closed"
+    ]
   },
   {
     id: 9,
@@ -173,7 +213,26 @@ const stores = [
     whatsapp: "+230 5919-3295",
     mapUrl: "https://maps.google.com/?cid=11235405437059821535&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
     coordinates: [57.4893, -20.2293] as [number, number],
-    imageUrl: "/images/storefronts/DT/DT.jpg"
+    imageUrl: "/images/storefronts/DT/DT.jpg",
+    openingHours: [
+      "Mon to Thu: 09:30 – 20:30",
+      "Fri to Sat: 09:30 – 22:00",
+      "Sun: 09:30 – 17:00"
+    ]
+  },
+  {
+    id: 10,
+    name: "Service Centre",
+    markerLabel: "Service Centre",
+    address: "Ground Floor Dragon House, Pump Road, Roche Bois, Mauritius 11601",
+    phone: "+230 206-1888",
+    whatsapp: "+230 5961-1888",
+    coordinates: [57.50619478538083, -20.153618870432652] as [number, number],
+    imageUrl: "/images/storefronts/SC/Service-Centre-web.jpg",
+    openingHours: [
+      "Mon to Fri: 08:00 - 17:00",
+      "Weekend & Public Holidays: Closed"
+    ]
   }
 ]
 
@@ -188,6 +247,7 @@ interface Store {
   /** Optional store photo; omit to use placeholder */
   imageUrl?: string
   coordinates: [number, number]
+  openingHours: string[]
 }
 
 // Format phone for tel: and wa.me links (strip spaces/dashes)
@@ -293,11 +353,18 @@ const initializeMap = () => {
         const mapLink = store.mapUrl
           ? `<a href="${store.mapUrl}" target="_blank" rel="noopener noreferrer" class="mapbox-popup-directions">Directions</a>`
           : ''
+        const hoursHtml = store.openingHours.length
+          ? `<div class="mapbox-store-popup-hours">
+              <span class="mapbox-store-popup-hours-label">Opening hours</span>
+              <p class="mapbox-store-popup-hours-lines">${store.openingHours.join('<br />')}</p>
+            </div>`
+          : ''
         const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(
           `<div class="mapbox-store-popup">
             <img src="${storeImage}" alt="" class="mapbox-store-popup-img" />
             <h3 class="mapbox-store-popup-name">${store.name}</h3>
             <p class="mapbox-store-popup-address">${store.address}</p>
+            ${hoursHtml}
             <div class="mapbox-popup-contacts">
               <a href="tel:${telNum}" class="mapbox-popup-contact"><span class="mapbox-popup-icon">${phoneIcon}</span>${store.phone}</a>
               <a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" class="mapbox-popup-contact"><span class="mapbox-popup-icon">${waIcon}</span>${store.whatsapp}</a>
@@ -380,7 +447,7 @@ onUnmounted(() => {
 .mapbox-store-popup {
   padding: 0;
   min-width: 200px;
-  max-width: 240px;
+  max-width: 260px;
 }
 .mapbox-store-popup-img {
   width: 100%;
@@ -401,6 +468,24 @@ onUnmounted(() => {
   color: #6b7280;
   margin: 0;
   padding: 0 12px;
+}
+.mapbox-store-popup-hours {
+  padding: 8px 12px 0;
+}
+.mapbox-store-popup-hours-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #374151;
+  margin-bottom: 4px;
+}
+.mapbox-store-popup-hours-lines {
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: #4b5563;
+  margin: 0;
 }
 .mapbox-popup-contacts {
   padding: 6px 12px 4px;
