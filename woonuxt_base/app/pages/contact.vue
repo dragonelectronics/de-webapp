@@ -289,7 +289,7 @@ const handleSubmit = async () => {
             </div>
             <div class="p-4 space-y-4">
               <!-- Industrial Laundry -->
-              <div>
+              <!--<div>
                 <h4 class="font-semibold mb-2">Industrial Laundry</h4>
                 <div class="space-y-1 ml-1">
                   <div class="flex items-center gap-2">
@@ -308,7 +308,7 @@ const handleSubmit = async () => {
                     <a href="https://wa.me/23052548720" target="_blank" rel="noopener noreferrer" class="text-sm text-primary hover:underline">+230 5254 8720</a>
                   </div>
                 </div>
-              </div>
+              </div>-->
 
               <div class="border-t pt-4">
                 <!-- Digital Signage | IP TV -->

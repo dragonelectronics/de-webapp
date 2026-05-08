@@ -147,6 +147,26 @@ const isFormValid = computed(() => {
   return isStep1Valid.value && isStep2Valid.value && isStep3Valid.value
 })
 
+const getFileUploadStatus = (type: 'label' | 'media', index: number): 'uploaded' | 'uploading' | 'pending' => {
+  void type
+  void index
+  return 'pending'
+}
+
+const getFileUploadStatusLabel = (type: 'label' | 'media', index: number): string => {
+  const status = getFileUploadStatus(type, index)
+  if (status === 'uploaded') return 'Uploaded'
+  if (status === 'uploading') return 'Uploading...'
+  return ''
+}
+
+const getFileUploadStatusClass = (type: 'label' | 'media', index: number): string => {
+  const status = getFileUploadStatus(type, index)
+  if (status === 'uploaded') return 'text-green-600'
+  if (status === 'uploading') return 'text-blue-600'
+  return 'text-gray-500'
+}
+
 const canGoNext = computed(() => {
   if (currentStep.value === 1) return isStep1Valid.value
   if (currentStep.value === 2) return isStep2Valid.value
@@ -310,9 +330,15 @@ const handleMediaDrop = (e: DragEvent) => {
   }
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
 }
+const removeLabelFile = (index: number) => {
+  labelFiles.value = labelFiles.value.filter((_, i) => i !== index)
+  labelFileError.value = ''
+}
 
-const removeLabelFile = (index: number) => { labelFiles.value = labelFiles.value.filter((_, i) => i !== index); labelFileError.value = '' }
-const removeMediaFile = (index: number) => { mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index); mediaFileError.value = '' }
+const removeMediaFile = (index: number) => {
+  mediaFiles.value = mediaFiles.value.filter((_, i) => i !== index)
+  mediaFileError.value = ''
+}
 
 const formatFileSize = (bytes: number): string => {
   if (bytes < 1024) return bytes + ' B'
@@ -320,26 +346,29 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-const fileToBase64 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.readAsDataURL(file)
-    reader.onload = () => {
-      const result = reader.result as string
-      const base64Parts = result.split(',')
-      if (base64Parts.length > 1 && base64Parts[1]) {
-        resolve(base64Parts[1])
-      } else {
-        reject(new Error('Failed to convert file to base64'))
-      }
-    }
-    reader.onerror = error => reject(error)
-  })
+const submitWithTimeout = async (url: string, body: FormData, timeoutMs = 180000): Promise<Response> => {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    return await fetch(url, {
+      method: 'POST',
+      body,
+      signal: controller.signal
+    })
+  } finally {
+    clearTimeout(timer)
+  }
 }
+
 
 const handleSubmit = async () => {
   if (!isFormValid.value) {
     submitError.value = 'Please fill in all required fields correctly.'
+    return
+  }
+
+  if (bookingType.value === 'collection' && labelFiles.value.length === 0 && mediaFiles.value.length === 0) {
+    submitError.value = 'Please upload at least one attachment before submitting.'
     return
   }
 
@@ -348,26 +377,47 @@ const handleSubmit = async () => {
   submitMessage.value = ''
 
   try {
-    const attachments = []
-    for (const file of labelFiles.value) {
-      const base64 = await fileToBase64(file)
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'label' as const })
-    }
-    for (const file of mediaFiles.value) {
-      const base64 = await fileToBase64(file)
-      attachments.push({ filename: file.name, content: base64, contentType: file.type, type: 'media' as const })
+    const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
+    const payload = new FormData()
+    payload.append('form_type', 'service')
+    payload.append('website', '')
+    payload.append('firstName', form.firstName)
+    payload.append('lastName', form.lastName)
+    payload.append('email', form.email)
+    payload.append('phoneNumber', form.phoneNumber)
+    payload.append('requestType', bookingType.value || '')
+    payload.append('productType', productTypeDisplay)
+    payload.append('model', form.model)
+    if (form.alternativePhone.trim()) payload.append('alternativePhone', form.alternativePhone)
+    if (form.serialNumber.trim()) payload.append('serialNumber', form.serialNumber)
+    if (form.dateOfPurchase) payload.append('dateOfPurchase', form.dateOfPurchase)
+    if (form.address.trim()) payload.append('address', form.address)
+    if (form.locationPin.trim()) payload.append('locationPin', form.locationPin)
+    if (form.faultDescription.trim()) payload.append('faultDescription', form.faultDescription)
+    if (form.errorCode.trim()) payload.append('errorCode', form.errorCode)
+
+    if (bookingType.value === 'collection') {
+      for (const file of labelFiles.value) {
+        payload.append('file', file, file.name)
+        payload.append('file_category', 'label')
+      }
+      for (const file of mediaFiles.value) {
+        payload.append('file', file, file.name)
+        payload.append('file_category', 'media')
+      }
     }
 
-    const productTypeDisplay = form.productType === 'Other' ? form.productTypeOther.trim() : form.productType
-    await $fetch('/api/service-request', {
-      method: 'POST',
-      body: {
-        ...form,
-        productType: productTypeDisplay,
-        requestType: bookingType.value,
-        attachments
+    const response = await submitWithTimeout('/api/service-request', payload)
+    if (!response.ok) {
+      let errorMessage = 'Failed to submit service request. Please try again later.'
+      try {
+        const errorBody = await response.json()
+        errorMessage = errorBody?.message || errorMessage
+      } catch {
+        // keep fallback message
       }
-    })
+      throw new Error(errorMessage)
+    }
 
     submitMessage.value = bookingType.value === 'appointment'
       ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
@@ -398,7 +448,15 @@ const handleSubmit = async () => {
     setTimeout(() => { submitMessage.value = '' }, 10000)
     scrollToBookingSection()
   } catch (error: any) {
-    submitError.value = error?.data?.message || error?.message || 'Failed to submit service request. Please try again later.'
+    if (error?.name === 'AbortError') {
+      submitError.value = 'Submission timed out. Please try again in a few moments.'
+      return
+    }
+    if (error?.statusCode === 429 || error?.data?.statusCode === 429) {
+      submitError.value = 'Too many attempts in a short time. Please wait around 15 minutes before trying again.'
+    } else {
+      submitError.value = error?.data?.message || error?.message || 'Failed to submit service request. Please try again later.'
+    }
   } finally {
     isSubmitting.value = false
   }
@@ -466,12 +524,12 @@ const handleSubmit = async () => {
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
-                  <span>Book Carry-In</span>
+                  <span>Book Carry-In Service</span>
                   <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </button>
 
-              <!-- In-home Service Card -->
+              <!-- In-Home Service Card -->
               <button
                 @click="selectBookingType('collection')"
                 class="group text-left p-6 md:p-8 border-2 border-gray-200 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-200 bg-white"
@@ -481,12 +539,12 @@ const handleSubmit = async () => {
                     <Icon name="ion:home" class="w-6 h-6 text-primary" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">In-home Service</h3>
+                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">In-Home Service</h3>
                     <p class="text-sm text-gray-500">Our team comes to you. Ideal for large or non-portable appliances at your home.</p>
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
-                  <span>Request In-home Service</span>
+                  <span>Request In-Home Service</span>
                   <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </button>
@@ -799,7 +857,26 @@ const handleSubmit = async () => {
                           <Icon name="ion:document" class="w-5 h-5 text-primary" />
                           <div>
                             <p class="text-sm font-medium">{{ file.name }}</p>
-                            <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
+                            <div class="flex items-center gap-2 text-xs">
+                              <span class="text-gray-500">{{ formatFileSize(file.size) }}</span>
+                              <span
+                                v-if="getFileUploadStatus('label', index) === 'uploaded' || getFileUploadStatus('label', index) === 'uploading'"
+                                :class="getFileUploadStatusClass('label', index)"
+                                class="inline-flex items-center gap-1 font-medium"
+                              >
+                                <Icon
+                                  v-if="getFileUploadStatus('label', index) === 'uploaded'"
+                                  name="ion:checkmark-circle"
+                                  class="w-3.5 h-3.5"
+                                />
+                                <LoadingIcon
+                                  v-else-if="getFileUploadStatus('label', index) === 'uploading'"
+                                  size="12"
+                                  color="#2563eb"
+                                />
+                                <span>{{ getFileUploadStatusLabel('label', index) }}</span>
+                              </span>
+                            </div>
                           </div>
                         </div>
                         <button type="button" @click="removeLabelFile(index)" class="text-red-500 hover:text-red-700">
@@ -861,7 +938,26 @@ const handleSubmit = async () => {
                           />
                           <div>
                             <p class="text-sm font-medium">{{ file.name }}</p>
-                            <p class="text-xs text-gray-500">{{ formatFileSize(file.size) }}</p>
+                            <div class="flex items-center gap-2 text-xs">
+                              <span class="text-gray-500">{{ formatFileSize(file.size) }}</span>
+                              <span
+                                v-if="getFileUploadStatus('media', index) === 'uploaded' || getFileUploadStatus('media', index) === 'uploading'"
+                                :class="getFileUploadStatusClass('media', index)"
+                                class="inline-flex items-center gap-1 font-medium"
+                              >
+                                <Icon
+                                  v-if="getFileUploadStatus('media', index) === 'uploaded'"
+                                  name="ion:checkmark-circle"
+                                  class="w-3.5 h-3.5"
+                                />
+                                <LoadingIcon
+                                  v-else-if="getFileUploadStatus('media', index) === 'uploading'"
+                                  size="12"
+                                  color="#2563eb"
+                                />
+                                <span>{{ getFileUploadStatusLabel('media', index) }}</span>
+                              </span>
+                            </div>
                           </div>
                         </div>
                         <button type="button" @click="removeMediaFile(index)" class="text-red-500 hover:text-red-700">
@@ -911,11 +1007,11 @@ const handleSubmit = async () => {
                   <button
                     v-else
                     type="submit"
-                    :disabled="!isFormValid || isSubmitting"
+                  :disabled="!isFormValid || isSubmitting"
                     class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm font-semibold"
                   >
                     <LoadingIcon v-if="isSubmitting" size="16" color="#fff" />
-                    <span>{{ isSubmitting ? 'Submitting...' : 'Submit Request' }}</span>
+                  <span>{{ isSubmitting ? 'Submitting...' : 'Submit Request' }}</span>
                   </button>
                 </div>
 
