@@ -18,17 +18,16 @@ const forwardWithTimeout = async (url: string, appToken: string, event: any, tim
         message: 'Missing Content-Type header on incoming request.'
       })
     }
-    const contentLength = String(event?.node?.req?.headers?.['content-length'] || '').trim()
+    const rawBody = await readRawBody(event, false)
     const headers: Record<string, string> = {
       'X-App-Token': appToken,
       'Content-Type': contentType
     }
-    if (contentLength) headers['Content-Length'] = contentLength
 
     const response = await fetch(url, {
       method: 'POST',
       headers,
-      body: event.node.req as any,
+      body: rawBody as any,
       signal: controller.signal,
       duplex: 'half' as any
     } as any)
