@@ -85,8 +85,8 @@ export default defineNuxtConfig({
     domains: [
       'localhost:8080',
       'be.dragonelectronics.net',
-      'dragonelectronics.net'
-      'dragonelectronics.mu'
+      'dragonelectronics.net',
+      'dragonelectronics.mu',
       'be.dragonelectronics.mu'
     ],
     // Enable lazy loading by default
