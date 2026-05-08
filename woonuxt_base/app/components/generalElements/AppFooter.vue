@@ -40,7 +40,8 @@ const { wishlistLink } = useAuth();
         <div class="mb-1 font-semibold text-white">{{ $t('messages.general.customerService') }}</div>
         <div class="text-sm text-gray-300">
           <NuxtLink to="/contact" class="py-1.5 block hover:text-white transition-colors">Contact Us</NuxtLink>
-          <NuxtLink to="/service-request" class="py-1.5 block hover:text-white transition-colors">Service Request</NuxtLink>
+          <!-- Service Request - hidden until /api routing fixed; page still at /service-request -->
+          <!-- <NuxtLink to="/service-request" class="py-1.5 block hover:text-white transition-colors">Service Request</NuxtLink> -->
           <NuxtLink to="/care-maintenance" class="py-1.5 block hover:text-white transition-colors">Care & Maintenance</NuxtLink>
           <a href="/terms-and-conditions#warranty" class="py-1.5 block hover:text-white transition-colors">Warranty Policy</a>
           <a href="/terms-and-conditions#home-delivery" class="py-1.5 block hover:text-white transition-colors">Delivery Policy</a>
