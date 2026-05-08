@@ -274,6 +274,7 @@ const handleFileSelect = (event: Event) => {
   
   // Reset input to allow selecting same file again
   input.value = ''
+
 }
 
 // Drag and drop handlers
@@ -334,22 +335,23 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-// Convert file to base64
-const fileToBase64 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.readAsDataURL(file)
-    reader.onload = () => {
-      const result = reader.result as string
-      const base64Parts = result.split(',')
-      if (base64Parts.length > 1 && base64Parts[1]) {
-        resolve(base64Parts[1])
-      } else {
-        reject(new Error('Failed to convert file to base64'))
-      }
-    }
-    reader.onerror = error => reject(error)
-  })
+const submitWithTimeout = async (url: string, body: FormData, timeoutMs = 180000): Promise<Response> => {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    return await fetch(url, {
+      method: 'POST',
+      body,
+      signal: controller.signal
+    })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+const getFileStatus = (index: number): 'uploaded' | 'uploading' | 'pending' => {
+  void index
+  return 'pending'
 }
 
 // Form submit handler
@@ -364,31 +366,33 @@ const handleSubmit = async () => {
   submitMessage.value = ''
 
   try {
-    // Convert files to base64
-    const attachments = await Promise.all(
-      files.value.map(async (file) => ({
-        filename: file.name,
-        content: await fileToBase64(file),
-        contentType: file.type
-      }))
-    )
-
     // Get position title for submission
     const selectedPosition = positionOptions.value.find(p => p.id === form.position)
     const positionTitle = selectedPosition?.title || form.position
+    const payload = new FormData()
+    payload.append('form_type', 'career')
+    payload.append('website', '')
+    payload.append('fullName', form.fullName)
+    payload.append('email', form.email)
+    payload.append('phone', form.phone)
+    payload.append('position', positionTitle)
+    if (form.message.trim()) payload.append('message', form.message)
+    for (const file of files.value) {
+      payload.append('file', file, file.name)
+    }
 
     // Call the API endpoint
-    await $fetch('/api/careers', {
-      method: 'POST',
-      body: {
-        fullName: form.fullName,
-        email: form.email,
-        phone: form.phone,
-        position: positionTitle,
-        message: form.message,
-        attachments
+    const response = await submitWithTimeout('/api/careers', payload)
+    if (!response.ok) {
+      let errorMessage = 'Failed to submit application. Please try again later'
+      try {
+        const errorBody = await response.json()
+        errorMessage = errorBody?.message || errorMessage
+      } catch {
+        // keep fallback message
       }
-    })
+      throw new Error(errorMessage)
+    }
 
     submitMessage.value = 'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
     
@@ -406,6 +410,10 @@ const handleSubmit = async () => {
       submitMessage.value = ''
     }, 8000)
   } catch (error: any) {
+    if (error?.name === 'AbortError') {
+      submitError.value = 'Submission timed out. Please try again in a few moments.'
+      return
+    }
     submitError.value = error?.data?.message || error?.message || 'Failed to submit application. Please try again later'
   } finally {
     isSubmitting.value = false
@@ -735,8 +743,29 @@ const handleSubmit = async () => {
                     >
                       <div class="flex items-center gap-2 min-w-0">
                         <Icon name="ion:document-outline" class="w-5 h-5 text-gray-500 flex-shrink-0" />
-                        <span class="text-sm truncate">{{ file.name }}</span>
-                        <span class="text-xs text-gray-400">({{ formatFileSize(file.size) }})</span>
+                        <div class="min-w-0">
+                          <p class="text-sm truncate">{{ file.name }}</p>
+                          <div class="flex items-center gap-2 text-xs">
+                            <span class="text-gray-400">{{ formatFileSize(file.size) }}</span>
+                            <span
+                              v-if="getFileStatus(index) === 'uploaded' || getFileStatus(index) === 'uploading'"
+                              :class="getFileStatus(index) === 'uploaded' ? 'text-green-600' : 'text-blue-600'"
+                              class="inline-flex items-center gap-1 font-medium"
+                            >
+                              <Icon
+                                v-if="getFileStatus(index) === 'uploaded'"
+                                name="ion:checkmark-circle"
+                                class="w-3.5 h-3.5"
+                              />
+                              <LoadingIcon
+                                v-else-if="getFileStatus(index) === 'uploading'"
+                                size="12"
+                                color="#2563eb"
+                              />
+                              <span>{{ getFileStatus(index) === 'uploaded' ? 'Uploaded' : 'Uploading...' }}</span>
+                            </span>
+                          </div>
+                        </div>
                       </div>
                       <button 
                         type="button"

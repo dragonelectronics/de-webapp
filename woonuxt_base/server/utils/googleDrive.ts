@@ -60,14 +60,14 @@ export async function uploadFileToDrive(
   filename: string,
   contentType: string,
   base64Content: string
-): Promise<void> {
+): Promise<string> {
   const auth = getServiceAuthClient()
   const drive = createDriveClient({ version: 'v3', auth })
 
   const buffer = Buffer.from(base64Content, 'base64')
   const stream = Readable.from(buffer)
 
-  await drive.files.create({
+  const uploadedFile = await drive.files.create({
     requestBody: {
       name: filename,
       parents: [folderId]
@@ -78,6 +78,25 @@ export async function uploadFileToDrive(
     },
     fields: 'id'
   })
+
+  return uploadedFile.data.id || ''
+}
+
+export async function renameDriveItem(itemId: string, newName: string): Promise<void> {
+  const auth = getServiceAuthClient()
+  const drive = createDriveClient({ version: 'v3', auth })
+
+  await drive.files.update({
+    fileId: itemId,
+    requestBody: { name: newName }
+  })
+}
+
+export async function deleteDriveItem(itemId: string): Promise<void> {
+  const auth = getServiceAuthClient()
+  const drive = createDriveClient({ version: 'v3', auth })
+
+  await drive.files.delete({ fileId: itemId })
 }
 
 // --- Careers Drive (separate Google account) ---
@@ -114,14 +133,14 @@ export async function uploadFileToCareersDrive(
   filename: string,
   contentType: string,
   base64Content: string
-): Promise<void> {
+): Promise<string> {
   const auth = getCareersAuthClient()
   const drive = createDriveClient({ version: 'v3', auth })
 
   const buffer = Buffer.from(base64Content, 'base64')
   const stream = Readable.from(buffer)
 
-  await drive.files.create({
+  const uploadedFile = await drive.files.create({
     requestBody: {
       name: filename,
       parents: [folderId]
@@ -132,4 +151,23 @@ export async function uploadFileToCareersDrive(
     },
     fields: 'id'
   })
+
+  return uploadedFile.data.id || ''
+}
+
+export async function renameCareersDriveItem(itemId: string, newName: string): Promise<void> {
+  const auth = getCareersAuthClient()
+  const drive = createDriveClient({ version: 'v3', auth })
+
+  await drive.files.update({
+    fileId: itemId,
+    requestBody: { name: newName }
+  })
+}
+
+export async function deleteCareersDriveItem(itemId: string): Promise<void> {
+  const auth = getCareersAuthClient()
+  const drive = createDriveClient({ version: 'v3', auth })
+
+  await drive.files.delete({ fileId: itemId })
 }
