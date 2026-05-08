@@ -340,13 +340,14 @@ const activeTab = ref<'shop' | 'more'>('shop');
               >
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Care & Maintenance</span>
               </NuxtLink>
-              <NuxtLink
+              <!-- Service Request - hidden until /api routing fixed; page still at /service-request -->
+              <!-- <NuxtLink
                 to="/service-request"
                 class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="toggleMobileMenu(false)"
               >
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Service Support</span>
-              </NuxtLink>
+              </NuxtLink> -->
             </div>
           </div>
         </div>
