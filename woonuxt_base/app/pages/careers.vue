@@ -335,7 +335,7 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-const { submitUrl, wpSubmitFetchInit } = useWpSubmitForm()
+const { submitUrl } = useWpSubmitForm()
 
 const getFileStatus = (index: number): 'uploaded' | 'uploading' | 'pending' => {
   void index
@@ -369,12 +369,16 @@ const handleSubmit = async () => {
       payload.append('file', file, file.name)
     }
 
-    const data = await $fetch<{ message?: string }>(submitUrl, {
+    const data = await $fetch<{ success?: boolean; message?: string }>(submitUrl, {
       method: 'POST',
       body: payload,
-      timeout: 180000,
-      ...wpSubmitFetchInit()
+      timeout: 180000
     })
+
+    if (data && data.success === false) {
+      submitError.value = data.message || 'Request was not accepted. Please try again later.'
+      return
+    }
 
     submitMessage.value =
       data?.message ||
