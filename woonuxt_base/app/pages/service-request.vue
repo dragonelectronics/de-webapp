@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { postMultipartFormJson } from '~/composables/useMultipartFormPost'
+import { useWpSubmitForm } from '~/composables/useWpSubmitForm'
+
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
@@ -104,6 +107,18 @@ const mediaFiles = ref<File[]>([])
 const labelFileInput = ref<HTMLInputElement | null>(null)
 const mediaFileInput = ref<HTMLInputElement | null>(null)
 const isSubmitting = ref(false)
+/** 0–100 from XHR upload progress; null = no progress events yet (very small body) */
+const uploadProgressPercent = ref<number | null>(null)
+/** Request body finished uploading; waiting on WordPress response */
+const awaitingServer = ref(false)
+
+const submitActionLabel = computed(() => {
+  if (!isSubmitting.value) return 'Submit Request'
+  if (awaitingServer.value) return 'Processing…'
+  if (uploadProgressPercent.value !== null) return `Uploading ${uploadProgressPercent.value}%`
+  return 'Starting upload…'
+})
+
 const submitMessage = ref('')
 const submitError = ref('')
 const labelFileError = ref('')
@@ -346,20 +361,7 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-const submitWithTimeout = async (url: string, body: FormData, timeoutMs = 180000): Promise<Response> => {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    return await fetch(url, {
-      method: 'POST',
-      body,
-      signal: controller.signal
-    })
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
+const { submitUrl } = useWpSubmitForm()
 
 const handleSubmit = async () => {
   if (!isFormValid.value) {
@@ -373,6 +375,8 @@ const handleSubmit = async () => {
   }
 
   isSubmitting.value = true
+  uploadProgressPercent.value = null
+  awaitingServer.value = false
   submitError.value = ''
   submitMessage.value = ''
 
@@ -407,21 +411,25 @@ const handleSubmit = async () => {
       }
     }
 
-    const response = await submitWithTimeout('/api/service-request', payload)
-    if (!response.ok) {
-      let errorMessage = 'Failed to submit service request. Please try again later.'
-      try {
-        const errorBody = await response.json()
-        errorMessage = errorBody?.message || errorMessage
-      } catch {
-        // keep fallback message
+    const data = await postMultipartFormJson<{ success?: boolean; message?: string }>(submitUrl, payload, {
+      timeoutMs: 180000,
+      onUploadProgress: (pct: number) => {
+        uploadProgressPercent.value = pct
+      },
+      onUploadFinished: () => {
+        awaitingServer.value = true
       }
-      throw new Error(errorMessage)
+    })
+
+    if (data && data.success === false) {
+      submitError.value = data.message || 'Request was not accepted. Please try again later.'
+      return
     }
 
-    submitMessage.value = bookingType.value === 'appointment'
-      ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
-      : 'Thank you for contacting Dragon Electronics Service Centre.  Your request for In-Home Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+    submitMessage.value =
+      bookingType.value === 'appointment'
+        ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+        : 'Thank you for contacting Dragon Electronics Service Centre.  Your request for In-Home Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
 
     // Reset form
     form.firstName = customer.value?.firstName || ''
@@ -448,7 +456,12 @@ const handleSubmit = async () => {
     setTimeout(() => { submitMessage.value = '' }, 10000)
     scrollToBookingSection()
   } catch (error: any) {
-    if (error?.name === 'AbortError') {
+    if (
+      error?.name === 'AbortError' ||
+      error?.cause?.name === 'AbortError' ||
+      error?.code === 'ETIMEDOUT' ||
+      error?.cause?.code === 'ETIMEDOUT'
+    ) {
       submitError.value = 'Submission timed out. Please try again in a few moments.'
       return
     }
@@ -459,7 +472,26 @@ const handleSubmit = async () => {
     }
   } finally {
     isSubmitting.value = false
+    uploadProgressPercent.value = null
+    awaitingServer.value = false
   }
+}
+
+onBeforeRouteLeave(() => {
+  if (isSubmitting.value) {
+    return confirm('Your submission is still uploading. Leave this page?')
+  }
+})
+
+if (import.meta.client) {
+  const warnOnUnload = (e: BeforeUnloadEvent) => {
+    if (isSubmitting.value) {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+  }
+  onMounted(() => window.addEventListener('beforeunload', warnOnUnload))
+  onUnmounted(() => window.removeEventListener('beforeunload', warnOnUnload))
 }
 </script>
 
@@ -980,13 +1012,32 @@ const handleSubmit = async () => {
                   </Transition>
                 </div>
 
+                <!-- Upload progress (XHR upload phase + waiting on server) -->
+                <div v-if="isSubmitting" class="mt-5 space-y-2">
+                  <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div
+                      class="h-full bg-primary transition-[width] duration-200 ease-out rounded-full"
+                      :style="{
+                        width: awaitingServer
+                          ? '100%'
+                          : `${uploadProgressPercent ?? 0}%`
+                      }"
+                    />
+                  </div>
+                  <p class="text-xs text-center text-gray-600">{{ submitActionLabel }}</p>
+                  <p class="text-xs text-center text-amber-800 bg-amber-50 rounded-md px-3 py-2 border border-amber-100">
+                    Do not close this tab until the upload finishes — large files can take several minutes.
+                  </p>
+                </div>
+
                 <!-- Navigation Buttons -->
                 <div class="flex items-center justify-between pt-5 border-t mt-5">
                   <button
                     v-if="currentStep > 1"
                     type="button"
                     @click="prevStep"
-                    class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-2 text-sm font-medium"
+                    :disabled="isSubmitting"
+                    class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors flex items-center gap-2 text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none"
                   >
                     <Icon name="ion:arrow-back" class="w-4 h-4" />
                     Back
@@ -997,7 +1048,7 @@ const handleSubmit = async () => {
                     v-if="currentStep < totalSteps"
                     type="button"
                     @click="nextStep"
-                    :disabled="!canGoNext"
+                    :disabled="!canGoNext || isSubmitting"
                     class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm font-semibold"
                   >
                     Next
@@ -1011,7 +1062,7 @@ const handleSubmit = async () => {
                     class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm font-semibold"
                   >
                     <LoadingIcon v-if="isSubmitting" size="16" color="#fff" />
-                  <span>{{ isSubmitting ? 'Submitting...' : 'Submit Request' }}</span>
+                  <span>{{ submitActionLabel }}</span>
                   </button>
                 </div>
 

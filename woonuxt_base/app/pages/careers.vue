@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { postMultipartFormJson } from '~/composables/useMultipartFormPost'
+import { useWpSubmitForm } from '~/composables/useWpSubmitForm'
+
 const route = useRoute();
 const router = useRouter();
 const { baseUrl } = useAppConfig();
@@ -250,6 +253,16 @@ const files = ref<File[]>([])
 const fileInput = ref<HTMLInputElement | null>(null);
 const fileInputId = 'careers-cv-upload';
 const isSubmitting = ref(false)
+const uploadProgressPercent = ref<number | null>(null)
+const awaitingServer = ref(false)
+
+const submitActionLabel = computed(() => {
+  if (!isSubmitting.value) return 'Submit Application'
+  if (awaitingServer.value) return 'Processing…'
+  if (uploadProgressPercent.value !== null) return `Uploading ${uploadProgressPercent.value}%`
+  return 'Starting upload…'
+})
+
 const submitMessage = ref('')
 const submitError = ref('')
 const fileError = ref('')
@@ -364,19 +377,7 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-const submitWithTimeout = async (url: string, body: FormData, timeoutMs = 180000): Promise<Response> => {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    return await fetch(url, {
-      method: 'POST',
-      body,
-      signal: controller.signal
-    })
-  } finally {
-    clearTimeout(timer)
-  }
-}
+const { submitUrl } = useWpSubmitForm()
 
 const getFileStatus = (index: number): 'uploaded' | 'uploading' | 'pending' => {
   void index
@@ -391,6 +392,8 @@ const handleSubmit = async () => {
   }
 
   isSubmitting.value = true
+  uploadProgressPercent.value = null
+  awaitingServer.value = false
   submitError.value = ''
   submitMessage.value = ''
 
@@ -410,20 +413,23 @@ const handleSubmit = async () => {
       payload.append('file', file, file.name)
     }
 
-    // Call the API endpoint
-    const response = await submitWithTimeout('/api/careers', payload)
-    if (!response.ok) {
-      let errorMessage = 'Failed to submit application. Please try again later'
-      try {
-        const errorBody = await response.json()
-        errorMessage = errorBody?.message || errorMessage
-      } catch {
-        // keep fallback message
+    const data = await postMultipartFormJson<{ success?: boolean; message?: string }>(submitUrl, payload, {
+      timeoutMs: 180000,
+      onUploadProgress: (pct: number) => {
+        uploadProgressPercent.value = pct
+      },
+      onUploadFinished: () => {
+        awaitingServer.value = true
       }
-      throw new Error(errorMessage)
+    })
+
+    if (data && data.success === false) {
+      submitError.value = data.message || 'Request was not accepted. Please try again later.'
+      return
     }
 
-    submitMessage.value = 'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
+    submitMessage.value =
+      'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
     
     // Reset form
     form.fullName = ''
@@ -439,14 +445,42 @@ const handleSubmit = async () => {
       submitMessage.value = ''
     }, 8000)
   } catch (error: any) {
-    if (error?.name === 'AbortError') {
+    if (
+      error?.name === 'AbortError' ||
+      error?.cause?.name === 'AbortError' ||
+      error?.code === 'ETIMEDOUT' ||
+      error?.cause?.code === 'ETIMEDOUT'
+    ) {
       submitError.value = 'Submission timed out. Please try again in a few moments.'
+      return
+    }
+    if (error?.statusCode === 429 || error?.data?.statusCode === 429) {
+      submitError.value = 'Too many attempts in a short time. Please wait around 15 minutes before trying again.'
       return
     }
     submitError.value = error?.data?.message || error?.message || 'Failed to submit application. Please try again later'
   } finally {
     isSubmitting.value = false
+    uploadProgressPercent.value = null
+    awaitingServer.value = false
   }
+}
+
+onBeforeRouteLeave(() => {
+  if (isSubmitting.value) {
+    return confirm('Your submission is still uploading. Leave this page?')
+  }
+})
+
+if (import.meta.client) {
+  const warnOnUnload = (e: BeforeUnloadEvent) => {
+    if (isSubmitting.value) {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+  }
+  onMounted(() => window.addEventListener('beforeunload', warnOnUnload))
+  onUnmounted(() => window.removeEventListener('beforeunload', warnOnUnload))
 }
 </script>
 
@@ -820,6 +854,23 @@ const handleSubmit = async () => {
                     {{ submitMessage }}
                   </div>
                 </Transition>
+
+                <div v-if="isSubmitting" class="space-y-2 mt-2">
+                  <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div
+                      class="h-full bg-primary transition-[width] duration-200 ease-out rounded-full"
+                      :style="{
+                        width: awaitingServer
+                          ? '100%'
+                          : `${uploadProgressPercent ?? 0}%`
+                      }"
+                    />
+                  </div>
+                  <p class="text-xs text-center text-gray-600">{{ submitActionLabel }}</p>
+                  <p class="text-xs text-center text-amber-800 bg-amber-50 rounded-md px-3 py-2 border border-amber-100">
+                    Do not close this tab until the upload finishes — large files can take several minutes.
+                  </p>
+                </div>
                 
                 <button 
                   type="submit" 
@@ -827,7 +878,7 @@ const handleSubmit = async () => {
                   class="w-full px-4 py-3 bg-primary text-white rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   <LoadingIcon v-if="isSubmitting" size="18" color="#fff" />
-                  <span>{{ isSubmitting ? 'Submitting...' : 'Submit Application' }}</span>
+                  <span>{{ submitActionLabel }}</span>
                 </button>
               </form>
             </div>
