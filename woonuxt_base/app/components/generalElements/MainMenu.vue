@@ -301,8 +301,7 @@ const closeBusinessDropdown = () => {
                   <p class="text-xs text-gray-500">Learn how to care for your products</p>
                 </div>
               </NuxtLink>
-              <!-- Service Request - hidden until /api routing fixed; page still at /service-request -->
-              <!-- <NuxtLink
+              <NuxtLink
                 to="/service-request"
                 class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="closeCareDropdown"
@@ -316,7 +315,7 @@ const closeBusinessDropdown = () => {
                   <span class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">Service Request</span>
                   <p class="text-xs text-gray-500">Get expert appliance support</p>
                 </div>
-              </NuxtLink> -->
+              </NuxtLink>
             </div>
           </div>
         </div>
