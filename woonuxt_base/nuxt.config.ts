@@ -207,6 +207,8 @@ export default defineNuxtConfig({
         },
       },
       WORDPRESS_URL: process.env.WORDPRESS_URL || 'https://be.dragonelectronics.net',
+      /** Sent as X-App-Token on browser form POSTs when WP enforces shared token. Prefer NUXT_PUBLIC_WP_FORM_TOKEN for explicit client bundle control. */
+      WP_FORM_TOKEN: process.env.NUXT_PUBLIC_WP_FORM_TOKEN || process.env.WP_APP_TOKEN || '',
       CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'support@dragonelectronics.net',
       MAPBOX_TOKEN: process.env.MAPBOX_TOKEN || '',
       CURRENCY_SYMBOL: process.env.CURRENCY_SYMBOL || 'Rs',

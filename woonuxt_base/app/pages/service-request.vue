@@ -346,20 +346,7 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-const submitWithTimeout = async (url: string, body: FormData, timeoutMs = 180000): Promise<Response> => {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    return await fetch(url, {
-      method: 'POST',
-      body,
-      signal: controller.signal
-    })
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
+const { submitUrl, wpSubmitFetchInit } = useWpSubmitForm()
 
 const handleSubmit = async () => {
   if (!isFormValid.value) {
@@ -407,21 +394,18 @@ const handleSubmit = async () => {
       }
     }
 
-    const response = await submitWithTimeout('/api/service-request', payload)
-    if (!response.ok) {
-      let errorMessage = 'Failed to submit service request. Please try again later.'
-      try {
-        const errorBody = await response.json()
-        errorMessage = errorBody?.message || errorMessage
-      } catch {
-        // keep fallback message
-      }
-      throw new Error(errorMessage)
-    }
+    const data = await $fetch<{ message?: string }>(submitUrl, {
+      method: 'POST',
+      body: payload,
+      timeout: 180000,
+      ...wpSubmitFetchInit()
+    })
 
-    submitMessage.value = bookingType.value === 'appointment'
-      ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
-      : 'Thank you for contacting Dragon Electronics Service Centre.  Your request for In-Home Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+    submitMessage.value =
+      data?.message ||
+      (bookingType.value === 'appointment'
+        ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+        : 'Thank you for contacting Dragon Electronics Service Centre.  Your request for In-Home Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.')
 
     // Reset form
     form.firstName = customer.value?.firstName || ''
@@ -448,7 +432,12 @@ const handleSubmit = async () => {
     setTimeout(() => { submitMessage.value = '' }, 10000)
     scrollToBookingSection()
   } catch (error: any) {
-    if (error?.name === 'AbortError') {
+    if (
+      error?.name === 'AbortError' ||
+      error?.cause?.name === 'AbortError' ||
+      error?.code === 'ETIMEDOUT' ||
+      error?.cause?.code === 'ETIMEDOUT'
+    ) {
       submitError.value = 'Submission timed out. Please try again in a few moments.'
       return
     }

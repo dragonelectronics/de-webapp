@@ -335,19 +335,7 @@ const formatFileSize = (bytes: number): string => {
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
-const submitWithTimeout = async (url: string, body: FormData, timeoutMs = 180000): Promise<Response> => {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    return await fetch(url, {
-      method: 'POST',
-      body,
-      signal: controller.signal
-    })
-  } finally {
-    clearTimeout(timer)
-  }
-}
+const { submitUrl, wpSubmitFetchInit } = useWpSubmitForm()
 
 const getFileStatus = (index: number): 'uploaded' | 'uploading' | 'pending' => {
   void index
@@ -381,20 +369,16 @@ const handleSubmit = async () => {
       payload.append('file', file, file.name)
     }
 
-    // Call the API endpoint
-    const response = await submitWithTimeout('/api/careers', payload)
-    if (!response.ok) {
-      let errorMessage = 'Failed to submit application. Please try again later'
-      try {
-        const errorBody = await response.json()
-        errorMessage = errorBody?.message || errorMessage
-      } catch {
-        // keep fallback message
-      }
-      throw new Error(errorMessage)
-    }
+    const data = await $fetch<{ message?: string }>(submitUrl, {
+      method: 'POST',
+      body: payload,
+      timeout: 180000,
+      ...wpSubmitFetchInit()
+    })
 
-    submitMessage.value = 'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
+    submitMessage.value =
+      data?.message ||
+      'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
     
     // Reset form
     form.fullName = ''
@@ -410,8 +394,17 @@ const handleSubmit = async () => {
       submitMessage.value = ''
     }, 8000)
   } catch (error: any) {
-    if (error?.name === 'AbortError') {
+    if (
+      error?.name === 'AbortError' ||
+      error?.cause?.name === 'AbortError' ||
+      error?.code === 'ETIMEDOUT' ||
+      error?.cause?.code === 'ETIMEDOUT'
+    ) {
       submitError.value = 'Submission timed out. Please try again in a few moments.'
+      return
+    }
+    if (error?.statusCode === 429 || error?.data?.statusCode === 429) {
+      submitError.value = 'Too many attempts in a short time. Please wait around 15 minutes before trying again.'
       return
     }
     submitError.value = error?.data?.message || error?.message || 'Failed to submit application. Please try again later'
