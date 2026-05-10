@@ -381,7 +381,6 @@ const handleSubmit = async () => {
     }
 
     submitMessage.value =
-      data?.message ||
       'Thank you for your application! We will review your CV and contact you if your profile matches our requirements'
     
     // Reset form
