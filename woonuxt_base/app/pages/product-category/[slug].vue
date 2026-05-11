@@ -1,9 +1,10 @@
 <script setup lang="ts">
 definePageMeta({
-  key: (route) => route.fullPath,
+  key: (route) => route.path,
 });
 
 const { setProducts, updateProductList } = useProducts();
+const { isQueryEmpty } = useHelpers();
 const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrderByDropdown: true };
 const route = useRoute();
@@ -26,7 +27,7 @@ watch(
 );
 
 onMounted(() => {
-  updateProductList();
+  if (!isQueryEmpty.value) updateProductList();
 });
 
 watch(
