@@ -1,23 +1,32 @@
 <script setup lang="ts">
+definePageMeta({
+  key: (route) => route.fullPath,
+});
+
 const { setProducts, updateProductList } = useProducts();
-const { isQueryEmpty } = useHelpers();
 const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrderByDropdown: true };
 const route = useRoute();
-const slug = route.params.categorySlug;
+const slug = computed(() => route.params.categorySlug as string);
 
-const { data } = await useAsyncGql('getProducts', { slug });
-const productsInCategory = (data.value?.products?.nodes || []) as Product[];
+const { data } = await useAsyncGql('getProducts', { slug: slug.value });
+const productsInCategory = computed(() => (data.value?.products?.nodes || []) as Product[]);
 
 // Get category info for SEO
-const categoryInfo = productsInCategory[0]?.productCategories?.nodes?.find(
-  (cat) => cat.slug === slug
+const categoryInfo = computed(() => productsInCategory.value[0]?.productCategories?.nodes?.find(
+  (cat) => cat.slug === slug.value,
+));
+
+watch(
+  productsInCategory,
+  (products) => {
+    setProducts(products);
+  },
+  { immediate: true },
 );
 
-setProducts(productsInCategory);
-
 onMounted(() => {
-  if (!isQueryEmpty.value) updateProductList();
+  updateProductList();
 });
 
 watch(
@@ -31,19 +40,19 @@ watch(
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
-  title: `${categoryInfo?.name || 'Products'}`,
-  description: `Shop ${categoryInfo?.name || 'products'} at Dragon Electronics. Browse our range of quality ${categoryInfo?.name?.toLowerCase() || 'products'} available in Mauritius.`,
-  ogTitle: `${categoryInfo?.name || 'Products'}`,
-  ogDescription: `Shop ${categoryInfo?.name || 'products'} at Dragon Electronics. Browse our range of quality ${categoryInfo?.name?.toLowerCase() || 'products'} available in Mauritius.`,
+  title: () => `${categoryInfo.value?.name || 'Products'}`,
+  description: () => `Shop ${categoryInfo.value?.name || 'products'} at Dragon Electronics. Browse our range of quality ${categoryInfo.value?.name?.toLowerCase() || 'products'} available in Mauritius.`,
+  ogTitle: () => `${categoryInfo.value?.name || 'Products'}`,
+  ogDescription: () => `Shop ${categoryInfo.value?.name || 'products'} at Dragon Electronics. Browse our range of quality ${categoryInfo.value?.name?.toLowerCase() || 'products'} available in Mauritius.`,
   twitterCard: 'summary_large_image',
 });
 useHead({
-  link: [{ rel: 'canonical', href: `${baseUrl}/${slug}` }],
+  link: [{ rel: 'canonical', href: `${baseUrl}/${slug.value}` }],
 });
 </script>
 
 <template>
-  <div class="w-[90%] mx-auto" v-if="productsInCategory.length">
+  <div class="w-[90%] mx-auto">
     <div class="flex items-start gap-16">
       <!-- Left Column: Filters (banners are now inside Filters component) -->
       <!-- Filters always rendered - CSS handles mobile (fixed overlay) and desktop (sidebar) positioning -->

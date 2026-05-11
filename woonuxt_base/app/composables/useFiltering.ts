@@ -12,7 +12,27 @@ export function useFiltering() {
   const filterQuery = useState<string>('filter', () => '');
   const categoryTerms = useState<any[]>('categoryTerms', () => []);
 
-  filterQuery.value = route.query.filter as string;
+  const syncFilterQueryFromRoute = (): void => {
+    filterQuery.value = (route.query.filter as string) || '';
+  };
+
+  syncFilterQueryFromRoute();
+
+  const hasRouteSyncWatcher = useState<boolean>('filterRouteSyncWatcher', () => false);
+
+  if (!hasRouteSyncWatcher.value) {
+    hasRouteSyncWatcher.value = true;
+
+    watch(
+      () => [route.path, route.query.filter],
+      () => {
+        const nextFilter = (route.query.filter as string) || '';
+        if (filterQuery.value === nextFilter) return;
+        filterQuery.value = nextFilter;
+        updateProductList();
+      },
+    );
+  }
 
   /**
    * Set category terms for hierarchy resolution
