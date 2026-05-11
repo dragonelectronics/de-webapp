@@ -6,13 +6,6 @@ const selectedOrder = ref(getOrderQuery());
 const orderby = ref(selectedOrder.value.orderBy || 'price');
 const order = ref(selectedOrder.value.order || 'ASC');
 
-// Initialize default sorting if no query parameters exist (replace so Back doesn't need two clicks)
-onMounted(() => {
-  if (!selectedOrder.value.orderBy && !selectedOrder.value.order) {
-    setOrderQuery(orderby.value, order.value, true);
-  }
-});
-
 // Update the URL when the checkbox is changed
 watch([orderby, order], () => {
   setOrderQuery(orderby.value, order.value);

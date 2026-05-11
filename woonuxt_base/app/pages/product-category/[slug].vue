@@ -4,7 +4,6 @@ definePageMeta({
 });
 
 const { setProducts, updateProductList } = useProducts();
-const { isQueryEmpty } = useHelpers();
 const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrderByDropdown: true };
 const route = useRoute();
@@ -22,13 +21,10 @@ watch(
   productsInCategory,
   (products) => {
     setProducts(products);
+    updateProductList();
   },
   { immediate: true },
 );
-
-onMounted(() => {
-  if (!isQueryEmpty.value) updateProductList();
-});
 
 watch(
   () => route.query,

@@ -15,17 +15,16 @@ export function useSorting() {
 
   function setOrderQuery(orderby: string, order?: string, replace = false): void {
     const query = { ...route.query, orderby: orderby ?? undefined, order: order ?? undefined };
+    orderQuery.value = orderby;
     if (replace) {
       router.replace({ query });
     } else {
       router.push({ query });
     }
-    setTimeout(() => {
-      updateProductList();
-    }, 100);
+    updateProductList();
   }
 
-  const isSortingActive = computed<boolean>(() => !!orderQuery.value);
+  const isSortingActive = computed<boolean>(() => !!(route.query.orderby || route.query.order));
 
   // Define a function to order the products
   function sortProducts(products: Product[]): Product[] {
