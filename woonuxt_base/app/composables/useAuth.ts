@@ -15,6 +15,10 @@ export const useAuth = () => {
   const customer = useState<Customer>('customer', () => ({ billing: {}, shipping: {} }));
   const viewer = useState<Viewer | null>('viewer', () => null);
   const isPending = useState<boolean>('isPending', () => false);
+  // Tracks whether the initial auth/cart bootstrap has finished (success OR failure).
+  // UI loaders should depend on this rather than on data presence, so a stale-cookie
+  // failure on init doesn't leave the loader spinning forever.
+  const isAuthInitialized = useState<boolean>('isAuthInitialized', () => false);
   const orders = useState<Order[] | null>('orders', () => null);
   const downloads = useState<DownloadableItem[] | null>('downloads', () => null);
   const loginClients = useState<LoginClient[] | null>('loginClients', () => null);
@@ -288,6 +292,7 @@ export const useAuth = () => {
     viewer,
     customer,
     isPending,
+    isAuthInitialized,
     orders,
     downloads,
     avatar,

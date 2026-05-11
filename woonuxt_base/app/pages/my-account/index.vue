@@ -1,10 +1,13 @@
 <script lang="ts" setup>
-const { logoutUser, viewer, avatar, isPending } = useAuth();
-const { cart } = useCart();
+const { logoutUser, viewer, avatar, isPending, isAuthInitialized } = useAuth();
 const route = useRoute();
 
 const activeTab = computed(() => route.query.tab || 'my-details');
-const showLoader = computed(() => !cart.value && !viewer.value);
+// Show the loader until the auth/cart bootstrap has finished. This must be
+// driven by the init lifecycle (success OR failure) — NOT by data presence —
+// otherwise a stale-credential failure would leave the loader spinning and
+// the login form unmounted.
+const showLoader = computed(() => !isAuthInitialized.value);
 
 useSeoMeta({
   title: `My Account`,
