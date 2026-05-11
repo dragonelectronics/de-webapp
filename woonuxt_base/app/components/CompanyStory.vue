@@ -1,22 +1,20 @@
 <template>
   <div class="company-story">
-      <!-- Hero Banner -->
+      <!-- Hero Banner: YouTube background (preconnect in script) -->
       <section class="relative h-screen w-full overflow-hidden">
-        <img 
-          src="/images/about-us/banner-about_Mobile.png" 
-          alt="Dragon Electronics"
-          loading="eager"
-          fetchpriority="high"
-          class="w-full h-full object-cover hero-image md:hidden"
-        >
-        <img 
-          src="/images/about-us/banner-about_Desktop.jpg" 
-          alt="Dragon Electronics"
-          loading="eager"
-          fetchpriority="high"
-          class="hidden md:block w-full h-full object-cover hero-image"
-        >
-      <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 flex items-center justify-center">
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          <iframe
+            :src="heroYoutubeEmbedSrc"
+            title="Dragon Electronics — about us background video"
+            class="hero-youtube-iframe"
+            loading="eager"
+            fetchpriority="high"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+      <div class="absolute inset-0 z-10 bg-gradient-to-b from-black/50 to-black/30 flex items-center justify-center">
         <div class="text-center text-white px-4 animate-fade-in">
           <h1 class="text-5xl md:text-7xl font-bold mb-4">60 Years of Excellence</h1>
           <p class="text-xl md:text-2xl max-w-2xl mx-auto">The Dragon Electronics Story</p>
@@ -182,6 +180,32 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+
+/** YouTube watch URL: https://youtu.be/4-gHtKSzBRQ — embed needs playlist=id for loop */
+const HERO_YOUTUBE_VIDEO_ID = '4-gHtKSzBRQ'
+
+const heroYoutubeEmbedSrc = computed(() => {
+  const p = new URLSearchParams({
+    autoplay: '1',
+    mute: '1',
+    controls: '0',
+    playsinline: '1',
+    modestbranding: '1',
+    rel: '0',
+    loop: '1',
+    playlist: HERO_YOUTUBE_VIDEO_ID,
+  })
+  return `https://www.youtube.com/embed/${HERO_YOUTUBE_VIDEO_ID}?${p.toString()}`
+})
+
+useHead({
+  link: [
+    { rel: 'preconnect', href: 'https://www.youtube.com' },
+    { rel: 'preconnect', href: 'https://www.google.com' },
+    { rel: 'preconnect', href: 'https://i.ytimg.com' },
+    { rel: 'dns-prefetch', href: 'https://googlevideo.com' },
+  ],
+})
 
 // Complete timeline from company history document
 const milestones = ref([
@@ -404,18 +428,17 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* Ken Burns zoom out effect for hero image */
-@keyframes ken-burns-zoom-out {
-  from {
-    transform: scale(1.15);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-.hero-image {
-  animation: ken-burns-zoom-out 25s ease-out forwards;
+/* Cover viewport with 16:9 YouTube embed (standard “background video” pattern) */
+.hero-youtube-iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100vh;
+  min-width: 177.78vh;
+  transform: translate(-50%, -50%);
+  border: 0;
 }
 
 /* Animation for hero text */

@@ -2,22 +2,21 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   if (!import.meta.env.SSR) {
     const { storeSettings } = useAppConfig();
     const { clearAllCookies, clearAllLocalStorage, getDomain } = useHelpers();
-    
-    const refreshSessionToken = async () => {
-      try {
-        const { refreshCart } = useCart();
-        const success = await refreshCart();
-        if (success) {
-          console.log('Session token refreshed successfully');
-          return true;
-        }
-        return false;
-      } catch (error) {
-        console.warn('Failed to refresh session token:', error);
-        return false;
-      }
+    const { isAuthInitialized } = useAuth();
+
+    /**
+     * Detects whether the current browser has any cookie that implies the user
+     * was previously authenticated (a JWT issued by WPGraphQL JWT). The
+     * `nuxt-graphql-client` module stores the token under `gql:<clientName>`,
+     * so the presence of any `gql:` cookie is our signal. The
+     * `woocommerce-session` cookie is intentionally NOT used here because guest
+     * users also receive one.
+     */
+    const hadAuthCookie = (): boolean => {
+      if (typeof document === 'undefined') return false;
+      return document.cookie.split(';').some((c) => c.trim().startsWith('gql:'));
     };
-    
+
     const sessionToken = useCookie('woocommerce-session', { domain: getDomain(window.location.href) });
     if (sessionToken.value) useGqlHeaders({ 'woocommerce-session': `Session ${sessionToken.value}` });
 
@@ -54,65 +53,37 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       initialised = true;
 
       const { refreshCart } = useCart();
-      const success: boolean = await refreshCart();
 
-      useGqlError(async (err: any) => {
+      // Generic safety-net for runtime GraphQL errors that surface AFTER init.
+      // We don't try to enumerate every WP/JWT error string here — that approach
+      // is brittle (any new error variant leaves stale cookies in place and
+      // wedges the UI). Recovery on init is handled by the retry block below.
+      useGqlError((err: any) => {
         const errorMessage = err?.gqlErrors?.[0]?.message;
-        console.warn('GraphQL error detected:', errorMessage);
-        
-        // Handle JWT issuer mismatch - this is a configuration issue, not an auth failure
-        // Don't clear cookies for this as the user just logged in successfully
-        if (errorMessage?.includes('The iss do not match with this server')) {
-          console.error('JWT issuer mismatch detected. This is a server configuration issue.');
-          console.error('The token issuer does not match the allowed domains. Please check WordPress JWT issuer settings.');
-          // Don't clear cookies - this is a config issue, not an auth failure
-          return;
-        }
-        
-        // Handle actual session token errors (invalid or expired tokens)
-        const sessionErrors = ['Invalid session token', 'Session expired'];
-        if (sessionErrors.some(error => errorMessage?.includes(error))) {
-          console.log('Attempting to refresh session token...');
-          
-          // Try to refresh the session token
-          const refreshSuccess = await refreshSessionToken();
-          
-          if (refreshSuccess) {
-            console.log('Session token refreshed, retrying request...');
-            // The request should be retried automatically by the GraphQL client
-            return;
-          } else {
-            console.warn('Failed to refresh session token, clearing auth data');
-            clearAllCookies();
-            clearAllLocalStorage();
-            // Don't reload immediately - let the user continue
-            return;
-          }
-        }
-        
-        // Handle other critical errors that require a reload
-        const criticalErrors = ['Server configuration error', 'Database connection failed'];
-        if (criticalErrors.some(error => errorMessage?.includes(error))) {
-          console.error('Critical error detected, reloading page:', errorMessage);
-          clearAllCookies();
-          clearAllLocalStorage();
-          window.location.reload();
-        }
+        if (errorMessage) console.warn('GraphQL error detected:', errorMessage);
       });
 
-      if (!success) {
-        console.warn('Cart initialization failed, attempting to refresh session...');
-        
-        // Try to refresh session token if cart initialization failed
-        const refreshSuccess = await refreshSessionToken();
-        
-        if (!refreshSuccess) {
-          console.warn('Session refresh failed, continuing without cart data');
-          // Don't clear cookies here - let the error handler deal with it
-          // The user can still use the site, just without cart data initially
-        } else {
-          console.log('Session refreshed, cart should work now');
+      try {
+        const hadAuth = hadAuthCookie();
+        const success: boolean = await refreshCart();
+
+        // If the first refresh failed AND we had an auth cookie present, assume
+        // the credential is stale (JWT secret rotated, token expired, WP session
+        // table changed across deploy, etc.) and recover by clearing local auth
+        // data and retrying as a guest. This keeps the UI usable even if the
+        // exact error string isn't one we recognise.
+        if (!success && hadAuth) {
+          console.warn('Initial cart refresh failed with auth cookie present — clearing stale credentials and retrying as guest.');
+          clearAllCookies();
+          clearAllLocalStorage();
+          await refreshCart();
         }
+      } catch (error) {
+        console.error('Unexpected error during store initialisation:', error);
+      } finally {
+        // Always flip this flag, even on failure, so any UI gated on auth
+        // bootstrap completion (e.g. the /my-account loader) will resolve.
+        isAuthInitialized.value = true;
       }
     }
 
