@@ -4,10 +4,12 @@ WORKDIR /app
 
 ARG GQL_HOST=https://be.dragonelectronics.mu/graphql
 ARG APP_HOST=https://dragonelectronics.mu
+ARG WORDPRESS_URL=https://be.dragonelectronics.mu
 ARG GTAG_ID=G-GNZ2S6L13B
 ENV GQL_HOST=$GQL_HOST
 ENV APP_HOST=$APP_HOST
 ENV GTAG_ID=$GTAG_ID
+ENV WORDPRESS_URL=$WORDPRESS_URL
 
 COPY package.json package-lock.json ./
 
