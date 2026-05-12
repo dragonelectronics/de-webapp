@@ -88,85 +88,69 @@
         <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
           Explore our comprehensive range of digital signage solutions tailored for every business need
         </p>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
-          <a href="#standard" class="group bg-[#F5F1E8] rounded-xl overflow-hidden hover:shadow-lg transition-all">
-            <div class="aspect-[4/3] relative">
-              <NuxtImg 
-                src="/images/business/DigitalSignage/standard.jpg" 
-                alt="Standard Signage"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
+        <div class="relative w-full xl:mx-auto xl:w-4/5">
+          <div class="flex items-center gap-2 md:gap-3">
+            <button
+              type="button"
+              class="signage-ds-nav-prev shrink-0 rounded-full p-1.5 transition-colors hover:bg-gray-100 md:p-2"
+              aria-label="Previous signage options"
+            >
+              <Icon name="ion:chevron-back" class="h-5 w-5 text-gray-600 md:h-6 md:w-6" />
+            </button>
+
+            <div class="min-w-0 flex-1 overflow-hidden">
+              <Swiper
+                :modules="[Navigation]"
+                slides-per-view="auto"
+                :space-between="16"
+                :grab-cursor="true"
+                :watch-overflow="true"
+                class="signage-ds-swiper"
+                :breakpoints="{
+                  640: { spaceBetween: 18 },
+                  1024: { spaceBetween: 20 },
+                }"
+                :navigation="{
+                  prevEl: '.signage-ds-nav-prev',
+                  nextEl: '.signage-ds-nav-next',
+                }"
+              >
+                <SwiperSlide
+                  v-for="option in signageOptions"
+                  :key="option.href"
+                  class="signage-ds-slide"
+                >
+                  <a
+                    :href="option.href"
+                    class="group block w-full overflow-hidden rounded-xl bg-[#F5F1E8] shadow-sm transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    <div class="relative block w-full overflow-hidden aspect-[4/3]">
+                      <img
+                        :src="option.image"
+                        :alt="option.title"
+                        class="absolute inset-0 block h-full w-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="px-3 py-3">
+                      <h3 class="line-clamp-2 text-center text-sm font-bold leading-snug text-gray-900 transition-colors group-hover:text-primary sm:text-base">
+                        {{ option.title }}
+                      </h3>
+                    </div>
+                  </a>
+                </SwiperSlide>
+              </Swiper>
             </div>
-            <div class="p-4 text-center">
-              <h3 class="font-bold text-gray-900 group-hover:text-primary transition-colors">Standard Signage</h3>
-            </div>
-          </a>
-          <a href="#window" class="group bg-[#F5F1E8] rounded-xl overflow-hidden hover:shadow-lg transition-all">
-            <div class="aspect-[4/3] relative">
-              <NuxtImg 
-                src="/images/business/DigitalSignage/window-facing.jpg" 
-                alt="Window Facing"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 text-center">
-              <h3 class="font-bold text-gray-900 group-hover:text-primary transition-colors">Window Facing</h3>
-            </div>
-          </a>
-          <a href="#indoor" class="group bg-[#F5F1E8] rounded-xl overflow-hidden hover:shadow-lg transition-all">
-            <div class="aspect-[4/3] relative">
-              <NuxtImg 
-                src="/images/business/DigitalSignage/indoor-led.jpg" 
-                alt="Indoor LED"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 text-center">
-              <h3 class="font-bold text-gray-900 group-hover:text-primary transition-colors">Indoor LED</h3>
-            </div>
-          </a>
-          <a href="#outdoor" class="group bg-[#F5F1E8] rounded-xl overflow-hidden hover:shadow-lg transition-all">
-            <div class="aspect-[4/3] relative">
-              <NuxtImg 
-                src="/images/business/DigitalSignage/outdoor-led.jpg" 
-                alt="Outdoor LED"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 text-center">
-              <h3 class="font-bold text-gray-900 group-hover:text-primary transition-colors">Outdoor LED</h3>
-            </div>
-          </a>
-          <a href="#videowall" class="group bg-[#F5F1E8] rounded-xl overflow-hidden hover:shadow-lg transition-all">
-            <div class="aspect-[4/3] relative">
-              <NuxtImg 
-                src="/images/business/DigitalSignage/_video-wall.jpg" 
-                alt="Video Wall"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 text-center">
-              <h3 class="font-bold text-gray-900 group-hover:text-primary transition-colors">Video Wall</h3>
-            </div>
-          </a>
-          <a href="#webos" class="group bg-[#F5F1E8] rounded-xl overflow-hidden hover:shadow-lg transition-all">
-            <div class="aspect-[4/3] relative">
-              <NuxtImg 
-                src="/images/business/DigitalSignage/webos-box.jpg" 
-                alt="webOS Box"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 text-center">
-              <h3 class="font-bold text-gray-900 group-hover:text-primary transition-colors">webOS Box</h3>
-            </div>
-          </a>
+
+            <button
+              type="button"
+              class="signage-ds-nav-next shrink-0 rounded-full p-1.5 transition-colors hover:bg-gray-100 md:p-2"
+              aria-label="Next signage options"
+            >
+              <Icon name="ion:chevron-forward" class="h-5 w-5 text-gray-600 md:h-6 md:w-6" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -226,7 +210,7 @@
                   class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors text-sm"
                 >
                   <Icon name="ion:download-outline" class="w-4 h-4" />
-                  110" UM5K
+                  110"
                 </a>
               </div>
             </div>
@@ -425,7 +409,7 @@
     </section>
 
     <!-- SuperSign CMS Section -->
-    <section class="py-12 md:py-16 lg:py-20">
+    <section id="supersign" class="py-12 md:py-16 lg:py-20">
       <div class="container px-4 mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div class="order-2 lg:order-1 aspect-[4/3] overflow-hidden">
@@ -490,6 +474,27 @@
 </template>
 
 <script setup lang="ts">
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { Navigation } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+
+interface SignageOption {
+  title: string;
+  image: string;
+  href: string;
+}
+
+const signageOptions: SignageOption[] = [
+  { title: 'Standard Signage', image: '/images/business/DigitalSignage/standard.jpg', href: '#standard' },
+  { title: 'Window Facing', image: '/images/business/DigitalSignage/window-facing.jpg', href: '#window' },
+  { title: 'Indoor LED', image: '/images/business/DigitalSignage/indoor-led.jpg', href: '#indoor' },
+  { title: 'Outdoor LED', image: '/images/business/DigitalSignage/outdoor-led.jpg', href: '#outdoor' },
+  { title: 'Video Wall', image: '/images/business/DigitalSignage/_video-wall.jpg', href: '#videowall' },
+  { title: 'webOS Box', image: '/images/business/DigitalSignage/webos-box.jpg', href: '#webos' },
+  { title: 'SuperSign CMS', image: '/images/business/DigitalSignage/supersign-cms.jpg', href: '#supersign' },
+];
+
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
@@ -519,5 +524,16 @@ html {
 /* Add smooth scroll offset for fixed header */
 section[id] {
   scroll-margin-top: 100px;
+}
+
+/* Fixed-width slides with a partial next-card peek; cards keep a uniform 4:3 image crop. */
+.signage-ds-swiper :deep(.swiper-slide.signage-ds-slide) {
+  width: clamp(10.5rem, 38vw, 13.75rem) !important;
+  height: auto !important;
+  align-self: flex-start;
+}
+
+.signage-ds-swiper :deep(.swiper-wrapper) {
+  align-items: flex-start !important;
 }
 </style>
