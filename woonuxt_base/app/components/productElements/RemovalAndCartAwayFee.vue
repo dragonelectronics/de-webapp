@@ -47,13 +47,14 @@
               type="checkbox"
               class="w-4 h-4 text-accent bg-gray-100 border-gray-300 rounded focus:ring-accent focus:ring-2"
             />
-            <span class="text-sm text-gray-900">Cart Away Fee</span>
+            <span class="text-sm text-gray-900">Cart Away Fee ONLY</span>
           </div>
           <span class="text-sm font-semibold text-accent">{{ formatPrice(fees.cartaway_fee!) }}</span>
         </label>
       </div>
       <p class="text-xs text-gray-500 mt-3">
-        We offer a cart away service for the removal of your old appliance. This service is optional and fees apply when selected.
+        Removal* is not applicable for this product. We offer a Cart Away service only.
+       *Removal service is available for Air Conditioners ONLY.
       </p>
     </div>
   </div>

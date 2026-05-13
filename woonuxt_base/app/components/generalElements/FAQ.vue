@@ -71,7 +71,7 @@ const faqData = ref<FAQItem[]>([
   {
     id: '7',
     question: 'What payment method do you accept?',
-    answer: 'We accept multiple payment methods both online and in-store. You can pay via Juice, Internet Banking [SBM and MCB], as well as credit facilities through Rogers Capital.For more details, please <a href="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0"> Customer Relationship Team</a>.',
+    answer: 'We accept multiple payment methods both online and in-store. You can pay via Juice, Internet Banking [SBM and MCB], as well as credit facilities through Rogers Capital. For more details, please <a href="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0"> Customer Relationship Team</a>.',
     category: 'Order & Payment'
   },
   // Return and Exchange
