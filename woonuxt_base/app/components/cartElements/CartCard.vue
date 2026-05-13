@@ -27,6 +27,7 @@ const moveToWishList = () => {
 </script>
 
 <template>
+  <li class="list-none shrink-0">
   <SwipeCard @remove="removeItem">
     <div v-if="productType" class="flex items-center gap-3 group">
       <NuxtLink :to="productSlug">
@@ -103,4 +104,5 @@ const moveToWishList = () => {
       </div>
     </div>
   </div>
+  </li>
 </template>
