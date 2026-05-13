@@ -109,13 +109,16 @@ const payNow = async () => {
       }
 
       const cleanPhone = rcfPhone.value.replace(/[^0-9]/g, '');
-      
+      // RCF reads NIC from allowed order meta keys (billing_id_number, nic, etc.) — not rcf_nic
       orderInput.value.metaData = orderInput.value.metaData.filter(
-        meta => meta.key !== 'rcf_phone' && meta.key !== 'rcf_nic'
+        meta =>
+          meta.key !== 'rcf_phone' &&
+          meta.key !== 'rcf_nic' &&
+          meta.key !== 'billing_id_number'
       );
-      
+
       orderInput.value.metaData.push({ key: 'rcf_phone', value: cleanPhone });
-      orderInput.value.metaData.push({ key: 'rcf_nic', value: rcfNic.value.trim() });
+      orderInput.value.metaData.push({ key: 'billing_id_number', value: rcfNic.value.trim() });
       orderInput.value.metaData.push({ key: 'payment_type', value: 'rogers_capital' });
       
       // Set to not paid initially, RCF will handle payment completion
