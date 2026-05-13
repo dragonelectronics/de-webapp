@@ -227,6 +227,7 @@ const stores = [
     address: "Ground Floor Dragon House, Pump Road, Roche Bois, Mauritius 11601",
     phone: "+230 206-1888",
     whatsapp: "+230 5961-1888",
+    mapUrl: "https://maps.app.goo.gl/TzsPeWrtjkLDb3Ww9",
     coordinates: [57.50619478538083, -20.153618870432652] as [number, number],
     imageUrl: "/images/storefronts/SC/Service-Centre-web.jpg",
     openingHours: [
