@@ -169,7 +169,7 @@ const jobPositions: JobPosition[] = [
     location: 'Head Office (Mauritius)',
     type: 'Full Time',
     description:
-      'We are looking for a reliable and detail-oriented Assistant Accountant to support our Account Dept at the Head Office',
+      'We are looking for a reliable and detail-oriented Assistant Accountant to support our Account Department at the Head Office',
     keyResponsibilities: [
       'Thorough understanding of bookkeeping practices and procedures',
       'Allocate expenditures to correct accounts',
