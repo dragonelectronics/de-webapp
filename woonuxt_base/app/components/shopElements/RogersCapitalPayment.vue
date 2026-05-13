@@ -83,19 +83,32 @@ const { customer } = useAuth();
 const phoneError = ref('');
 const nicError = ref('');
 
-// Pre-populate phone number from customer data if available
+function nicFromCustomerMeta(): string {
+  const meta = customer.value?.metaData;
+  if (!meta?.length) return '';
+  const row = meta.find((m) => m.key === 'billing_id_number' || m.key === '_billing_id_number' || m.key === 'nic');
+  return row?.value?.trim() ?? '';
+}
+
+// Pre-populate phone + NIC from account when logged in (Customer fragment includes metaData)
 onMounted(() => {
   if (customer.value?.billing?.phone) {
     let cleanPhone = customer.value.billing.phone.replace(/[^0-9]/g, '');
-    // Remove +230 country code if present
     if (cleanPhone.startsWith('230')) {
       cleanPhone = cleanPhone.slice(3);
     }
     if (cleanPhone.length === 8 && cleanPhone.startsWith('5')) {
       phone.value = cleanPhone;
-      validatePhoneNumber();
     }
   }
+
+  const savedNic = nicFromCustomerMeta();
+  if (savedNic) {
+    nic.value = savedNic;
+  }
+
+  validatePhoneNumber();
+  validateNicField();
 });
 
 const paymentMethod = {
@@ -135,11 +148,6 @@ const validateNicField = () => {
 
 watch(phone, () => validatePhoneNumber());
 watch(nic, () => validateNicField());
-
-onMounted(() => {
-  validatePhoneNumber();
-  validateNicField();
-});
 </script>
 
 <style lang="postcss" scoped>
