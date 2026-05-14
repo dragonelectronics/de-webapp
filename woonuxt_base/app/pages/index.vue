@@ -85,13 +85,6 @@ const brands = computed(() => {
 
 const { baseUrl } = useAppConfig();
 
-/** Custom hero strip under main carousel — assets in `public/images/hero/under_carousel/`. Add `href` for links. */
-const homePromoSlides = [
-  { src: '/images/hero/under_carousel/MS5744IXA_MD.webp', alt: 'MS5744IXA' },
-  { src: '/images/hero/under_carousel/PCN641TIXA_MD.webp', alt: 'PCN641TIXA' },
-  { src: '/images/hero/under_carousel/CERTOSAIXA60_MD.webp', alt: 'CERTOSAIXA60' },
-];
-
 useSeoMeta({
   title: `Home`,
   ogTitle: siteName,
@@ -126,7 +119,6 @@ useHead({
   </div>
   <HeroBannerCarouselV2 />
 
-  <HomePromoImageCards :slides="homePromoSlides" />
 
   <ProductCategories />
 
