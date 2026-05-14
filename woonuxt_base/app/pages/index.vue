@@ -1,16 +1,34 @@
 <script lang="ts" setup>
 const { siteName, description, shortDescription, siteImage } = useAppConfig();
 
-// Fire all data fetches in parallel (categories, brands, 6 carousels)
+/** GraphQL returns products by `orderby` (default DATE), not by `include` list order. */
+function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], include: number[]): T[] {
+  const rank = new Map(include.map((id, i) => [id, i]));
+  return [...nodes].sort((a, b) => {
+    const ra = rank.get(a.databaseId ?? -1) ?? 999;
+    const rb = rank.get(b.databaseId ?? -1) ?? 999;
+    return ra - rb;
+  });
+}
+
+const carousel1Ids = [174, 555, 517, 587];
+const carousel2Ids = [724, 694, 720];
+const carousel3Ids = [38, 2007, 1380];
+const carousel4Ids = [628, 2101, 84];
+const carousel5Ids = [582, 576, 562];
+const carousel6Ids = [673, 2521, 519];
+const carousel7Ids = [2423, 643, 685];
+
+// Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: [174, 555, 517,587], first: 4 });
-const carousel2Promise = useAsyncGql('getProducts', { include: [724, 694, 720], first: 3 });
-const carousel3Promise = useAsyncGql('getProducts', { include: [38, 2007, 1380], first: 3 });
-const carousel4Promise = useAsyncGql('getProducts', { include: [628, 2101, 84], first: 3 });
-const carousel5Promise = useAsyncGql('getProducts', { include: [582, 576, 562], first: 3 });
-const carousel6Promise = useAsyncGql('getProducts', { include: [673, 2521, 519], first: 3 });
-const carousel7Promise = useAsyncGql('getProducts', { include: [2423, 643, 685], first: 3 });
+const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 4 });
+const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
+const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
+const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
+const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 3 });
+const carousel6Promise = useAsyncGql('getProducts', { include: carousel6Ids, first: 3 });
+const carousel7Promise = useAsyncGql('getProducts', { include: carousel7Ids, first: 3 });
 
 const [
   { data, error: categoriesError },
@@ -28,13 +46,13 @@ const [
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
-const carousel1 = computed(() => c1Data.value?.products?.nodes || []);
-const carousel2 = computed(() => c2Data.value?.products?.nodes || []);
-const carousel3 = computed(() => c3Data.value?.products?.nodes || []);
-const carousel4 = computed(() => c4Data.value?.products?.nodes || []);
-const carousel5 = computed(() => c5Data.value?.products?.nodes || []);
-const carousel6 = computed(() => c6Data.value?.products?.nodes || []);
-const carousel7 = computed(() => c7Data.value?.products?.nodes || []);
+const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
+const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
+const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
+const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
+const carousel5 = computed(() => orderNodesByInclude(c5Data.value?.products?.nodes || [], carousel5Ids));
+const carousel6 = computed(() => orderNodesByInclude(c6Data.value?.products?.nodes || [], carousel6Ids));
+const carousel7 = computed(() => orderNodesByInclude(c7Data.value?.products?.nodes || [], carousel7Ids));
 
 if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
