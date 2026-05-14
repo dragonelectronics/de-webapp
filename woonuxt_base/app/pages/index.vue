@@ -1,14 +1,15 @@
 <script lang="ts" setup>
 const { siteName, description, shortDescription, siteImage } = useAppConfig();
 
-// Fire all data fetches in parallel (categories, brands, 5 carousels)
+// Fire all data fetches in parallel (categories, brands, 6 carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: [724, 717, 720, 700], first: 4 });
-const carousel2Promise = useAsyncGql('getProducts', { include: [734, 615, 607, 583], first: 4 });
-const carousel3Promise = useAsyncGql('getProducts', { include: [40, 44, 2058], first: 3 });
-const carousel4Promise = useAsyncGql('getProducts', { include: [174, 587, 555], first: 3 });
-const carousel5Promise = useAsyncGql('getProducts', { include: [682, 2521, 538], first: 3 });
+const carousel1Promise = useAsyncGql('getProducts', { include: [174, 555, 587, 517 ], first: 4 });
+const carousel2Promise = useAsyncGql('getProducts', { include: [724, 694, 720], first: 3 });
+const carousel3Promise = useAsyncGql('getProducts', { include: [38, 2007, 1380], first: 3 });
+const carousel4Promise = useAsyncGql('getProducts', { include: [628, 2101, 84], first: 3 });
+const carousel5Promise = useAsyncGql('getProducts', { include: [582, 576, 562], first: 3 });
+const carousel6Promise = useAsyncGql('getProducts', { include: [673, 2521, 519], first: 3 });
 
 const [
   { data, error: categoriesError },
@@ -18,9 +19,10 @@ const [
   { data: c3Data },
   { data: c4Data },
   { data: c5Data },
+  { data: c6Data },
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise, carousel5Promise,
+  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise, carousel5Promise, carousel6Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
@@ -29,6 +31,7 @@ const carousel2 = computed(() => c2Data.value?.products?.nodes || []);
 const carousel3 = computed(() => c3Data.value?.products?.nodes || []);
 const carousel4 = computed(() => c4Data.value?.products?.nodes || []);
 const carousel5 = computed(() => c5Data.value?.products?.nodes || []);
+const carousel6 = computed(() => c6Data.value?.products?.nodes || []);
 
 
 if (categoriesError.value) {
@@ -180,14 +183,11 @@ useHead({
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel5" card-type="alternate" />
     </section>
-<!-- 
-    <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
-      <Banner 
-        image-src="/images/hero/SOLARDOM_AFBUYNOW.webp"
-        alt="S65TR"
-        class="rounded-[140px]"
-      />
-    </NuxtLink> -->
+
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel6" card-type="alternate" />
+    </section>
+
         </main>
 </template>
 

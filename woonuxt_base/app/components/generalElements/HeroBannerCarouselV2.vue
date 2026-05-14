@@ -9,19 +9,19 @@
               <!-- Slide 1: September Pick -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/VENEZIA_AFBUYNOW.webp')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/50UA85006LA_MD.webp')"></div>
               </div>
 
               <!-- Slide 2: Air Conditioner Promo -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/FALCON_AFBUYNOW.webp')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/S30A_MD.webp')"></div>
               </div>
 
               <!-- Slide 3: WhatsApp Support -->
               <div class="swiper-slide relative">
                 <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/MD16GQSA1_AFBUYNOW.webp')"></div>
+                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/XL7T_MD.webp')"></div>
                 
               </div>
             </div>
@@ -70,8 +70,8 @@
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
           <!-- Top: Rogers Capital Banner -->
           <div 
-            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#233870] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px]"
-            style="background-image: url('/images/hero/ROGERS_CAPITAL_02.webp')"
+            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#e1574f] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px]"
+            style="background-image: url('/images/hero/BOUNCE_MD.webp')"
           >
           </div>
   
@@ -94,8 +94,8 @@
           <!-- Bottom: WhatsApp Banner -->
           <div class="flex-1">
             <Banner
-              image-src="/images/hero/CAREANDMAINTENANCE_AFBUYNOW.avif"
-              alt="Care and Maintenance videos — extend your appliances' lifespan"
+              image-src="/images/hero/MS3032JAS_MD.webp"
+              alt="MS3032JAS Mothers Day Promo"
               content-position="center"
               vertical-align="bottom"
               text-color="light"
