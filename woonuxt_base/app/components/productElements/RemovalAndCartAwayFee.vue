@@ -53,8 +53,7 @@
         </label>
       </div>
       <p class="text-xs text-gray-500 mt-3">
-        Removal* is not applicable for this product. We offer a Cart Away service only.
-       *Removal service is available for Air Conditioners ONLY.
+        Removal is not applicable for this product. We offer a Cart Away service only.
       </p>
     </div>
   </div>
