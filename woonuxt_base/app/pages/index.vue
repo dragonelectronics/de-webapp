@@ -30,6 +30,7 @@ const carousel3 = computed(() => c3Data.value?.products?.nodes || []);
 const carousel4 = computed(() => c4Data.value?.products?.nodes || []);
 const carousel5 = computed(() => c5Data.value?.products?.nodes || []);
 
+
 if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
 }
@@ -81,6 +82,13 @@ const brands = computed(() => {
 
 const { baseUrl } = useAppConfig();
 
+/** Custom hero strip under main carousel — assets in `public/images/hero/under_carousel/`. Add `href` for links. */
+const homePromoSlides = [
+  { src: '/images/hero/under_carousel/PCN641TIXA_MD.webp', alt: 'PCN641TIXA' },
+  { src: '/images/hero/under_carousel/MS5744IXA_MD.webp', alt: 'MS5744IXA' },
+  { src: '/images/hero/under_carousel/CERTOSAIXA60_MD.webp', alt: 'CERTOSAIXA60' },
+];
+
 useSeoMeta({
   title: `Home`,
   ogTitle: siteName,
@@ -114,6 +122,8 @@ useHead({
       >
   </div>
   <HeroBannerCarouselV2 />
+
+  <HomePromoImageCards :slides="homePromoSlides" />
 
   <ProductCategories />
 
@@ -170,7 +180,14 @@ useHead({
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel5" card-type="alternate" />
     </section>
-
+<!-- 
+    <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
+      <Banner 
+        image-src="/images/hero/SOLARDOM_AFBUYNOW.webp"
+        alt="S65TR"
+        class="rounded-[140px]"
+      />
+    </NuxtLink> -->
         </main>
 </template>
 
