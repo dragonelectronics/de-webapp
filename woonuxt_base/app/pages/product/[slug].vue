@@ -39,6 +39,18 @@ if (!data.value?.product) {
 }
 
 const product = ref<Product>(data?.value?.product);
+
+// Temporary: confirm GraphQL meta is present (remove before prod)
+watch(
+  () => product.value?.metaData,
+  (meta) => {
+    if (!import.meta.client || !Array.isArray(meta)) return;
+    const keys = meta.map((m: { key?: string }) => m?.key).filter((k): k is string => Boolean(k));
+    console.log(`[product "${String(product.value?.slug ?? '')}" meta keys]`, keys);
+  },
+  { immediate: true },
+);
+
 const quantity = ref<number>(1);
 const activeVariation = ref<Variation | null>(null);
 const activeTab = ref<number>(0); // 0 for features, 1 for specs
@@ -331,13 +343,14 @@ const processedFeaturesHtml = computed(() => {
 });
 
 // Extract full specs HTML blocks from WooCommerce meta data
-// BTUfull, warranty, dimension, weight all contain ready-to-render HTML
+// BTUfull, warranty, dimension, piping_length_elevation_limits, weight all contain ready-to-render HTML
 const productSpecsHtml = computed(() => {
   const metaData = product.value?.metaData;
   if (!metaData) return {
     btu: null,
     warranty: null,
     dimension: null,
+    pipingLengthElevationLimits: null,
     weight: null,
     refSpecs: null,
     airflowLevel: null,
@@ -346,6 +359,9 @@ const productSpecsHtml = computed(() => {
   const btuMeta = metaData.find((meta: any) => meta.key === 'BTUfull');
   const warrantyMeta = metaData.find((meta: any) => meta.key === 'warranty');
   const dimensionMeta = metaData.find((meta: any) => meta.key === 'dimension');
+  const pipingLimitsMeta = metaData.find(
+    (meta: any) => meta.key === 'piping_length_elevation_limits' || meta.key === '_piping_length_elevation_limits',
+  );
   const weightMeta = metaData.find((meta: any) => meta.key === 'weight');
   const refSpecsMeta = metaData.find((meta: any) => meta.key === '_ref_specs' || meta.key === 'ref_specs');
   const airflowLevelMeta = metaData.find((meta: any) => meta.key === '_airflow_level' || meta.key === 'airflow_level');
@@ -354,6 +370,7 @@ const productSpecsHtml = computed(() => {
     btu: btuMeta?.value || null,
     warranty: warrantyMeta?.value || null,
     dimension: dimensionMeta?.value || null,
+    pipingLengthElevationLimits: pipingLimitsMeta?.value || null,
     weight: weightMeta?.value || null,
     refSpecs: refSpecsMeta?.value || null,
     airflowLevel: airflowLevelMeta?.value || null,
@@ -400,6 +417,15 @@ const specsSections = computed(() => {
       label: 'Dimensions',
       icon: 'ph:ruler',
       html: productSpecsHtml.value.dimension as string,
+    });
+  }
+
+  if (productSpecsHtml.value.pipingLengthElevationLimits) {
+    sections.push({
+      key: 'pipingLengthElevationLimits',
+      label: 'Piping Length and Elevation Limits',
+      icon: 'ph:arrows-out-line-vertical',
+      html: productSpecsHtml.value.pipingLengthElevationLimits as string,
     });
   }
 
