@@ -10,6 +10,7 @@ const carousel3Promise = useAsyncGql('getProducts', { include: [38, 2007, 1380],
 const carousel4Promise = useAsyncGql('getProducts', { include: [628, 2101, 84], first: 3 });
 const carousel5Promise = useAsyncGql('getProducts', { include: [582, 576, 562], first: 3 });
 const carousel6Promise = useAsyncGql('getProducts', { include: [673, 2521, 519], first: 3 });
+const carousel7Promise = useAsyncGql('getProducts', { include: [643, 2423, 685], first: 3 });
 
 const [
   { data, error: categoriesError },
@@ -20,9 +21,10 @@ const [
   { data: c4Data },
   { data: c5Data },
   { data: c6Data },
+  { data: c7Data },
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise, carousel5Promise, carousel6Promise,
+  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise, carousel5Promise, carousel6Promise, carousel7Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
@@ -32,7 +34,7 @@ const carousel3 = computed(() => c3Data.value?.products?.nodes || []);
 const carousel4 = computed(() => c4Data.value?.products?.nodes || []);
 const carousel5 = computed(() => c5Data.value?.products?.nodes || []);
 const carousel6 = computed(() => c6Data.value?.products?.nodes || []);
-
+const carousel7 = computed(() => c7Data.value?.products?.nodes || []);
 
 if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
@@ -156,6 +158,11 @@ useHead({
         class="rounded-[140px]"
       />
     </NuxtLink>
+
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel7" card-type="alternate" />
+    </section>
+
     <section class="py-16 container gap-y-4">
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
