@@ -39,6 +39,18 @@ if (!data.value?.product) {
 }
 
 const product = ref<Product>(data?.value?.product);
+
+// Temporary: confirm GraphQL meta is present (remove before prod)
+watch(
+  () => product.value?.metaData,
+  (meta) => {
+    if (!import.meta.client || !Array.isArray(meta)) return;
+    const keys = meta.map((m: { key?: string }) => m?.key).filter((k): k is string => Boolean(k));
+    console.log(`[product "${String(product.value?.slug ?? '')}" meta keys]`, keys);
+  },
+  { immediate: true },
+);
+
 const quantity = ref<number>(1);
 const activeVariation = ref<Variation | null>(null);
 const activeTab = ref<number>(0); // 0 for features, 1 for specs
@@ -118,6 +130,14 @@ const isLastOnDisplay = computed(() => {
   if (!product.value?.metaData) return false;
   const lastOnDisplay = product.value.metaData.find((m: any) => m.key === '_last_on_display');
   return lastOnDisplay?.value === 'yes';
+});
+
+// Same rule as CommunicationTags / product cards (`_limited_stock` ACF meta)
+const isLimitedStockMeta = computed(() => {
+  const meta = product.value?.metaData;
+  if (!meta) return false;
+  const limited = meta.find((m: any) => m.key === '_limited_stock');
+  return limited?.value === 'yes';
 });
 
 const disabledAddToCart = computed(() => {
@@ -331,13 +351,14 @@ const processedFeaturesHtml = computed(() => {
 });
 
 // Extract full specs HTML blocks from WooCommerce meta data
-// BTUfull, warranty, dimension, weight all contain ready-to-render HTML
+// BTUfull, warranty, dimension, piping_length_elevation_limits, weight all contain ready-to-render HTML
 const productSpecsHtml = computed(() => {
   const metaData = product.value?.metaData;
   if (!metaData) return {
     btu: null,
     warranty: null,
     dimension: null,
+    pipingLengthElevationLimits: null,
     weight: null,
     refSpecs: null,
     airflowLevel: null,
@@ -346,6 +367,9 @@ const productSpecsHtml = computed(() => {
   const btuMeta = metaData.find((meta: any) => meta.key === 'BTUfull');
   const warrantyMeta = metaData.find((meta: any) => meta.key === 'warranty');
   const dimensionMeta = metaData.find((meta: any) => meta.key === 'dimension');
+  const pipingLimitsMeta = metaData.find(
+    (meta: any) => meta.key === 'piping_length_elevation_limits' || meta.key === '_piping_length_elevation_limits',
+  );
   const weightMeta = metaData.find((meta: any) => meta.key === 'weight');
   const refSpecsMeta = metaData.find((meta: any) => meta.key === '_ref_specs' || meta.key === 'ref_specs');
   const airflowLevelMeta = metaData.find((meta: any) => meta.key === '_airflow_level' || meta.key === 'airflow_level');
@@ -354,6 +378,7 @@ const productSpecsHtml = computed(() => {
     btu: btuMeta?.value || null,
     warranty: warrantyMeta?.value || null,
     dimension: dimensionMeta?.value || null,
+    pipingLengthElevationLimits: pipingLimitsMeta?.value || null,
     weight: weightMeta?.value || null,
     refSpecs: refSpecsMeta?.value || null,
     airflowLevel: airflowLevelMeta?.value || null,
@@ -400,6 +425,15 @@ const specsSections = computed(() => {
       label: 'Dimensions',
       icon: 'ph:ruler',
       html: productSpecsHtml.value.dimension as string,
+    });
+  }
+
+  if (productSpecsHtml.value.pipingLengthElevationLimits) {
+    sections.push({
+      key: 'pipingLengthElevationLimits',
+      label: 'Piping Length and Elevation Limits',
+      icon: 'ph:arrows-out-line-vertical',
+      html: productSpecsHtml.value.pipingLengthElevationLimits as string,
     });
   }
 
@@ -931,13 +965,21 @@ onMounted(async () => {
                     }"
                   ></span>
                   <span 
+                    class="inline-flex flex-wrap items-center gap-x-2 gap-y-1"
                     :class="{
                       'text-green-600': stockStatus === StockStatusEnum.IN_STOCK,
                       'text-red-600': stockStatus === StockStatusEnum.OUT_OF_STOCK,
                       'text-yellow-600': stockStatus === StockStatusEnum.ON_BACKORDER
                     }"
                   >
-                    <template v-if="stockStatus === StockStatusEnum.IN_STOCK">{{ $t('messages.shop.inStock') }}</template>
+                    <template v-if="stockStatus === StockStatusEnum.IN_STOCK">
+                      <span>{{ $t('messages.shop.inStock') }}</span>
+                      <span
+                        v-if="isLimitedStockMeta"
+                        class="rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide bg-amber-400 text-red-600 shadow-sm">
+                        Limited Stock
+                      </span>
+                    </template>
                     <template v-else-if="stockStatus === StockStatusEnum.OUT_OF_STOCK">
                       {{ $t('messages.shop.outOfStock') }}
                       <span v-if="arrivalDate" class="text-gray-600"> - Arrival on or about {{ arrivalDate }}</span>
