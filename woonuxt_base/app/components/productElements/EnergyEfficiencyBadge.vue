@@ -37,6 +37,7 @@ const iconPath = computed(() => {
     'AAA': 'EnergyAAA.png',
     'A+': 'EnergyAp.png',
     'B': 'EnergyB.png',
+    'B+': 'EnergyBB.png',
     'C': 'EnergyC.png',
     'D': 'EnergyD.png',
     'E': 'EnergyE.png',
