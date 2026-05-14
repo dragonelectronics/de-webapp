@@ -132,6 +132,14 @@ const isLastOnDisplay = computed(() => {
   return lastOnDisplay?.value === 'yes';
 });
 
+// Same rule as CommunicationTags / product cards (`_limited_stock` ACF meta)
+const isLimitedStockMeta = computed(() => {
+  const meta = product.value?.metaData;
+  if (!meta) return false;
+  const limited = meta.find((m: any) => m.key === '_limited_stock');
+  return limited?.value === 'yes';
+});
+
 const disabledAddToCart = computed(() => {
   const isOutOfStock = stockStatus.value === StockStatusEnum.OUT_OF_STOCK;
   const isInvalidType = !type.value;
@@ -957,13 +965,21 @@ onMounted(async () => {
                     }"
                   ></span>
                   <span 
+                    class="inline-flex flex-wrap items-center gap-x-2 gap-y-1"
                     :class="{
                       'text-green-600': stockStatus === StockStatusEnum.IN_STOCK,
                       'text-red-600': stockStatus === StockStatusEnum.OUT_OF_STOCK,
                       'text-yellow-600': stockStatus === StockStatusEnum.ON_BACKORDER
                     }"
                   >
-                    <template v-if="stockStatus === StockStatusEnum.IN_STOCK">{{ $t('messages.shop.inStock') }}</template>
+                    <template v-if="stockStatus === StockStatusEnum.IN_STOCK">
+                      <span>{{ $t('messages.shop.inStock') }}</span>
+                      <span
+                        v-if="isLimitedStockMeta"
+                        class="rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide bg-amber-400 text-red-600 shadow-sm">
+                        Limited Stock
+                      </span>
+                    </template>
                     <template v-else-if="stockStatus === StockStatusEnum.OUT_OF_STOCK">
                       {{ $t('messages.shop.outOfStock') }}
                       <span v-if="arrivalDate" class="text-gray-600"> - Arrival on or about {{ arrivalDate }}</span>
