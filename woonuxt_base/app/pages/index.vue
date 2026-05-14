@@ -4,13 +4,13 @@ const { siteName, description, shortDescription, siteImage } = useAppConfig();
 // Fire all data fetches in parallel (categories, brands, 6 carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: [555, 174, 587, 517 ], first: 4 });
+const carousel1Promise = useAsyncGql('getProducts', { include: [174, 555, 517,587], first: 4 });
 const carousel2Promise = useAsyncGql('getProducts', { include: [724, 694, 720], first: 3 });
 const carousel3Promise = useAsyncGql('getProducts', { include: [38, 2007, 1380], first: 3 });
 const carousel4Promise = useAsyncGql('getProducts', { include: [628, 2101, 84], first: 3 });
 const carousel5Promise = useAsyncGql('getProducts', { include: [582, 576, 562], first: 3 });
 const carousel6Promise = useAsyncGql('getProducts', { include: [673, 2521, 519], first: 3 });
-const carousel7Promise = useAsyncGql('getProducts', { include: [643, 2423, 685], first: 3 });
+const carousel7Promise = useAsyncGql('getProducts', { include: [2423, 643, 685], first: 3 });
 
 const [
   { data, error: categoriesError },
@@ -150,8 +150,8 @@ useHead({
       </div>
     </div>
   </section>
-<!-- 
-    <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
+
+    <!-- <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
       <Banner 
         image-src="/images/hero/SOLARDOM_AFBUYNOW.webp"
         alt="S65TR"
