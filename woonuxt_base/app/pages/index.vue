@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { sortCarouselNodesByDiscountDesc } from '~/composables/useCarouselDiscountSort';
+import { sortCarouselNodesBySalePercentDesc } from '~/composables/useCarouselDiscountSort';
 
 const { siteName, description, shortDescription, siteImage } = useAppConfig();
 
@@ -38,13 +38,13 @@ const [
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
-const carousel1 = computed(() => sortCarouselNodesByDiscountDesc(c1Data.value?.products?.nodes || [], carousel1Ids));
-const carousel2 = computed(() => sortCarouselNodesByDiscountDesc(c2Data.value?.products?.nodes || [], carousel2Ids));
-const carousel3 = computed(() => sortCarouselNodesByDiscountDesc(c3Data.value?.products?.nodes || [], carousel3Ids));
-const carousel4 = computed(() => sortCarouselNodesByDiscountDesc(c4Data.value?.products?.nodes || [], carousel4Ids));
-const carousel5 = computed(() => sortCarouselNodesByDiscountDesc(c5Data.value?.products?.nodes || [], carousel5Ids));
-const carousel6 = computed(() => sortCarouselNodesByDiscountDesc(c6Data.value?.products?.nodes || [], carousel6Ids));
-const carousel7 = computed(() => sortCarouselNodesByDiscountDesc(c7Data.value?.products?.nodes || [], carousel7Ids));
+const carousel1 = computed(() => sortCarouselNodesBySalePercentDesc(c1Data.value?.products?.nodes || [], carousel1Ids));
+const carousel2 = computed(() => sortCarouselNodesBySalePercentDesc(c2Data.value?.products?.nodes || [], carousel2Ids));
+const carousel3 = computed(() => sortCarouselNodesBySalePercentDesc(c3Data.value?.products?.nodes || [], carousel3Ids));
+const carousel4 = computed(() => sortCarouselNodesBySalePercentDesc(c4Data.value?.products?.nodes || [], carousel4Ids));
+const carousel5 = computed(() => sortCarouselNodesBySalePercentDesc(c5Data.value?.products?.nodes || [], carousel5Ids));
+const carousel6 = computed(() => sortCarouselNodesBySalePercentDesc(c6Data.value?.products?.nodes || [], carousel6Ids));
+const carousel7 = computed(() => sortCarouselNodesBySalePercentDesc(c7Data.value?.products?.nodes || [], carousel7Ids));
 
 if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
