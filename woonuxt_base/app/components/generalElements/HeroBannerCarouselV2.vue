@@ -112,17 +112,17 @@
 const heroSlides = [
   {
     image: '/images/hero/50UA85006LA_MD.webp',
-    to: '/tv/lg-50-uhd-ai-4k-smart-tv',
+    to: '/tv/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
     ariaLabel: 'Shop September pick — LG TV',
   },
   {
     image: '/images/hero/S30A_MD.webp',
-    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w',
+    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
     ariaLabel: 'Shop air conditioner promotion',
   },
   {
     image: '/images/hero/XL7T_MD.webp',
-    to: '/audio/xboom-party-speaker/lg-xboom-party-speaker-2-way-3-speaker-250w',
+    to: '/audio/xboom-party-speaker/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
     ariaLabel: 'Contact customer support',
   },
 ] as const
