@@ -66,39 +66,29 @@
         <!-- Right Side - Callout Cards (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
           <!-- Top: Rogers Capital Banner -->
-          <div 
-            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#e1574f] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px]"
-            style="background-image: url('/images/hero/BOUNCE_MD.webp')"
-          >
-          </div>
-  
-          <!-- WhatsApp Banner (commented out) -->
-          <!-- <div 
-            class="mx-4 flex-1 relative overflow-hidden cursor-pointer hover:opacity-90 transition-opacity duration-200 flex items-center justify-center rounded-[3rem] bg-[#25D366] px-6 py-8"
-            @click="handleServiceClick"
-          >
-            <div class="text-center w-full">
-              <h3 class="text-white font-bold text-xl md:text-4xl mb-6 leading-tight">
-                Our Customer Relationship Team is<br>available for live chat
-              </h3>
-              <button class="bg-white rounded-xl px-6 py-3 flex items-center justify-center gap-3 mx-auto hover:bg-gray-50 transition-colors duration-200">
-                <Icon name="ion:logo-whatsapp" size="24" class="text-[#25D366]" />
-                <span class="text-[#25D366] font-bold text-lg">Whatsapp us</span>
-              </button>
-            </div>
-          </div> -->
+          <NuxtLink
+            :to="sideCallouts.bounce.to"
+            :aria-label="sideCallouts.bounce.ariaLabel"
+            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#e1574f] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
+          />
 
-          <!-- Bottom: WhatsApp Banner -->
-          <div class="flex-1">
+          <!-- Bottom: Microwave promo -->
+          <div class="flex-1 relative">
             <Banner
-              image-src="/images/hero/MS3032JAS_MD.webp"
-              alt="MS3032JAS Mothers Day Promo"
+              :image-src="sideCallouts.microwave.image"
+              :alt="sideCallouts.microwave.ariaLabel"
               content-position="center"
               vertical-align="bottom"
               text-color="light"
               full-width-content
               paragraph-dark
               content-below-on-mobile
+            />
+            <NuxtLink
+              :to="sideCallouts.microwave.to"
+              :aria-label="sideCallouts.microwave.ariaLabel"
+              class="absolute inset-0 z-10 block rounded-[3rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
             />
           </div>
         </div>
@@ -126,6 +116,20 @@ const heroSlides = [
     ariaLabel: 'Contact customer support',
   },
 ] as const
+
+/** Edit `to` values for the right-side callout banners. */
+const sideCallouts = {
+  bounce: {
+    image: '/images/hero/BOUNCE_MD.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    ariaLabel: 'Rogers Capital finance offer',
+  },
+  microwave: {
+    image: '/images/hero/MS3032JAS_MD.webp',
+    to: '/microwave/lg-30l-microwave-only-ms3032jas',
+    ariaLabel: 'MS3032JAS Mothers Day Promo',
+  },
+} as const
 
 const swiperContainer = ref<HTMLElement>()
 const swiper = ref<any>(null)
