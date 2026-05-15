@@ -173,12 +173,12 @@ useHead({
       <ProductCarousel :products="carousel7" card-type="alternate" />
     </section>
 
-    <section class="py-16 container gap-y-4">
-      <ProductCarousel :products="carousel1" card-type="alternate" />
-    </section>
-
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel2" card-type="alternate" />
+    </section>
+
+    <section class="py-16 container gap-y-4">
+      <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
     
     <section class="container gap-y-4">
