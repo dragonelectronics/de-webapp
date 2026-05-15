@@ -1,5 +1,6 @@
 import { createResolver } from '@nuxt/kit'
 const { resolve } = createResolver(import.meta.url)
+const siteUrl = (process.env.APP_HOST || 'https://dragonelectronics.mu').replace(/\/$/, '')
 
 export default defineNuxtConfig({
   devtools: { enabled: process.env.NODE_ENV === 'development' },
@@ -46,7 +47,44 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/google-fonts',
     'nuxt-gtag',
+    '@nuxtjs/seo',
   ],
+
+  site: {
+    url: siteUrl,
+    name: 'Dragon Electronics',
+  },
+
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+    exclude: [
+      '/api/**',
+      '/cart',
+      '/checkout',
+      '/checkout/**',
+      '/my-account',
+      '/my-account/**',
+      '/oauth',
+      '/oauth/**',
+      '/order-summary',
+      '/order-summary/**',
+      '/wishlist',
+    ],
+  },
+
+  robots: {
+    sitemap: `${siteUrl}/sitemap.xml`,
+    allow: ['/'],
+    disallow: [
+      '/api',
+      '/cart',
+      '/checkout',
+      '/my-account',
+      '/oauth',
+      '/order-summary',
+      '/wishlist',
+    ],
+  },
 
   gtag: {
     id: process.env.GTAG_ID,
@@ -193,6 +231,7 @@ export default defineNuxtConfig({
     CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'support@dragonelectronics.net',
     WP_APP_TOKEN: process.env.WP_APP_TOKEN || '',
     public: {
+      FRONT_END_URL: (process.env.APP_HOST || 'https://dragonelectronics.mu').replace(/\/$/, ''),
       'graphql-client': {
         clients: {
           default: {
