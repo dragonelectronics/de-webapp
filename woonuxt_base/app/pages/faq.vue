@@ -227,9 +227,9 @@ useHead({
           <p class="text-gray-600 mb-2">
             Can't find what you're looking for?
           </p>
-          <h2 class="text-2xl font-bold text-gray-900 mb-4">
+          <!-- <h2 class="text-2xl font-bold text-gray-900 mb-4">
             Contact our Customer Relationship Team
-          </h2>
+          </h2> -->
           <p class="text-gray-600 mb-6">
             We're here to help you with any question or concern.
           </p>
