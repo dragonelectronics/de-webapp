@@ -6,23 +6,20 @@
         <div class="w-full min-[1024px]:w-1/2 relative">
           <div class="swiper carousel-v2 rounded-t-[60px] overflow-hidden" ref="swiperContainer">
             <div class="swiper-wrapper">
-              <!-- Slide 1: September Pick -->
-              <div class="swiper-slide relative">
-                <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/50UA85006LA_MD.webp')"></div>
-              </div>
-
-              <!-- Slide 2: Air Conditioner Promo -->
-              <div class="swiper-slide relative">
-                <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/S30A_MD.webp')"></div>
-              </div>
-
-              <!-- Slide 3: WhatsApp Support -->
-              <div class="swiper-slide relative">
-                <!-- Background Image -->
-                <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero/XL7T_MD.webp')"></div>
-                
+              <div
+                v-for="(slide, i) in heroSlides"
+                :key="i"
+                class="swiper-slide relative"
+              >
+                <div
+                  class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                  :style="{ backgroundImage: `url('${slide.image}')` }"
+                />
+                <NuxtLink
+                  :to="slide.to"
+                  :aria-label="slide.ariaLabel"
+                  class="absolute inset-0 z-10 block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                />
               </div>
             </div>
           </div>
@@ -102,7 +99,6 @@
               full-width-content
               paragraph-dark
               content-below-on-mobile
-              @button-click="handleCareMaintenanceClick"
             />
           </div>
         </div>
@@ -112,6 +108,25 @@
 </template>
 
 <script setup lang="ts">
+/** Edit `to` values to match your real product/category URLs. */
+const heroSlides = [
+  {
+    image: '/images/hero/50UA85006LA_MD.webp',
+    to: '/tv/lg-50-uhd-ai-4k-smart-tv',
+    ariaLabel: 'Shop September pick — LG TV',
+  },
+  {
+    image: '/images/hero/S30A_MD.webp',
+    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w',
+    ariaLabel: 'Shop air conditioner promotion',
+  },
+  {
+    image: '/images/hero/XL7T_MD.webp',
+    to: '/audio/xboom-party-speaker/lg-xboom-party-speaker-2-way-3-speaker-250w',
+    ariaLabel: 'Contact customer support',
+  },
+] as const
+
 const swiperContainer = ref<HTMLElement>()
 const swiper = ref<any>(null)
 const swiperId = ref<string>('')
@@ -229,9 +244,6 @@ const handleServiceClick = () => {
   navigateTo('/contact')
 }
 
-const handleCareMaintenanceClick = () => {
-  navigateTo('/care-maintenance')
-}
 
 onUnmounted(() => {
   if (progressInterval.value) {
