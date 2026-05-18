@@ -69,7 +69,7 @@
           <NuxtLink
             :to="sideCallouts.bounce.to"
             :aria-label="sideCallouts.bounce.ariaLabel"
-            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#e1574f] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
           />
 
@@ -101,33 +101,33 @@
 /** Edit `to` values to match your real product/category URLs. */
 const heroSlides = [
   {
-    image: '/images/hero/50UA85006LA_MD.webp',
-    to: '/tv/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
-    ariaLabel: 'Shop September pick — LG TV',
+    image: '/images/hero/55QNED70A6A_MD.webp',
+    to: '/tv/lg-55-qned-ai-4k-smart-tv-55qned70a6a',
+    ariaLabel: 'Shop MD pick — LG TV',
   },
   {
-    image: '/images/hero/S30A_MD.webp',
-    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'Shop air conditioner promotion',
+    image: '/images/hero/S65TR_MD.webp',
+    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
+    ariaLabel: 'Shop sound bar promotion',
   },
   {
-    image: '/images/hero/XL7T_MD.webp',
+    image: '/images/hero/XL7T_MD_V2.webp',
     to: '/audio/xboom-party-speaker/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
-    ariaLabel: 'Contact customer support',
+    ariaLabel: 'Shop LG xboom promotion',
   },
 ] as const
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    image: '/images/hero/BOUNCE_MD.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'Rogers Capital finance offer',
+    image: '/images/hero/VENEZIA_MD.webp',
+    to: '/small-appliance/ufesa-coffee-espresso-maker-1400w-venezia',
+    ariaLabel: 'Shop coffee maker promotion',
   },
   microwave: {
-    image: '/images/hero/MS3032JAS_MD.webp',
-    to: '/microwave/lg-30l-microwave-only-ms3032jas',
-    ariaLabel: 'MS3032JAS Mothers Day Promo',
+    image: '/images/hero/VC5420NHT_MD.webp',
+    to: '/vacuum-cleaner/lg-2000w-bagless-vacuum-cleaner-vc5420nht',
+    ariaLabel: 'Vacuum cleaner Mothers Day Promo',
   },
 } as const
 
