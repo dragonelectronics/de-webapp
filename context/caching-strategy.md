@@ -1,5 +1,23 @@
 # Caching Strategy — Learnings & Decisions
 
+## 2026-05-19 — Dev cache reset (Windows PowerShell)
+
+Run from `woonuxt_base` when Nuxt/Vite behaves stale after config or dependency changes:
+
+```powershell
+cd woonuxt_base
+Remove-Item -Recurse -Force .nuxt, .output, .data, node_modules\.cache -ErrorAction SilentlyContinue
+npm cache clean --force
+npx nuxt prepare
+npm run dev
+```
+
+Full reset (if still broken): delete `node_modules`, then `npm install`. Root `package.json` has a minimal `npm run clean` that only removes `.nuxt`.
+
+**SEO files:** `nuxt.config.ts` sets `/sitemap.xml` and `/robots.txt` to `cache: false` — do not re-enable SWR on those paths.
+
+---
+
 ## 2026-05-01 — IPX Buffer Bug Fixed, SWR Fully Working
 
 ### The Bug
