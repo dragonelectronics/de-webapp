@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { sortCarouselNodesBySalePercentDesc } from '~/composables/useCarouselDiscountSort';
 
-const { siteName, description, shortDescription, siteImage } = useAppConfig();
+const { siteName, description, shortDescription } = useAppConfig();
 
 const carousel1Ids = [174, 555, 517, 587];
 const carousel2Ids = [724, 2653, 700];
@@ -102,6 +102,8 @@ useSeoMeta({
   ogTitle: siteName,
   description: description,
   ogDescription: shortDescription,
+  ogImage: `${baseUrl}/favicon/android-chrome-512x512.png`,
+  twitterImage: `${baseUrl}/favicon/android-chrome-512x512.png`,
   twitterCard: `summary_large_image`,
 });
 useHead({

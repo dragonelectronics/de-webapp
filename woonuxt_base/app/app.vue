@@ -3,6 +3,11 @@ const route = useRoute();
 const { isShowingCart, toggleCart } = useCart();
 const { isShowingMobileMenu, toggleMobileMenu, addBodyClass, removeBodyClass } = useHelpers();
 const { siteName } = useAppConfig();
+const siteOgImage = useSiteOgImage();
+
+const PRODUCT_OG_ROUTE_NAMES = new Set(['product-page', 'product-page-hierarchical']);
+
+const isProductOgRoute = computed(() => PRODUCT_OG_ROUTE_NAMES.has(String(route.name ?? '')));
 
 const closeCartAndMenu = () => {
   toggleCart(false);
@@ -17,6 +22,13 @@ watch(
   () => route.path,
   () => closeCartAndMenu(),
 );
+
+useSeoMeta({
+  ogImage: () => (isProductOgRoute.value ? undefined : siteOgImage.value),
+  twitterImage: () => (isProductOgRoute.value ? undefined : siteOgImage.value),
+  twitterCard: 'summary_large_image',
+  ogImageAlt: 'Dragon Electronics',
+});
 
 useHead({
   titleTemplate: `%s - ${siteName}`,
