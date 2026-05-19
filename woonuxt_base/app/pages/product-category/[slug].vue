@@ -1,6 +1,13 @@
 <script setup lang="ts">
+import { isProtectedRouteSlug } from '~/config/protected-route-slugs'
+
 definePageMeta({
   key: (route) => route.path,
+  validate(route) {
+    const slug = route.params.categorySlug as string
+    if (!slug || isProtectedRouteSlug(slug)) return false
+    return true
+  },
 });
 
 const { setProducts, updateProductList } = useProducts();

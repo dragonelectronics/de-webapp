@@ -1,4 +1,5 @@
 import pkg from '../../package.json';
+import { buildProductPath } from '~/utils/build-product-path';
 
 // A collection of helper functions.
 export function useHelpers() {
@@ -159,19 +160,7 @@ export function useHelpers() {
    * @returns {string} The formatted product URL
    */
   function generateProductUrl(product: Product): string {
-    const primaryCategory = product.productCategories?.nodes[0];
-    const productSlug = product.slug;
-
-    // If category has a parent, use parent/child/product structure
-    if (primaryCategory?.parent?.node) {
-      const parentSlug = primaryCategory.parent.node.slug;
-      const childSlug = primaryCategory.slug;
-      return `/${parentSlug}/${childSlug}/${productSlug}`;
-    }
-
-    // If no parent, use category/product structure
-    const categorySlug = primaryCategory?.slug || 'uncategorized';
-    return `/${categorySlug}/${productSlug}`;
+    return buildProductPath(product) ?? `/${product.slug}`;
   }
 
   /**
