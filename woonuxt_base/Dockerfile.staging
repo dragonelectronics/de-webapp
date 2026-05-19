@@ -27,6 +27,10 @@ WORKDIR /app
 
 COPY --from=builder /app/.output .output
 
+ARG APP_HOST=https://staging.dragonelectronics.net
+ENV APP_HOST=$APP_HOST
+ENV NUXT_PUBLIC_FRONT_END_URL=$APP_HOST
+
 ENV NODE_ENV=production
 ENV NUXT_HOST=0.0.0.0
 ENV NUXT_PORT=3000

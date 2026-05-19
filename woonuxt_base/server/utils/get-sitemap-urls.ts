@@ -92,7 +92,7 @@ async function fetchSitemapPage(gqlHost: string, appHost: string, after: string 
 
 export async function getSitemapUrls(): Promise<SitemapStaticRoute[]> {
   const runtimeConfig = useRuntimeConfig()
-  const appHost = (process.env.APP_HOST || 'https://dragonelectronics.mu').replace(/\/$/, '')
+  const appHost = (process.env.APP_HOST || runtimeConfig.public.FRONT_END_URL || 'https://dragonelectronics.mu').replace(/\/$/, '')
   const gqlHost = String(
     process.env.GQL_HOST
       || (runtimeConfig.public?.['graphql-client'] as { clients?: { default?: { host?: string } } })?.clients?.default?.host

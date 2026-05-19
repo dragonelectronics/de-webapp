@@ -29,6 +29,11 @@ WORKDIR /app
 
 COPY --from=builder /app/.output .output
 
+# Override per environment in Dokploy (runtime). Build-time APP_HOST is only a fallback.
+ARG APP_HOST=https://dragonelectronics.mu
+ENV APP_HOST=$APP_HOST
+ENV NUXT_PUBLIC_FRONT_END_URL=$APP_HOST
+
 ENV NODE_ENV=production
 ENV NUXT_HOST=0.0.0.0
 ENV NUXT_PORT=3000

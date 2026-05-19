@@ -2,6 +2,7 @@ import { getRequestURL } from 'h3'
 import { getSitemapUrls } from '../utils/get-sitemap-urls'
 import { buildSitemapXml } from '../utils/sitemap-xml'
 import { buildRobotsTxt } from '../utils/robots-txt'
+import { resolvePublicSiteUrl } from '../utils/resolve-site-url'
 
 /**
  * Serve SEO files at the Nitro layer so the Vue router never sees /sitemap.xml or /robots.txt
@@ -12,8 +13,7 @@ export default defineEventHandler(async (event) => {
 
   if (pathname !== '/sitemap.xml' && pathname !== '/robots.txt') return
 
-  const config = useRuntimeConfig()
-  const siteUrl = String(config.public.FRONT_END_URL || process.env.APP_HOST || 'https://dragonelectronics.mu')
+  const siteUrl = resolvePublicSiteUrl(event)
 
   if (pathname === '/sitemap.xml') {
     const xml = buildSitemapXml(await getSitemapUrls(), siteUrl)
