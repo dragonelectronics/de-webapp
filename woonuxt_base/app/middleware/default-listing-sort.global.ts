@@ -4,11 +4,16 @@ const listingRouteNames = new Set([
   'brand-page',
 ])
 
-const seoPaths = new Set(['/sitemap.xml', '/robots.txt', '/sitemap_index.xml'])
+function isSeoFilePath(path: string): boolean {
+  const normalized = path.replace(/\/$/, '') || '/'
+  if (normalized === '/sitemap.xml' || normalized === '/robots.txt' || normalized === '/sitemap_index.xml') return true
+  if (normalized.startsWith('/__sitemap__')) return true
+  return /\.(xml|txt)$/i.test(normalized)
+}
 
 export default defineNuxtRouteMiddleware((to) => {
-  if (seoPaths.has(to.path) || to.path.startsWith('/__sitemap__')) return
-  if (/\.(xml|txt)$/i.test(to.path)) return
+  if (isSeoFilePath(to.path)) return
+
   if (!to.name || !listingRouteNames.has(to.name as string)) return
   if (to.query.orderby || to.query.order) return
 

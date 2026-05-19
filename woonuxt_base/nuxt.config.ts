@@ -275,9 +275,9 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
-      '/sitemap.xml': { swr: false, cache: false },
-      '/robots.txt': { swr: false, cache: false },
-      '/__sitemap__/**': { swr: false, cache: false },
+      '/sitemap.xml': { swr: false, cache: false, appMiddleware: false },
+      '/robots.txt': { swr: false, cache: false, appMiddleware: false },
+      '/__sitemap__/**': { swr: false, cache: false, appMiddleware: false },
       '/**': { swr: 300 },
       '/service-request': { swr: false },
       '/careers': { swr: false },
