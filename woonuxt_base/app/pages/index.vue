@@ -8,7 +8,7 @@ const carousel2Ids = [724, 694, 720];
 const carousel3Ids = [38, 2007, 1380];
 const carousel4Ids = [628, 2101, 84];
 const carousel5Ids = [650, 576, 562];
-const carousel6Ids = [673, 2521, 519];
+const carousel6Ids = [673, 2521, 519, 1323];
 const carousel7Ids = [2423, 643, 685];
 
 // Fire all data fetches in parallel (categories, brands, carousels)
@@ -19,7 +19,7 @@ const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, fir
 const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
 const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
 const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 3 });
-const carousel6Promise = useAsyncGql('getProducts', { include: carousel6Ids, first: 3 });
+const carousel6Promise = useAsyncGql('getProducts', { include: carousel6Ids, first: 4 });
 const carousel7Promise = useAsyncGql('getProducts', { include: carousel7Ids, first: 3 });
 
 const [
@@ -198,6 +198,14 @@ useHead({
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel6" card-type="alternate" />
     </section>
+
+    <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
+      <Banner 
+        image-src="/images/hero/monitor_MD.webp"
+        alt="monitor"
+        class="rounded-[140px]"
+      />
+    </NuxtLink>
 
         </main>
 </template>
