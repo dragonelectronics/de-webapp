@@ -1,5 +1,9 @@
 import { createResolver } from '@nuxt/kit'
+import { buildLegacyRouteRules } from './app/config/build-legacy-route-rules'
+import { LEGACY_REDIRECTS } from './app/config/legacy-redirects'
+
 const { resolve } = createResolver(import.meta.url)
+const legacyRouteRules = buildLegacyRouteRules(LEGACY_REDIRECTS)
 const siteUrl = (process.env.APP_HOST || 'https://dragonelectronics.mu').replace(/\/$/, '')
 
 export default defineNuxtConfig({
@@ -278,6 +282,7 @@ export default defineNuxtConfig({
       '/sitemap.xml': { swr: false, cache: false, appMiddleware: false },
       '/robots.txt': { swr: false, cache: false, appMiddleware: false },
       '/__sitemap__/**': { swr: false, cache: false, appMiddleware: false },
+      ...legacyRouteRules,
       '/**': { swr: 300 },
       '/service-request': { swr: false },
       '/careers': { swr: false },
