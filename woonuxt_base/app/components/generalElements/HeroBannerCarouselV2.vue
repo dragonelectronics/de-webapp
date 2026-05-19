@@ -101,17 +101,17 @@
 /** Edit `to` values to match your real product/category URLs. */
 const heroSlides = [
   {
-    image: '/images/hero/55QNED70A6A_MD.webp',
-    to: '/tv/lg-55-qned-ai-4k-smart-tv-55qned70a6a',
+    image: '/images/hero/50UA85006LA_MD.webp',
+    to: '/tv/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
     ariaLabel: 'Shop MD pick — LG TV',
   },
   {
-    image: '/images/hero/S65TR_MD.webp',
-    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
+    image: '/images/hero/S30A_MD_V2.webp',
+    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
     ariaLabel: 'Shop sound bar promotion',
   },
   {
-    image: '/images/hero/XL7T_MD_V2.webp',
+    image: '/images/hero/XL7T_MD_V3.webp',
     to: '/audio/xboom-party-speaker/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
     ariaLabel: 'Shop LG xboom promotion',
   },
@@ -120,14 +120,14 @@ const heroSlides = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    image: '/images/hero/VENEZIA_MD.webp',
-    to: '/small-appliance/ufesa-coffee-espresso-maker-1400w-venezia',
-    ariaLabel: 'Shop coffee maker promotion',
+    image: '/images/hero/PV1100C_MD.webp',
+    to: '/small-appliance/electric-iron-steam/ufesa-2400w-steam-iron-pv1100c',
+    ariaLabel: 'Shop Iron promotion',
   },
   microwave: {
-    image: '/images/hero/VC5420NHT_MD.webp',
-    to: '/vacuum-cleaner/lg-2000w-bagless-vacuum-cleaner-vc5420nht',
-    ariaLabel: 'Vacuum cleaner Mothers Day Promo',
+    image: '/images/hero/UA8F1CX_MD.webp',
+    to: '/refrigerator-freezer/freezer/upright-freezer-260l-net-capacity-ua8f1cx',
+    ariaLabel: 'Freezer Mothers Day Promo',
   },
 } as const
 
