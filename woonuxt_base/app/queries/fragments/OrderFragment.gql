@@ -43,10 +43,7 @@ fragment OrderFragment on Order {
             altText
             title
           }
-          metaData(keysIn: ["product_model"]) {
-            key
-            value
-          }
+          sku
         }
       }
       variation {

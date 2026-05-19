@@ -189,8 +189,8 @@ useSeoMeta({
                   </NuxtLink>
                   <div class="min-w-0 flex-1 leading-tight">
                     <div class="break-words">{{ item.variation ? item.variation?.node?.name : item.product?.node.name! }}</div>
-                    <div v-if="item.product?.node?.metaData?.find((m: any) => m.key === 'product_model')?.value" class="text-xs text-gray-500 uppercase font-medium mt-0.5">
-                      Model {{ item.product.node.metaData.find((m: any) => m.key === 'product_model').value }}
+                    <div v-if="item.product?.node?.sku" class="text-xs text-gray-500 uppercase font-medium mt-0.5">
+                      Model {{ item.product.node.sku }}
                     </div>
                   </div>
                 </div>

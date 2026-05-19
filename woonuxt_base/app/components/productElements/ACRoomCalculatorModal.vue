@@ -83,14 +83,7 @@ const formatBTU = (btu: number) => {
   return `${btu.toLocaleString()} BTU|Hr`;
 };
 
-// Extract product model from WooCommerce meta data
-const getProductModel = (product: any) => {
-  const metaData = product?.metaData;
-  if (!metaData) return null;
-  
-  const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
-  return modelMeta?.value || null;
-};
+const getProductModel = (product: any) => product?.sku || null;
 
 // Generate product URL helper
 const { generateProductUrl } = useHelpers();

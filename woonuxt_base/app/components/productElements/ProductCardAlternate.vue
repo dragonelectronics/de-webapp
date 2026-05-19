@@ -73,14 +73,7 @@ const isLimitedStock = computed(() => {
   return props.node.stockStatus === 'LOW_STOCK' || props.node.stockQuantity < 10;
 });
 
-// Model number - extracted from WooCommerce meta data
-const modelNumber = computed(() => {
-  const metaData = props.node?.metaData;
-  if (!metaData) return props.node.sku || '';
-  
-  const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
-  return modelMeta?.value || props.node.sku || '';
-});
+const modelNumber = computed(() => props.node?.sku || '');
 
 // Wishlist functionality
 const isWishlisted = computed(() => (props.node.databaseId ? isInList(props.node.databaseId) : false));

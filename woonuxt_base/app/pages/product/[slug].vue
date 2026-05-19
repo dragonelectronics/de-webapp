@@ -306,14 +306,7 @@ const addToCartButtonTextForm = computed(() => {
   return t('messages.shop.addToCart');
 });
 
-// Extract product model from WooCommerce meta data
-const productModel = computed(() => {
-  const metaData = product.value?.metaData;
-  if (!metaData) return null;
-  
-  const modelMeta = metaData.find((meta: any) => meta.key === 'product_model');
-  return modelMeta?.value || null;
-});
+const productModel = computed(() => product.value?.sku || null);
 
 // Process features HTML to split into visible and hidden items
 const processedFeaturesHtml = computed(() => {
@@ -802,7 +795,7 @@ onMounted(async () => {
 
             <!-- SKU - Mobile optimized -->
             <div class="grid gap-2 text-sm empty:hidden" style="padding-left: 0.65rem;">
-              <div class="flex items-center gap-2" v-if="storeSettings.showSKU && product.sku">
+              <div class="flex items-center gap-2" v-if="storeSettings.showSKU && product.sku && !productModel">
                 <span class="text-gray-400">{{ $t('messages.shop.sku') }}: </span>
                 <span>{{ product.sku || 'N/A' }}</span>
               </div>
