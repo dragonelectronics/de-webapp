@@ -1,8 +1,10 @@
 # SEO Head / Meta Tags Audit
 
-> Last updated: 2026-04-08  
-> All paths relative to workspace root (`de-webapp/`)  
+> Last updated: 2026-05-19  
+> All paths relative to workspace root; app code lives in `woonuxt_base/`  
 > ✅ = set | ⚠️ = needs attention | ❌ = missing
+
+**Sitemap / robots implementation:** see `context/seo-sitemap-implementation.md` (Nitro middleware, `@nuxtjs/seo`, shared `buildProductPath`).
 
 ---
 

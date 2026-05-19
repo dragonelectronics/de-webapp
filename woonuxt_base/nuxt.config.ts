@@ -1,5 +1,6 @@
 import { createResolver } from '@nuxt/kit'
 const { resolve } = createResolver(import.meta.url)
+const siteUrl = (process.env.APP_HOST || 'https://dragonelectronics.mu').replace(/\/$/, '')
 
 export default defineNuxtConfig({
   devtools: { enabled: process.env.NODE_ENV === 'development' },
@@ -46,7 +47,45 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/google-fonts',
     'nuxt-gtag',
+    '@nuxtjs/seo',
   ],
+
+  site: {
+    url: siteUrl,
+    name: 'Dragon Electronics',
+  },
+
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+    exclude: [
+      '/api/**',
+      '/cart',
+      '/checkout',
+      '/checkout/**',
+      '/my-account',
+      '/my-account/**',
+      '/oauth',
+      '/oauth/**',
+      '/order-summary',
+      '/order-summary/**',
+      '/wishlist',
+      '/shop',
+    ],
+  },
+
+  robots: {
+    sitemap: `${siteUrl}/sitemap.xml`,
+    allow: ['/'],
+    disallow: [
+      '/api',
+      '/cart',
+      '/checkout',
+      '/my-account',
+      '/oauth',
+      '/order-summary',
+      '/wishlist',
+    ],
+  },
 
   gtag: {
     id: process.env.GTAG_ID,
@@ -176,15 +215,15 @@ export default defineNuxtConfig({
       addPage('order-summary', '/order-summary/:orderId', 'order-summary.vue')
       addPage('categories', '/shop', 'categories.vue') // /shop now shows category browser
 
-      // Dynamic routes LAST (lower priority - catch-all)
-      // Brand routes before category routes
+      // Dynamic routes LAST — slug pattern excludes dots so /sitemap.xml is not a category route
+      const catSlug = '[^./]+'
+      const productSlug = '[^/]+'
       addPage('brand-page', '/brand/:slug', 'brand/[slug].vue')
       addPage('brand-page-pager', '/brand/:slug/page/:pageNumber', 'brand/[slug].vue')
-      // Hierarchical routes (3 segments) must come before 2-segment routes
-      addPage('product-category-page-pager', '/:categorySlug/page/:pageNumber', 'product-category/[slug].vue')
-      addPage('product-page-hierarchical', '/:parentSlug/:childSlug/:productSlug', 'product/[slug].vue')
-      addPage('product-page', '/:categorySlug/:productSlug', 'product/[slug].vue')
-      addPage('product-category-page', '/:categorySlug', 'product-category/[slug].vue')
+      addPage('product-category-page-pager', `/:categorySlug(${catSlug})/page/:pageNumber`, 'product-category/[slug].vue')
+      addPage('product-page-hierarchical', `/:parentSlug(${catSlug})/:childSlug(${catSlug})/:productSlug(${productSlug})`, 'product/[slug].vue')
+      addPage('product-page', `/:categorySlug(${catSlug})/:productSlug(${productSlug})`, 'product/[slug].vue')
+      addPage('product-category-page', `/:categorySlug(${catSlug})`, 'product-category/[slug].vue')
     },
   },
 
@@ -193,6 +232,7 @@ export default defineNuxtConfig({
     CONTACT_EMAIL: process.env.CONTACT_EMAIL || 'support@dragonelectronics.net',
     WP_APP_TOKEN: process.env.WP_APP_TOKEN || '',
     public: {
+      FRONT_END_URL: siteUrl,
       'graphql-client': {
         clients: {
           default: {
@@ -235,6 +275,9 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
+      '/sitemap.xml': { swr: false, cache: false, appMiddleware: false },
+      '/robots.txt': { swr: false, cache: false, appMiddleware: false },
+      '/__sitemap__/**': { swr: false, cache: false, appMiddleware: false },
       '/**': { swr: 300 },
       '/service-request': { swr: false },
       '/careers': { swr: false },
