@@ -171,7 +171,7 @@ useSeoMeta({
         <h2 class="text-2xl font-bold mb-2">{{ $t('messages.shop.cartEmpty') }}</h2>
         <span class="text-gray-400 mb-4">{{ $t('messages.shop.addProductsInYourCart') }}</span>
         <NuxtLink
-          to="/shop"
+          to="/"
           class="flex items-center justify-center gap-3 p-2 px-3 mt-4 font-semibold text-center text-white rounded-lg shadow-md bg-accent hover:bg-accent-dark">
           {{ $t('messages.shop.browseOurProducts') }}
         </NuxtLink>

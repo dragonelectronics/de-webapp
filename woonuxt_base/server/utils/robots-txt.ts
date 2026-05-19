@@ -7,6 +7,7 @@ const DISALLOW_PATHS = [
   '/oauth',
   '/order-summary',
   '/wishlist',
+  '/shop',
 ]
 
 export function buildRobotsTxt(siteUrl: string): string {

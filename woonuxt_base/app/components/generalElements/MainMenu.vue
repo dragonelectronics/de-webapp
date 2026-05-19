@@ -226,10 +226,6 @@ const closeBusinessDropdown = () => {
       </Teleport>
     </div>
     
-    <!-- Shop Links (Mobile) - /shop now shows categories -->
-    <div class="lg:hidden">
-      <NuxtLink class="hover:text-primary transition-colors" to="/shop">{{ $t('messages.shop.category', 2) }}</NuxtLink>
-    </div>
     <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/about">{{ $t('messages.general.aboutUs') }}</NuxtLink>
     <NuxtLink class="hover:text-primary transition-colors font-bold text-black" to="/contact">{{ $t('messages.general.contact') }}</NuxtLink>
     

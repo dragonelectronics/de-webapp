@@ -88,6 +88,7 @@ export default defineNuxtConfig({
       '/oauth',
       '/order-summary',
       '/wishlist',
+      '/shop',
     ],
   },
 
@@ -217,7 +218,6 @@ export default defineNuxtConfig({
       // Static routes FIRST (higher priority)
       addPage('order-received', '/checkout/order-received/:orderId', 'order-summary.vue')
       addPage('order-summary', '/order-summary/:orderId', 'order-summary.vue')
-      addPage('categories', '/shop', 'categories.vue') // /shop now shows category browser
 
       // Dynamic routes LAST — slug pattern excludes dots so /sitemap.xml is not a category route
       const catSlug = '[^./]+'
@@ -279,6 +279,7 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
+      '/shop': { redirect: { to: '/', statusCode: 301 } },
       '/sitemap.xml': { swr: false, cache: false, appMiddleware: false },
       '/robots.txt': { swr: false, cache: false, appMiddleware: false },
       '/__sitemap__/**': { swr: false, cache: false, appMiddleware: false },

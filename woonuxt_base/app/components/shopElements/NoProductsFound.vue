@@ -9,7 +9,7 @@ const { resetFilter } = useFiltering();
     <h3 class="mb-4 text-xl font-bold">{{ t('messages.shop.noProductsFound.title') }}</h3>
     <p class="text-center text-gray-600">{{ t('messages.shop.noProductsFound.subText') }}</p>
     <NuxtLink
-      to="/shop"
+      to="/"
       class="bg-accent rounded-lg font-bold mt-8 text-center text-white text-sm w-full p-2 px-3 inline-block hover:bg-accent-dark"
       @click="resetFilter">
       {{ t('messages.shop.noProductsFound.clearFiltersAndSearch') }}
