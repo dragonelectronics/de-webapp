@@ -101,13 +101,13 @@
 /** Edit `to` values to match your real product/category URLs. */
 const heroSlides = [
   {
-    image: '/images/hero/50UA85006LA_MD.webp',
-    to: '/tv/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
+    image: '/images/hero/55QNED70A6A_MD.webp',
+    to: '/tv/qned/lg-55-qned-ai-4k-smart-tv-55qned70a6a',
     ariaLabel: 'Shop MD pick — LG TV',
   },
   {
-    image: '/images/hero/S30A_MD_V2.webp',
-    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
+    image: '/images/hero/S65TR_MD.webp',
+    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
     ariaLabel: 'Shop sound bar promotion',
   },
   {
@@ -120,14 +120,14 @@ const heroSlides = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    image: '/images/hero/PV1100C_MD.webp',
-    to: '/small-appliance/electric-iron-steam/ufesa-2400w-steam-iron-pv1100c',
-    ariaLabel: 'Shop Iron promotion',
+    image: '/images/hero/VENEZIA_MD.webp',
+    to: '/small-appliance/coffee-maker/ufesa-coffee-espresso-maker-1400w-venezia',
+    ariaLabel: 'Shop coffee maker promotion',
   },
   microwave: {
-    image: '/images/hero/UA8F1CX_MD.webp',
-    to: '/refrigerator-freezer/freezer/upright-freezer-260l-net-capacity-ua8f1cx',
-    ariaLabel: 'Freezer Mothers Day Promo',
+    image: '/images/hero/T21H7MAUR_MD.webp',
+    to: '/washing-machine-dryer/top-loader/lg-top-loader-washer-21kg-t21h7maur',
+    ariaLabel: 'Washing machine Mothers Day Promo',
   },
 } as const
 
