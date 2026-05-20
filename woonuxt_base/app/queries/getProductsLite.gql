@@ -46,6 +46,10 @@ query getProductsLite(
           }
         }
       }
+      metaData {
+        key
+        value
+      }
       ... on SimpleProduct {
         sku
         price
