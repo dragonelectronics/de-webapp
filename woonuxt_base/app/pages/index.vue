@@ -4,7 +4,7 @@ import { sortCarouselNodesBySalePercentDesc } from '~/composables/useCarouselDis
 const { siteName, description, shortDescription } = useAppConfig();
 
 const carousel1Ids = [174, 555, 517, 587];
-const carousel2Ids = [724, 694, 720];
+const carousel2Ids = [724, 2653, 700];
 const carousel3Ids = [38, 2007, 1380];
 const carousel4Ids = [628, 2101, 84];
 const carousel5Ids = [650, 576, 562];
