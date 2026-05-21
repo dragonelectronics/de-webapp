@@ -194,8 +194,12 @@ const jobPositions: JobPosition[] = [
   }
 ];
 
-const CLOSING_DATE = 'Friday 15th May 2026';
-const SHOW_CLOSING_DATE = false;
+const DEFAULT_CLOSING_DATE = 'Mon 22 Jun';
+const ASSISTANT_ACCOUNTANT_CLOSING_DATE = 'Mon 01 Jun';
+const SHOW_CLOSING_DATE = true;
+
+const getClosingDate = (jobId: string) =>
+  jobId === 'assistant-accountant' ? ASSISTANT_ACCOUNTANT_CLOSING_DATE : DEFAULT_CLOSING_DATE;
 
 const openJobId = ref<string | null>(null);
 
@@ -647,7 +651,7 @@ if (import.meta.client) {
                 >
                   <span v-show="SHOW_CLOSING_DATE" class="inline-flex items-center gap-1.5 text-sm text-gray-500">
                     <Icon name="ion:calendar-outline" class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    Closing date: <span class="font-medium text-gray-700">{{ CLOSING_DATE }}</span>
+                    Closing date: <span class="font-medium text-gray-700">{{ getClosingDate(job.id) }}</span>
                   </span>
                   <button
                     type="button"
