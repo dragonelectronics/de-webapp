@@ -120,13 +120,13 @@ const heroSlides = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    image: '/images/hero/VENEZIA_MD.webp',
-    to: '/small-appliance/coffee-maker/ufesa-coffee-espresso-maker-1400w-venezia',
-    ariaLabel: 'Shop coffee maker promotion',
+    image: '/images/hero/BOUNCE_MD.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    ariaLabel: 'Shop bounce promotion',
   },
   microwave: {
-    image: '/images/hero/T21H7MAUR_MD.webp',
-    to: '/washing-machine-dryer/top-loader/lg-top-loader-washer-21kg-t21h7maur',
+    image: '/images/hero/UA8F1CX_MD.webp',
+    to: '/refrigerator-freezer/freezer/upright-freezer-260l-net-capacity-ua8f1cx',
     ariaLabel: 'Washing machine Mothers Day Promo',
   },
 } as const
