@@ -1,7 +1,15 @@
 <script lang="ts" setup>
-import { sortCarouselNodesBySalePercentDesc } from '~/composables/useCarouselDiscountSort';
-
 const { siteName, description, shortDescription } = useAppConfig();
+
+/** GraphQL returns products by `orderby` (default DATE), not by `include` list order. */
+function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], include: number[]): T[] {
+  const rank = new Map(include.map((id, i) => [id, i]));
+  return [...nodes].sort((a, b) => {
+    const ra = rank.get(a.databaseId ?? -1) ?? 999;
+    const rb = rank.get(b.databaseId ?? -1) ?? 999;
+    return ra - rb;
+  });
+}
 
 const carousel1Ids = [174, 555, 517, 587];
 const carousel2Ids = [724, 2653, 700];
@@ -38,13 +46,13 @@ const [
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
-const carousel1 = computed(() => sortCarouselNodesBySalePercentDesc(c1Data.value?.products?.nodes || [], carousel1Ids));
-const carousel2 = computed(() => sortCarouselNodesBySalePercentDesc(c2Data.value?.products?.nodes || [], carousel2Ids));
-const carousel3 = computed(() => sortCarouselNodesBySalePercentDesc(c3Data.value?.products?.nodes || [], carousel3Ids));
-const carousel4 = computed(() => sortCarouselNodesBySalePercentDesc(c4Data.value?.products?.nodes || [], carousel4Ids));
-const carousel5 = computed(() => sortCarouselNodesBySalePercentDesc(c5Data.value?.products?.nodes || [], carousel5Ids));
-const carousel6 = computed(() => sortCarouselNodesBySalePercentDesc(c6Data.value?.products?.nodes || [], carousel6Ids));
-const carousel7 = computed(() => sortCarouselNodesBySalePercentDesc(c7Data.value?.products?.nodes || [], carousel7Ids));
+const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
+const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
+const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
+const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
+const carousel5 = computed(() => orderNodesByInclude(c5Data.value?.products?.nodes || [], carousel5Ids));
+const carousel6 = computed(() => orderNodesByInclude(c6Data.value?.products?.nodes || [], carousel6Ids));
+const carousel7 = computed(() => orderNodesByInclude(c7Data.value?.products?.nodes || [], carousel7Ids));
 
 if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
@@ -133,18 +141,26 @@ useHead({
   </div>
   <HeroBannerCarouselV2 />
 
+  <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
+      <Banner 
+        image-src="/images/hero/monitor_MD.webp"
+        alt="monitor"
+        class="rounded-[140px]"
+      />
+    </NuxtLink>
 
-  <ProductCategories />
+<!-- Temporary hide the sections below -->
+  <!-- <ProductCategories /> -->
 
   <!-- Shop by Brands Section -->
-  <section class="py-16 bg-white">
+  <!-- <section class="py-16 bg-white">
     <div class="container mx-auto px-4">
       <div class="text-center mb-8 md:mb-12">
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop by Brand</h2>
-      </div>
+      </div> -->
       
       <!-- Brands Grid -->
-      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto">
+      <!-- <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto">
         <a
           v-for="brand in brands"
           :key="brand.name"
@@ -161,7 +177,7 @@ useHead({
         </a>
       </div>
     </div>
-  </section>
+  </section> -->
 
     <!-- <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
       <Banner 
@@ -198,14 +214,6 @@ useHead({
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel6" card-type="alternate" />
     </section>
-
-    <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
-      <Banner 
-        image-src="/images/hero/monitor_MD.webp"
-        alt="monitor"
-        class="rounded-[140px]"
-      />
-    </NuxtLink>
 
         </main>
 </template>
