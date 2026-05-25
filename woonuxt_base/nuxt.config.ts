@@ -241,6 +241,7 @@ export default defineNuxtConfig({
         clients: {
           default: {
             host: process.env.GQL_HOST || 'http://localhost:8080/graphql',
+            preferGETQueries: true,
             headers: {
               'Origin': process.env.APP_HOST || 'http://localhost:3000',
               'Content-Type': 'application/json'
