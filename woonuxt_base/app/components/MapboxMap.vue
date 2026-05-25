@@ -106,7 +106,6 @@ const stores = [
       "Mon to Wed & Fri to Sat: 09:30 – 17:00",
       "Thu: 09:30 – 13:00",
       "Sun 31 May & 07 Jun: 09:30 - 13:00",
-      "Sun 24 May: Closed",
       "Public Holidays: Closed"
     ]
   },
