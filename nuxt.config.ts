@@ -4,12 +4,6 @@ export default defineNuxtConfig({
 
   components: [{ path: './components', pathPrefix: false }],
 
-  runtimeConfig: {
-    public: {
-      META_PIXEL_ID: process.env.META_PIXEL_ID || '',
-    },
-  },
-
   app: {
     head: {
       link: [
