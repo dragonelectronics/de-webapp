@@ -8,9 +8,6 @@ export default defineNuxtPlugin(() => {
   const config = useRuntimeConfig();
   const pixelId = config.public.META_PIXEL_ID as string;
 
-  // DEBUG — remove after confirming pixel loads
-  console.log('[meta-pixel] plugin running, pixelId:', pixelId || '(empty)');
-
   if (!pixelId) return;
 
   // Standard Meta Pixel base code
