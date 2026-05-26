@@ -152,6 +152,13 @@ export function useCheckout() {
       console.log('Checkout result:', checkout?.result);
       console.log('Order ID:', orderId);
       console.log('Order Key:', orderKey);
+
+      if (checkout?.result === 'success' && orderId) {
+        const { trackPurchase } = useMetaPixel();
+        const total = checkout?.order?.total ?? '0';
+        const numItems = cart.value?.contents?.itemCount ?? undefined;
+        trackPurchase(orderId, String(total).replace(/[^0-9.]/g, ''), numItems);
+      }
       
       if (checkout?.result !== 'success') {
         const errorMsg = `Checkout failed with result: ${checkout?.result}. Order ID: ${orderId}`;

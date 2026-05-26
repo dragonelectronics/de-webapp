@@ -76,6 +76,21 @@ export function useCart() {
       const { addToCart } = await GqlAddToCart({ input });
       if (addToCart?.cart) {
         cart.value = addToCart.cart;
+
+        // Fire Meta Pixel AddToCart — find the newly added item by productId
+        const { trackAddToCart } = useMetaPixel();
+        const addedItem = addToCart.cart.contents?.nodes?.find(
+          (node) => node.product?.node?.databaseId === input.productId,
+        );
+        if (addedItem?.product?.node) {
+          const node = addedItem.product.node as any;
+          trackAddToCart({
+            id: node.databaseId,
+            name: node.name ?? '',
+            price: node.price ? String(node.price).replace(/[^0-9.]/g, '') : undefined,
+            quantity: input.quantity ?? 1,
+          });
+        }
       }
       // Auto open the cart when an item is added to the cart if the setting is enabled
       const { storeSettings } = useAppConfig() as any;

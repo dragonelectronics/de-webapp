@@ -40,6 +40,18 @@ if (!data.value?.product) {
 
 const product = ref<Product>(data?.value?.product);
 
+// Meta Pixel — ViewContent fires once per product page visit (client-only)
+onMounted(() => {
+  const { trackViewContent } = useMetaPixel();
+  const p = product.value as any;
+  trackViewContent({
+    id: p?.databaseId,
+    name: p?.name ?? '',
+    price: p?.price ? String(p.price).replace(/[^0-9.]/g, '') : undefined,
+    category: p?.productCategories?.nodes?.[0]?.name ?? '',
+  });
+});
+
 // Temporary: confirm GraphQL meta is present (remove before prod)
 watch(
   () => product.value?.metaData,

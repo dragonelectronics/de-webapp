@@ -14,6 +14,11 @@ onMounted(async () => {
   if (!paymentGateways.value?.nodes?.length) {
     await refreshCart();
   }
+
+  const { trackInitiateCheckout } = useMetaPixel();
+  const total = cart.value?.total ? String(cart.value.total).replace(/[^0-9.]/g, '') : undefined;
+  const numItems = cart.value?.contents?.itemCount ?? undefined;
+  trackInitiateCheckout(total, numItems);
 });
 
 const buttonText = ref(isProcessingOrder.value ? t('messages.general.processing') : t('messages.shop.checkoutButton'));
