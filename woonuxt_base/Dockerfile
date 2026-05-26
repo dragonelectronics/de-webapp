@@ -33,8 +33,11 @@ COPY --from=builder /app/.output .output
 
 # Override per environment in Dokploy (runtime). Build-time APP_HOST is only a fallback.
 ARG APP_HOST=https://dragonelectronics.mu
+ARG META_PIXEL_ID=524766092288148
 ENV APP_HOST=$APP_HOST
 ENV NUXT_PUBLIC_FRONT_END_URL=$APP_HOST
+# NUXT_PUBLIC_* vars are read by the SSR server at runtime and injected into every page payload
+ENV NUXT_PUBLIC_META_PIXEL_ID=$META_PIXEL_ID
 
 ENV NODE_ENV=production
 ENV NUXT_HOST=0.0.0.0
