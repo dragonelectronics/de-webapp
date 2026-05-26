@@ -6,10 +6,12 @@ ARG GQL_HOST=https://be.dragonelectronics.mu/graphql
 ARG APP_HOST=https://dragonelectronics.mu
 ARG WORDPRESS_URL=https://be.dragonelectronics.mu
 ARG GTAG_ID=G-GNZ2S6L13B
+ARG META_PIXEL_ID=524766092288148
 ENV GQL_HOST=$GQL_HOST
 ENV APP_HOST=$APP_HOST
 ENV GTAG_ID=$GTAG_ID
 ENV WORDPRESS_URL=$WORDPRESS_URL
+ENV META_PIXEL_ID=$META_PIXEL_ID
 
 COPY package.json package-lock.json ./
 
