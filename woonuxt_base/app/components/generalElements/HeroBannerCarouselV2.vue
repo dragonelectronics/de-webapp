@@ -101,13 +101,13 @@
 /** Edit `to` values to match your real product/category URLs. */
 const heroSlides = [
   {
-    image: '/images/hero/55QNED70A6A_MD.webp',
-    to: '/tv/qned/lg-55-qned-ai-4k-smart-tv-55qned70a6a',
+    image: '/images/hero/50UA85006LA_MD.webp',
+    to: '/tv/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
     ariaLabel: 'Shop MD pick — LG TV',
   },
   {
-    image: '/images/hero/S65TR_MD.webp',
-    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
+    image: '/images/hero/S30A_MD_V2.webp',
+    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
     ariaLabel: 'Shop sound bar promotion',
   },
   {
