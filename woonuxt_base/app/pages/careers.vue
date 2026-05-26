@@ -186,7 +186,7 @@ const jobPositions: JobPosition[] = [
     requirements: [
       'HSC',
       'ACCA Level 1 and/or Degree in Accounting',
-      'At least 3 years experience in a similar position',
+      'Some relevant experience',
       'Comprehensive knowledge of accounting principles and practices',
       'Knowledge of Ms Office (Excel /PowerPoint)',
       'Good verbal and written communication skills',
