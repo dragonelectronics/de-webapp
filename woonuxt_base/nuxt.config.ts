@@ -37,7 +37,8 @@ export default defineNuxtConfig({
 
   plugins: [
     resolve('./app/plugins/init.ts'),
-    resolve('./app/plugins/swiper.client.ts')
+    resolve('./app/plugins/swiper.client.ts'),
+    resolve('./app/plugins/meta-pixel.client.ts'),
   ],
 
   components: [{ path: resolve('./app/components'), pathPrefix: false }],
