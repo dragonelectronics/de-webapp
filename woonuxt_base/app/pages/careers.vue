@@ -163,35 +163,35 @@ const jobPositions: JobPosition[] = [
       'Willing to work flexible hours when needed'
     ]
   },
-    {
-    id: 'assistant-accountant',
-    title: 'Assistant Accountant',
-    location: 'Head Office (Mauritius)',
-    type: 'Full Time',
-    description:
-      'We are looking for a reliable and detail-oriented Assistant Accountant to support our Account Department at the Head Office',
-    keyResponsibilities: [
-      'Thorough understanding of bookkeeping practices and procedures',
-      'Allocate expenditures to correct accounts',
-      'Check and analyze petty cash expenses',
-      'Assist in Accounts Payable when necessary',
-      'Post journal entries to general ledger',
-      'Prepare VAT return',
-      'Prepare accounting reports and other financial statements',
-      'Prepare monthly management accounts',
-      'Prepare working schedules for auditors',
-      'Help prepare reports for audited financial statements',
-      'Perform other duties as assigned',
-    ],
-    requirements: [
-      'HSC',
-      'ACCA Level 1 and/or Degree in Accounting',
-      'Some relevant experience',
-      'Comprehensive knowledge of accounting principles and practices',
-      'Knowledge of Ms Office (Excel /PowerPoint)',
-      'Good verbal and written communication skills',
-    ]
-  }
+  //   {
+  //   id: 'assistant-accountant',
+  //   title: 'Assistant Accountant',
+  //   location: 'Head Office (Mauritius)',
+  //   type: 'Full Time',
+  //   description:
+  //     'We are looking for a reliable and detail-oriented Assistant Accountant to support our Account Department at the Head Office',
+  //   keyResponsibilities: [
+  //     'Thorough understanding of bookkeeping practices and procedures',
+  //     'Allocate expenditures to correct accounts',
+  //     'Check and analyze petty cash expenses',
+  //     'Assist in Accounts Payable when necessary',
+  //     'Post journal entries to general ledger',
+  //     'Prepare VAT return',
+  //     'Prepare accounting reports and other financial statements',
+  //     'Prepare monthly management accounts',
+  //     'Prepare working schedules for auditors',
+  //     'Help prepare reports for audited financial statements',
+  //     'Perform other duties as assigned',
+  //   ],
+  //   requirements: [
+  //     'HSC',
+  //     'ACCA Level 1 and/or Degree in Accounting',
+  //     'Some relevant experience',
+  //     'Comprehensive knowledge of accounting principles and practices',
+  //     'Knowledge of Ms Office (Excel /PowerPoint)',
+  //     'Good verbal and written communication skills',
+  //   ]
+  // }
 ];
 
 const DEFAULT_CLOSING_DATE = 'Mon 22 Jun';
