@@ -19,6 +19,18 @@ onMounted(async () => {
   const total = cart.value?.total ? String(cart.value.total).replace(/[^0-9.]/g, '') : undefined;
   const numItems = cart.value?.contents?.itemCount ?? undefined;
   trackInitiateCheckout(total, numItems);
+
+  const { gtag } = useGtag();
+  gtag('event', 'begin_checkout', {
+    currency: 'MUR',
+    value: total ? parseFloat(total) : 0,
+    items: (cart.value?.contents?.nodes ?? []).map((node: any) => ({
+      item_id: String(node.product?.node?.databaseId ?? ''),
+      item_name: node.product?.node?.name ?? '',
+      price: node.product?.node?.price ? parseFloat(String(node.product.node.price).replace(/[^0-9.]/g, '')) : 0,
+      quantity: node.quantity ?? 1,
+    })),
+  });
 });
 
 const buttonText = ref(isProcessingOrder.value ? t('messages.general.processing') : t('messages.shop.checkoutButton'));

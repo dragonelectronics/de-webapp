@@ -96,7 +96,7 @@ export default defineNuxtConfig({
   gtag: {
     id: process.env.GTAG_ID,
     enabled: process.env.NODE_ENV === 'production',
-    initialConsent: false,
+    initialConsent: true,
   },
 
   googleFonts: {

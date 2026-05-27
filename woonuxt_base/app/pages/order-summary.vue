@@ -54,6 +54,22 @@ async function getOrder() {
     const data = await GqlGetOrder({ id: params.orderId as string });
     if (data.order) {
       order.value = data.order;
+
+      if (isCheckoutPage.value) {
+        const { gtag } = useGtag();
+        gtag('event', 'purchase', {
+          transaction_id: String(data.order.orderNumber ?? data.order.databaseId ?? params.orderId),
+          currency: 'MUR',
+          value: data.order.rawTotal ? parseFloat(String(data.order.rawTotal).replace(/[^0-9.]/g, '')) : 0,
+          shipping: data.order.shippingTotal ? parseFloat(String(data.order.shippingTotal).replace(/[^0-9.]/g, '')) : 0,
+          items: (data.order.lineItems?.nodes ?? []).map((item: any) => ({
+            item_id: String(item.product?.node?.databaseId ?? ''),
+            item_name: item.variation?.node?.name ?? item.product?.node?.name ?? '',
+            price: item.total ? parseFloat(String(item.total).replace(/[^0-9.]/g, '')) / (item.quantity ?? 1) : 0,
+            quantity: item.quantity ?? 1,
+          })),
+        });
+      }
     } else {
       errorMessage.value = 'Could not find order';
     }

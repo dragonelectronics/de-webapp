@@ -90,6 +90,18 @@ export function useCart() {
             price: node.price ? String(node.price).replace(/[^0-9.]/g, '') : undefined,
             quantity: input.quantity ?? 1,
           });
+
+          const { gtag } = useGtag();
+          gtag('event', 'add_to_cart', {
+            currency: 'MUR',
+            value: node.price ? parseFloat(String(node.price).replace(/[^0-9.]/g, '')) : 0,
+            items: [{
+              item_id: String(node.databaseId),
+              item_name: node.name ?? '',
+              price: node.price ? parseFloat(String(node.price).replace(/[^0-9.]/g, '')) : 0,
+              quantity: input.quantity ?? 1,
+            }],
+          });
         }
       }
       // Auto open the cart when an item is added to the cart if the setting is enabled
