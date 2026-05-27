@@ -221,21 +221,6 @@ const stores = [
       "Fri to Sat: 09:30 – 22:00",
       "Sun: 09:30 – 17:00"
     ]
-  },
-  {
-    id: 10,
-    name: "Service Centre",
-    markerLabel: "Service Centre",
-    address: "Ground Floor Dragon House, Pump Road, Roche Bois, Mauritius 11601",
-    phone: "+230 206-1888",
-    whatsapp: "+230 5961-1888",
-    mapUrl: "https://maps.app.goo.gl/TzsPeWrtjkLDb3Ww9",
-    coordinates: [57.50619478538083, -20.153618870432652] as [number, number],
-    imageUrl: "/images/storefronts/SC/Service-Centre-web.jpg",
-    openingHours: [
-      "Mon to Fri: 08:00 - 17:00",
-      "Weekend & Public Holidays: Closed"
-    ]
   }
 ]
 
