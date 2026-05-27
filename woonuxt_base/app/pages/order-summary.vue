@@ -11,6 +11,7 @@ const fetchDelay = ref<boolean>(query.fetch_delay === 'true');
 const delayLength = 2500;
 const isLoaded = ref<boolean>(false);
 const errorMessage = ref('');
+const hasFiredPurchase = ref(false);
 
 const isGuest = computed(() => !customer.value?.email);
 const isSummaryPage = computed<boolean>(() => name === 'order-summary');
@@ -55,7 +56,8 @@ async function getOrder() {
     if (data.order) {
       order.value = data.order;
 
-      if (isCheckoutPage.value) {
+      if (isCheckoutPage.value && !hasFiredPurchase.value) {
+        hasFiredPurchase.value = true;
         const { gtag } = useGtag();
         gtag('event', 'purchase', {
           transaction_id: String(data.order.orderNumber ?? data.order.databaseId ?? params.orderId),
@@ -78,8 +80,17 @@ async function getOrder() {
     
     // For guest orders or authorization issues, show a fallback message
     if (err?.gqlErrors?.[0]?.message?.includes('Not authorized')) {
-      // Set a flag to show guest order success page
       errorMessage.value = 'guest_success';
+      if (isCheckoutPage.value && !hasFiredPurchase.value) {
+        hasFiredPurchase.value = true;
+        const { gtag } = useGtag();
+        gtag('event', 'purchase', {
+          transaction_id: String(params.orderId),
+          currency: 'MUR',
+          value: 0,
+          items: [],
+        });
+      }
     } else {
       errorMessage.value = err?.gqlErrors?.[0].message || 'Could not find order';
     }
