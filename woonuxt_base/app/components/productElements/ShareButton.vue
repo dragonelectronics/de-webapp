@@ -10,7 +10,10 @@ const facebookUrl = computed(() => `https://www.facebook.com/sharer/sharer.php?u
 const pinterestUrl = computed(
   () => `https://pinterest.com/pin/create/button/?url=${window.location.href}&media=${props.product.image.sourceUrl}&description=${props.product.name}`,
 );
-
+const whatsappUrl = computed(() => {
+  const text = `*${props.product.name}*\n${window.location.href}`;
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+});
 const showShare = () => {
   isOpen.value = true;
 };
@@ -43,6 +46,12 @@ const showShare = () => {
             fill-rule="evenodd" />
         </svg>
       </a>
+      <!-- WhatsApp -->
+       <a :href="whatsappUrl" target="_blank" title="Share on WhatsApp"> 
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="18" height="18" fill="currentColor"> 
+          <path d="M414.73 97.1A222.14 222.14 0 00256.94 32C134 32 33.92 131.58 33.87 254.56a222.25 222.25 0 0029.78 111.3L32 480l118.25-30.87a222.85 222.85 0 00106.6 27.11h.09c122.93 0 223-99.59 223.06-222.57a221.21 221.21 0 00-65.27-156.57zm-157.79 342.1h-.07a184.88 184.88 0 01-94.17-25.72l-6.76-4-70.17 18.32 18.73-68.4-4.41-7A183.46 183.46 0 0171.53 254.56c0-101.56 82.93-184.19 184.8-184.19a184.25 184.25 0 01130.6 54.09 183.59 183.59 0 0154.12 130.08c-.05 101.55-83 184.18-184.11 184.18zm101.21-137.93c-5.54-2.76-32.82-16.17-37.9-18-5.1-1.87-8.81-2.76-12.52 2.76s-14.37 18-17.62 21.75-6.49 4.14-12 1.38-23.4-8.62-44.57-27.49c-16.47-14.69-27.59-32.85-30.84-38.37s-.34-8.51 2.44-11.26c2.52-2.47 5.54-6.45 8.32-9.68s3.71-5.52 5.57-9.21.93-6.93-.46-9.69-12.52-30.16-17.16-41.31c-4.51-10.84-9.1-9.37-12.52-9.54-3.23-.16-6.95-.2-10.65-.2a20.42 20.42 0 00-14.82 6.93c-5.1 5.52-19.44 18.94-19.44 46.17s19.9 53.55 22.68 57.24 39.13 59.82 94.85 83.9a320.51 320.51 0 0031.64 11.69c13.3 4.22 25.41 3.63 34.97 2.2 10.67-1.59 32.82-13.39 37.45-26.32s4.64-24.06 3.24-26.38-5.11-3.72-10.64-6.48z" /> 
+        </svg> 
+      </a> 
       <!-- Pinterest -->
       <a :href="pinterestUrl" target="_blank" title="Share on Pinterest">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="18" height="18" fill="currentColor">
