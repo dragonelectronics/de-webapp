@@ -158,6 +158,19 @@ export function useCheckout() {
         const total = checkout?.order?.total ?? '0';
         const numItems = cart.value?.contents?.itemCount ?? undefined;
         trackPurchase(orderId, String(total).replace(/[^0-9.]/g, ''), numItems);
+
+        const { gtag } = useGtag();
+        gtag('event', 'purchase', {
+          transaction_id: String(orderId),
+          currency: 'MUR',
+          value: parseFloat(String(total).replace(/[^0-9.]/g, '')) || 0,
+          items: (cart.value?.contents?.nodes ?? []).map((node: any) => ({
+            item_id: String(node.product?.node?.databaseId ?? ''),
+            item_name: node.product?.node?.name ?? '',
+            price: node.product?.node?.price ? parseFloat(String(node.product.node.price).replace(/[^0-9.]/g, '')) : 0,
+            quantity: node.quantity ?? 1,
+          })),
+        });
       }
       
       if (checkout?.result !== 'success') {
