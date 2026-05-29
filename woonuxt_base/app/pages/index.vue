@@ -17,7 +17,7 @@ const carousel3Ids = [643, 685, 734, 735];
 const carousel4Ids = [650, 693, 576, 575];
 const carousel5Ids = [587, 555, 174, 517];
 const carousel6Ids = [538, 2521, 682, 626];
-const carousel7Ids = [720, 694, 644, 715];
+const carousel7Ids = [700, 720, 694, 644];
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
