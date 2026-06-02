@@ -159,7 +159,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="relative z-40 bg-zinc-200">
+  <header class="relative z-40 bg-neutral-400">
     <MarketingTopBar />
 
     <!-- Mobile Header -->
