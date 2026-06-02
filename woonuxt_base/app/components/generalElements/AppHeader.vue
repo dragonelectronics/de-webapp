@@ -70,6 +70,8 @@ const toggleBusinessDropdown = () => {
 
 <template>
   <header class="relative z-40 bg-zinc-200">
+    <MarketingTopBar />
+
     <!-- Mobile Header -->
     <div class="lg:hidden px-4">
       <div class="flex items-center justify-between py-2">
