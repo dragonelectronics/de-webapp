@@ -17,7 +17,7 @@ const carousel3Ids = [685, 643, 735];
 const carousel4Ids = [650, 576, 575, 693];
 const carousel5Ids = [174,587, 555, 517];
 const carousel6Ids = [538, 2521, 682, 626];
-const carousel7Ids = [724, 2903, 694, 644, 645 ];
+const carousel7Ids = [694, 644, 645];
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
@@ -28,7 +28,7 @@ const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, fir
 const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 4 });
 const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 4 });
 const carousel6Promise = useAsyncGql('getProducts', { include: carousel6Ids, first: 4 });
-const carousel7Promise = useAsyncGql('getProducts', { include: carousel7Ids, first: 5 });
+const carousel7Promise = useAsyncGql('getProducts', { include: carousel7Ids, first: 3 });
 
 const [
   { data, error: categoriesError },

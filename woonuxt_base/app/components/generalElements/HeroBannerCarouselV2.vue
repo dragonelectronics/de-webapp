@@ -115,6 +115,16 @@ const heroSlides = [
     to: '/tv/qned/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
     ariaLabel: 'Shop MD QNED 65 pick — LG TV',
   },
+  {
+    image: '/images/hero/75QNED80A6A_020625.webp',
+    to: '/tv/qned/lg-75-qned-ai-4k-smart-tv-75qned80a6a',
+    ariaLabel: 'Shop MD QNED 55 pick — LG TV',
+  },
+  {
+    image: '/images/hero/85QNED72B6T_020625.webp',
+    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-85-85qned72b6t',
+    ariaLabel: 'Shop MD QNED 65 pick — LG TV',
+  },
 ] as const
 
 /** Edit `to` values for the right-side callout banners. */
