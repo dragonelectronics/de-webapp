@@ -101,33 +101,33 @@
 /** Edit `to` values to match your real product/category URLs. */
 const heroSlides = [
   {
-    image: '/images/hero/50UA85006LA_MD.webp',
+    image: '/images/hero/50UA85006LA_020625.webp',
     to: '/tv/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
-    ariaLabel: 'Shop MD pick — LG TV',
+    ariaLabel: 'Shop MD UHD 50 pick — LG TV',
   },
   {
-    image: '/images/hero/S30A_MD_V2.webp',
-    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'Shop sound bar promotion',
+    image: '/images/hero/55QNED72B6T_020625.webp',
+    to: '/tv/qned-evo-miniled-ai/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
+    ariaLabel: 'Shop MD QNED 55 pick — LG TV',
   },
   {
-    image: '/images/hero/XL7T_MD_V3.webp',
-    to: '/audio/xboom-party-speaker/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
-    ariaLabel: 'Shop LG xboom promotion',
+    image: '/images/hero/65QNED72B6T_020625.webp',
+    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
+    ariaLabel: 'Shop MD QNED 65 pick — LG TV',
   },
 ] as const
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    image: '/images/hero/BOUNCE_MD.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'Shop bounce promotion',
+    image: '/images/hero/S30A _020625.webp',
+    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
+    ariaLabel: 'Shop sound bar promotion',
   },
   microwave: {
-    image: '/images/hero/UA8F1CX_MD.webp',
-    to: '/refrigerator-freezer/freezer/upright-freezer-260l-net-capacity-ua8f1cx',
-    ariaLabel: 'Washing machine Mothers Day Promo',
+    image: '/images/hero/XL7T_020625.webp',
+    to: '/audio/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
+    ariaLabel: 'Xboom Mothers Day Promo',
   },
 } as const
 
