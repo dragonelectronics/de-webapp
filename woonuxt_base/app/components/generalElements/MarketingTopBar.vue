@@ -54,7 +54,7 @@ const closeTopBar = () => {
     >
       <div class="container px-3 sm:px-4">
         <div class="flex min-h-10 items-center gap-2 py-2 text-xs sm:text-sm">
-          <p class="flex-1 text-center font-medium leading-snug">
+          <p class="flex-1 text-center font-normal leading-snug tracking-[0.01em]">
             {{ currentMessage }}
           </p>
 
