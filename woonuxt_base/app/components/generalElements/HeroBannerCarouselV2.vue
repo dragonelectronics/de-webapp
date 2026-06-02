@@ -102,12 +102,12 @@
 const heroSlides = [
   {
     image: '/images/hero/50UA85006LA_020625.webp',
-    to: '/tv/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
+    to: '/tv/uhd/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
     ariaLabel: 'Shop MD UHD 50 pick — LG TV',
   },
   {
     image: '/images/hero/55QNED72B6T_020625.webp',
-    to: '/tv/qned-evo-miniled-ai/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
+    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
     ariaLabel: 'Shop MD QNED 55 pick — LG TV',
   },
   {
