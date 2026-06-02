@@ -3,9 +3,45 @@ const { isShowingSearch } = useSearching();
 const isShopDropdownOpen = ref(false);
 const isCareDropdownOpen = ref(false);
 const isBusinessDropdownOpen = ref(false);
+const desktopHeaderRowRef = ref<HTMLElement | null>(null);
+const desktopDropdownTop = ref(0);
 let closeShopTimeout: NodeJS.Timeout | null = null;
 let closeCareTimeout: NodeJS.Timeout | null = null;
 let closeBusinessTimeout: NodeJS.Timeout | null = null;
+let dropdownPositionRafId: number | null = null;
+
+const updateDesktopDropdownTop = () => {
+  if (!desktopHeaderRowRef.value) {
+    return;
+  }
+
+  const rect = desktopHeaderRowRef.value.getBoundingClientRect();
+  desktopDropdownTop.value = rect.bottom;
+};
+
+const stopDropdownPositionLoop = () => {
+  if (dropdownPositionRafId !== null) {
+    cancelAnimationFrame(dropdownPositionRafId);
+    dropdownPositionRafId = null;
+  }
+};
+
+const startDropdownPositionLoop = () => {
+  if (dropdownPositionRafId !== null) {
+    return;
+  }
+
+  const loop = () => {
+    updateDesktopDropdownTop();
+    if (isShopDropdownOpen.value || isCareDropdownOpen.value || isBusinessDropdownOpen.value) {
+      dropdownPositionRafId = requestAnimationFrame(loop);
+    } else {
+      dropdownPositionRafId = null;
+    }
+  };
+
+  dropdownPositionRafId = requestAnimationFrame(loop);
+};
 
 const closeShopDropdown = () => {
   if (closeShopTimeout) {
@@ -66,6 +102,60 @@ const openBusinessDropdown = () => {
 const toggleBusinessDropdown = () => {
   isBusinessDropdownOpen.value = !isBusinessDropdownOpen.value;
 };
+
+watch(isShopDropdownOpen, (open) => {
+  if (open) {
+    nextTick(() => {
+      updateDesktopDropdownTop();
+      startDropdownPositionLoop();
+    });
+    return;
+  }
+
+  if (!isCareDropdownOpen.value && !isBusinessDropdownOpen.value) {
+    stopDropdownPositionLoop();
+  }
+});
+
+watch(isCareDropdownOpen, (open) => {
+  if (open) {
+    nextTick(() => {
+      updateDesktopDropdownTop();
+      startDropdownPositionLoop();
+    });
+    return;
+  }
+
+  if (!isShopDropdownOpen.value && !isBusinessDropdownOpen.value) {
+    stopDropdownPositionLoop();
+  }
+});
+
+watch(isBusinessDropdownOpen, (open) => {
+  if (open) {
+    nextTick(() => {
+      updateDesktopDropdownTop();
+      startDropdownPositionLoop();
+    });
+    return;
+  }
+
+  if (!isShopDropdownOpen.value && !isCareDropdownOpen.value) {
+    stopDropdownPositionLoop();
+  }
+});
+
+onMounted(() => {
+  updateDesktopDropdownTop();
+  window.addEventListener('resize', updateDesktopDropdownTop);
+  window.addEventListener('scroll', updateDesktopDropdownTop, true);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateDesktopDropdownTop);
+  window.removeEventListener('scroll', updateDesktopDropdownTop, true);
+  stopDropdownPositionLoop();
+});
 </script>
 
 <template>
@@ -94,7 +184,7 @@ const toggleBusinessDropdown = () => {
 
     <!-- Desktop Header -->
     <div class="hidden lg:block">
-      <div class="container flex items-center justify-between py-4 px-4">
+      <div ref="desktopHeaderRowRef" class="container flex items-center justify-between py-4 px-4">
         <div class="flex items-center justify-start">
           <Logo class="mr-1.5 lg:mr-0" />
           <MainMenu 
@@ -102,6 +192,7 @@ const toggleBusinessDropdown = () => {
             :is-shop2-dropdown-open="isShopDropdownOpen"
             :is-care-dropdown-open="isCareDropdownOpen"
             :is-business-dropdown-open="isBusinessDropdownOpen"
+            :dropdown-top="desktopDropdownTop"
             @toggle-shop2-dropdown="toggleShopDropdown"
             @open-shop2-dropdown="openShopDropdown"
             @close-shop2-dropdown="closeShopDropdown"
@@ -138,7 +229,8 @@ const toggleBusinessDropdown = () => {
         v-if="isShopDropdownOpen" 
         @mouseenter="openShopDropdown"
         @mouseleave="closeShopDropdown"
-        class="mt-1 bg-zinc-200 fixed top-20 left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-1/2"
+        class="bg-zinc-200 fixed left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-1/2"
+        :style="{ top: `${desktopDropdownTop}px` }"
       >
         <div class="p-6">
           <div class="grid grid-cols-2 gap-8">

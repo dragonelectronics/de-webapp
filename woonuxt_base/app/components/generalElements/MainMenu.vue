@@ -10,6 +10,7 @@ interface Props {
   isShop2DropdownOpen?: boolean;
   isCareDropdownOpen?: boolean;
   isBusinessDropdownOpen?: boolean;
+  dropdownTop?: number;
 }
 
 const props = defineProps<Props>();
@@ -18,7 +19,7 @@ function updateCareDropdownPosition() {
   if (careButtonRef.value && props.isCareDropdownOpen) {
     const rect = careButtonRef.value.getBoundingClientRect();
     careDropdownPosition.value = {
-      top: 85, // Match Shop dropdown: below navbar (top-20 = 5rem)
+      top: props.dropdownTop ?? rect.bottom,
       left: rect.left + rect.width / 2
     };
   }
@@ -28,7 +29,7 @@ function updateBusinessDropdownPosition() {
   if (businessButtonRef.value && props.isBusinessDropdownOpen) {
     const rect = businessButtonRef.value.getBoundingClientRect();
     businessDropdownPosition.value = {
-      top: 85,
+      top: props.dropdownTop ?? rect.bottom,
       left: rect.left + rect.width / 2
     };
   }
@@ -43,6 +44,15 @@ watch(() => props.isCareDropdownOpen, (open) => {
 watch(() => props.isBusinessDropdownOpen, (open) => {
   if (open) {
     nextTick(() => updateBusinessDropdownPosition());
+  }
+});
+
+watch(() => props.dropdownTop, () => {
+  if (props.isCareDropdownOpen) {
+    updateCareDropdownPosition();
+  }
+  if (props.isBusinessDropdownOpen) {
+    updateBusinessDropdownPosition();
   }
 });
 
