@@ -159,7 +159,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="relative z-40 bg-neutral-400">
+  <header class="relative z-40 bg-[rgb(77,77,79)]">
     <MarketingTopBar />
 
     <!-- Mobile Header -->
@@ -169,7 +169,7 @@ onUnmounted(() => {
         <Logo />
         
         <!-- Right: Icons -->
-        <div class="flex gap-1 items-center">
+        <div class="flex gap-1 items-center text-white">
           <NuxtLink to="/my-account" title="My Account" class="inline-flex aspect-square items-center">
             <Icon name="ion:person-outline" size="22" />
           </NuxtLink>
@@ -188,7 +188,7 @@ onUnmounted(() => {
         <div class="flex items-center justify-start">
           <Logo class="mr-1.5 lg:mr-0" />
           <MainMenu 
-            class="relative items-center gap-6 text-sm text-gray-500 lg:flex lg:px-4 flex-1" 
+            class="relative items-center gap-6 text-sm text-white lg:flex lg:px-4 flex-1" 
             :is-shop2-dropdown-open="isShopDropdownOpen"
             :is-care-dropdown-open="isCareDropdownOpen"
             :is-business-dropdown-open="isBusinessDropdownOpen"
@@ -207,7 +207,7 @@ onUnmounted(() => {
         <div class="flex justify-end items-center md:w-[250px] flex-1 ml-auto gap-4 md:gap-6">
           <AutocompleteSearch class="!w-[420px] flex-none" />
           <SearchTrigger />
-          <div class="flex gap-4 items-center">
+          <div class="flex gap-4 items-center text-white">
             <SignInLink />
             <WishlistTrigger />
             <CartTrigger />
