@@ -90,6 +90,8 @@ export default defineNuxtConfig({
       '/order-summary',
       '/wishlist',
       '/shop',
+      '/*?orderby=',
+      '/*?order=',
     ],
   },
 

@@ -554,22 +554,22 @@ const formattedTotalPrice = computed(() => {
 });
 
 // Sale end date — shown when the product has an active sale with a scheduled end
-const saleEndDate = computed(() => {
-  const dateTo = product.value?.dateOnSaleTo;
-  if (!dateTo || !type.value?.salePrice) return null;
-  const end = new Date(dateTo);
-  if (isNaN(end.getTime())) return null;
-  if (end.getTime() < Date.now()) return null;
-  return end;
-});
+// const saleEndDate = computed(() => {
+//   const dateTo = product.value?.dateOnSaleTo;
+//   if (!dateTo || !type.value?.salePrice) return null;
+//   const end = new Date(dateTo);
+//   if (isNaN(end.getTime())) return null;
+//   if (end.getTime() < Date.now()) return null;
+//   return end;
+// });
 
-const formattedSaleEndDate = computed(() => {
-  if (!saleEndDate.value) return null;
-  const day = String(saleEndDate.value.getDate()).padStart(2, '0');
-  const month = saleEndDate.value.toLocaleDateString('en-US', { month: 'short' });
-  const year = saleEndDate.value.getFullYear();
-  return `${day} ${month} ${year}`;
-});
+// const formattedSaleEndDate = computed(() => {
+//   if (!saleEndDate.value) return null;
+//   const day = String(saleEndDate.value.getDate()).padStart(2, '0');
+//   const month = saleEndDate.value.toLocaleDateString('en-US', { month: 'short' });
+//   const year = saleEndDate.value.getFullYear();
+//   return `${day} ${month} ${year}`;
+// });
 
 // Discount percentage (base product only, for display in title bar)
 const discountPercent = computed(() => {
@@ -749,8 +749,11 @@ onMounted(async () => {
                 :style="{ color: type.salePrice ? '#ff0000' : '#1f2937' }">
                 Rs {{ totalPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
-              <span v-if="formattedSaleEndDate" class="text-xs text-accent font-bold leading-tight mt-0.5">
+              <!-- <span v-if="formattedSaleEndDate" class="text-xs text-accent font-bold leading-tight mt-0.5">
                 Valid until {{ formattedSaleEndDate }} <br> or while stock lasts
+              </span> -->
+              <span v-if="type.salePrice" class="text-xs text-accent font-bold leading-tight mt-0.5">
+                While stock lasts
               </span>
             </div>
           </div>
@@ -1010,8 +1013,11 @@ onMounted(async () => {
                     <span class="text-xs text-gray-400 line-through leading-none">
                       Rs {{ parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
                     </span>
-                    <span v-if="formattedSaleEndDate" class="text-[10px] text-accent font-bold leading-tight">
+                    <!-- <span v-if="formattedSaleEndDate" class="text-[10px] text-accent font-bold leading-tight">
                       Valid until {{ formattedSaleEndDate }} <br> or while stock lasts
+                    </span> -->
+                    <span class="text-[10px] text-accent font-bold leading-tight">
+                      While stock lasts
                     </span>
                   </template>
                   <!-- Regular price -->
