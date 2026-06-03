@@ -130,8 +130,8 @@ const heroSlides = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    image: '/images/hero/S30A _020625.webp',
-    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
+    image: '/images/hero/S65TR _020625.webp',
+    to: '/audio/lg-5-1-channel-600w-sound-bar-s65tr',
     ariaLabel: 'Shop sound bar promotion',
   },
   microwave: {
