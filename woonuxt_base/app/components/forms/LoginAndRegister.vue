@@ -1,6 +1,8 @@
 <template>
   <div class="max-w-lg mx-auto my-16 min-h-[600px] text-center">
-    <Logo />
+    <NuxtLink to="/">
+      <img src="/logo.png" alt="Dragon Electronics" loading="eager" decoding="async" class="object-contain h-14 w-auto max-w-[200px] mx-auto" />
+    </NuxtLink>
     <div class="flex flex-col my-2">
       <h1 class="text-xl font-semibold lg:text-3xl">{{ formTitle }}</h1>
       <p class="text-gray-500 mt-2">{{ welcomeMessage }}</p>
