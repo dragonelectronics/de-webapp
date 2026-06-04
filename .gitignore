@@ -33,6 +33,11 @@ logs
 # WordPress files
 wordpress-files/
 
+# Specs history
+.specstory/
+.vscode/
+
+
 woonuxt_base/public/videos/TVs_OLED77G5WUA_Bright-Room-Ready_900x600.mp4
 Finalaboutuspagecopy on Tue 02 Sep 2025.txt
 mntn.css
@@ -40,3 +45,4 @@ mntn.html
 .gitignore
 woonuxt_base/app/pages/parallax-demo.vue
 woonuxt_base/app/components/generalElements/ParallaxHero.vue
+.cursorindexingignore
