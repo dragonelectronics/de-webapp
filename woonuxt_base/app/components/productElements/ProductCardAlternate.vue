@@ -124,6 +124,12 @@ const addToCartButtonText = computed(() => {
 // Stock status check
 const isOutOfStock = computed(() => props.node.stockStatus === 'OUT_OF_STOCK');
 
+// Hide entire pricing section when effective price is 0
+const hasPrice = computed(() => {
+  const price = parseFloat(props.node.rawSalePrice || props.node.rawRegularPrice || '0');
+  return price > 0;
+});
+
 // AC Calculator Modal
 const showACCalculator = ref(false);
 const isAircon = computed(() => isAirConditioner(props.node));
@@ -196,7 +202,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
       </p>
       
       <!-- Pricing Section -->
-      <div class="mb-4 sm:mb-2">
+      <div v-if="hasPrice" class="mb-4 sm:mb-2">
         <!-- Price layout for SALE items - Three column design -->
         <div v-if="node.salePrice">
           <!-- Labels Row -->
