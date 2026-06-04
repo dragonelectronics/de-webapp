@@ -255,8 +255,8 @@ const isAircon = computed(() => isAirConditioner(props.node));
           </div> -->
         </div>
         
-        <!-- Regular price layout (no sale) - centered to match sale layout visual weight -->
-        <div v-else class="flex flex-col items-center">
+        <!-- Regular price layout (no sale) - Simple display with matching height -->
+        <div v-else class="flex flex-col">
           <!-- Label -->
           <div class="mb-0.5">
             <span class="font-semibold text-gray-700 uppercase tracking-wide" style="font-size: 0.75rem;">
@@ -266,7 +266,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
           
           <!-- Price -->
           <div class="mb-1">
-            <span class="product-card-price text-gray-800 leading-none" style="font-size: 1rem;">
+            <span class="product-card-price text-gray-800 leading-none" style="font-size: 1.2rem;">
               <span style="font-weight: 600;">Rs </span><span class="font-bold">{{ node.rawRegularPrice ? parseFloat(node.rawRegularPrice).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
             </span>
           </div>
@@ -319,3 +319,10 @@ const isAircon = computed(() => isAirConditioner(props.node));
   </div>
 </template>
 
+<style scoped>
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .product-card-price {
+    font-size: 0.95rem !important;
+  }
+}
+</style>
