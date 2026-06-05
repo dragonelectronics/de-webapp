@@ -166,7 +166,7 @@
     </section>
 
     <!-- Closing Section -->
-    <section ref="closingSection" class="relative z-[1000] py-20 px-4 bg-primary text-white">
+    <section ref="closingSection" class="relative z-30 py-20 px-4 bg-primary text-white">
       <div class="max-w-5xl mx-auto text-center">
         <h2 class="text-4xl md:text-5xl font-bold mb-6">A Journey of Trust & Innovation</h2>
         <p class="text-xl md:text-2xl leading-relaxed opacity-90">
@@ -177,6 +177,18 @@
         </p>
       </div>
     </section>
+
+    <!-- Back to Top Button (positioned above WhatsApp float) -->
+    <button
+      v-show="showBackToTop"
+      aria-label="Back to top"
+      class="fixed bottom-40 right-4 md:bottom-24 md:right-6 z-50 w-12 h-12 rounded-full bg-white/70 text-gray-700 shadow-md border border-gray-200/50 hover:bg-white/90 hover:text-gray-900 hover:scale-110 transition-all duration-300 flex items-center justify-center backdrop-blur-sm"
+      @click="scrollToTop"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      </svg>
+    </button>
   </div>
 </template>
 
@@ -251,6 +263,7 @@ const sidebarContainer = ref(null)
 const sidebarContent = ref(null)
 const yearRefs = ref([])
 const sidebarOffset = ref(0)
+const showBackToTop = ref(false)
 
 // Get unique years for sidebar
 const uniqueYears = computed(() => {
@@ -338,7 +351,7 @@ const setupFirstItemObserver = () => {
   firstItemObserver.observe(itemRefs.value[0])
 }
 
-// Hide sidebar when closing section appears
+// Hide sidebar when closing section appears, re-show when scrolling back up
 const setupClosingObserver = () => {
   if (!closingSection.value) return
   
@@ -347,6 +360,8 @@ const setupClosingObserver = () => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           showSidebar.value = false
+        } else if (entry.boundingClientRect.top > 0) {
+          showSidebar.value = true
         }
       })
     },
@@ -379,7 +394,17 @@ const isYearPassed = (year) => {
   return yearIndex < currentYearIndex
 }
 
+// Back to top
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+const handleScroll = () => {
+  showBackToTop.value = window.scrollY > window.innerHeight
+}
+
 onMounted(async () => {
+  window.addEventListener('scroll', handleScroll, { passive: true })
   await nextTick()
   setupObserver()
   
@@ -392,6 +417,7 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
   if (observer) {
     observer.disconnect()
   }
