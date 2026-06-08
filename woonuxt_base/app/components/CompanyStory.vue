@@ -1,7 +1,7 @@
 <template>
   <div class="company-story">
       <!-- Hero Banner -->
-      <section class="relative h-screen w-full overflow-hidden">
+      <section class="relative z-30 h-screen w-full overflow-hidden">
         <img 
           src="/images/about-us/banner-about_Mobile.png" 
           alt="Dragon Electronics"
@@ -361,7 +361,10 @@ const setupClosingObserver = () => {
         if (entry.isIntersecting) {
           showSidebar.value = false
         } else if (entry.boundingClientRect.top > 0) {
-          showSidebar.value = true
+          const timelineRect = timelineSection.value?.getBoundingClientRect()
+          if (timelineRect && timelineRect.top < 0) {
+            showSidebar.value = true
+          }
         }
       })
     },
