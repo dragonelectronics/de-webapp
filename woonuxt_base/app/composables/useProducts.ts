@@ -16,16 +16,11 @@ export function useProducts() {
 
     scrollToTop();
 
-    if (!isFiltersActive.value && !isSearchActive.value && !isSortingActive.value) {
-      products.value = allProducts.value;
-      return;
-    }
-
     try {
       let newProducts = [...allProducts.value];
       if (isFiltersActive.value) newProducts = filterProducts(newProducts);
       if (isSearchActive.value) newProducts = searchProducts(newProducts);
-      if (isSortingActive.value) newProducts = sortProducts(newProducts);
+      newProducts = sortProducts(newProducts);
 
       products.value = newProducts;
     } catch (error) {

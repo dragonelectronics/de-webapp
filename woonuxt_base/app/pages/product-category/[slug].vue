@@ -45,6 +45,7 @@ const { baseUrl } = useAppConfig();
 
 useSeoMeta({
   title: () => `${categoryInfo.value?.name || 'Products'}`,
+  ogUrl: `${baseUrl}/${slug.value}`,
   description: () => `Shop ${categoryInfo.value?.name || 'products'} at Dragon Electronics. Browse our range of quality ${categoryInfo.value?.name?.toLowerCase() || 'products'} available in Mauritius.`,
   ogTitle: () => `${categoryInfo.value?.name || 'Products'}`,
   ogDescription: () => `Shop ${categoryInfo.value?.name || 'products'} at Dragon Electronics. Browse our range of quality ${categoryInfo.value?.name?.toLowerCase() || 'products'} available in Mauritius.`,
@@ -64,6 +65,7 @@ useHead({
 
       <!-- Right Column: Product Grid Area -->
       <div class="flex-1 min-w-0">
+        <h1 v-if="categoryInfo?.name" class="text-2xl font-bold mt-8 mb-2">{{ categoryInfo.name }}</h1>
         <div class="flex items-center justify-between w-full gap-4 mt-8 md:gap-8">
           <ShowFilterTrigger v-if="storeSettings?.showFilters" class="xl:hidden" />
           <ProductResultCount class="flex-1" />

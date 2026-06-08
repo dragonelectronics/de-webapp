@@ -108,6 +108,7 @@ const { baseUrl } = useAppConfig();
 useSeoMeta({
   title: `Home`,
   ogTitle: siteName,
+  ogUrl: baseUrl,
   description: description,
   ogDescription: shortDescription,
   ogImage: `${baseUrl}/favicon/android-chrome-512x512.png`,
@@ -121,6 +122,7 @@ useHead({
 
 <template>
   <main>
+    <h1 class="sr-only">Dragon Electronics — Official LG, Ariston, Turbo Air &amp; Ufesa Distributor in Mauritius</h1>
     <div class="container mx-auto w-full mt-8 md:mt-0">
  <img
         src="/images/banners/OPTSSEPPICKV2.png"

@@ -67,6 +67,7 @@ const { baseUrl } = useAppConfig();
 
 useSeoMeta({
   title: `${brandInfo.name || 'Brand'} Products`,
+  ogUrl: `${baseUrl}/brand/${brandSlug}`,
   description: `Shop ${brandInfo.name || 'brand'} products at Dragon Electronics. Discover the full range of ${brandInfo.name || 'brand'} appliances and electronics available in Mauritius.`,
   ogTitle: `${brandInfo.name || 'Brand'} Products`,
   ogDescription: `Shop ${brandInfo.name || 'brand'} products at Dragon Electronics. Discover the full range of ${brandInfo.name || 'brand'} appliances and electronics available in Mauritius.`,
@@ -83,6 +84,7 @@ useHead({
       <Filters v-if="storeSettings.showFilters" :hide-categories="true" :hide-brand-filter="true" class="hidden xl:block" />
 
       <div class="flex-1 min-w-0">
+        <h1 class="text-2xl font-bold mt-8 mb-2">{{ brandInfo.name }} Products</h1>
         <div class="flex items-center justify-between w-full gap-4 mt-8 md:gap-8">
           <ShowFilterTrigger v-if="storeSettings.showFilters" class="xl:hidden" />
           <ProductResultCount class="flex-1" />

@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { useSchemaOrg, defineWebPage, defineQuestion } from '#imports';
+
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
   title: 'Frequently Asked Questions',
+  ogUrl: `${baseUrl}/faq`,
   description: 'Find answers to common questions about our products, delivery, returns, and services at Dragon Electronics.',
   ogTitle: 'Frequently Asked Questions',
   ogDescription: 'Find answers to common questions about our products, delivery, returns, and services at Dragon Electronics.',
@@ -11,6 +14,19 @@ useSeoMeta({
 useHead({
   link: [{ rel: 'canonical', href: `${baseUrl}/faq` }],
 });
+
+useSchemaOrg([
+  defineWebPage({ '@type': 'FAQPage' }),
+  defineQuestion({ name: 'The Dragon Electronics difference', acceptedAnswer: 'At Dragon Electronics, we care for our customers and believe that every purchase is part of an emotional journey. We have a readily available Customer Relationship Team to assist you with any query.' }),
+  defineQuestion({ name: 'Are you an authorised distributor of the brands you sell?', acceptedAnswer: 'Yes. We are the sole authorised representative of LG, Ariston, TurboAir, and Ufesa in Mauritius. All our products are 100% genuine and sourced directly from the manufacturers.' }),
+  defineQuestion({ name: 'Do you carry spare parts?', acceptedAnswer: 'Yes. We maintain 99% spare parts availability to ensure fast repair times and minimal inconvenience for our customers.' }),
+  defineQuestion({ name: 'How long does a repair usually take?', acceptedAnswer: 'Repair times vary depending on the complexity of the issue and parts availability. Contact our service centre for an estimated timeline for your specific repair.' }),
+  defineQuestion({ name: 'Do you install appliances after delivery?', acceptedAnswer: 'Yes, we offer professional installation services for appliances. Installation options and fees will be communicated during the purchase process.' }),
+  defineQuestion({ name: 'What payment method do you accept?', acceptedAnswer: 'We accept multiple payment methods both online and in-store including Juice, Internet Banking (SBM and MCB), as well as credit facilities through Rogers Capital.' }),
+  defineQuestion({ name: 'What is your return policy?', acceptedAnswer: 'We have a comprehensive returns policy in place. Contact our Customer Relationship Team for specific details regarding returns and exchanges.' }),
+  defineQuestion({ name: 'Do your products come with a warranty?', acceptedAnswer: 'Absolutely. All products are covered by an official manufacturer warranty, honoured locally through our certified service centre. Warranty periods vary by product category.' }),
+  defineQuestion({ name: 'What are your operating hours?', acceptedAnswer: 'Operating hours vary by location. Please visit our Contact page for specific hours for each shop, service centre and warehouse.' }),
+]);
 </script>
 
 <template>

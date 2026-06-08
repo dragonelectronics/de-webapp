@@ -20,6 +20,7 @@ const SITEMAP_QUERY = `
       }
       nodes {
         slug
+        modifiedGmt
         ... on Product {
           productCategories {
             nodes {
@@ -109,9 +110,13 @@ export async function getSitemapUrls(): Promise<SitemapStaticRoute[]> {
 
       entries.push(
         ...products
-          .map(buildProductPath)
-          .filter((loc): loc is string => Boolean(loc))
-          .map((loc) => ({ loc, changefreq: 'weekly' as const, priority: 0.8 })),
+          .map((p: any) => {
+            const loc = buildProductPath(p)
+            if (!loc) return null
+            const lastmod = p.modifiedGmt ? new Date(p.modifiedGmt).toISOString().split('T')[0] : undefined
+            return { loc, changefreq: 'weekly' as const, priority: 0.8, lastmod }
+          })
+          .filter((e): e is NonNullable<typeof e> => Boolean(e)),
       )
 
       if (!after) {

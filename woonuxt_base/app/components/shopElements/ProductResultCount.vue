@@ -30,7 +30,6 @@ const categoryTitle = computed(() => {
 
 <template>
   <div class="text-sm font-light" v-if="products.length !== 0">
-    <span v-if="categoryTitle" class="text-xl" style="font-weight: 600;">{{ categoryTitle }} : </span>
     <span>{{ $t('messages.shop.productResultCount.showing') + ' ' }}</span>
     <span class="font-normal">{{ (page - 1) * productsPerPage + 1 + ' ' }}</span>
     <span>{{ $t('messages.shop.productResultCount.to') + ' ' }}</span>

@@ -2,6 +2,7 @@ export type SitemapStaticRoute = {
   loc: string
   changefreq?: 'daily' | 'weekly' | 'monthly'
   priority?: number
+  lastmod?: string
 }
 
 /** Static URLs for sitemap (no /shop — categories use /{slug} only). */

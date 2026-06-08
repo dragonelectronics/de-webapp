@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { StockStatusEnum, ProductTypesEnum, type AddToCartInput } from '#woo';
+import { useSchemaOrg, defineProduct } from '#imports';
 import '~/assets/css/single-product-table.css';
 
 const route = useRoute();
@@ -586,16 +587,64 @@ const discountPercent = computed(() => {
   return Math.round((1 - sale / regular) * 100);
 });
 
+// Structured data (Product schema for rich results)
+const { stripHtml } = useHelpers();
+const schemaPrice = computed(() => parseFloat((type.value?.salePrice || type.value?.regularPrice || '0').replace(/[^0-9.]/g, '')));
+const schemaAvailability = computed(() => {
+  const s = type.value?.stockStatus;
+  if (s === StockStatusEnum.IN_STOCK || s === StockStatusEnum.ON_BACKORDER) return 'https://schema.org/InStock';
+  return 'https://schema.org/OutOfStock';
+});
+const schemaBrand = computed(() => {
+  const cats = product.value?.productCategories?.nodes;
+  const topCat = cats?.find((c: any) => !c.parent?.node) || cats?.[0];
+  return (topCat as any)?.name || 'Dragon Electronics';
+});
+
+useSchemaOrg([
+  defineProduct({
+    name: product.value.name || '',
+    description: stripHtml(product.value.shortDescription || product.value.description || ''),
+    image: product.value.image?.sourceUrl ? [product.value.image.sourceUrl] : [],
+    sku: product.value.sku || undefined,
+    brand: { '@type': 'Brand', name: schemaBrand.value },
+    offers: [{
+      '@type': 'Offer',
+      price: schemaPrice.value,
+      priceCurrency: 'MUR',
+      availability: schemaAvailability.value,
+      itemCondition: 'https://schema.org/NewCondition',
+      url: `${runtimeConfig.public.FRONT_END_URL}${route.path}`,
+    }],
+  }),
+]);
+
 // Get category slugs for fetching related products from same category
 const categorySlugs = computed(() => {
   return product.value?.productCategories?.nodes?.map((cat: any) => cat.slug) || [];
 });
 
-// Fetch related products from the same categories
+// Fetch related products at setup level (SSR-visible for internal linking)
 const relatedProducts = ref<Product[]>([]);
-const isLoadingRelatedProducts = ref(false);
+if (categorySlugs.value.length > 0) {
+  try {
+    const { data: relatedData } = await useAsyncGql('getProducts', {
+      slug: categorySlugs.value,
+      first: 8,
+      exclude: [product.value.databaseId],
+      orderby: 'DATE'
+    });
+    if (relatedData.value?.products?.nodes) {
+      relatedProducts.value = relatedData.value.products.nodes
+        .filter((p: Product) => p.databaseId !== product.value.databaseId)
+        .slice(0, 4);
+    }
+  } catch (error) {
+    console.error('Failed to fetch related products:', error);
+  }
+}
 
-// Consolidated onMounted hook
+// Client-only enrichment (stock refresh, extensions, documents)
 onMounted(async () => {
   // 1. Fetch and merge live stock status
   try {
@@ -665,42 +714,17 @@ onMounted(async () => {
     }
   }
 
-  // 3. Fetch related products if we have categories
-  if (categorySlugs.value.length > 0) {
-    isLoadingRelatedProducts.value = true;
-    try {
-      const { data: relatedData } = await useAsyncGql('getProducts', {
-        slug: categorySlugs.value,
-        first: 8,
-        exclude: [product.value.databaseId],
-        orderby: 'DATE'
-      });
-      
-      if (relatedData.value?.products?.nodes) {
-        // Filter out the current product and limit to 4
-        relatedProducts.value = relatedData.value.products.nodes
-          .filter((p: Product) => p.databaseId !== product.value.databaseId)
-          .slice(0, 4);
-      }
-    } catch (error) {
-      console.error('Failed to fetch related products:', error);
-    } finally {
-      isLoadingRelatedProducts.value = false;
-    }
-  }
 });
 </script>
 
 <template>
   <div class="container flex flex-col min-h-screen">
-    <!-- Breadcrumb moved outside main container with custom styling -->
-    <ClientOnly>
-      <Breadcrumb 
-        v-if="storeSettings.showBreadcrumbOnSingleProduct" 
-        :product 
-        class="flex text-sm leading-none text-gray-400 gap-1 items-center mb-6 px-4 md:px-0"
-        style="padding: 20px 20px 0px 0px; margin-left: 5%; width: 90%;" />
-    </ClientOnly>
+    <!-- Breadcrumb — SSR-visible for crawlers and internal linking -->
+    <Breadcrumb 
+      v-if="storeSettings.showBreadcrumbOnSingleProduct" 
+      :product 
+      class="flex text-sm leading-none text-gray-400 gap-1 items-center mb-6 px-4 md:px-0"
+      style="padding: 20px 20px 0px 0px; margin-left: 5%; width: 90%;" />
 
     <!-- Sticky Title Bar — visible at 1000px+ (custom breakpoint, see scoped CSS) -->
     <ClientOnly>
@@ -719,10 +743,10 @@ onMounted(async () => {
         ">
         <!-- Product Title -->
         <div class="flex-1 min-w-0 mr-6">
-          <h1 class="sticky-bar-heading text-base font-semibold leading-snug truncate">
+          <div class="sticky-bar-heading text-base font-semibold leading-snug truncate" aria-hidden="true">
             {{ type.name }}
             <LazyWPAdminLink :link="`/wp-admin/post.php?post=${product.databaseId}&action=edit`">Edit</LazyWPAdminLink>
-          </h1>
+          </div>
           <div v-if="productModel" class="sticky-bar-model text-xs text-gray-500 uppercase font-bold mt-0.5">
             MODEL {{ productModel }}
           </div>
@@ -797,8 +821,14 @@ onMounted(async () => {
                   :node="type"
                   :activeVariation="activeVariation || {}" />
                 <template #fallback>
-                  <div class="relative w-full h-96 bg-gray-100 rounded-xl animate-pulse flex items-center justify-center">
-                    <span class="text-gray-500">Loading images...</span>
+                  <div v-if="product.image" class="aspect-square w-full rounded-xl overflow-hidden">
+                    <img
+                      class="rounded-xl object-contain w-full h-full"
+                      :src="product.image.sourceUrl"
+                      :alt="product.image.altText || type.name"
+                      :title="product.image.title || type.name"
+                      fetchpriority="high"
+                      loading="eager" />
                   </div>
                 </template>
               </ClientOnly>
@@ -1073,28 +1103,13 @@ onMounted(async () => {
           <LazyProductTabs :product />
         </div>
         
-        <!-- Related Products - Mobile optimized -->
-        <div class="my-16 md:my-32" v-if="categorySlugs.length && storeSettings.showRelatedProducts && (isLoadingRelatedProducts || relatedProducts.length > 0)">
+        <!-- Related Products -->
+        <div class="my-16 md:my-32" v-if="storeSettings.showRelatedProducts && relatedProducts.length > 0">
           <div class="mb-4 text-lg md:text-xl font-semibold">{{ $t('messages.shop.youMayLike') }}</div>
-          <ClientOnly>
-            <!-- Loading state -->
-            <div v-if="isLoadingRelatedProducts" class="h-64 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
-              <span class="text-gray-500">Loading related products...</span>
-            </div>
-            
-            <!-- Display related products -->
-            <LazyProductCarousel 
-              v-else-if="relatedProducts.length > 0"
-              :products="relatedProducts"
-              card-type="alternate"
-            />
-            
-            <template #fallback>
-              <div class="h-64 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
-                <span class="text-gray-500">Loading related products...</span>
-              </div>
-            </template>
-          </ClientOnly>
+          <LazyProductCarousel 
+            :products="relatedProducts"
+            card-type="alternate"
+          />
         </div>
       </div>
     </main>
@@ -1122,7 +1137,15 @@ onMounted(async () => {
     display: none !important;
   }
   .mobile-product-title {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
   }
 }
 

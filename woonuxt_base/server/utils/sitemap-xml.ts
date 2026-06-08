@@ -18,6 +18,7 @@ export function buildSitemapXml(entries: SitemapStaticRoute[], siteUrl: string):
   const body = entries.map((entry) => {
     const loc = escapeXml(buildAbsoluteLoc(siteUrl, entry.loc))
     const parts = ['  <url>', `    <loc>${loc}</loc>`]
+    if (entry.lastmod) parts.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`)
     if (entry.changefreq) parts.push(`    <changefreq>${entry.changefreq}</changefreq>`)
     if (entry.priority != null) parts.push(`    <priority>${entry.priority}</priority>`)
     parts.push('  </url>')

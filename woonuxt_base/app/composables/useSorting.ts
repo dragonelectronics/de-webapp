@@ -26,14 +26,8 @@ export function useSorting() {
 
   const isSortingActive = computed<boolean>(() => !!(route.query.orderby || route.query.order));
 
-  // Define a function to order the products
   function sortProducts(products: Product[]): Product[] {
-    if (!isSortingActive) return products;
-
     const orderQuery = getOrderQuery();
-
-    if (!orderQuery.orderBy && !orderQuery.order) return products;
-
     const orderby: string = orderQuery.orderBy || 'price';
     const order: string = orderQuery.order || 'ASC';
 

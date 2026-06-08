@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useSchemaOrg, defineOrganization } from '#imports';
+
 const route = useRoute();
 const { isShowingCart, toggleCart } = useCart();
 const { isShowingMobileMenu, toggleMobileMenu, addBodyClass, removeBodyClass } = useHelpers();
@@ -39,6 +41,21 @@ useHead({
     }
   ]
 });
+
+useSchemaOrg([
+  defineOrganization({
+    name: 'Dragon Electronics',
+    url: 'https://dragonelectronics.mu',
+    logo: 'https://dragonelectronics.mu/favicon/android-chrome-512x512.png',
+    sameAs: [
+      'https://www.facebook.com/dragonelectronicsmauritius',
+      'https://www.instagram.com/dragonelectronics_mu/',
+      'https://www.youtube.com/@dragonelectronics_mu',
+      'https://www.tiktok.com/@dragon.electronics.mu',
+      'https://www.linkedin.com/company/dragon-electronics-mauritius/',
+    ],
+  }),
+]);
 </script>
 
 <template>

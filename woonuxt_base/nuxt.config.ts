@@ -53,6 +53,7 @@ export default defineNuxtConfig({
     '@nuxtjs/google-fonts',
     'nuxt-gtag',
     '@nuxtjs/seo',
+    'nuxt-schema-org',
   ],
 
   site: {
@@ -90,8 +91,6 @@ export default defineNuxtConfig({
       '/order-summary',
       '/wishlist',
       '/shop',
-      '/*?orderby=',
-      '/*?order=',
     ],
   },
 
