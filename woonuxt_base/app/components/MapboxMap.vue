@@ -89,7 +89,7 @@ const stores = [
     openingHours: [
       "Mon to Thu: 09:30 – 20:30",
       "Fri to Sat: 09:30 – 22:00",
-      "Sun: 09:30 – 17:00"
+      "Sun & Public Holidays: 09:30 – 17:00"
     ]
   },
   {
@@ -121,7 +121,7 @@ const stores = [
     openingHours: [
       "Mon to Thu: 10:00 – 19:00",
       "Fri to Sat: 10:00 – 20:00",
-      "Sun: 10:00 – 14:00"
+      "Sun & Public Holidays: 10:00 – 14:00"
     ]
   },
   {
@@ -217,7 +217,7 @@ const stores = [
     openingHours: [
       "Mon to Thu: 09:30 – 20:30",
       "Fri to Sat: 09:30 – 22:00",
-      "Sun: 09:30 – 17:00"
+      "Sun & Public Holidays: 09:30 – 17:00"
     ]
   }
 ]
