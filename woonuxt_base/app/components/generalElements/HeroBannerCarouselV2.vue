@@ -101,8 +101,8 @@
 /** Edit `to` values to match your real product/category URLs. */
 const heroSlides = [
   {
-    image: '/images/hero/50UA85006LA_020625.webp',
-    to: '/tv/uhd/lg-50-uhd-ai-4k-smart-tv-50ua85006la',
+    image: '/images/hero/50NU840B6LA_0906WC.webp',
+    to: '/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la',
     ariaLabel: 'Shop MD UHD 50 pick — LG TV',
   },
   {
