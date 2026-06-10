@@ -93,6 +93,31 @@
           </div>
         </div>
       </div>
+
+      <!-- Bottom row: 2 promo banners (microwave-style, full container width) -->
+      <div class="grid grid-cols-1 min-[1024px]:grid-cols-2 gap-6 mt-6">
+        <div
+          v-for="callout in bottomCallouts"
+          :key="callout.to"
+          class="relative"
+        >
+          <Banner
+            :image-src="callout.image"
+            :alt="callout.ariaLabel"
+            content-position="center"
+            vertical-align="bottom"
+            text-color="light"
+            full-width-content
+            paragraph-dark
+            content-below-on-mobile
+          />
+          <NuxtLink
+            :to="callout.to"
+            :aria-label="callout.ariaLabel"
+            class="absolute inset-0 z-10 block rounded-[3rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+          />
+        </div>
+      </div>
     </div>
   </section>
 </template>
@@ -101,45 +126,49 @@
 /** Edit `to` values to match your real product/category URLs. */
 const heroSlides = [
   {
-    image: '/images/hero/50NU840B6LA_0906WC.webp',
+    image: '/images/hero/50NU840B6LA.webp',
     to: '/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la',
-    ariaLabel: 'Shop MD UHD 50 pick — LG TV',
+    ariaLabel: 'Shop LG NANO UHD AI 4K Smart TV 50" — LG TV',
   },
   {
-    image: '/images/hero/55QNED72B6T_020625.webp',
+    image: '/images/hero/55QNED72B6T.webp',
     to: '/tv/qned/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
-    ariaLabel: 'Shop MD QNED 55 pick — LG TV',
+    ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 55" — LG TV',
   },
   {
-    image: '/images/hero/65QNED72B6T_020625.webp',
+    image: '/images/hero/65QNED72B6T.webp',
     to: '/tv/qned/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
-    ariaLabel: 'Shop MD QNED 65 pick — LG TV',
-  },
-  {
-    image: '/images/hero/75QNED80A6A_020625.webp',
-    to: '/tv/qned/lg-75-qned-ai-4k-smart-tv-75qned80a6a',
-    ariaLabel: 'Shop MD QNED 55 pick — LG TV',
-  },
-  {
-    image: '/images/hero/85QNED72B6T_020625.webp',
-    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-85-85qned72b6t',
-    ariaLabel: 'Shop MD QNED 65 pick — LG TV',
+    ariaLabel: 'Shop LG QNED MINILED 4K 65" Smart TV — LG TV',
   },
 ] as const
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    image: '/images/hero/S30A _020625.webp',
-    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'Shop sound bar promotion',
+    image: '/images/hero/Bounce_Small.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    ariaLabel: 'Shop LG Sound Bar promotion',
   },
   microwave: {
-    image: '/images/hero/XL7T_020625.webp',
+    image: '/images/hero/XL7T.webp',
     to: '/audio/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
-    ariaLabel: 'Xboom Mothers Day Promo',
+    ariaLabel: 'Shop XBOOM Party Speaker',
   },
 } as const
+
+/** Edit `to` values for the bottom promo banners (same size/style as microwave). */
+const bottomCallouts = [
+  {
+    image: '/images/hero/S30A%20Big.webp',
+    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
+    ariaLabel: 'Shop LG S30A Sound Bar',
+  },
+  {
+    image: '/images/hero/S65TR%20Big.webp',
+    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
+    ariaLabel: 'Shop LG S65TR Sound Bar',
+  },
+] as const
 
 const swiperContainer = ref<HTMLElement>()
 const swiper = ref<any>(null)
