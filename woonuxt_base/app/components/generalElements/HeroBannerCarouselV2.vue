@@ -149,31 +149,31 @@ const heroSlides: HeroPromotion[] = [
     ariaLabel: 'Shop LG NANO UHD AI 4K Smart TV 50" — LG TV',
   },
   {
-    id: 'hero-lg-qned-55',
-    name: 'LG QNED MINILED 4K Smart TV 55"',
+    id: 'hero-lg-qned-75',
+    name: 'LG QNED MINILED 4K Smart TV 75"',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/55QNED72B6T.webp',
-    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
-    ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 55" — LG TV',
+    image: '/images/hero/75QNED72B6T.webp',
+    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-75-75qned72b6t',
+    ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 75" — LG TV',
   },
   {
-    id: 'hero-lg-qned-65',
-    name: 'LG QNED MINILED 4K Smart TV 65"',
+    id: 'hero-lg-qned-85',
+    name: 'LG QNED MINILED 4K Smart TV 85"',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/65QNED72B6T.webp',
-    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
-    ariaLabel: 'Shop LG QNED MINILED 4K 65" Smart TV — LG TV',
+    image: '/images/hero/85QNED72B6T.webp',
+    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-85-85qned72b6t',
+    ariaLabel: 'Shop LG QNED MINILED 4K 85" Smart TV — LG TV',
   },
 ]
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    id: 'side-bounce',
-    name: 'LG XBOOM Party Speaker Bounce',
-    creative_slot: 'side_bounce',
-    image: '/images/hero/Bounce_Small.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    id: 'side-s30a',
+    name: 'LG Sound Bar 2.1 Channel 130W',
+    creative_slot: 'side_s30a',
+    image: '/images/hero/S30A_SMALL.webp',
+    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
     ariaLabel: 'Shop LG Sound Bar promotion',
   },
   microwave: {
@@ -189,12 +189,12 @@ const sideCallouts = {
 /** Edit `to` values for the bottom promo banners (same size/style as microwave). */
 const bottomCallouts: HeroPromotion[] = [
   {
-    id: 'bottom-s30a',
-    name: 'LG S30A Sound Bar',
-    creative_slot: 'bottom_s30a',
-    image: '/images/hero/S30A_Big.webp',
-    to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'Shop LG S30A Sound Bar',
+    id: 'bottom-bounce',
+    name: 'LG XBOOM Portable Wireless Speaker 40W',
+    creative_slot: 'bottom_bounce',
+    image: '/images/hero/BOUNCE_BIG_2.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    ariaLabel: 'Shop LG xboom bounce',
   },
   {
     id: 'bottom-s65tr',
