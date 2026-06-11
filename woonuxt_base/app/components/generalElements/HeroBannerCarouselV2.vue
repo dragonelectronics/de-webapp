@@ -159,12 +159,12 @@ const sideCallouts = {
 /** Edit `to` values for the bottom promo banners (same size/style as microwave). */
 const bottomCallouts = [
   {
-    image: '/images/hero/S30A%20Big.webp',
+    image: '/images/hero/S30A_Big.webp',
     to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
     ariaLabel: 'Shop LG S30A Sound Bar',
   },
   {
-    image: '/images/hero/S65TR%20Big.webp',
+    image: '/images/hero/S65TR_Big.webp',
     to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
     ariaLabel: 'Shop LG S65TR Sound Bar',
   },
