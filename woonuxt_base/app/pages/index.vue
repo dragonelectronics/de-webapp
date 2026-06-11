@@ -11,7 +11,7 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [2901, 2902, 2903];
+const carousel1Ids = [2900, 2901, 2903];
 const carousel2Ids = [713, 2887, 2888];
 const carousel3Ids = [2889, 2890, 2891];
 const carousel4Ids = [644, 645, 656];
@@ -136,14 +136,6 @@ useHead({
   </div>
   <HeroBannerCarouselV2 />
 
-  <!-- <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
-      <Banner 
-        image-src="/images/hero/monitor_MD.webp"
-        alt="monitor"
-        class="rounded-[140px]"
-      />
-    </NuxtLink> -->
-
 <!-- Temporary hide the sections below -->
   <!-- <ProductCategories /> -->
 
@@ -201,6 +193,14 @@ useHead({
     <section class="container gap-y-4 pb-16">
       <ProductCarousel :products="carousel5" card-type="alternate" />
     </section>
+
+    <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
+      <Banner 
+        image-src="/images/hero/monitor_MD.webp"
+        alt="monitor"
+        class="rounded-[140px]"
+      />
+    </NuxtLink>
 
         </main>
 </template>
