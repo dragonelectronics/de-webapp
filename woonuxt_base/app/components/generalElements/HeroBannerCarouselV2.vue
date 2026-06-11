@@ -7,8 +7,8 @@
           <div class="swiper carousel-v2 rounded-t-[60px] overflow-hidden" ref="swiperContainer">
             <div class="swiper-wrapper">
               <div
-                v-for="(slide, i) in heroSlides"
-                :key="i"
+                v-for="slide in heroSlides"
+                :key="slide.id"
                 class="swiper-slide relative"
               >
                 <div
@@ -19,6 +19,7 @@
                   :to="slide.to"
                   :aria-label="slide.ariaLabel"
                   class="absolute inset-0 z-10 block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                  @click="onPromotionClick(slide)"
                 />
               </div>
             </div>
@@ -71,6 +72,7 @@
             :aria-label="sideCallouts.bounce.ariaLabel"
             class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
+            @click="onPromotionClick(sideCallouts.bounce)"
           />
 
           <!-- Bottom: Microwave promo -->
@@ -89,6 +91,7 @@
               :to="sideCallouts.microwave.to"
               :aria-label="sideCallouts.microwave.ariaLabel"
               class="absolute inset-0 z-10 block rounded-[3rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+              @click="onPromotionClick(sideCallouts.microwave)"
             />
           </div>
         </div>
@@ -98,7 +101,7 @@
       <div class="grid grid-cols-1 min-[1024px]:grid-cols-2 gap-6 mt-6">
         <div
           v-for="callout in bottomCallouts"
-          :key="callout.to"
+          :key="callout.id"
           class="relative"
         >
           <Banner
@@ -115,6 +118,7 @@
             :to="callout.to"
             :aria-label="callout.ariaLabel"
             class="absolute inset-0 z-10 block rounded-[3rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+            @click="onPromotionClick(callout)"
           />
         </div>
       </div>
@@ -123,52 +127,112 @@
 </template>
 
 <script setup lang="ts">
+import { usePromotionTracking, type PromotionPayload } from '~/composables/usePromotionTracking'
+
+type HeroPromotion = {
+  id: string
+  name: string
+  creative_slot: string
+  image: string
+  to: string
+  ariaLabel: string
+}
+
 /** Edit `to` values to match your real product/category URLs. */
-const heroSlides = [
+const heroSlides: HeroPromotion[] = [
   {
+    id: 'hero-lg-nano-50',
+    name: 'LG NANO UHD AI 4K Smart TV 50"',
+    creative_slot: 'hero_carousel_slide_1',
     image: '/images/hero/50NU840B6LA.webp',
     to: '/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la',
     ariaLabel: 'Shop LG NANO UHD AI 4K Smart TV 50" — LG TV',
   },
   {
+    id: 'hero-lg-qned-55',
+    name: 'LG QNED MINILED 4K Smart TV 55"',
+    creative_slot: 'hero_carousel_slide_2',
     image: '/images/hero/55QNED72B6T.webp',
     to: '/tv/qned/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
     ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 55" — LG TV',
   },
   {
+    id: 'hero-lg-qned-65',
+    name: 'LG QNED MINILED 4K Smart TV 65"',
+    creative_slot: 'hero_carousel_slide_3',
     image: '/images/hero/65QNED72B6T.webp',
     to: '/tv/qned/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
     ariaLabel: 'Shop LG QNED MINILED 4K 65" Smart TV — LG TV',
   },
-] as const
+]
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
+    id: 'side-bounce',
+    name: 'LG XBOOM Party Speaker Bounce',
+    creative_slot: 'side_bounce',
     image: '/images/hero/Bounce_Small.webp',
     to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
     ariaLabel: 'Shop LG Sound Bar promotion',
   },
   microwave: {
+    id: 'side-xl7t',
+    name: 'LG XBOOM Party Speaker XL7T',
+    creative_slot: 'side_microwave',
     image: '/images/hero/XL7T.webp',
     to: '/audio/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
     ariaLabel: 'Shop XBOOM Party Speaker',
   },
-} as const
+} satisfies { bounce: HeroPromotion; microwave: HeroPromotion }
 
 /** Edit `to` values for the bottom promo banners (same size/style as microwave). */
-const bottomCallouts = [
+const bottomCallouts: HeroPromotion[] = [
   {
+    id: 'bottom-s30a',
+    name: 'LG S30A Sound Bar',
+    creative_slot: 'bottom_s30a',
     image: '/images/hero/S30A_Big.webp',
     to: '/audio/sound-bar/lg-sound-bar-2-1-channel-130w-s30a',
     ariaLabel: 'Shop LG S30A Sound Bar',
   },
   {
+    id: 'bottom-s65tr',
+    name: 'LG S65TR Sound Bar',
+    creative_slot: 'bottom_s65tr',
     image: '/images/hero/S65TR_Big.webp',
     to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
     ariaLabel: 'Shop LG S65TR Sound Bar',
   },
-] as const
+]
+
+const { trackPromotionView, trackPromotionClick, LOCATION_HOMEPAGE_HERO_V2 } = usePromotionTracking()
+const lastViewedSlideIndex = ref(-1)
+
+const toPromotionPayload = (promo: HeroPromotion): PromotionPayload => ({
+  promotion_id: promo.id,
+  promotion_name: promo.name,
+  creative_name: promo.image.split('/').pop() ?? promo.id,
+  creative_slot: promo.creative_slot,
+  location_id: LOCATION_HOMEPAGE_HERO_V2,
+})
+
+const onPromotionClick = (promo: HeroPromotion) => {
+  trackPromotionClick(toPromotionPayload(promo))
+}
+
+const trackSlideView = (index: number) => {
+  if (index === lastViewedSlideIndex.value) return
+  lastViewedSlideIndex.value = index
+  const slide = heroSlides[index]
+  if (slide) trackPromotionView(toPromotionPayload(slide))
+}
+
+const trackStaticBannerViews = () => {
+  trackPromotionView(toPromotionPayload(sideCallouts.bounce))
+  trackPromotionView(toPromotionPayload(sideCallouts.microwave))
+  bottomCallouts.forEach((callout) => trackPromotionView(toPromotionPayload(callout)))
+}
 
 const swiperContainer = ref<HTMLElement>()
 const swiper = ref<any>(null)
@@ -229,11 +293,13 @@ onMounted(async () => {
       slideChange: () => {
         if (swiper.value && typeof swiper.value.realIndex === 'number') {
           currentSlide.value = swiper.value.realIndex
+          trackSlideView(swiper.value.realIndex)
           startProgressAnimation()
         }
       },
       init: () => {
         currentSlide.value = 0
+        trackSlideView(0)
         setTimeout(() => {
           startProgressAnimation()
         }, 100)
@@ -247,6 +313,7 @@ onMounted(async () => {
     const total = swiperContainer.value?.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length ?? 0
     slideCount.value = total
     slideProgress.value = Array(total).fill(0)
+    trackStaticBannerViews()
   }
 })
 
@@ -275,18 +342,6 @@ const goPrev = () => {
     startProgressAnimation()
   }
 }
-
-// Event handlers for right side cards
-const handleXboomClick = () => {
-  // Navigate to xboom product page or category
-  navigateTo('/product-category/audio')
-}
-
-const handleServiceClick = () => {
-  // Navigate to service/support page
-  navigateTo('/contact')
-}
-
 
 onUnmounted(() => {
   if (progressInterval.value) {
