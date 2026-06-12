@@ -16,7 +16,8 @@ export const useCommunicationTags = () => {
       '_no_stock': { label: 'No Stock', class: 'no-stock' },
       '_sold': { label: 'SOLD OUT', class: 'sold' },
       '_shop_pickup': { label: 'Shop Pickup', class: 'shop-pickup' },
-      '_last_on_display': { label: 'Last on Display', class: 'last-on-display' }
+      '_last_on_display': { label: 'Last on Display', class: 'last-on-display' },
+      '_coming_soon': { label: 'Coming Soon', class: 'coming-soon' }
     };
 
     const tags = metaData
