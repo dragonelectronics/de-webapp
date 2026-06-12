@@ -1,31 +1,36 @@
 <script setup lang="ts">
 import { useSchemaOrg, defineBreadcrumb } from '#imports';
+import { pickRootCategory } from '~/utils/build-product-path';
 
 const { generateCategoryUrl } = useHelpers();
 
 const { product } = defineProps<{ product: Product }>();
 
-const primaryCategory = computed(() => product.productCategories?.nodes[0]);
+const rootCategorySlug = computed(() => pickRootCategory(product.productCategories?.nodes || []));
+
+const rootCategoryName = computed(() => {
+  const nodes = product.productCategories?.nodes || [];
+  for (const cat of nodes) {
+    const rootSlug = cat.parent?.node?.slug || cat.slug;
+    if (rootSlug === rootCategorySlug.value) {
+      return cat.parent?.node?.name || cat.name;
+    }
+  }
+  return nodes[0]?.name || '';
+});
 
 const format = computed(() => {
   const breadcrumbs: Array<{ name: string; slug?: string }> = [];
-  
-  if (primaryCategory.value) {
-    if (primaryCategory.value.parent?.node) {
-      breadcrumbs.push({
-        name: primaryCategory.value.parent.node.name,
-        slug: generateCategoryUrl(primaryCategory.value.parent.node.slug),
-      });
-    }
-    
+
+  if (rootCategorySlug.value) {
     breadcrumbs.push({
-      name: primaryCategory.value.name,
-      slug: generateCategoryUrl(primaryCategory.value.slug || ''),
+      name: rootCategoryName.value,
+      slug: generateCategoryUrl(rootCategorySlug.value),
     });
   }
-  
+
   breadcrumbs.push({ name: product.name });
-  
+
   return breadcrumbs;
 });
 

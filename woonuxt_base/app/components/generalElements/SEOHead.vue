@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { buildProductPath } from '~/utils/build-product-path';
+
 const { frontEndUrl, wooNuxtSEO, stripHtml } = useHelpers();
 const { path } = useRoute();
 const { info } = defineProps({ info: { type: Object as PropType<Product>, required: true } });
 
 const title = info.name;
-const canonical = `${frontEndUrl}${path}`;
+const canonical = `${frontEndUrl}${buildProductPath(info as any) || path}`;
 const siteName = process.env.SITE_TITLE ?? 'Dragon Electronics';
 
 const img = useImage();
