@@ -58,7 +58,7 @@ onMounted(() => {
 watch(
   () => route.query,
   () => {
-    if (route.name !== 'brand-page') return;
+    if (route.name !== 'brand-page' && route.name !== 'brand-page-pager') return;
     updateProductList();
   },
 );

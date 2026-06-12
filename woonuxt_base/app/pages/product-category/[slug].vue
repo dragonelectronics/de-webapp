@@ -36,7 +36,7 @@ watch(
 watch(
   () => route.query,
   () => {
-    if (route.name !== 'product-category-page') return;
+    if (route.name !== 'product-category-page' && route.name !== 'product-category-page-pager') return;
     updateProductList();
   },
 );

@@ -11,6 +11,7 @@ const {
   showSuggestions,
 } = useSearching();
 
+const route = useRoute();
 const { t } = useI18n();
 const { generateProductUrl } = useHelpers();
 
@@ -58,9 +59,14 @@ const formatPrice = (rawPrice) => {
   return `Rs ${formattedNumber}`;
 };
 
-watch(getSearchQuery, (value) => {
-  if (!value) reset();
-});
+// Keep the input in sync with the URL (back/forward navigation, external clear)
+watch(
+  () => route.query.search,
+  (value) => {
+    const urlQuery = value || '';
+    if (searchQuery.value !== urlQuery) searchQuery.value = urlQuery;
+  },
+);
 </script>
 
 <template>

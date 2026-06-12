@@ -53,16 +53,6 @@ onMounted(() => {
   });
 });
 
-// Temporary: confirm GraphQL meta is present (remove before prod)
-watch(
-  () => product.value?.metaData,
-  (meta) => {
-    if (!import.meta.client || !Array.isArray(meta)) return;
-    const keys = meta.map((m: { key?: string }) => m?.key).filter((k): k is string => Boolean(k));
-    console.log(`[product "${String(product.value?.slug ?? '')}" meta keys]`, keys);
-  },
-  { immediate: true },
-);
 
 const quantity = ref<number>(1);
 const activeVariation = ref<Variation | null>(null);
