@@ -149,19 +149,19 @@ const heroSlides: HeroPromotion[] = [
     ariaLabel: 'Shop LG NANO UHD AI 4K Smart TV 50" — LG TV',
   },
   {
-    id: 'hero-lg-qned-55',
-    name: 'LG QNED MINILED 4K Smart TV 55"',
+    id: 'hero-lg-qned-75',
+    name: 'LG QNED MINILED 4K Smart TV 75"',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/55QNED72B6T.webp',
-    to: '/tv/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
-    ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 55" — LG TV',
+    image: '/images/hero/75QNED72B6T.webp',
+    to: '/tv/lg-qned-miniled-4k-smart-tv-75-75qned72b6t',
+    ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 75" — LG TV',
   },
   {
-    id: 'hero-lg-qned-65',
-    name: 'LG QNED MINILED 4K Smart TV 65"',
+    id: 'hero-lg-qned-85',
+    name: 'LG QNED MINILED 4K Smart TV 85"',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/65QNED72B6T.webp',
-    to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
+    image: '/images/hero/85QNED72B6T.webp',
+    to: '/tv/lg-qned-miniled-4k-smart-tv-85-85qned72b6t',
     ariaLabel: 'Shop LG QNED MINILED 4K 65" Smart TV — LG TV',
   },
 ]
@@ -169,11 +169,11 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    id: 'side-s65tr',
+    id: 'side-s30a',
     name: 'LG Sound Bar 5.1 Channel 600W',
-    creative_slot: 'side_s65tr',
-    image: '/images/hero/S65TR_SMALL.webp',
-    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
+    creative_slot: 'side_s30a',
+    image: '/images/hero/S30A_SMALL.webp',
+    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
     ariaLabel: 'Shop LG Sound Bar promotion',
   },
   microwave: {
@@ -197,12 +197,12 @@ const bottomCallouts: HeroPromotion[] = [
     ariaLabel: 'Shop LG xboom bounce',
   },
   {
-    id: 'bottom-s30a',
+    id: 'bottom-s65tr',
     name: 'LG S65TR Sound Bar',
-    creative_slot: 'bottom_s30a',
-    image: '/images/hero/S30A_Big.webp',
-    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'Shop LG S30A Sound Bar',
+    creative_slot: 'bottom_s65tr',
+    image: '/images/hero/S65TR_Big.webp',
+    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
+    ariaLabel: 'Shop LG S65TR Sound Bar',
   },
 ]
 
