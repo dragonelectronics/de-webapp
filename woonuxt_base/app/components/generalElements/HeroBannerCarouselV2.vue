@@ -153,7 +153,7 @@ const heroSlides: HeroPromotion[] = [
     name: 'LG QNED MINILED 4K Smart TV 75"',
     creative_slot: 'hero_carousel_slide_2',
     image: '/images/hero/75QNED72B6T.webp',
-    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-75-75qned72b6t',
+    to: '/tv/lg-qned-miniled-4k-smart-tv-75-75qned72b6t',
     ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 75" — LG TV',
   },
   {
@@ -161,8 +161,8 @@ const heroSlides: HeroPromotion[] = [
     name: 'LG QNED MINILED 4K Smart TV 85"',
     creative_slot: 'hero_carousel_slide_3',
     image: '/images/hero/85QNED72B6T.webp',
-    to: '/tv/qned/lg-qned-miniled-4k-smart-tv-85-85qned72b6t',
-    ariaLabel: 'Shop LG QNED MINILED 4K 85" Smart TV — LG TV',
+    to: '/tv/lg-qned-miniled-4k-smart-tv-85-85qned72b6t',
+    ariaLabel: 'Shop LG QNED MINILED 4K 65" Smart TV — LG TV',
   },
 ]
 
@@ -170,7 +170,7 @@ const heroSlides: HeroPromotion[] = [
 const sideCallouts = {
   bounce: {
     id: 'side-s30a',
-    name: 'LG Sound Bar 2.1 Channel 130W',
+    name: 'LG Sound Bar 5.1 Channel 600W',
     creative_slot: 'side_s30a',
     image: '/images/hero/S30A_SMALL.webp',
     to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',

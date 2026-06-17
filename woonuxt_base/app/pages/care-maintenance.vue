@@ -104,7 +104,7 @@ const tabsRef = ref<HTMLElement | null>(null)
       <div class="container">
         <div class="rounded-2xl md:rounded-3xl overflow-hidden shadow-xl">
           <img
-            src="/images/care-guide/OPTSDS_WEB_BANNER-02.jpg"
+            src="/images/banners/OPTSSEPPICKV2.png"
             alt="Care & Maintenance - Direct Service, Spare Parts, Fast Repair"
             class="w-full h-auto object-cover"
             loading="eager"
