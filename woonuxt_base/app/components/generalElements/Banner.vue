@@ -4,8 +4,8 @@
       <img 
         :src="imageSrc" 
         :alt="alt"
-        class="w-full h-auto object-cover rounded-[3rem]"
-        :class="[contentBelowOnMobile ? 'rounded-b-none md:rounded-[3rem]' : 'container']"
+        class="w-full h-auto object-cover"
+        :class="[imageRoundingClass]"
       />
       
       <!-- Desktop overlay (hidden on mobile when contentBelowOnMobile) -->
@@ -137,6 +137,16 @@ onUnmounted(() => {
 const emit = defineEmits<{
   buttonClick: []
 }>()
+
+const hasMobileBelowContent = computed(
+  () => !!(props.heading || props.paragraph || props.buttonText),
+)
+
+const imageRoundingClass = computed(() => {
+  if (!props.contentBelowOnMobile) return 'container rounded-[3rem]'
+  if (hasMobileBelowContent.value) return 'rounded-t-[3rem] rounded-b-none md:rounded-[3rem]'
+  return 'rounded-[3rem]'
+})
 
 // Computed classes
 const contentPosition = computed(() => {
