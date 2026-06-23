@@ -165,6 +165,14 @@ useHead({
       />
     </NuxtLink> -->
 
+    <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
+      <Banner 
+        image-src="/images/hero/monitor_WCMD.webp"
+        alt="monitor"
+        class="rounded-[140px]"
+      />
+    </NuxtLink>
+
     <section class="py-16 container gap-y-4">
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
@@ -176,15 +184,6 @@ useHead({
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
-
-
-    <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
-      <Banner 
-        image-src="/images/hero/monitor_WCMD.webp"
-        alt="monitor"
-        class="rounded-[140px]"
-      />
-    </NuxtLink>
 
         </main>
 </template>

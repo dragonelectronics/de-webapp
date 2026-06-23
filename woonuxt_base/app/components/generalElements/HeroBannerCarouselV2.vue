@@ -66,17 +66,8 @@
 
         <!-- Right Side - Callout Cards (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
-          <!-- Top: Rogers Capital Banner -->
-          <NuxtLink
-            :to="sideCallouts.bounce.to"
-            :aria-label="sideCallouts.bounce.ariaLabel"
-            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-            :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
-            @click="onPromotionClick(sideCallouts.bounce)"
-          />
-
-          <!-- Bottom: Microwave promo -->
-          <div class="flex-1 relative">
+           <!-- Top: Microwave promo -->
+           <div class="flex-1 relative">
             <Banner
               :image-src="sideCallouts.microwave.image"
               :alt="sideCallouts.microwave.ariaLabel"
@@ -94,11 +85,21 @@
               @click="onPromotionClick(sideCallouts.microwave)"
             />
           </div>
+          <!-- Bottom: Rogers Capital Banner -->
+          <NuxtLink
+            :to="sideCallouts.bounce.to"
+            :aria-label="sideCallouts.bounce.ariaLabel"
+            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
+            @click="onPromotionClick(sideCallouts.bounce)"
+          />
+
+        
         </div>
       </div>
 
       <!-- Bottom row: 2 promo banners (microwave-style, full container width) -->
-      <div class="grid grid-cols-1 min-[1024px]:grid-cols-2 gap-6 mt-6">
+      <!-- <div class="grid grid-cols-1 min-[1024px]:grid-cols-2 gap-6 mt-6">
         <div
           v-for="callout in bottomCallouts"
           :key="callout.id"
@@ -121,7 +122,7 @@
             @click="onPromotionClick(callout)"
           />
         </div>
-      </div>
+      </div> -->
     </div>
   </section>
 </template>
@@ -187,24 +188,24 @@ const sideCallouts = {
 } satisfies { bounce: HeroPromotion; microwave: HeroPromotion }
 
 /** Edit `to` values for the bottom promo banners (same size/style as microwave). */
-const bottomCallouts: HeroPromotion[] = [
-  {
-    id: 'bottom-bounce',
-    name: 'LG XBOOM Portable Wireless Speaker 40W',
-    creative_slot: 'bottom_bounce',
-    image: '/images/hero/BOUNCE_BIG_2.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'Shop LG xboom bounce',
-  },
-  {
-    id: 'bottom-s65tr',
-    name: 'LG S65TR Sound Bar',
-    creative_slot: 'bottom_s65tr',
-    image: '/images/hero/S65TR_Big.webp',
-    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
-    ariaLabel: 'Shop LG S65TR Sound Bar',
-  },
-]
+// const bottomCallouts: HeroPromotion[] = [
+//   {
+//     id: 'bottom-bounce',
+//     name: 'LG XBOOM Portable Wireless Speaker 40W',
+//     creative_slot: 'bottom_bounce',
+//     image: '/images/hero/BOUNCE_BIG_2.webp',
+//     to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+//     ariaLabel: 'Shop LG xboom bounce',
+//   },
+//   {
+//     id: 'bottom-s65tr',
+//     name: 'LG S65TR Sound Bar',
+//     creative_slot: 'bottom_s65tr',
+//     image: '/images/hero/S65TR_Big.webp',
+//     to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
+//     ariaLabel: 'Shop LG S65TR Sound Bar',
+//   },
+// ]
 
 const { trackPromotionView, trackPromotionClick, LOCATION_HOMEPAGE_HERO_V2 } = usePromotionTracking()
 const lastViewedSlideIndex = ref(-1)
@@ -231,7 +232,7 @@ const trackSlideView = (index: number) => {
 const trackStaticBannerViews = () => {
   trackPromotionView(toPromotionPayload(sideCallouts.bounce))
   trackPromotionView(toPromotionPayload(sideCallouts.microwave))
-  bottomCallouts.forEach((callout) => trackPromotionView(toPromotionPayload(callout)))
+  // bottomCallouts.forEach((callout) => trackPromotionView(toPromotionPayload(callout)))
 }
 
 const swiperContainer = ref<HTMLElement>()
