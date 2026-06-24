@@ -181,7 +181,7 @@ useHead({
 
     <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
       <Banner 
-        image-src="/images/hero/EOFY_GENERIC.webp"
+        image-src="/images/hero/monitorEOFY.webp"
         alt="monitor"
         class="rounded-[140px]"
       />
