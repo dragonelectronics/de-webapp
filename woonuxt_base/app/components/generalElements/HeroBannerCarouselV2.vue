@@ -170,20 +170,20 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    id: 'side-rnc7',
-    name: 'LG Sound Bar 5.1 Channel 600W',
-    creative_slot: 'side_rnc7',
-    image: '/images/hero/RNC7_EOFY.webp',
-    to: '/audio/lg-xboom-1-body-3-way-5-speaker-rnc7',
-    ariaLabel: 'Shop LG Sound Bar Promotion',
+    id: 'side-rnc9',
+    name: 'LG XBOOM 1-Body 2 Way 4 Speaker',
+    creative_slot: 'side_rnc9',
+    image: '/images/hero/RNC9_EOFY.webp',
+    to: '/audio/lg-xboom-1-body-2-way-4-speaker-rnc9',
+    ariaLabel: 'Shop XBOOM Promotion',
   },
   microwave: {
-    id: 'side-s95tr',
-    name: 'LG Sound Bar 9.1.5 Channel 810W',
-    creative_slot: 'side_soundbar',
-    image: '/images/hero/S95TR_EOFY.webp',
-    to: '/audio/lg-sound-bar-9-1-5-channel-810w-s95tr',
-    ariaLabel: 'Shop Sound Bar 9.1.5 Channel 810W',
+    id: 'side-xl7t',
+    name: 'LG XBOOM Party Speaker 2 Way 3 Speaker 250W',
+    creative_slot: 'side_xl7t',
+    image: '/images/hero/XL7T.webp',
+    to: '/audio/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
+    ariaLabel: 'Shop XBOOM Party Speaker 2 Way 3 Speaker 250W',
   },
 } satisfies { bounce: HeroPromotion; microwave: HeroPromotion }
 
