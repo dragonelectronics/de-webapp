@@ -287,6 +287,11 @@ const activeTab = ref<'shop' | 'more'>('shop');
           >
             <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">{{ $t('messages.account.login') }}</span>
           </NuxtLink>
+          <CompareTrigger
+            variant="text"
+            class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group text-sm text-gray-700 group-hover:text-primary transition-colors w-full"
+            @click="toggleMobileMenu(false)"
+          />
           <NuxtLink
             to="/careers"
             class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"

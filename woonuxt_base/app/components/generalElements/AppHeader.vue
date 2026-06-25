@@ -209,6 +209,7 @@ onUnmounted(() => {
           <SearchTrigger />
           <div class="flex gap-4 items-center text-white">
             <SignInLink />
+            <CompareTrigger />
             <WishlistTrigger />
             <CartTrigger />
           </div>

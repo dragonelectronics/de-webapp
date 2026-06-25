@@ -54,6 +54,7 @@ const { wishlistLink } = useAuth();
           <NuxtLink to="/my-account/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.account.myAccount') }}</NuxtLink>
           <NuxtLink to="/my-account/?tab=orders" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.orderHistory') }}</NuxtLink>
           <NuxtLink :to="wishlistLink" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.shop.wishlist') }}</NuxtLink>
+          <CompareTrigger variant="text" class="py-1.5 hover:text-white transition-colors" />
           <!-- <a href="/" class="py-1.5 block hover:text-white transition-colors">{{ $t('messages.general.newsletter') }}</a> -->
         </div>
       </div>
