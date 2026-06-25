@@ -66,17 +66,8 @@
 
         <!-- Right Side - Callout Cards (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
-          <!-- Top: Rogers Capital Banner -->
-          <NuxtLink
-            :to="sideCallouts.bounce.to"
-            :aria-label="sideCallouts.bounce.ariaLabel"
-            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-            :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
-            @click="onPromotionClick(sideCallouts.bounce)"
-          />
-
-          <!-- Bottom: Microwave promo -->
-          <div class="flex-1 relative">
+           <!-- Top: Microwave promo -->
+           <div class="flex-1 relative">
             <Banner
               :image-src="sideCallouts.microwave.image"
               :alt="sideCallouts.microwave.ariaLabel"
@@ -94,11 +85,21 @@
               @click="onPromotionClick(sideCallouts.microwave)"
             />
           </div>
+          <!-- Bottom: Rogers Capital Banner -->
+          <NuxtLink
+            :to="sideCallouts.bounce.to"
+            :aria-label="sideCallouts.bounce.ariaLabel"
+            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
+            @click="onPromotionClick(sideCallouts.bounce)"
+          />
+
+        
         </div>
       </div>
 
       <!-- Bottom row: 2 promo banners (microwave-style, full container width) -->
-      <div class="grid grid-cols-1 min-[1024px]:grid-cols-2 gap-6 mt-6">
+      <!-- <div class="grid grid-cols-1 min-[1024px]:grid-cols-2 gap-6 mt-6">
         <div
           v-for="callout in bottomCallouts"
           :key="callout.id"
@@ -121,7 +122,7 @@
             @click="onPromotionClick(callout)"
           />
         </div>
-      </div>
+      </div> -->
     </div>
   </section>
 </template>
@@ -144,24 +145,24 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-lg-nano-50',
     name: 'LG NANO UHD AI 4K Smart TV 50"',
     creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/50NU840B6LA.webp',
+    image: '/images/hero/50NU840B6LA_EOFY.webp',
     to: '/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la',
     ariaLabel: 'Shop LG NANO UHD AI 4K Smart TV 50" — LG TV',
   },
   {
-    id: 'hero-lg-qned-75',
+    id: 'hero-lg-qned-55',
     name: 'LG QNED MINILED 4K Smart TV 75"',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/75QNED72B6T.webp',
-    to: '/tv/lg-qned-miniled-4k-smart-tv-75-75qned72b6t',
-    ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 75" — LG TV',
+    image: '/images/hero/55QNED72B6T_EOFY.webp',
+    to: '/tv/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
+    ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 55" — LG TV',
   },
   {
-    id: 'hero-lg-qned-85',
-    name: 'LG QNED MINILED 4K Smart TV 85"',
+    id: 'hero-lg-qned-65',
+    name: 'LG QNED MINILED 4K Smart TV 65"',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/85QNED72B6T.webp',
-    to: '/tv/lg-qned-miniled-4k-smart-tv-85-85qned72b6t',
+    image: '/images/hero/65QNED72B6T_EOFY.webp',
+    to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
     ariaLabel: 'Shop LG QNED MINILED 4K 65" Smart TV — LG TV',
   },
 ]
@@ -169,42 +170,42 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    id: 'side-s30a',
-    name: 'LG Sound Bar 5.1 Channel 600W',
-    creative_slot: 'side_s30a',
-    image: '/images/hero/S30A_SMALL.webp',
-    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'Shop LG Sound Bar promotion',
+    id: 'side-rnc9',
+    name: 'LG XBOOM 1-Body 2 Way 4 Speaker',
+    creative_slot: 'side_rnc9',
+    image: '/images/hero/RNC9_EOFY.webp',
+    to: '/audio/lg-xboom-1-body-2-way-4-speaker-rnc9',
+    ariaLabel: 'Shop XBOOM Promotion',
   },
   microwave: {
     id: 'side-xl7t',
-    name: 'LG XBOOM Party Speaker XL7T',
-    creative_slot: 'side_microwave',
+    name: 'LG XBOOM Party Speaker 2 Way 3 Speaker 250W',
+    creative_slot: 'side_xl7t',
     image: '/images/hero/XL7T.webp',
     to: '/audio/lg-xboom-party-speaker-2-way-3-speaker-250w-xl7t',
-    ariaLabel: 'Shop XBOOM Party Speaker',
+    ariaLabel: 'Shop XBOOM Party Speaker 2 Way 3 Speaker 250W',
   },
 } satisfies { bounce: HeroPromotion; microwave: HeroPromotion }
 
 /** Edit `to` values for the bottom promo banners (same size/style as microwave). */
-const bottomCallouts: HeroPromotion[] = [
-  {
-    id: 'bottom-bounce',
-    name: 'LG XBOOM Portable Wireless Speaker 40W',
-    creative_slot: 'bottom_bounce',
-    image: '/images/hero/BOUNCE_BIG_2.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'Shop LG xboom bounce',
-  },
-  {
-    id: 'bottom-s65tr',
-    name: 'LG S65TR Sound Bar',
-    creative_slot: 'bottom_s65tr',
-    image: '/images/hero/S65TR_Big.webp',
-    to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
-    ariaLabel: 'Shop LG S65TR Sound Bar',
-  },
-]
+// const bottomCallouts: HeroPromotion[] = [
+//   {
+//     id: 'bottom-bounce',
+//     name: 'LG XBOOM Portable Wireless Speaker 40W',
+//     creative_slot: 'bottom_bounce',
+//     image: '/images/hero/BOUNCE_BIG_2.webp',
+//     to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+//     ariaLabel: 'Shop LG xboom bounce',
+//   },
+//   {
+//     id: 'bottom-s65tr',
+//     name: 'LG S65TR Sound Bar',
+//     creative_slot: 'bottom_s65tr',
+//     image: '/images/hero/S65TR_Big.webp',
+//     to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
+//     ariaLabel: 'Shop LG S65TR Sound Bar',
+//   },
+// ]
 
 const { trackPromotionView, trackPromotionClick, LOCATION_HOMEPAGE_HERO_V2 } = usePromotionTracking()
 const lastViewedSlideIndex = ref(-1)
@@ -231,7 +232,7 @@ const trackSlideView = (index: number) => {
 const trackStaticBannerViews = () => {
   trackPromotionView(toPromotionPayload(sideCallouts.bounce))
   trackPromotionView(toPromotionPayload(sideCallouts.microwave))
-  bottomCallouts.forEach((callout) => trackPromotionView(toPromotionPayload(callout)))
+  // bottomCallouts.forEach((callout) => trackPromotionView(toPromotionPayload(callout)))
 }
 
 const swiperContainer = ref<HTMLElement>()
