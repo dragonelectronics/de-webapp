@@ -11,16 +11,24 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [2900, 2901, 2903];
-const carousel2Ids = [2887, 2888, 2890, 2891];
-const carousel3Ids = [656, 715, 674, 2667];
+const carousel1Ids = [644, 674, 607, 2653];
+const carousel2Ids = [2423, 2007, 1380, 694];
+const carousel3Ids = [44, 735, 84, 2902];
+const carousel4Ids = [3247, 510, 3159, 693];
+const carousel5Ids = [2058, 587, 511, 38];
+const carousel6Ids = [683, 651, 727, 678];
+
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
+const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 4 });
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 4 });
 const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 4 });
+const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 4 });
+const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 4 });
+const carousel6Promise = useAsyncGql('getProducts', { include: carousel6Ids, first: 4 });
+
 
 const [
   { data, error: categoriesError },
@@ -28,15 +36,21 @@ const [
   { data: c1Data },
   { data: c2Data },
   { data: c3Data },
+  { data: c4Data },
+  { data: c5Data },
+  { data: c6Data },
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise,
+  carousel1Promise, carousel2Promise, carousel3Promise,carousel4Promise, carousel5Promise, carousel6Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
 const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
+const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
+const carousel5 = computed(() => orderNodesByInclude(c5Data.value?.products?.nodes || [], carousel5Ids));
+const carousel6 = computed(() => orderNodesByInclude(c6Data.value?.products?.nodes || [], carousel6Ids));
 
 if (categoriesError.value) {
   console.error('Error loading product categories:', categoriesError.value);
@@ -165,6 +179,14 @@ useHead({
       />
     </NuxtLink> -->
 
+    <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
+      <Banner 
+        image-src="/images/hero/monitorEOFY.webp"
+        alt="monitor"
+        class="rounded-[140px]"
+      />
+    </NuxtLink>
+
     <section class="py-16 container gap-y-4">
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
@@ -177,14 +199,17 @@ useHead({
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel4" card-type="alternate" />
+    </section>
 
-    <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
-      <Banner 
-        image-src="/images/hero/monitor_WCMD.webp"
-        alt="monitor"
-        class="rounded-[140px]"
-      />
-    </NuxtLink>
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel5" card-type="alternate" />
+    </section>
+
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel6" card-type="alternate" />
+    </section>
 
         </main>
 </template>
