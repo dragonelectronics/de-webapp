@@ -212,7 +212,7 @@ const browseCategoryLabel = computed(() => {
 
       <p class="text-gray-600 mb-2 max-w-md mx-auto">
 
-        Pick up to 2 products from the same category and compare specs side by side.
+        Pick up to 2 products from the same category, compare specs and features side by side.
 
       </p>
 
