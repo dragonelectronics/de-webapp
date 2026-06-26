@@ -1,10 +1,11 @@
 import { createResolver } from '@nuxt/kit'
 import { buildLegacyRouteRules } from './app/config/build-legacy-route-rules'
 import { LEGACY_REDIRECTS } from './app/config/legacy-redirects'
+import { CANONICAL_SITE_URL } from './app/config/canonical-site-url'
 
 const { resolve } = createResolver(import.meta.url)
 const legacyRouteRules = buildLegacyRouteRules(LEGACY_REDIRECTS)
-const siteUrl = (process.env.APP_HOST || 'https://dragonelectronics.mu').replace(/\/$/, '')
+const siteUrl = (process.env.APP_HOST || CANONICAL_SITE_URL).replace(/\/$/, '')
 
 export default defineNuxtConfig({
   devtools: { enabled: process.env.NODE_ENV === 'development' },

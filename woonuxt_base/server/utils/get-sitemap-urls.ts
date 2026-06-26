@@ -1,6 +1,7 @@
 import { SITEMAP_STATIC_ROUTES, type SitemapStaticRoute } from '~/config/sitemap-static-routes'
 import { isProtectedRouteSlug } from '~/config/protected-route-slugs'
 import { buildProductPath } from '~/utils/build-product-path'
+import { CANONICAL_SITE_URL } from '~/config/canonical-site-url'
 
 const SITEMAP_QUERY = `
   query SitemapUrls($after: String, $first: Int = 100) {
@@ -66,6 +67,36 @@ function uniqueEntries(entries: SitemapStaticRoute[]): SitemapStaticRoute[] {
   })
 }
 
+function toLastmod(dateGmt: string | undefined): string | undefined {
+  return dateGmt ? new Date(dateGmt).toISOString().split('T')[0] : undefined
+}
+
+type SitemapProduct = {
+  modifiedGmt?: string
+  productCategories?: {
+    nodes?: Array<{
+      slug?: string
+      parent?: { node?: { slug?: string } }
+    }>
+  }
+}
+
+function trackCategoryLastmods(product: SitemapProduct, map: Map<string, string>): void {
+  const lastmod = toLastmod(product.modifiedGmt)
+  if (!lastmod) return
+
+  for (const cat of product.productCategories?.nodes || []) {
+    const slugs = new Set<string>()
+    if (cat.slug) slugs.add(cat.slug)
+    if (cat.parent?.node?.slug) slugs.add(cat.parent.node.slug)
+
+    for (const slug of slugs) {
+      const prev = map.get(slug)
+      if (!prev || lastmod > prev) map.set(slug, lastmod)
+    }
+  }
+}
+
 async function fetchSitemapPage(gqlHost: string, appHost: string, after: string | null) {
   const response = await fetch(gqlHost, {
     method: 'POST',
@@ -93,7 +124,7 @@ async function fetchSitemapPage(gqlHost: string, appHost: string, after: string 
 
 export async function getSitemapUrls(): Promise<SitemapStaticRoute[]> {
   const runtimeConfig = useRuntimeConfig()
-  const appHost = (process.env.APP_HOST || runtimeConfig.public.FRONT_END_URL || 'https://dragonelectronics.mu').replace(/\/$/, '')
+  const appHost = (process.env.APP_HOST || runtimeConfig.public.FRONT_END_URL || CANONICAL_SITE_URL).replace(/\/$/, '')
   const gqlHost = String(
     process.env.GQL_HOST
       || (runtimeConfig.public?.['graphql-client'] as { clients?: { default?: { host?: string } } })?.clients?.default?.host
@@ -101,6 +132,9 @@ export async function getSitemapUrls(): Promise<SitemapStaticRoute[]> {
   )
 
   const entries: SitemapStaticRoute[] = [...SITEMAP_STATIC_ROUTES]
+  const categoryLastmod = new Map<string, string>()
+  let categoryNodes: Array<{ slug: string }> = []
+  let brandNodes: Array<{ slug: string; count?: number }> = []
   let after: string | null = null
 
   try {
@@ -108,38 +142,46 @@ export async function getSitemapUrls(): Promise<SitemapStaticRoute[]> {
       const data = await fetchSitemapPage(gqlHost, appHost, after)
       const products = data.products?.nodes || []
 
+      for (const product of products) {
+        trackCategoryLastmods(product, categoryLastmod)
+      }
+
       entries.push(
         ...products
           .map((p: any) => {
             const loc = buildProductPath(p)
             if (!loc) return null
-            const lastmod = p.modifiedGmt ? new Date(p.modifiedGmt).toISOString().split('T')[0] : undefined
+            const lastmod = toLastmod(p.modifiedGmt)
             return { loc, changefreq: 'weekly' as const, priority: 0.8, lastmod }
           })
           .filter((e): e is NonNullable<typeof e> => Boolean(e)),
       )
 
       if (!after) {
-        entries.push(
-          ...(data.productCategories?.nodes || [])
-            .filter((category: { slug?: string }) => category.slug && !isProtectedRouteSlug(category.slug))
-            .map((category: { slug: string }) => ({
-              loc: `/${category.slug}`,
-              changefreq: 'weekly' as const,
-              priority: 0.8,
-            })),
-          ...(data.productBrands?.nodes || [])
-            .filter((brand: { slug?: string; count?: number }) => brand.slug && Number(brand.count) > 0)
-            .map((brand: { slug: string }) => ({
-              loc: `/brand/${brand.slug}`,
-              changefreq: 'weekly' as const,
-              priority: 0.7,
-            })),
-        )
+        categoryNodes = data.productCategories?.nodes || []
+        brandNodes = data.productBrands?.nodes || []
       }
 
       after = data.products?.pageInfo?.hasNextPage ? data.products.pageInfo.endCursor : null
     } while (after)
+
+    entries.push(
+      ...categoryNodes
+        .filter((category) => category.slug && !isProtectedRouteSlug(category.slug))
+        .map((category) => ({
+          loc: `/${category.slug}`,
+          changefreq: 'weekly' as const,
+          priority: 0.8,
+          lastmod: categoryLastmod.get(category.slug),
+        })),
+      ...brandNodes
+        .filter((brand) => brand.slug && Number(brand.count) > 0)
+        .map((brand) => ({
+          loc: `/brand/${brand.slug}`,
+          changefreq: 'weekly' as const,
+          priority: 0.7,
+        })),
+    )
   } catch (error) {
     console.warn('[sitemap] Failed to load dynamic WooCommerce URLs', error)
   }

@@ -1,4 +1,5 @@
 import { buildProductPath } from '~/utils/build-product-path'
+import { CANONICAL_SITE_URL } from '~/config/canonical-site-url'
 
 const FEED_QUERY = `
   query MerchantFeed($after: String, $first: Int = 100) {
@@ -229,7 +230,7 @@ async function generateFeedXml(): Promise<string> {
   const baseUrl = (
     process.env.APP_HOST
     || runtimeConfig.public.FRONT_END_URL
-    || 'https://dragonelectronics.mu'
+    || CANONICAL_SITE_URL
   ).replace(/\/$/, '')
 
   const gqlHost = String(
