@@ -20,8 +20,8 @@ const SITEMAP_QUERY = `
       }
       nodes {
         slug
-        modifiedGmt
         ... on Product {
+          modifiedGmt
           productCategories {
             nodes {
               slug

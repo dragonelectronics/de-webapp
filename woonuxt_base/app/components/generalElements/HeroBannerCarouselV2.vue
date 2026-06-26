@@ -170,11 +170,11 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    id: 'side-rnc9',
-    name: 'LG XBOOM 1-Body 2 Way 4 Speaker',
-    creative_slot: 'side_rnc9',
-    image: '/images/hero/RNC9_EOFY.webp',
-    to: '/audio/lg-xboom-1-body-2-way-4-speaker-rnc9',
+    id: 'side-rnc7',
+    name: 'LG XBOOM 1-Body 3 Way 5 Speaker',
+    creative_slot: 'side_rnc7',
+    image: '/images/hero/RNC7_EOFY.webp',
+    to: '/audio/lg-xboom-1-body-3-way-5-speaker-rnc7',
     ariaLabel: 'Shop XBOOM Promotion',
   },
   microwave: {
