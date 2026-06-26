@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useSchemaOrg, defineOrganization } from '#imports';
+import { CANONICAL_SITE_URL } from '~/config/canonical-site-url';
 
 const route = useRoute();
 const { isShowingCart, toggleCart } = useCart();
@@ -45,8 +46,8 @@ useHead({
 useSchemaOrg([
   defineOrganization({
     name: 'Dragon Electronics',
-    url: 'https://dragonelectronics.mu',
-    logo: 'https://dragonelectronics.mu/favicon/android-chrome-512x512.png',
+    url: CANONICAL_SITE_URL,
+    logo: `${CANONICAL_SITE_URL}/favicon/android-chrome-512x512.png`,
     sameAs: [
       'https://www.facebook.com/dragonelectronicsmauritius',
       'https://www.instagram.com/dragonelectronics_mu/',

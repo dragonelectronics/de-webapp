@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3'
 import { getRequestURL } from 'h3'
+import { CANONICAL_SITE_URL } from '~/config/canonical-site-url'
 
 /**
  * Public site origin for sitemap/robots/canonicals.
@@ -13,5 +14,5 @@ export function resolvePublicSiteUrl(event: H3Event): string {
   if (origin) return origin
 
   const config = useRuntimeConfig()
-  return String(config.public.FRONT_END_URL || 'https://dragonelectronics.mu').replace(/\/$/, '')
+  return String(config.public.FRONT_END_URL || CANONICAL_SITE_URL).replace(/\/$/, '')
 }

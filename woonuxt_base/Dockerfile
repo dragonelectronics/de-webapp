@@ -3,7 +3,7 @@ FROM node:22.14-alpine AS builder
 WORKDIR /app
 
 ARG GQL_HOST=https://be.dragonelectronics.mu/graphql
-ARG APP_HOST=https://dragonelectronics.mu
+ARG APP_HOST=https://www.dragonelectronics.mu
 ARG WORDPRESS_URL=https://be.dragonelectronics.mu
 ARG GTAG_ID=G-GNZ2S6L13B
 ARG META_PIXEL_ID=524766092288148
@@ -32,7 +32,7 @@ WORKDIR /app
 COPY --from=builder /app/.output .output
 
 # Override per environment in Dokploy (runtime). Build-time APP_HOST is only a fallback.
-ARG APP_HOST=https://dragonelectronics.mu
+ARG APP_HOST=https://www.dragonelectronics.mu
 ARG META_PIXEL_ID=524766092288148
 ENV APP_HOST=$APP_HOST
 ENV NUXT_PUBLIC_FRONT_END_URL=$APP_HOST
