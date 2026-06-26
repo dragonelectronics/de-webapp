@@ -173,6 +173,7 @@ onUnmounted(() => {
           <NuxtLink to="/my-account" title="My Account" class="inline-flex aspect-square items-center">
             <Icon name="ion:person-outline" size="22" />
           </NuxtLink>
+          <CompareTrigger class="inline-flex aspect-square items-center" />
           <CartTrigger />
           <MenuTrigger />
         </div>
@@ -209,6 +210,7 @@ onUnmounted(() => {
           <SearchTrigger />
           <div class="flex gap-4 items-center text-white">
             <SignInLink />
+            <CompareTrigger />
             <WishlistTrigger />
             <CartTrigger />
           </div>

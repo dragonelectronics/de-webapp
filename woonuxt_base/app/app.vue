@@ -79,6 +79,7 @@ useSchemaOrg([
     </Transition>
 
     <BackToTop />
+    <CompareBar />
     <WhatsAppFloat />
     <LazyAppFooter hydrate-on-visible />
   </div>

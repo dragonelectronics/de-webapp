@@ -1083,6 +1083,7 @@ onMounted(async () => {
             <!-- Wishlist and Share buttons - Mobile optimized -->
             <div class="flex flex-wrap gap-4 mb-8 md:mb-0">
               <WishlistButton :product />
+              <CompareButton :product="product" />
               <ShareButton :product />
             </div>
           </div>

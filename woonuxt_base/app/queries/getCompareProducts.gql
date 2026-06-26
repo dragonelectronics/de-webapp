@@ -1,0 +1,20 @@
+query getCompareProducts($include: [Int]!) {
+  products(first: 2, where: { include: $include, status: "publish", visibility: VISIBLE }) {
+    nodes {
+      databaseId
+      name
+      slug
+      sku
+      shortDescription
+      ...ProductCategories
+      ...ProductWithAttributes
+      ...Terms
+      metaData {
+        key
+        value
+      }
+      ...SimpleProduct
+      ...VariableProduct
+    }
+  }
+}

@@ -297,6 +297,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
           class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 sm:py-4 px-4 sm:px-6 rounded-full transition-colors duration-200 text-base sm:text-lg flex items-center justify-center gap-2">
           <span>View Item</span>
         </NuxtLink>
+        <CompareButton :product="node" compact />
         <button 
           type="button" 
           class="bg-white rounded-xl transition-colors duration-200 flex items-center justify-center aspect-square"
