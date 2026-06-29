@@ -14,7 +14,7 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
 const carousel1Ids = [645, 726, 607, 2653];
 const carousel2Ids = [2423, 2007, 1380, 694];
 const carousel3Ids = [44, 735, 84, 2902];
-const carousel4Ids = [3192, 510, 3159, 693];
+const carousel4Ids = [733, 510, 3159, 693];
 const carousel5Ids = [2058, 587, 511, 38];
 const carousel6Ids = [683, 651, 727, 678];
 
