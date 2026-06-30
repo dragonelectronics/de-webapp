@@ -112,7 +112,7 @@ const login = async (userInfo: UserInfo) => {
   if (success) {
     errorMessage.value = '';
     message.value = t('messages.account.loggingIn');
-    window.location.href = '/';
+    window.location.href = '/?auth=1';
   }
 };
 

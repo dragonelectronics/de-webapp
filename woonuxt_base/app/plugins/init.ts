@@ -17,6 +17,18 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       return document.cookie.split(';').some((c) => c.trim().startsWith('gql:'));
     };
 
+    // Clean up stale root-domain gql:default cookies left over from the
+    // non-www → www migration. Without this, the old cookie on the bare
+    // domain keeps being sent alongside the www-scoped one, causing
+    // "already logged in" errors on OAuth login.
+    (() => {
+      const rootDomain = window.location.hostname.replace(/^www\./, '');
+      if (rootDomain !== window.location.hostname) {
+        document.cookie = `gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=${rootDomain}`;
+        document.cookie = `gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.${rootDomain}`;
+      }
+    })();
+
     const sessionToken = useCookie('woocommerce-session', { domain: getDomain(window.location.href) });
     if (sessionToken.value) useGqlHeaders({ 'woocommerce-session': `Session ${sessionToken.value}` });
 
@@ -87,14 +99,22 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       }
     }
 
-    // If we are in development mode, we want to initialise the store immediately
     const isDev = process.env.NODE_ENV === 'development';
 
-    // Check if the current route path is one of the pages that need immediate initialization
     const pagesToInitializeRightAway = ['/checkout', '/my-account', '/order-summary'];
     const isPathThatRequiresInit = pagesToInitializeRightAway.some((page) => useRoute().path.includes(page));
 
-    const shouldInit = isDev || isPathThatRequiresInit || !storeSettings.initStoreOnUserActionToReduceServerLoad;
+    // Init immediately after OAuth login redirect so the user icon
+    // switches to initials without waiting for a scroll/click.
+    const route = useRoute();
+    const justLoggedIn = route.query.auth === '1';
+    if (justLoggedIn) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('auth');
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    const shouldInit = isDev || isPathThatRequiresInit || justLoggedIn || !storeSettings.initStoreOnUserActionToReduceServerLoad;
 
     if (shouldInit) {
       initStore();

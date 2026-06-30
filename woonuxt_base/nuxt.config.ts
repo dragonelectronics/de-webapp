@@ -247,6 +247,16 @@ export default defineNuxtConfig({
           default: {
             host: process.env.GQL_HOST || 'http://localhost:8080/graphql',
             preferGETQueries: true,
+            tokenStorage: {
+              mode: 'cookie',
+              name: 'gql:default',
+              cookieOptions: {
+                path: '/',
+                maxAge: 60 * 60 * 24 * 5,
+                secure: true,
+                sameSite: 'lax',
+              },
+            },
             headers: {
               'Origin': process.env.APP_HOST || 'http://localhost:3000',
               'Content-Type': 'application/json'
@@ -254,6 +264,7 @@ export default defineNuxtConfig({
             fetchOptions: {
               mode: 'cors',
               credentials: 'include',
+              cache: 'no-cache',
             },
           },
         },
