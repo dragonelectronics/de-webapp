@@ -95,15 +95,30 @@ export const useAuth = () => {
     isPending.value = true;
 
     try {
-      // Clear any stale auth token AND session header before the OAuth mutation —
-      // WordPress rejects loginWithProvider with "You are already logged in" if
-      // a Bearer token or an authenticated WooCommerce session is present.
+      // Force-clear the gql:default cookie directly so the module can't re-read it
+      const gqlCookie = useCookie('gql:default', { path: '/' });
+      gqlCookie.value = null;
       useGqlToken(null);
       useGqlHeaders({ 'woocommerce-session': '' });
 
       const input: LoginInput = { oauthResponse: { state, code }, provider };
-      const response = await GqlLoginWithProvider({ input });
-      
+
+      let response;
+      try {
+        response = await GqlLoginWithProvider({ input });
+      } catch (mutationError: any) {
+        const gqlMessage = mutationError?.gqlErrors?.[0]?.message || '';
+        if (gqlMessage.includes('already logged in')) {
+          // User has a valid session — skip mutation, just refresh cart
+          await refreshCart();
+          if (customer.value?.databaseId) {
+            return { success: true, error: null };
+          }
+          return { success: false, error: 'Could not load your account. Please clear cookies and try again.' };
+        }
+        throw mutationError;
+      }
+
       if (!response.login?.authToken) {
         return {
           success: false,
@@ -129,18 +144,6 @@ export const useAuth = () => {
           success: false,
           error: 'Login succeeded but could not load your account. Please try again.',
         };
-      }
-
-      if (customer.value?.email && !customer.value.billing?.email) {
-        if (customer.value.billing) customer.value.billing.email = customer.value.email;
-        try {
-          const userId = viewer.value?.id;
-          if (userId) {
-            await GqlUpdateCustomer({ input: { id: userId, billing: { email: customer.value.email } } });
-          }
-        } catch {
-          // Non-fatal
-        }
       }
 
       return {
