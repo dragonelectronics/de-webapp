@@ -15,13 +15,10 @@ onMounted(async () => {
     return;
   }
 
-  console.log('[OAuth Debug] provider:', provider, 'code:', code?.substring(0, 10) + '...', 'state:', state?.substring(0, 10) + '...');
   const result = await loginWithProvider(state, code, provider.toUpperCase());
-  console.log('[OAuth Debug] result:', JSON.stringify(result));
   if (result.success) {
     await navigateTo('/');
   } else {
-    console.error('[OAuth Debug] Login failed:', result.error);
     await navigateTo({ path: '/my-account', query: { error: 'oauth_failed' } });
   }
 });

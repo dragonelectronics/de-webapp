@@ -111,15 +111,8 @@ export const useAuth = () => {
         };
       }
 
-      console.log('[OAuth Debug] authToken received:', !!response.login.authToken);
-      console.log('[OAuth Debug] sessionToken:', response.login?.sessionToken ? 'yes' : 'no');
-      console.log('[OAuth Debug] customer.sessionToken:', response.login?.customer?.sessionToken ? 'yes' : 'no');
-      console.log('[OAuth Debug] login response:', JSON.stringify(response.login, null, 2));
-
       useGqlToken(response.login.authToken);
 
-      // Set WooCommerce session token if available (same as normal login)
-      // This is required for WooCommerce to identify the user
       const sessionToken = response.login?.sessionToken || response.login?.customer?.sessionToken;
       if (sessionToken) {
         useGqlHeaders({ 'woocommerce-session': `Session ${sessionToken}` });
@@ -127,28 +120,26 @@ export const useAuth = () => {
         newToken.value = sessionToken;
       }
 
-      // Small delay to ensure tokens are set before next request
       await new Promise(resolve => setTimeout(resolve, 500));
 
-      // Refresh cart and check if it succeeded
       const cartRefreshed = await refreshCart();
-      console.log('[OAuth Debug] cartRefreshed:', cartRefreshed, 'viewer:', viewer.value, 'customer:', customer.value?.databaseId);
 
-      // Check if viewer was actually set (meaning auth worked)
-      if (!cartRefreshed || viewer.value === null) {
+      if (!cartRefreshed && !customer.value?.databaseId) {
         return {
           success: false,
           error: 'Login succeeded but could not load your account. Please try again.',
         };
       }
 
-      // Backfill billing email for OAuth users who don't have it set
       if (customer.value?.email && !customer.value.billing?.email) {
         if (customer.value.billing) customer.value.billing.email = customer.value.email;
         try {
-          await GqlUpdateCustomer({ input: { id: viewer.value.id, billing: { email: customer.value.email } } });
+          const userId = viewer.value?.id;
+          if (userId) {
+            await GqlUpdateCustomer({ input: { id: userId, billing: { email: customer.value.email } } });
+          }
         } catch {
-          // Non-fatal — local state is already fixed for this session
+          // Non-fatal
         }
       }
 
