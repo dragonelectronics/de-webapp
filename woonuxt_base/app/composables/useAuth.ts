@@ -97,9 +97,13 @@ export const useAuth = () => {
     try {
       // Synchronously nuke the gql:default cookie via document.cookie so the
       // module cannot re-read a stale JWT before the mutation fires.
-      // useCookie / useGqlToken(null) defer deletion and are unreliable here.
+      // Clear on both current host AND root domain — the www migration left
+      // orphaned root-domain cookies that www-scoped clears can't reach.
       if (typeof document !== 'undefined') {
+        const rootDomain = window.location.hostname.replace(/^www\./, '');
         document.cookie = 'gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+        document.cookie = `gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=${rootDomain}`;
+        document.cookie = `gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.${rootDomain}`;
       }
       useGqlToken(null);
 
@@ -167,10 +171,13 @@ export const useAuth = () => {
     try {
       await GqlLogout();
 
-      // Synchronously nuke the JWT cookie before clearAllCookies runs,
-      // so the module cannot re-read a stale token on the next request.
+      // Synchronously nuke the JWT cookie before clearAllCookies runs.
+      // Clear on both current host AND root domain (www migration leftover).
       if (typeof document !== 'undefined') {
+        const rootDomain = window.location.hostname.replace(/^www\./, '');
         document.cookie = 'gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+        document.cookie = `gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=${rootDomain}`;
+        document.cookie = `gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.${rootDomain}`;
       }
       useGqlToken(null);
 
