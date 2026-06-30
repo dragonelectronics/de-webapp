@@ -66,8 +66,17 @@
 
         <!-- Right Side - Callout Cards (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
-           <!-- Top: Microwave promo -->
-           <div class="flex-1 relative">
+          <!-- Bottom: Rogers Capital Banner -->
+          <NuxtLink
+            :to="sideCallouts.bounce.to"
+            :aria-label="sideCallouts.bounce.ariaLabel"
+            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
+            @click="onPromotionClick(sideCallouts.bounce)"
+          />
+
+                     <!-- Top: Microwave promo -->
+                     <div class="flex-1 relative">
             <Banner
               :image-src="sideCallouts.microwave.image"
               :alt="sideCallouts.microwave.ariaLabel"
@@ -85,15 +94,6 @@
               @click="onPromotionClick(sideCallouts.microwave)"
             />
           </div>
-          <!-- Bottom: Rogers Capital Banner -->
-          <NuxtLink
-            :to="sideCallouts.bounce.to"
-            :aria-label="sideCallouts.bounce.ariaLabel"
-            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-            :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
-            @click="onPromotionClick(sideCallouts.bounce)"
-          />
-
         
         </div>
       </div>
@@ -145,7 +145,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-lg-nano-50',
     name: 'LG NANO UHD AI 4K Smart TV 50"',
     creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/50NU840B6LA_EOFY.webp',
+    image: '/images/hero/50NU840B6LA_W3.webp',
     to: '/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la',
     ariaLabel: 'Shop LG NANO UHD AI 4K Smart TV 50" — LG TV',
   },
@@ -153,7 +153,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-lg-qned-55',
     name: 'LG QNED MINILED 4K Smart TV 75"',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/55QNED72B6T_EOFY.webp',
+    image: '/images/hero/55QNED72B6T_W3.webp',
     to: '/tv/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
     ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 55" — LG TV',
   },
@@ -161,7 +161,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-lg-qned-65',
     name: 'LG QNED MINILED 4K Smart TV 65"',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/65QNED72B6T_EOFY.webp',
+    image: '/images/hero/65QNED72B6T_W3.webp',
     to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
     ariaLabel: 'Shop LG QNED MINILED 4K 65" Smart TV — LG TV',
   },
@@ -170,18 +170,18 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    id: 'side-rnc7',
-    name: 'LG XBOOM 1-Body 3 Way 5 Speaker',
-    creative_slot: 'side_rnc7',
-    image: '/images/hero/RNC7_EOFY.webp',
-    to: '/audio/lg-xboom-1-body-3-way-5-speaker-rnc7',
+    id: 'side-bounce',
+    name: 'LG XBOOM Portable Wireless Speaker 40W',
+    creative_slot: 'side_bounce',
+    image: '/images/hero/BOUNCE_W3.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
     ariaLabel: 'Shop XBOOM Promotion',
   },
   microwave: {
     id: 'side-s95tr',
     name: 'LG Sound Bar 9.1.5 Channel 810W',
     creative_slot: 'side_s95tr',
-    image: '/images/hero/S95TR_EOFY.webp',
+    image: '/images/hero/S95TR_W3.webp',
     to: '/audio/lg-sound-bar-9-1-5-channel-810w-s95tr',
     ariaLabel: 'LG Sound Bar 9.1.5 Channel 810W',
   },
