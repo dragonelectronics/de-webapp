@@ -111,6 +111,11 @@ export const useAuth = () => {
         };
       }
 
+      console.log('[OAuth Debug] authToken received:', !!response.login.authToken);
+      console.log('[OAuth Debug] sessionToken:', response.login?.sessionToken ? 'yes' : 'no');
+      console.log('[OAuth Debug] customer.sessionToken:', response.login?.customer?.sessionToken ? 'yes' : 'no');
+      console.log('[OAuth Debug] login response:', JSON.stringify(response.login, null, 2));
+
       useGqlToken(response.login.authToken);
 
       // Set WooCommerce session token if available (same as normal login)
@@ -127,6 +132,7 @@ export const useAuth = () => {
 
       // Refresh cart and check if it succeeded
       const cartRefreshed = await refreshCart();
+      console.log('[OAuth Debug] cartRefreshed:', cartRefreshed, 'viewer:', viewer.value, 'customer:', customer.value?.databaseId);
 
       // Check if viewer was actually set (meaning auth worked)
       if (!cartRefreshed || viewer.value === null) {
