@@ -95,6 +95,10 @@ export const useAuth = () => {
     isPending.value = true;
 
     try {
+      // Clear any stale auth token before the OAuth mutation — WordPress rejects
+      // loginWithProvider with "You are already logged in" if a Bearer token is present.
+      useGqlToken(null);
+
       const input: LoginInput = { oauthResponse: { state, code }, provider };
       const response = await GqlLoginWithProvider({ input });
       
