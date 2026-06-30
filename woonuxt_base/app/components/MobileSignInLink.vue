@@ -3,9 +3,9 @@ const { viewer } = useAuth();
 </script>
 
 <template>
-  <NuxtLink to="/my-account" title="My Account" class="inline-flex aspect-square items-center">
+  <NuxtLink to="/my-account" title="My Account" class="inline-flex aspect-square items-center justify-center w-[22px] h-[22px]">
     <Transition name="pop-in" mode="out-in">
-      <UserInitials v-if="viewer" :user="viewer" :size="22" class="transform scale-125 shadow-md" />
+      <UserInitials v-if="viewer" :user="viewer" :size="22" />
       <Icon v-else name="ion:person-outline" size="22" />
     </Transition>
   </NuxtLink>
