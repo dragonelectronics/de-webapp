@@ -95,29 +95,16 @@ export const useAuth = () => {
     isPending.value = true;
 
     try {
-      // Force-clear the gql:default cookie directly so the module can't re-read it
-      const gqlCookie = useCookie('gql:default', { path: '/' });
-      gqlCookie.value = null;
+      // Synchronously nuke the gql:default cookie via document.cookie so the
+      // module cannot re-read a stale JWT before the mutation fires.
+      // useCookie / useGqlToken(null) defer deletion and are unreliable here.
+      if (typeof document !== 'undefined') {
+        document.cookie = 'gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      }
       useGqlToken(null);
-      useGqlHeaders({ 'woocommerce-session': '' });
 
       const input: LoginInput = { oauthResponse: { state, code }, provider };
-
-      let response;
-      try {
-        response = await GqlLoginWithProvider({ input });
-      } catch (mutationError: any) {
-        const gqlMessage = mutationError?.gqlErrors?.[0]?.message || '';
-        if (gqlMessage.includes('already logged in')) {
-          // User has a valid session — skip mutation, just refresh cart
-          await refreshCart();
-          if (customer.value?.databaseId) {
-            return { success: true, error: null };
-          }
-          return { success: false, error: 'Could not load your account. Please clear cookies and try again.' };
-        }
-        throw mutationError;
-      }
+      const response = await GqlLoginWithProvider({ input });
 
       if (!response.login?.authToken) {
         return {
@@ -137,13 +124,26 @@ export const useAuth = () => {
 
       await new Promise(resolve => setTimeout(resolve, 500));
 
-      const cartRefreshed = await refreshCart();
+      await refreshCart();
 
-      if (!cartRefreshed && !customer.value?.databaseId) {
+      if (!customer.value?.databaseId) {
         return {
           success: false,
           error: 'Login succeeded but could not load your account. Please try again.',
         };
+      }
+
+      // Backfill billing email for OAuth users who don't have it set
+      if (customer.value?.email && !customer.value.billing?.email) {
+        if (customer.value.billing) customer.value.billing.email = customer.value.email;
+        try {
+          const userId = viewer.value?.id;
+          if (userId) {
+            await GqlUpdateCustomer({ input: { id: userId, billing: { email: customer.value.email } } });
+          }
+        } catch {
+          // Non-fatal
+        }
       }
 
       return {
@@ -152,8 +152,6 @@ export const useAuth = () => {
       };
     } catch (error: any) {
       logGQLError(error);
-      console.error('OAuth login error:', error);
-
       return {
         success: false,
         error: error?.gqlErrors?.[0]?.message || 'An unexpected error occurred during login.',
@@ -167,10 +165,15 @@ export const useAuth = () => {
   const logoutUser = async (): Promise<{ success: boolean; error: any }> => {
     isPending.value = true;
     try {
-      // Call the logout mutation to clear the session on the backend
       await GqlLogout();
 
-      // Clear local state and cookies
+      // Synchronously nuke the JWT cookie before clearAllCookies runs,
+      // so the module cannot re-read a stale token on the next request.
+      if (typeof document !== 'undefined') {
+        document.cookie = 'gql:default=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      }
+      useGqlToken(null);
+
       clearAllCookies();
       customer.value = { billing: {}, shipping: {} };
       updateViewer(null);

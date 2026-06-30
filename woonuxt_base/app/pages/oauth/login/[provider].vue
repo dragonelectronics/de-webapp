@@ -17,7 +17,7 @@ onMounted(async () => {
 
   const result = await loginWithProvider(state, code, provider.toUpperCase());
   if (result.success) {
-    await navigateTo('/');
+    window.location.href = '/';
   } else {
     await navigateTo({ path: '/my-account', query: { error: 'oauth_failed' } });
   }
