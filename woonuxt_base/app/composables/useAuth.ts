@@ -95,9 +95,11 @@ export const useAuth = () => {
     isPending.value = true;
 
     try {
-      // Clear any stale auth token before the OAuth mutation — WordPress rejects
-      // loginWithProvider with "You are already logged in" if a Bearer token is present.
+      // Clear any stale auth token AND session header before the OAuth mutation —
+      // WordPress rejects loginWithProvider with "You are already logged in" if
+      // a Bearer token or an authenticated WooCommerce session is present.
       useGqlToken(null);
+      useGqlHeaders({ 'woocommerce-session': '' });
 
       const input: LoginInput = { oauthResponse: { state, code }, provider };
       const response = await GqlLoginWithProvider({ input });
