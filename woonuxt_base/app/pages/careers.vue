@@ -225,7 +225,7 @@ const jobPositions: JobPosition[] = [
   // }
 ];
 
-const DEFAULT_CLOSING_DATE = 'Mon 30 Jun';
+const DEFAULT_CLOSING_DATE = 'Fri 31 Jul';
 const ASSISTANT_ACCOUNTANT_CLOSING_DATE = 'Mon 13 Jul';
 const SHOW_CLOSING_DATE = true;
 
