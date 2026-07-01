@@ -5,7 +5,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   messages: () => [
-    "It is strongly recommended to read the Owner's Manual thoroughly before installing or using our products.",
+    "We strongly recommend to read the Owner’s Manual thoroughly before installing or using our products.",
   ]
 });
 
