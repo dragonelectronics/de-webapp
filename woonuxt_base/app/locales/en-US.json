@@ -185,6 +185,22 @@
       "invalidPasswordResetLink": "Password reset link is invalid.",
       "general": "Something went wrong",
       "noOrder": "We could not find your order. Please try again later."
+    },
+    "errors": {
+      "pageNotFound": {
+        "title": "Page not found",
+        "description": "Sorry, we couldn't find the page you're looking for."
+      },
+      "productNotFound": {
+        "title": "Product not found",
+        "description": "This product may no longer be available."
+      },
+      "productDiscontinued": {
+        "title": "Product no longer available",
+        "description": "This product is not in stock or has been discontinued. Browse our current models to find a replacement."
+      },
+      "browseCategories": "Browse a category to get started",
+      "backToHome": "Back to homepage"
     }
   }
 }

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { StockStatusEnum, ProductTypesEnum, type AddToCartInput } from '#woo';
 import { useSchemaOrg, defineProduct } from '#imports';
+import { isLegacyModelProductPath } from '~/utils/legacy-url';
 import '~/assets/css/single-product-table.css';
 
 const route = useRoute();
@@ -36,7 +37,14 @@ const productCategoryPermallink = runtimeConfig?.public?.PRODUCT_CATEGORY_PERMAL
 
 const { data } = await useAsyncGql('getProduct', { slug });
 if (!data.value?.product) {
-  throw showError({ statusCode: 404, statusMessage: t('messages.shop.productNotFound') });
+  const isLegacyModelUrl = isLegacyModelProductPath(route);
+  throw showError({
+    statusCode: 404,
+    statusMessage: isLegacyModelUrl
+      ? t('messages.errors.productDiscontinued.title')
+      : t('messages.shop.productNotFound'),
+    data: { variant: isLegacyModelUrl ? 'discontinued-product' : 'product-not-found' },
+  });
 }
 
 const product = ref<Product>(data?.value?.product);
@@ -846,7 +854,7 @@ onMounted(async () => {
             <div class="mb-6 md:mb-8">
               <nav class="border-b flex gap-4 md:gap-8 tabs-inline">
                 <button type="button" :class="activeTab === 0 ? 'active' : ''" @click.prevent="activeTab = 0">Key Features</button>
-                <button type="button" :class="activeTab === 1 ? 'active' : ''" @click.prevent="activeTab = 1">Specs</button>
+                <button type="button" :class="activeTab === 1 ? 'active' : ''" @click.prevent="activeTab = 1">Dimensions & Specs</button>
               </nav>
               
               <div class="tab-contents-inline">

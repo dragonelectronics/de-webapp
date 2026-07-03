@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { isProtectedRouteSlug } from '~/config/protected-route-slugs'
+import { isLikelyLegacySkuSlug } from '~/utils/legacy-url'
 
 definePageMeta({
   key: (route) => route.path,
@@ -14,10 +15,25 @@ const { setProducts, updateProductList } = useProducts();
 const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrderByDropdown: true };
 const route = useRoute();
+const { t } = useI18n();
 const slug = computed(() => route.params.categorySlug as string);
 
 const { data } = await useAsyncGql('getProducts', { slug: slug.value });
 const productsInCategory = computed(() => (data.value?.products?.nodes || []) as Product[]);
+
+if (!productsInCategory.value.length) {
+  const { data: categoryData } = await useAsyncGql('getProductCategory', { slug: slug.value });
+  if (!categoryData.value?.productCategory) {
+    const isLegacySku = isLikelyLegacySkuSlug(slug.value);
+    throw showError({
+      statusCode: 404,
+      statusMessage: isLegacySku
+        ? t('messages.errors.productDiscontinued.title')
+        : t('messages.errors.pageNotFound.title'),
+      data: { variant: isLegacySku ? 'discontinued-product' : 'page-not-found' },
+    });
+  }
+}
 
 // Get category info for SEO
 const categoryInfo = computed(() => productsInCategory.value[0]?.productCategories?.nodes?.find(

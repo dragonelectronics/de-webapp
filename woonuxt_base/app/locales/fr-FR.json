@@ -180,6 +180,22 @@
       "invalidPasswordResetLink": "Le lien de réinitialisation du mot de passe est invalide.",
       "general": "Une erreur est survenue",
       "noOrder": "Impossible de trouver votre commande. Veuillez réessayer plus tard."
+    },
+    "errors": {
+      "pageNotFound": {
+        "title": "Page introuvable",
+        "description": "Désolé, nous n'avons pas trouvé la page que vous recherchez."
+      },
+      "productNotFound": {
+        "title": "Produit introuvable",
+        "description": "Ce produit n'est peut-être plus disponible."
+      },
+      "productDiscontinued": {
+        "title": "Produit plus disponible",
+        "description": "Ce produit n'est plus en stock ou a été discontinué. Parcourez nos modèles actuels pour trouver un remplacement."
+      },
+      "browseCategories": "Parcourir une catégorie pour commencer",
+      "backToHome": "Retour à l'accueil"
     }
   }
 }
