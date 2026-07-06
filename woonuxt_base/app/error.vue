@@ -18,16 +18,11 @@ const showBrowseCategories = computed(() => errorVariant.value !== 'generic-erro
 const errorContent = computed(() => {
   switch (errorVariant.value) {
     case 'discontinued-product':
-      return {
-        icon: 'ion:cube-outline',
-        title: t('messages.errors.productDiscontinued.title'),
-        description: t('messages.errors.productDiscontinued.description'),
-      };
     case 'product-not-found':
       return {
-        icon: 'ion:search-outline',
-        title: t('messages.errors.productNotFound.title'),
-        description: t('messages.errors.productNotFound.description'),
+        icon: 'ion:sad-outline',
+        title: t('messages.errors.productDiscontinued.title'),
+        description: t('messages.errors.productDiscontinued.description'),
       };
     case 'page-not-found':
       return {

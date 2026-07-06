@@ -124,6 +124,12 @@
       "discount": "Remise",
       "giftCards": "Cartes cadeaux",
       "searchProducts": "Rechercher par produit...",
+      "searchPageTitle": "Rechercher des produits",
+      "searchPagePrompt": "Utilisez la barre de recherche ci-dessus pour trouver des produits par nom, modèle ou référence.",
+      "searchResultsTitle": "Résultats pour « {query} »",
+      "searchResultsDescription": "Parcourez les produits correspondant à « {query} » chez Dragon Electronics.",
+      "searchPageDescription": "Recherchez des produits Dragon Electronics par nom, modèle ou référence.",
+      "showMoreResults": "Voir les {count} résultats",
       "couponCode": "Code du coupon de réduction",
       "downloadsRemaining": "Téléchargements restants",
       "expires": "Expire le",
@@ -191,8 +197,8 @@
         "description": "Ce produit n'est peut-être plus disponible."
       },
       "productDiscontinued": {
-        "title": "Produit plus disponible",
-        "description": "Ce produit n'est plus en stock ou a été discontinué. Parcourez nos modèles actuels pour trouver un remplacement."
+        "title": "Désolé, produit plus disponible",
+        "description": "Parcourez nos modèles actuels pour trouver un remplacement."
       },
       "browseCategories": "Parcourir une catégorie pour commencer",
       "backToHome": "Retour à l'accueil"
