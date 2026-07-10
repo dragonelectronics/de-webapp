@@ -130,7 +130,7 @@
       "giftCards": "Gift Cards",
       "searchProducts": "Search Products...",
       "searchPageTitle": "Search Products",
-      "searchPagePrompt": "Use the search bar above to find products by name, model, or SKU.",
+      "searchPagePrompt": "Use the search bar above to find products by name or model.",
       "searchResultsTitle": "Search results for \"{query}\"",
       "searchResultsDescription": "Browse products matching \"{query}\" at Dragon Electronics.",
       "searchPageDescription": "Search Dragon Electronics products by name, model, or SKU.",
