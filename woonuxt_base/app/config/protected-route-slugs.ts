@@ -12,6 +12,7 @@ export const PROTECTED_ROUTE_SLUGS = [
   'terms-and-conditions',
   'wishlist',
   'compare',
+  'search',
   'oauth',
   'shop',
   'api',

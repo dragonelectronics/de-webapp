@@ -5,22 +5,55 @@ const LISTING_ROUTE_NAMES = new Set([
   'product-category-page-pager',
   'brand-page',
   'brand-page-pager',
+  'search',
 ]);
 
-const RECENT_PRODUCTS_CACHE_TTL_MS = 5 * 60 * 1000;
+const SEARCH_INDEX_CACHE_TTL_MS = 5 * 60 * 1000;
+const SEARCH_AUTOCOMPLETE_LIMIT = 4;
+const SEARCH_FULL_PRODUCT_BATCH_SIZE = 100;
 
-function matchesSearchQuery(product: Product, query: string): boolean {
-  const q = query.toLowerCase().trim();
-  if (!q) return false;
-  if (product.name?.toLowerCase().includes(q)) return true;
-  if ((product as any).sku?.toLowerCase().includes(q)) return true;
+function getProductMinPrice(product: Product): number {
+  const raw = product.rawPrice;
+  if (!raw) return Infinity;
+  const prices = raw.split(',').map((p) => parseFloat(p)).filter((n) => !Number.isNaN(n));
+  return prices.length ? Math.min(...prices) : Infinity;
+}
+
+function sortByLowestPrice(products: Product[]): Product[] {
+  return [...products].sort((a, b) => getProductMinPrice(a) - getProductMinPrice(b));
+}
+
+function getSearchableText(product: Product): string {
+  const parts: string[] = [];
+  if (product.name) parts.push(product.name);
+  if ((product as any).sku) parts.push((product as any).sku);
 
   const modelMeta = (product as any).metaData?.find(
     (m: { key: string; value: string }) => m.key === 'product_model',
   );
-  if (modelMeta?.value?.toLowerCase().includes(q)) return true;
+  if (modelMeta?.value) parts.push(modelMeta.value);
 
-  return false;
+  return parts.join(' ').toLowerCase();
+}
+
+function tokenizeSearchQuery(query: string): string[] {
+  return query
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .filter((token) => token.length > 0);
+}
+
+function matchesSearchQuery(product: Product, query: string): boolean {
+  const tokens = tokenizeSearchQuery(query);
+  if (!tokens.length) return false;
+
+  const searchableText = getSearchableText(product);
+  return tokens.every((token) => searchableText.includes(token));
+}
+
+function filterAndSortSearchResults(products: Product[], query: string): Product[] {
+  return sortByLowestPrice(products.filter((product) => matchesSearchQuery(product, query)));
 }
 
 export function useSearching() {
@@ -30,10 +63,12 @@ export function useSearching() {
   const isShowingSearch = useState<boolean>('isShowingSearch', () => false);
   const searchQuery = useState<string>('searchQuery', () => (route.query.search as string) || '');
   const suggestions = useState<Product[]>('searchSuggestions', () => []);
+  const suggestionTotalCount = useState<number>('searchSuggestionTotalCount', () => 0);
   const isLoadingSuggestions = useState<boolean>('isLoadingSuggestions', () => false);
   const showSuggestions = useState<boolean>('showSuggestions', () => false);
-  const recentProductsCache = useState<Product[]>('searchRecentProductsCache', () => []);
-  const recentProductsCacheTime = useState<number>('searchRecentProductsCacheTime', () => 0);
+  const searchIndex = useState<Product[]>('searchIndex', () => []);
+  const searchIndexTime = useState<number>('searchIndexTime', () => 0);
+  const isLoadingSearchIndex = useState<boolean>('isLoadingSearchIndex', () => false);
 
   const isSearchActive = computed<boolean>(() => !!searchQuery.value.trim());
 
@@ -41,13 +76,27 @@ export function useSearching() {
     return searchQuery.value.trim();
   }
 
+  function getSearchPageUrl(query: string): string {
+    const trimmed = query.trim();
+    return trimmed ? `/search?search=${encodeURIComponent(trimmed)}` : '/search';
+  }
+
+  function navigateToSearchPage(query: string): void {
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    showSuggestions.value = false;
+    router.push({ path: '/search', query: { search: trimmed } });
+  }
+
   function setSearchQuery(search: string): void {
     const trimmed = search.trim();
     searchQuery.value = trimmed;
 
     if (LISTING_ROUTE_NAMES.has(route.name as string)) {
-      // URL push triggers the page's route.query watcher → updateProductList()
-      router.push({ query: { ...route.query, search: trimmed || undefined } });
+      router.push({ path: route.path, query: { ...route.query, search: trimmed || undefined } });
+    } else if (trimmed) {
+      navigateToSearchPage(trimmed);
+      return;
     }
 
     showSuggestions.value = false;
@@ -56,6 +105,7 @@ export function useSearching() {
   function clearSearchQuery(): void {
     setSearchQuery('');
     suggestions.value = [];
+    suggestionTotalCount.value = 0;
     showSuggestions.value = false;
   }
 
@@ -70,26 +120,87 @@ export function useSearching() {
     },
   );
 
-  async function getRecentProductsForFallback(): Promise<Product[]> {
+  /** Title, SKU, model, price, slug, and category slugs — not full product payloads. */
+  async function getSearchIndex(): Promise<Product[]> {
     const now = Date.now();
     if (
-      recentProductsCache.value.length > 0
-      && (now - recentProductsCacheTime.value) < RECENT_PRODUCTS_CACHE_TTL_MS
+      searchIndex.value.length > 0
+      && (now - searchIndexTime.value) < SEARCH_INDEX_CACHE_TTL_MS
     ) {
-      return recentProductsCache.value;
+      return searchIndex.value;
     }
 
-    const res = await GqlGetProductsLite({ first: 200 });
-    const nodes = (res?.products?.nodes || []) as Product[];
-    recentProductsCache.value = nodes;
-    recentProductsCacheTime.value = now;
-    return nodes;
+    if (isLoadingSearchIndex.value && searchIndex.value.length > 0) {
+      return searchIndex.value;
+    }
+
+    isLoadingSearchIndex.value = true;
+
+    try {
+      const index: Product[] = [];
+      const perPage = 100;
+      let after: string | null = null;
+      let hasNextPage = true;
+      let safetyCounter = 0;
+      const maxPages = 100;
+
+      while (hasNextPage && safetyCounter < maxPages) {
+        const res = await GqlGetProductsSearchIndex({ first: perPage, after });
+        const pageNodes = (res?.products?.nodes || []) as Product[];
+        index.push(...pageNodes);
+
+        hasNextPage = !!res?.products?.pageInfo?.hasNextPage;
+        after = res?.products?.pageInfo?.endCursor || null;
+        safetyCounter++;
+      }
+
+      searchIndex.value = index;
+      searchIndexTime.value = Date.now();
+      return index;
+    } catch (error) {
+      console.error('Error loading search index:', error);
+      return searchIndex.value;
+    } finally {
+      isLoadingSearchIndex.value = false;
+    }
+  }
+
+  async function fetchFullProductsByIds(ids: number[]): Promise<Product[]> {
+    if (!ids.length) return [];
+
+    const allProducts: Product[] = [];
+
+    for (let i = 0; i < ids.length; i += SEARCH_FULL_PRODUCT_BATCH_SIZE) {
+      const batch = ids.slice(i, i + SEARCH_FULL_PRODUCT_BATCH_SIZE);
+      const res = await GqlGetProducts({ include: batch, first: batch.length });
+      allProducts.push(...((res?.products?.nodes || []) as Product[]));
+    }
+
+    const rank = new Map(ids.map((id, index) => [id, index]));
+    return allProducts.sort(
+      (a, b) => (rank.get(a.databaseId!) ?? 999) - (rank.get(b.databaseId!) ?? 999),
+    );
+  }
+
+  /** Search results page: match on the light index, then fetch full cards only for hits. */
+  async function loadSearchPageProducts(query: string): Promise<Product[]> {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+
+    const index = await getSearchIndex();
+    const matches = filterAndSortSearchResults(index, trimmed);
+    const ids = matches
+      .map((product) => product.databaseId)
+      .filter((id): id is number => typeof id === 'number');
+
+    return fetchFullProductsByIds(ids);
   }
 
   async function handleSearchInput(query: string): Promise<void> {
     const trimmed = query?.trim() || '';
     if (trimmed.length < 2) {
       suggestions.value = [];
+      suggestionTotalCount.value = 0;
       showSuggestions.value = false;
       return;
     }
@@ -97,22 +208,16 @@ export function useSearching() {
     try {
       isLoadingSuggestions.value = true;
 
-      const { products } = await GqlGetProductsForSearch({ search: trimmed, first: 6 });
-      let searchResults = (products?.nodes ?? []) as Product[];
+      const index = await getSearchIndex();
+      const searchResults = filterAndSortSearchResults(index, trimmed);
 
-      // WP search can miss newly-added products — fall back to a recent-200 client-side match
-      if (searchResults.length === 0) {
-        const recentProducts = await getRecentProductsForFallback();
-        searchResults = recentProducts
-          .filter((product) => matchesSearchQuery(product, trimmed))
-          .slice(0, 6);
-      }
-
-      suggestions.value = searchResults;
+      suggestionTotalCount.value = searchResults.length;
+      suggestions.value = searchResults.slice(0, SEARCH_AUTOCOMPLETE_LIMIT);
       showSuggestions.value = searchResults.length > 0;
     } catch (error) {
       console.error('Error searching products:', error);
       suggestions.value = [];
+      suggestionTotalCount.value = 0;
       showSuggestions.value = false;
     } finally {
       isLoadingSuggestions.value = false;
@@ -123,7 +228,7 @@ export function useSearching() {
     const search = getSearchQuery();
     if (!search) return products;
 
-    return products.filter((product) => matchesSearchQuery(product, search));
+    return filterAndSortSearchResults(products, search);
   }
 
   const toggleSearch = (): void => {
@@ -139,10 +244,15 @@ export function useSearching() {
     clearSearchQuery,
     searchProducts,
     handleSearchInput,
+    getSearchIndex,
+    loadSearchPageProducts,
+    getSearchPageUrl,
+    navigateToSearchPage,
     isSearchActive,
     isShowingSearch,
     toggleSearch,
     suggestions,
+    suggestionTotalCount,
     isLoadingSuggestions,
     showSuggestions,
   };

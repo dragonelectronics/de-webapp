@@ -3,10 +3,12 @@ import { onClickOutside } from '@vueuse/core';
 
 const { 
   getSearchQuery, 
-  setSearchQuery, 
   clearSearchQuery, 
   handleSearchInput,
+  getSearchPageUrl,
+  navigateToSearchPage,
   suggestions,
+  suggestionTotalCount,
   isLoadingSuggestions,
   showSuggestions,
 } = useSearching();
@@ -44,7 +46,9 @@ const onInput = (event) => {
 
 // Handle form submit
 const onSubmit = () => {
-  setSearchQuery(searchQuery.value);
+  const trimmed = searchQuery.value.trim();
+  if (!trimmed) return;
+  navigateToSearchPage(trimmed);
 };
 
 // Format price for display
@@ -114,7 +118,7 @@ watch(
         <!-- Results -->
         <div v-else-if="suggestions.length > 0" class="py-1">
           <NuxtLink
-            v-for="suggestion in suggestions.slice(0, 4)"
+            v-for="suggestion in suggestions"
             :key="suggestion.id"
             :to="generateProductUrl(suggestion)"
             class="px-4 py-3 cursor-pointer hover:bg-gray-50 flex items-center gap-3 transition-colors"
@@ -146,6 +150,16 @@ watch(
 
             <!-- Arrow Icon -->
             <Icon name="ion:arrow-up-outline" size="16" class="text-gray-400 transform rotate-45" />
+          </NuxtLink>
+
+          <NuxtLink
+            v-if="suggestionTotalCount > suggestions.length"
+            :to="getSearchPageUrl(searchQuery)"
+            class="px-4 py-3 text-sm font-medium text-accent hover:bg-gray-50 flex items-center justify-center gap-2 border-t border-gray-100 transition-colors"
+            @click="showSuggestions = false"
+          >
+            {{ t('messages.shop.showMoreResults', { count: suggestionTotalCount }) }}
+            <Icon name="ion:arrow-forward-outline" size="16" />
           </NuxtLink>
         </div>
 
