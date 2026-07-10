@@ -58,9 +58,10 @@ useHead({
 
 <template>
   <div class="w-[90%] mx-auto">
-    <div v-if="!searchTerm" class="py-16 text-center">
+    <div v-if="!searchTerm" class="flex flex-col items-center justify-center py-12 md:py-16 text-center min-h-[55vh]">
+      <img src="/images/empty.svg" alt="" class="w-48 mb-6 md:w-56" loading="lazy" decoding="async" />
       <h1 class="text-2xl font-bold mb-3">{{ t('messages.shop.searchPageTitle') }}</h1>
-      <p class="text-gray-600">{{ t('messages.shop.searchPagePrompt') }}</p>
+      <p class="text-gray-600 max-w-md mx-auto">{{ t('messages.shop.searchPagePrompt') }}</p>
     </div>
 
     <div v-else-if="isLoadingResults" class="py-16 flex justify-center">
