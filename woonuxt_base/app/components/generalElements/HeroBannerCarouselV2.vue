@@ -178,12 +178,12 @@ const sideCallouts = {
     ariaLabel: 'Shop XBOOM Promotion',
   },
   microwave: {
-    id: 'side-s95tr',
-    name: 'LG Sound Bar 9.1.5 Channel 810W',
-    creative_slot: 'side_s95tr',
-    image: '/images/hero/S95TR_W3_v2.webp',
-    to: '/audio/lg-sound-bar-9-1-5-channel-810w-s95tr',
-    ariaLabel: 'LG Sound Bar 9.1.5 Channel 810W',
+    id: 'side-s30a',
+    name: 'LG Sound Bar 2.1 Channel 130W',
+    creative_slot: 'side_s30a',
+    image: '/images/hero/S30A_WORLDCUP3.webp',
+    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
+    ariaLabel: 'LG Sound Bar 2.1 Channel 130W',
   },
 } satisfies { bounce: HeroPromotion; microwave: HeroPromotion }
 
