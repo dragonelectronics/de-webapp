@@ -181,7 +181,7 @@ const sideCallouts = {
     id: 'side-s30a',
     name: 'LG Sound Bar 2.1 Channel 130W',
     creative_slot: 'side_s30a',
-    image: '/images/hero/S30A_WORLDCUP3.webp',
+    image: '/images/hero/S30A_WORLDCUP3_v2.webp',
     to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
     ariaLabel: 'LG Sound Bar 2.1 Channel 130W',
   },
