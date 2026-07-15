@@ -112,18 +112,18 @@ export function requiresStrictCompareType(rootSlug: string): boolean {
   return (COMPARE_STRICT_TYPE_ROOT_SLUGS as readonly string[]).includes(normalized);
 }
 
-/** Labels for compare-enabled root categories (browse links on /compare) */
+/** Labels for compare-enabled root categories (browse links on /compare & error) — alphabetical to match Shop menu */
 export const COMPARE_CATEGORY_LINKS: ReadonlyArray<{ slug: CompareEnabledRootSlug; label: string }> = [
   { slug: 'menu-aircon', label: 'Air Conditioner' },
-  { slug: 'tv', label: 'TV' },
-  { slug: 'refrigerator-freezer', label: 'Refrigerator & Freezer' },
-  { slug: 'washing-machine-dryer', label: 'Washer & Dryer' },
+  { slug: 'audio', label: 'Audio' },
   { slug: 'built-in-appliance', label: 'Built-In Appliance' },
   { slug: 'dishwashers', label: 'Dishwasher' },
-  { slug: 'audio', label: 'Audio' },
-  { slug: 'kitchen-hood', label: 'Kitchen Hood' },
-  { slug: 'vacuum-cleaner', label: 'Vacuum Cleaner' },
   { slug: 'electric-fan', label: 'Fan' },
+  { slug: 'kitchen-hood', label: 'Kitchen Hood' },
   { slug: 'microwave', label: 'Microwave Oven' },
+  { slug: 'refrigerator-freezer', label: 'Refrigerator & Freezer' },
   { slug: 'small-appliance', label: 'Small Appliance' },
+  { slug: 'tv', label: 'TV' },
+  { slug: 'vacuum-cleaner', label: 'Vacuum Cleaner' },
+  { slug: 'washing-machine-dryer', label: 'Washer & Dryer' },
 ];
