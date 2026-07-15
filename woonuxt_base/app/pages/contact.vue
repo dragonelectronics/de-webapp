@@ -168,7 +168,7 @@ const handleSubmit = async () => {
                 <div>
                   <h4 class="font-semibold">Location</h4>
                   <a href="https://maps.app.goo.gl/FA47qg9sPMsQzNbX7" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-primary transition-colors block">
-                    Ground Floor Dragon House<br>Pump Road, Roche Bois<br>Mauritius 11601
+                    Ground Floor Dragon House<br>Pump Road, Roche Bois 11601<br>Republic of Mauritius  
                   </a>
                 </div>
               </div>
@@ -251,7 +251,7 @@ const handleSubmit = async () => {
                 <div>
                   <h4 class="font-semibold">Location</h4>
                   <a href="https://goo.gl/maps/pwhwHk69NBZ488qg8" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-primary transition-colors block">
-                    Ground Floor Dragon House<br>Pump Road, Roche Bois<br>Mauritius 11601
+                    Ground Floor Dragon House<br>Pump Road, Roche Bois 11601<br>Republic of Mauritius
                   </a>
                 </div>
               </div>
