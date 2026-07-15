@@ -11,11 +11,11 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [674, 694, 3155];
+const carousel1Ids = [644, 694, 3155];
 const carousel2Ids = [2902, 669, 2887];
 const carousel3Ids = [2903, 656, 2890];
 const carousel4Ids = [3160, 715, 2891];
-const carousel5Ids = [3159, 2888, 644];
+const carousel5Ids = [3159, 2888, 645];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
