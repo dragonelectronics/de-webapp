@@ -3,8 +3,12 @@
     <div class="container mx-auto px-4 py-8">
       <div class="flex flex-col min-[1024px]:flex-row gap-6 min-[1024px]:gap-2">
         <!-- Left Side - Carousel (50% width) -->
-        <div class="w-full min-[1024px]:w-1/2 relative">
-          <div class="swiper carousel-v2 rounded-t-[60px] overflow-hidden" ref="swiperContainer">
+        <div class="w-full min-[1024px]:w-1/2 relative flex flex-col min-[1024px]:min-h-0">
+          <div
+            class="swiper carousel-v2 overflow-hidden"
+            :class="hasMultipleSlides ? 'carousel-v2--with-controls rounded-t-[60px]' : 'carousel-v2--single rounded-[60px]'"
+            ref="swiperContainer"
+          >
             <div class="swiper-wrapper">
               <div
                 v-for="slide in heroSlides"
@@ -18,6 +22,8 @@
                 <NuxtLink
                   :to="slide.to"
                   :aria-label="slide.ariaLabel"
+                  :target="isExternalLink(slide.to) ? '_blank' : undefined"
+                  :rel="isExternalLink(slide.to) ? 'noopener noreferrer' : undefined"
                   class="absolute inset-0 z-10 block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                   @click="onPromotionClick(slide)"
                 />
@@ -25,8 +31,8 @@
             </div>
           </div>
           
-          <!-- Fixed Controls Bar (stays outside the carousel) -->
-          <div class="bg-black rounded-b-[60px] px-8 py-8">
+          <!-- Fixed Controls Bar (hidden when only one slide) -->
+          <div v-if="hasMultipleSlides" class="bg-black rounded-b-[60px] px-8 py-8">
             <div class="flex justify-center justify-center items-center gap-3">
               <!-- Progress indicators -->
               <div v-for="(_, i) in slideCount" :key="i" class="w-16 h-1 bg-white/30 rounded-full overflow-hidden">
@@ -66,17 +72,28 @@
 
         <!-- Right Side - Callout Cards (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
-          <!-- Bottom: Rogers Capital Banner -->
-          <NuxtLink
-            :to="sideCallouts.bounce.to"
-            :aria-label="sideCallouts.bounce.ariaLabel"
-            class="mx-4 flex-1 relative overflow-hidden block rounded-[3rem] bg-contain bg-center bg-no-repeat bg-[#fcefe9] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px] hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-            :style="{ backgroundImage: `url('${sideCallouts.bounce.image}')` }"
-            @click="onPromotionClick(sideCallouts.bounce)"
-          />
+          <!-- Top right: WhatsApp CRT -->
+          <div class="mx-4 flex-1 relative overflow-hidden rounded-[3rem] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px]">
+            <NuxtLink
+              :to="sideCallouts.bounce.to"
+              :aria-label="sideCallouts.bounce.ariaLabel"
+              :target="isExternalLink(sideCallouts.bounce.to) ? '_blank' : undefined"
+              :rel="isExternalLink(sideCallouts.bounce.to) ? 'noopener noreferrer' : undefined"
+              class="absolute inset-0 block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              @click="onPromotionClick(sideCallouts.bounce)"
+            >
+              <img
+                :src="sideCallouts.bounce.image"
+                :alt="sideCallouts.bounce.ariaLabel"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-center"
+              >
+            </NuxtLink>
+          </div>
 
-                     <!-- Top: Microwave promo -->
-                     <div class="flex-1 relative">
+          <!-- Bottom right: CM promo -->
+          <div class="flex-1 relative">
             <Banner
               :image-src="sideCallouts.microwave.image"
               :alt="sideCallouts.microwave.ariaLabel"
@@ -90,6 +107,8 @@
             <NuxtLink
               :to="sideCallouts.microwave.to"
               :aria-label="sideCallouts.microwave.ariaLabel"
+              :target="isExternalLink(sideCallouts.microwave.to) ? '_blank' : undefined"
+              :rel="isExternalLink(sideCallouts.microwave.to) ? 'noopener noreferrer' : undefined"
               class="absolute inset-0 z-10 block rounded-[3rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
               @click="onPromotionClick(sideCallouts.microwave)"
             />
@@ -139,53 +158,41 @@ type HeroPromotion = {
   ariaLabel: string
 }
 
-/** Edit `to` values to match your real product/category URLs. */
+/** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
   {
-    id: 'hero-lg-nano-50',
-    name: 'LG NANO UHD AI 4K Smart TV 50"',
-    creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/50NU840B6LA_W3.webp',
-    to: '/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la',
-    ariaLabel: 'Shop LG NANO UHD AI 4K Smart TV 50" — LG TV',
-  },
-  {
-    id: 'hero-lg-qned-55',
-    name: 'LG QNED MINILED 4K Smart TV 75"',
-    creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/55QNED72B6T_W3.webp',
-    to: '/tv/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
-    ariaLabel: 'Shop LG QNED MINILED 4K Smart TV 55" — LG TV',
-  },
-  {
-    id: 'hero-lg-qned-65',
-    name: 'LG QNED MINILED 4K Smart TV 65"',
-    creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/65QNED72B6T_W3.webp',
-    to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
-    ariaLabel: 'Shop LG QNED MINILED 4K 65" Smart TV — LG TV',
+    id: 'hero-whydd-top-left',
+    name: 'Why AI DD Video',
+    creative_slot: 'hero_top_left',
+    image: '/images/hero/new_banners/WHYDD-top-left-unique.webp',
+    to: 'https://youtu.be/qKBpQEPnAOY',
+    ariaLabel: 'Watch Why AI DD video',
   },
 ]
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   bounce: {
-    id: 'side-bounce',
-    name: 'LG XBOOM Portable Wireless Speaker 40W',
-    creative_slot: 'side_bounce',
-    image: '/images/hero/BOUNCE_W3_V2.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'Shop XBOOM Promotion',
+    id: 'hero-whatsapp-crt-top-right',
+    name: 'WhatsApp Customer Relationship Team',
+    creative_slot: 'hero_top_right',
+    image: '/images/hero/new_banners/Whatsapp_CRT-top-right.webp',
+    to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
+    ariaLabel: 'Chat with our Customer Relationship Team on WhatsApp',
   },
   microwave: {
-    id: 'side-s30a',
-    name: 'LG Sound Bar 2.1 Channel 130W',
-    creative_slot: 'side_s30a',
-    image: '/images/hero/S30A_WORLDCUP3_v2.webp',
-    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'LG Sound Bar 2.1 Channel 130W',
+    id: 'hero-cm-bottom-right',
+    name: 'CM Promotion',
+    creative_slot: 'hero_bottom_right',
+    image: '/images/hero/new_banners/CM-bottom-right.webp',
+    to: '/checkout',
+    ariaLabel: 'Shop CM promotion',
   },
 } satisfies { bounce: HeroPromotion; microwave: HeroPromotion }
+
+const isExternalLink = (url: string) => url.startsWith('http')
+
+const hasMultipleSlides = heroSlides.length > 1
 
 /** Edit `to` values for the bottom promo banners (same size/style as microwave). */
 // const bottomCallouts: HeroPromotion[] = [
@@ -245,6 +252,8 @@ const currentSlide = ref(0)
 const progressInterval = ref<any>(null)
 
 const startProgressAnimation = () => {
+  if (!hasMultipleSlides) return
+
   if (progressInterval.value) {
     clearInterval(progressInterval.value)
   }
@@ -286,7 +295,7 @@ onMounted(async () => {
   const result = await $createSwiper(swiperContainer.value, {
     slidesPerView: 1,
     spaceBetween: 0,
-    loop: true,
+    loop: heroSlides.length > 1,
     autoplay: false,
     speed: 800,
     effect: 'slide',
@@ -361,7 +370,26 @@ onUnmounted(() => {
 .carousel-v2 {
   @apply w-full;
   overflow: hidden;
+}
+
+.carousel-v2--with-controls {
   height: 88%;
+}
+
+.carousel-v2--single {
+  @apply flex-1 min-h-0;
+}
+
+@media (min-width: 1024px) {
+  .carousel-v2--single,
+  .carousel-v2--single .swiper-wrapper,
+  .carousel-v2--single .swiper-slide {
+    height: 100%;
+  }
+
+  .carousel-v2--single .swiper-slide {
+    min-height: 0;
+  }
 }
 
 .swiper-slide {
