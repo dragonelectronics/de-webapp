@@ -185,7 +185,7 @@ const sideCallouts = {
     name: 'CM Promotion',
     creative_slot: 'hero_bottom_right',
     image: '/images/hero/new_banners/CM-bottom-right.webp',
-    to: '/checkout',
+    to: '/care-maintenance',
     ariaLabel: 'Shop CM promotion',
   },
 } satisfies { bounce: HeroPromotion; microwave: HeroPromotion }
