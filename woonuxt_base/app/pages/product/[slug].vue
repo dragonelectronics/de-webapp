@@ -76,13 +76,27 @@ const isExternalProduct = computed<boolean>(() => product.value?.type === Produc
 const type = computed(() => activeVariation.value || product.value);
 const selectProductInput = computed<any>(() => ({ productId: type.value?.databaseId, quantity: quantity.value })) as ComputedRef<AddToCartInput>;
 
-const mergeLiveStockStatus = (payload: Product): void => {
-  product.value.stockStatus = payload.stockStatus ?? product.value?.stockStatus;
+const mergeLiveProductData = (payload: Product): void => {
+  if (!product.value) return;
+
+  product.value.stockStatus = payload.stockStatus ?? product.value.stockStatus;
+  product.value.price = payload.price ?? product.value.price;
+  product.value.rawPrice = payload.rawPrice ?? product.value.rawPrice;
+  product.value.regularPrice = payload.regularPrice ?? product.value.regularPrice;
+  product.value.rawRegularPrice = payload.rawRegularPrice ?? product.value.rawRegularPrice;
+  product.value.salePrice = payload.salePrice ?? product.value.salePrice;
+  product.value.rawSalePrice = payload.rawSalePrice ?? product.value.rawSalePrice;
+  product.value.onSale = payload.onSale ?? product.value.onSale;
 
   payload.variations?.nodes?.forEach((variation: Variation, index: number) => {
-    if (product.value?.variations?.nodes[index]) {
-      product.value.variations.nodes[index].stockStatus = variation.stockStatus;
-    }
+    const target = product.value?.variations?.nodes[index];
+    if (!target) return;
+
+    target.stockStatus = variation.stockStatus ?? target.stockStatus;
+    target.price = variation.price ?? target.price;
+    target.regularPrice = variation.regularPrice ?? target.regularPrice;
+    target.salePrice = variation.salePrice ?? target.salePrice;
+    target.rawSalePrice = variation.rawSalePrice ?? target.rawSalePrice;
   });
 };
 
@@ -644,13 +658,12 @@ if (categorySlugs.value.length > 0) {
 
 // Client-only enrichment (stock refresh, extensions, documents)
 onMounted(async () => {
-  // 1. Fetch and merge live stock status
+  // 1. Fetch and merge live stock + prices (POST via server — bypasses GraphQL GET cache)
   try {
-    const { product: stockProduct } = await GqlGetStockStatus({ slug });
-    if (stockProduct) mergeLiveStockStatus(stockProduct as Product);
+    const liveProduct = await $fetch<Product>(`/api/product/live/${encodeURIComponent(slug)}`);
+    if (liveProduct) mergeLiveProductData(liveProduct);
   } catch (error: any) {
-    const errorMessage = error?.gqlErrors?.[0].message;
-    if (errorMessage) console.error(errorMessage);
+    console.error('Failed to fetch live product data:', error?.message || error);
   }
 
   // 2. Extract product extensions
