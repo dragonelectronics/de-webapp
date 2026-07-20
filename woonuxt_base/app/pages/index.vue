@@ -195,9 +195,19 @@ useHead({
     </div>
 
     <section class="py-16 container gap-y-4">
-      <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-6 md:mb-8 text-gray-900 text-center">
-        Your Winter Essentials
-      </h2>
+      <div class="text-center mb-8 md:mb-10 px-4">
+        <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
+          Curated for the season
+        </p>
+        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
+          Your <span class="text-primary">Winter</span> Essentials
+        </h2>
+        <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
+          <span class="h-px w-10 md:w-16 bg-accent/50" />
+          <Icon name="ion:snow-outline" size="20" class="text-accent" />
+          <span class="h-px w-10 md:w-16 bg-accent/50" />
+        </div>
+      </div>
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
 
