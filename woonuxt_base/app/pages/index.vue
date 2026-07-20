@@ -195,7 +195,7 @@ useHead({
     </div>
 
     <section class="py-16 container gap-y-4">
-      <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-6 md:mb-8 text-gray-900">
+      <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-6 md:mb-8 text-gray-900 text-center">
         Your Winter Essentials
       </h2>
       <ProductCarousel :products="carousel1" card-type="alternate" />
