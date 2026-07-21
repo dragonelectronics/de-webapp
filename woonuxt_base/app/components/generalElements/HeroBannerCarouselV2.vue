@@ -73,7 +73,7 @@
         <!-- Right Side - Callout Cards (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
           <!-- Top right: WhatsApp CRT -->
-          <div class="mx-4 flex-1 relative overflow-hidden rounded-[3rem] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px]">
+          <div class="mx-4 flex-1 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px]">
             <NuxtLink
               :to="sideCallouts.bounce.to"
               :aria-label="sideCallouts.bounce.ariaLabel"
@@ -87,7 +87,7 @@
                 :alt="sideCallouts.bounce.ariaLabel"
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover object-center"
+                class="w-full h-full object-contain object-center md:object-cover"
               >
             </NuxtLink>
           </div>
