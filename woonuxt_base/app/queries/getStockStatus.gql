@@ -2,31 +2,12 @@ query getStockStatus($slug: ID!) {
   product(id: $slug, idType: SLUG) {
     ... on SimpleProduct {
       stockStatus
-      price
-      rawPrice: price(format: RAW)
-      regularPrice
-      rawRegularPrice: regularPrice(format: RAW)
-      salePrice
-      rawSalePrice: salePrice(format: RAW)
-      onSale
     }
     ... on VariableProduct {
       stockStatus
-      price
-      rawPrice: price(format: RAW)
-      regularPrice
-      rawRegularPrice: regularPrice(format: RAW)
-      salePrice
-      rawSalePrice: salePrice(format: RAW)
-      onSale
       variations {
         nodes {
-          databaseId
           stockStatus
-          price
-          regularPrice
-          salePrice
-          rawSalePrice: salePrice(format: RAW)
         }
       }
     }
