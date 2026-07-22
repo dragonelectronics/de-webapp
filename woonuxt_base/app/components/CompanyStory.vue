@@ -3,14 +3,14 @@
       <!-- Hero Banner -->
       <section class="relative z-30 h-screen w-full overflow-hidden">
         <img 
-          src="/images/about-us/banner-about_Mobile.png" 
+          src="/images/about-us/ABOUTUSBANNERMob.jpg" 
           alt="Dragon Electronics"
           loading="eager"
           fetchpriority="high"
           class="w-full h-full object-cover hero-image md:hidden"
         >
         <img 
-          src="/images/about-us/banner-about_Desktop.jpg" 
+          src="/images/about-us/ABOUTUSBANNERDesk.jpg" 
           alt="Dragon Electronics"
           loading="eager"
           fetchpriority="high"
@@ -18,7 +18,7 @@
         >
       <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 flex items-center justify-center">
         <div class="text-center text-white px-4 animate-fade-in">
-          <h1 class="text-5xl md:text-7xl font-bold mb-4">60 Years of Excellence</h1>
+          <h1 class="text-5xl md:text-7xl font-bold mb-4">62 Years of Excellence</h1>
           <p class="text-xl md:text-2xl max-w-2xl mx-auto">The Dragon Electronics Story</p>
         </div>
       </div>
