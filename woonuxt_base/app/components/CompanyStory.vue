@@ -35,7 +35,7 @@
           From our humble beginnings in Port Louis to becoming a trusted name nationwide, our journey has been guided by passion, strong partnerships, and a relentless drive to serve our customers better. Throughout the years, Dragon Electronics has remained dedicated to offering a lifetime experience—bringing quality, reliability, and value into every Mauritian home and business we serve.
         </p>
         <p class="text-xl md:text-2xl font-semibold text-primary">
-          Our Motto: Our Promise: The Service.
+          Our Motto: Our Promise The Service
         </p>
       </div>
     </section>
