@@ -10,7 +10,7 @@
           class="w-full h-full object-cover hero-image md:hidden"
         >
         <img 
-          src="/images/about-us/ABOUTUSBANNERDesk.jpg" 
+          src="/images/about-us/ABOUTUSBANNERDEsKv2.jpg" 
           alt="Dragon Electronics"
           loading="eager"
           fetchpriority="high"
