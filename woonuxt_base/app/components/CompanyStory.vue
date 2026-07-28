@@ -3,14 +3,14 @@
       <!-- Hero Banner -->
       <section class="relative z-30 h-screen w-full overflow-hidden">
         <img 
-          src="/images/about-us/banner-about_Mobile.png" 
+          src="/images/about-us/ABOUTUSBANNERMob.jpg" 
           alt="Dragon Electronics"
           loading="eager"
           fetchpriority="high"
           class="w-full h-full object-cover hero-image md:hidden"
         >
         <img 
-          src="/images/about-us/banner-about_Desktop.jpg" 
+          src="/images/about-us/ABOUTUSBANNERDEsKv2.jpg" 
           alt="Dragon Electronics"
           loading="eager"
           fetchpriority="high"
@@ -18,7 +18,7 @@
         >
       <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 flex items-center justify-center">
         <div class="text-center text-white px-4 animate-fade-in">
-          <h1 class="text-5xl md:text-7xl font-bold mb-4">60 Years of Excellence</h1>
+          <h1 class="text-5xl md:text-7xl font-bold mb-4">62 Years of Excellence</h1>
           <p class="text-xl md:text-2xl max-w-2xl mx-auto">The Dragon Electronics Story</p>
         </div>
       </div>
@@ -35,7 +35,7 @@
           From our humble beginnings in Port Louis to becoming a trusted name nationwide, our journey has been guided by passion, strong partnerships, and a relentless drive to serve our customers better. Throughout the years, Dragon Electronics has remained dedicated to offering a lifetime experience—bringing quality, reliability, and value into every Mauritian home and business we serve.
         </p>
         <p class="text-xl md:text-2xl font-semibold text-primary">
-          Our Motto: Our Promise: The Service.
+          Our Motto: Our Promise The Service
         </p>
       </div>
     </section>

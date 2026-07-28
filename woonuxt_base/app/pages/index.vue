@@ -177,14 +177,14 @@ useHead({
           alt="About Dragon Electronics"
           loading="lazy"
           decoding="async"
-          class="hidden md:block w-full object-cover rounded-[140px]"
+          class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
           src="/images/hero/new_banners/AboutUsMob.webp"
           alt="About Dragon Electronics"
           loading="lazy"
           decoding="async"
-          class="md:hidden w-full object-cover rounded-[140px]"
+          class="md:hidden w-full object-cover rounded-[60px]"
         >
       </NuxtLink>
     </div>
