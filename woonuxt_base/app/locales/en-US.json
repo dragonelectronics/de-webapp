@@ -202,11 +202,11 @@
         "description": "This product may no longer be available."
       },
       "productDiscontinued": {
-        "title": "Sorry, Product no longer available",
-        "description": "Browse our current models to find a replacement."
+        "title": "Sorry, we could not find your product.",
+        "description": "Call or Whatsapp our Customer Relationship Team on +230 5288-1888."
       },
       "browseCategories": "Browse a category to get started",
-      "backToHome": "Back to homepage"
+      "backToHome": "Back to Hmepage"
     }
   }
 }
