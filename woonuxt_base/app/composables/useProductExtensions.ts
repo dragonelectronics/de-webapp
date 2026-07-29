@@ -222,6 +222,12 @@ export function useProductExtensions() {
       }
     }
 
+    // One-off: these SKUs cannot be delivered above ground floor
+    const noUpperFloorSkus = new Set(['100QNED85B8']);
+    if (product?.sku && noUpperFloorSkus.has(product.sku) && deliveryOptions) {
+      deliveryOptions = {};
+    }
+
     const removalCartawayFees: RemovalCartAwayFees | undefined =
       cartawayFee !== null || removalCartawayFee !== null || removalOnlyFee !== null
         ? {
