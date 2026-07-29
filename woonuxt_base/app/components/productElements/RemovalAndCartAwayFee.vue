@@ -52,7 +52,10 @@
           <span class="text-sm font-semibold text-accent">{{ formatPrice(fees.cartaway_fee!) }}</span>
         </label>
       </div>
-      <p class="text-xs text-gray-500 mt-3">
+      <p
+        v-if="isBuiltInProduct && showCartAwayOnlyOption"
+        class="text-xs text-gray-500 mt-3"
+      >
         Removal is not applicable for this product. We offer a Cart Away service only.
       </p>
     </div>
@@ -80,6 +83,11 @@ const { isAirConditioner, isSmallAppliance } = useProductExtensions();
 const selectedRemoval = ref(false);
 const selectedRemovalCartAway = ref(false);
 const selectedCartAway = ref(false);
+
+const isBuiltInProduct = computed(() => {
+  const categories = props?.product?.productCategories?.nodes;
+  return Array.isArray(categories) && categories.some((c: any) => c?.slug === 'built-in-appliance');
+});
 
 const showSection = computed(() => {
   if (!props.product || !props.fees) return false;
