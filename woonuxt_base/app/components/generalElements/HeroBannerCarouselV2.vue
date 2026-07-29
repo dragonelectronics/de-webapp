@@ -176,9 +176,9 @@ const sideCallouts = {
     id: 'hero-whatsapp-crt-top-right',
     name: 'WhatsApp Customer Relationship Team',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/new_banners/Whatsapp_CRT-top-right.webp',
-    to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
-    ariaLabel: 'Chat with our Customer Relationship Team on WhatsApp',
+    image: '/images/hero/new_banners/MD_SHOP_CLOSURE.webp',
+    to: '/contact',
+    ariaLabel: 'Shop closure',
   },
   microwave: {
     id: 'hero-cm-bottom-right',
