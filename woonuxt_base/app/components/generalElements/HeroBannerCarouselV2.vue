@@ -165,7 +165,7 @@ const heroSlides: HeroPromotion[] = [
     name: 'Why AI DD Video',
     creative_slot: 'hero_top_left',
     image: '/images/hero/new_banners/AI_DD.webp',
-    to: 'https://youtu.be/qKBpQEPnAOY',
+    to: 'https://youtu.be/kHJ42IQySjM',
     ariaLabel: 'Watch Why AI DD video',
   },
 ]
