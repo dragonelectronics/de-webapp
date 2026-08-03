@@ -206,6 +206,26 @@ useHead({
       <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
 
+
+    <div class="container">
+      <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
+        <img
+          src="/images/hero/300726/HERO_BANNER_CRT_DESK.webp"
+          alt="Whatsapp CRT"
+          loading="lazy"
+          decoding="async"
+          class="hidden md:block w-full object-cover rounded-[60px]"
+        >
+        <img
+          src="/images/hero/300726/HERO_BANNER_CRT_MOB.webp"
+          alt="Whatsapp CRT"
+          loading="lazy"
+          decoding="async"
+          class="md:hidden w-full object-cover rounded-[60px]"
+        >
+      </NuxtLink>
+    </div>
+
         </main>
 </template>
 
