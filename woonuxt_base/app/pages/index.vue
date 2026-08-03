@@ -11,9 +11,8 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [555, 174, 517];
-const carousel2Ids = [628, 651, 2413];
-const carousel3Ids = [3198, 576, 706];
+const carousel1Ids = [643, 683, 678];
+const carousel2Ids = [1380, 2007, 38];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
@@ -21,7 +20,6 @@ const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
-const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
 
 
 
@@ -30,17 +28,15 @@ const [
   { data: brandsData },
   { data: c1Data },
   { data: c2Data },
-  { data: c3Data },
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise,
+  carousel1Promise, carousel2Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
-const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
 
 
 if (categoriesError.value) {
@@ -209,12 +205,6 @@ useHead({
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
-    
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel3" card-type="alternate" />
-    </section>
-
-
 
         </main>
 </template>

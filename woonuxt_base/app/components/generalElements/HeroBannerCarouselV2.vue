@@ -24,9 +24,20 @@
                   :aria-label="slide.ariaLabel"
                   :target="isExternalLink(slide.to) ? '_blank' : undefined"
                   :rel="isExternalLink(slide.to) ? 'noopener noreferrer' : undefined"
-                  class="absolute inset-0 z-10 block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                  class="absolute inset-0 z-10 flex flex-col justify-end focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                   @click="onPromotionClick(slide)"
-                />
+                >
+                  <div class="flex items-end justify-between gap-3 sm:gap-4 px-5 py-5 sm:px-8 sm:py-6">
+                    <h4 class="text-sm sm:text-base md:text-lg font-semibold text-white drop-shadow-md max-w-[60%] leading-snug">
+                      {{ slide.paragraph }}
+                    </h4>
+                    <span
+                      class="shrink-0 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
+                    >
+                      {{ slide.buttonText }}
+                    </span>
+                  </div>
+                </NuxtLink>
               </div>
             </div>
           </div>
@@ -70,78 +81,60 @@
           </div>
         </div>
 
-        <!-- Right Side - Callout Cards (50% width) -->
+        <!-- Right Side - Callout Cards (50% width) — heights follow image aspect ratios -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
-          <!-- Top right: WhatsApp CRT -->
-          <div class="mx-4 flex-1 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] min-h-[200px] md:min-h-[250px] min-[1024px]:min-h-[280px]">
+          <!-- Top right: shorter landscape asset -->
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
             <NuxtLink
-              :to="sideCallouts.bounce.to"
-              :aria-label="sideCallouts.bounce.ariaLabel"
-              :target="isExternalLink(sideCallouts.bounce.to) ? '_blank' : undefined"
-              :rel="isExternalLink(sideCallouts.bounce.to) ? 'noopener noreferrer' : undefined"
-              class="absolute inset-0 block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-              @click="onPromotionClick(sideCallouts.bounce)"
+              :to="sideCallouts.top.to"
+              :aria-label="sideCallouts.top.ariaLabel"
+              :target="isExternalLink(sideCallouts.top.to) ? '_blank' : undefined"
+              :rel="isExternalLink(sideCallouts.top.to) ? 'noopener noreferrer' : undefined"
+              class="relative block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              @click="onPromotionClick(sideCallouts.top)"
             >
               <img
-                :src="sideCallouts.bounce.image"
-                :alt="sideCallouts.bounce.ariaLabel"
+                :src="sideCallouts.top.image"
+                :alt="sideCallouts.top.ariaLabel"
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-contain object-center md:object-cover"
+                class="w-full h-auto block"
               >
+              <span
+                class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-transparent border-2 border-white text-white text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 hover:bg-white/20"
+              >
+                {{ sideCallouts.top.buttonText }}
+              </span>
             </NuxtLink>
           </div>
 
-          <!-- Bottom right: CM promo -->
-          <div class="flex-1 relative">
-            <Banner
-              :image-src="sideCallouts.microwave.image"
-              :alt="sideCallouts.microwave.ariaLabel"
-              content-position="center"
-              vertical-align="bottom"
-              text-color="light"
-              full-width-content
-              paragraph-dark
-              content-below-on-mobile
-            />
+          <!-- Bottom right: taller asset — same horizontal inset as top callout -->
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
             <NuxtLink
-              :to="sideCallouts.microwave.to"
-              :aria-label="sideCallouts.microwave.ariaLabel"
-              :target="isExternalLink(sideCallouts.microwave.to) ? '_blank' : undefined"
-              :rel="isExternalLink(sideCallouts.microwave.to) ? 'noopener noreferrer' : undefined"
-              class="absolute inset-0 z-10 block rounded-[3rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
-              @click="onPromotionClick(sideCallouts.microwave)"
-            />
+              :to="sideCallouts.bottom.to"
+              :aria-label="sideCallouts.bottom.ariaLabel"
+              :target="isExternalLink(sideCallouts.bottom.to) ? '_blank' : undefined"
+              :rel="isExternalLink(sideCallouts.bottom.to) ? 'noopener noreferrer' : undefined"
+              class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              @click="onPromotionClick(sideCallouts.bottom)"
+            >
+              <img
+                :src="sideCallouts.bottom.image"
+                :alt="sideCallouts.bottom.ariaLabel"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block"
+              >
+              <span
+                class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
+              >
+                {{ sideCallouts.bottom.buttonText }}
+              </span>
+            </NuxtLink>
           </div>
         
         </div>
       </div>
-
-      <!-- Bottom row: 2 promo banners (microwave-style, full container width) -->
-      <!-- <div class="grid grid-cols-1 min-[1024px]:grid-cols-2 gap-6 mt-6">
-        <div
-          v-for="callout in bottomCallouts"
-          :key="callout.id"
-          class="relative"
-        >
-          <Banner
-            :image-src="callout.image"
-            :alt="callout.ariaLabel"
-            content-position="center"
-            vertical-align="bottom"
-            text-color="light"
-            full-width-content
-            paragraph-dark
-            content-below-on-mobile
-          />
-          <NuxtLink
-            :to="callout.to"
-            :aria-label="callout.ariaLabel"
-            class="absolute inset-0 z-10 block rounded-[3rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
-            @click="onPromotionClick(callout)"
-          />
-        </div>
-      </div> -->
     </div>
   </section>
 </template>
@@ -156,63 +149,69 @@ type HeroPromotion = {
   image: string
   to: string
   ariaLabel: string
+  paragraph?: string
+  buttonText?: string
 }
 
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
   {
-    id: 'hero-whydd-top-left',
-    name: 'Why AI DD Video',
-    creative_slot: 'hero_top_left',
-    image: '/images/hero/new_banners/AI_DD.webp',
-    to: 'https://youtu.be/kHJ42IQySjM',
-    ariaLabel: 'Watch Why AI DD video',
+    id: 'hero-qned-slide-1',
+    name: '65QNED72B6T BF AUG',
+    creative_slot: 'hero_carousel_slide_1',
+    image: '/images/hero/300726/65QNED72B6T_BF_AUG_carousel_slide1.webp',
+    to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
+    ariaLabel: 'Shop 65QNED72B6T',
+    paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
+    buttonText: 'Shop now',
+  },
+  {
+    id: 'hero-microwave-slide-2',
+    name: 'MS3032JAS BF AUG',
+    creative_slot: 'hero_carousel_slide_2',
+    image: '/images/hero/300726/MS3032JAS_BF_AUG_carousel_slide2.webp',
+    to: '/microwave/lg-30l-microwave-only-ms3032jas',
+    ariaLabel: 'Shop MS3032JAS',
+    paragraph: 'Fits a 32cm plate for bigger meals, while offering the perfect fit for your kitchen',
+    buttonText: 'Learn more',
+  },
+  {
+    id: 'hero-vacuum-slide-3',
+    name: 'VC5420NHT BF AUG',
+    creative_slot: 'hero_carousel_slide_3',
+    image: '/images/hero/300726/VC5420NHT_BF_AUG_carousel_slide3.webp',
+    to: '/vacuum-cleaner/lg-2000w-bagless-vacuum-cleaner-vc5420nht',
+    ariaLabel: 'Shop VC5420NHT',
+    paragraph: 'Control your vacuum directly from the handle for easy operation',
+    buttonText: 'Shop now',
   },
 ]
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
-  bounce: {
-    id: 'hero-whatsapp-crt-top-right',
-    name: 'WhatsApp Customer Relationship Team',
+  top: {
+    id: 'hero-s70ty-top-right',
+    name: 'S70TY BF AUG',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/new_banners/Whatsapp_CRT-top-right.webp',
-    to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
-    ariaLabel: 'CRT Whatsapp',
+    image: '/images/hero/300726/S70TY_BF_AUG_top-right.webp',
+    to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
+    ariaLabel: 'Shop S70TY Sound Bar',
+    buttonText: 'Shop now',
   },
-  microwave: {
-    id: 'hero-cm-bottom-right',
-    name: 'CM Promotion',
+  bottom: {
+    id: 'hero-s12eq-bottom-right',
+    name: 'S12EQ BF AUG',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/new_banners/CM-bottom-right.webp',
-    to: '/care-maintenance',
-    ariaLabel: 'Shop CM promotion',
+    image: '/images/hero/300726/S12EQ_BF_AUG_bottom-right.webp',
+    to: '/menu-aircon/lg-dualcool-inverter-air-conditioner-12kbtuhr-s12eq',
+    ariaLabel: 'Shop S12EQ Air Conditioner',
+    buttonText: 'Explore DUALCOOL series',
   },
-} satisfies { bounce: HeroPromotion; microwave: HeroPromotion }
+} satisfies { top: HeroPromotion; bottom: HeroPromotion }
 
 const isExternalLink = (url: string) => url.startsWith('http')
 
 const hasMultipleSlides = heroSlides.length > 1
-
-/** Edit `to` values for the bottom promo banners (same size/style as microwave). */
-// const bottomCallouts: HeroPromotion[] = [
-//   {
-//     id: 'bottom-bounce',
-//     name: 'LG XBOOM Portable Wireless Speaker 40W',
-//     creative_slot: 'bottom_bounce',
-//     image: '/images/hero/BOUNCE_BIG_2.webp',
-//     to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-//     ariaLabel: 'Shop LG xboom bounce',
-//   },
-//   {
-//     id: 'bottom-s65tr',
-//     name: 'LG S65TR Sound Bar',
-//     creative_slot: 'bottom_s65tr',
-//     image: '/images/hero/S65TR_Big.webp',
-//     to: '/audio/sound-bar/lg-5-1-channel-600w-sound-bar-s65tr',
-//     ariaLabel: 'Shop LG S65TR Sound Bar',
-//   },
-// ]
 
 const { trackPromotionView, trackPromotionClick, LOCATION_HOMEPAGE_HERO_V2 } = usePromotionTracking()
 const lastViewedSlideIndex = ref(-1)
@@ -237,9 +236,8 @@ const trackSlideView = (index: number) => {
 }
 
 const trackStaticBannerViews = () => {
-  trackPromotionView(toPromotionPayload(sideCallouts.bounce))
-  trackPromotionView(toPromotionPayload(sideCallouts.microwave))
-  // bottomCallouts.forEach((callout) => trackPromotionView(toPromotionPayload(callout)))
+  trackPromotionView(toPromotionPayload(sideCallouts.top))
+  trackPromotionView(toPromotionPayload(sideCallouts.bottom))
 }
 
 const swiperContainer = ref<HTMLElement>()
@@ -474,4 +472,3 @@ onUnmounted(() => {
   }
 }
 </style>
-
