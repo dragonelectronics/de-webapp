@@ -226,6 +226,8 @@ useHead({
       </NuxtLink>
     </div>
 
+    <HomepagePromoBanners />
+
         </main>
 </template>
 
