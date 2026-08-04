@@ -113,9 +113,11 @@
                 <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight">
                   {{ milestone.title }}
                 </h3>
-                <p v-if="milestone.description" class="text-gray-600 text-base md:text-lg leading-relaxed">
-                  {{ milestone.description }}
-                </p>
+                <p
+                    v-if="milestone.description"
+                    class="text-gray-600 text-base md:text-lg leading-relaxed whitespace-pre-line">
+                    {{ milestone.description }}
+                 </p>
               </div>
 
               <!-- Image or Video -->
@@ -185,11 +187,11 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 
 // Complete timeline from company history document
 const milestones = ref([
-  { id: 1, year: '1964', title: 'A Vision Takes Root', description: 'Dragon de Chine (Electronics) was founded by our Chairman, Michel Lan Kwet Hian, G.O.S.K., at La Rue La Chaussée, Port Louis. Our very first product, the NEC Vacuum Tube Radio from Japan, marked the start of a journey to bring technology into Mauritian Homes.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1965_.webp' },
+  { id: 1, year: '1964', title: 'A Vision Takes Root', description: 'Dragon de Chine (Electronics) was founded by our late Chairman, Michel Lan Kwet Hian, G.O.S.K., [1933 ~2026] at La Rue La Chaussée, Port Louis. Our very first product, the NEC Vacuum Tube Radio from Japan, marked the start of a journey to bring technology into Mauritian Homes', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1965_.webp' },
   { id: 2, year: '1970', title: 'The First Color TV in Mauritius', description: 'We were among the pioneers to introduce color television, transforming the way families enjoyed entertainment together.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1970_.webp' },
   { id: 3, year: '1975', title: 'Partnership with Ariston', description: 'Ariston appointed Dragon de Chine (Electronics) as its Sole Distributor, marking the start of a partnership that still thrives today.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1975_.webp' },
   { id: 4, year: '1985', title: 'Local Assembly for Mauritius', description: 'Faced with high import duties and the government\'s incentive, we began assembling NEC TVs from complete knock-down. Soon after, we also assembled Ariston Free Standing Cookers – making modern appliances more accessible to Mauritians.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1985_.webp' },
-  { id: 5, year: '1988', title: 'Building the Future', description: 'Our Chairman held key meetings with SHARP and NEC in Japan. Around this same period, Michel LAN KWET HIAN purchased this property to build and enhance the bright future of Dragon de Chine (Electronics)', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1987_1.webp' },
+  { id: 5, year: '1988', title: 'Building the Future', description: 'Our late Chairman Michel LAN KWET HIAN held key meetings with SHARP and NEC in Japan. Around this same period, he purchased this property to build and enhance the bright future of Dragon de Chine (Electronics)', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1987_1.webp' },
   { id: 6, year: '1989', title: 'Partnership with LG (then Goldstar)', description: 'Dragon de Chine was appointed Sole Distributor for Goldstar, now known as LG Electronics, laying the foundation for a strong and lasting partnership.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1989_.webp' },
   { id: 7, year: '1990', title: 'A New Identity & Dragon House', description: 'The company evolved into Dragon Electronics. At the same time, we introduced personal computers, key telephone systems, and PABX systems in Mauritius. The completion of the Dragon House which is our current location and comprises of the Head Office, Service Centre & Warehouse was effected.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1990_2.webp' },
   { id: 8, year: '1991', title: 'Rose Hill Shop Opens', description: 'Rose Hill shop opened at Les Galeries Evershine', image: 'https://dragonelectronics.mu/assets/img/aboutUs/1991_.webp' },
@@ -215,7 +217,7 @@ const milestones = ref([
   { id: 28, year: '2019', title: '30 Years with LG', description: 'We proudly celebrated three decades of partnership with LG and opened our thirteenth LG Brand Shop at Phoenix, Le Valentina.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/2019_2.webp' },
   { id: 29, year: '2019', title: 'Most Improved Title', description: 'LG Electronics Middle East & Africa Service Operations awarded Dragon Electronics the Most Improved title.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/2019_3.webp' },
   { id: 30, year: '2020', title: 'Eco-Friendly R32 Refrigerant', description: 'First in Mauritius to launch LG Air Conditioner with eco-friendly R32 Refrigerant Gas', image: 'https://dragonelectronics.mu/assets/img/aboutUs/2020_1.webp' },
-  { id: 31, year: '2020', title: 'G.O.S.K. Award', description: 'On the National Day Celebrations on 12 March 2020, Michel LAN KWET HIAN, Chairman of Dragon Electronics, was elevated to the rank of Grand Officer of the Order of the Star and Key of the Indian Ocean (G.O.S.K.) for distinguished contribution in the field of Business.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/2020_2.webp' },
+  { id: 31, year: '2020', title: 'G.O.S.K. Award', description: 'On the National Day Celebrations on 12 March 2020, late Michel LAN KWET HIAN, Chairman of Dragon Electronics, was elevated to the rank of Grand Officer of the Order of the Star and Key of the Indian Ocean (G.O.S.K.) for distinguished contribution in the field of Business.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/2020_2.webp' },
   { id: 32, year: '2020', title: 'Business-To-Business Department', description: 'Creation of Business-To-Business [B2B]: The purpose of this department is to offer the following products: Commercial Air Conditioner, HVAC System, Digital Signage, Interactive Digital Display, Hotel TV & Outdoor LED Signage.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/2020_3.webp' },
   { id: 33, year: '2021', title: 'Facility Transformation', description: 'Transformation of our Head Office, Service Centre facility and Warehouse facility intended for providing the highest quality and standard of service.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/2021_1.webp' },
   { id: 34, year: '2021', title: 'Best Moment of Truth Award', description: 'Awarded Best Moment of Truth Title in Home Appliances Category at the LG Middle East & Africa Service Skill Olympiad', image: 'https://dragonelectronics.mu/assets/img/aboutUs/2021_3.webp' },
@@ -237,6 +239,13 @@ const milestones = ref([
   { id: 50, year: '2025', title: 'MASTER Technicians', description: 'Dragon Electronics Service Technicians were awarded MASTER Home Appliance Solution [HS] & MASTER Media Entertainment Solution [MS]', image: 'https://dragonelectronics.mu/assets/img/aboutUs/AWARD2025OLYMPIADDUBHAI.jpg' },
   { id: 51, year: '2026', title: 'Our Team Party!', description: 'We honor our staff\'s dedication & excellence, share joyful moments and strengthen our bonds. Together as One Team DE, we grow stronger every day.', video: 'https://www.youtube.com/embed/LZeuRHU9Y24?si=VaRcshmPwYWXIvht' },
   { id: 52, year: '2026', title: 'Certificate of Authorized Integrator for Signage, Solutions and Hotel TV/Pro:Centric by LG Electronics - Year 2026', description: 'Dragon Electronics was certified as an LG Authorized Integrator for Signage, Solutions and Hotel TV/Pro:Centric products, strengthening our expertise in professional electronics and business solutions.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/certificateprocentric2.webp' },
+  { id: 53, year: '2026', title: 'Honouring Our Founder’s Legacy', description: `With profound sadness, Dragon Electronics announces the passing of our Managing Director, Mr. Michel Lan Kwet Hian, G.O.S.K. (1933–2026).
+
+    As the founder of Dragon de Chine (Electronics), he dedicated more than six decades to building a trusted name in Mauritius, guided by his vision, determination, and unwavering commitment to excellence. His values of innovation, service, and integrity remain at the heart of Dragon Electronics as we continue the journey he began.
+
+    We will forever honour his memory and the remarkable legacy he leaves behind.`,
+  image: '/images/about/MD-ABOUT.webp'
+},    
 ])
 
 const itemRefs = ref([])
