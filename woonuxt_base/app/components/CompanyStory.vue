@@ -239,12 +239,12 @@ const milestones = ref([
   { id: 50, year: '2025', title: 'MASTER Technicians', description: 'Dragon Electronics Service Technicians were awarded MASTER Home Appliance Solution [HS] & MASTER Media Entertainment Solution [MS]', image: 'https://dragonelectronics.mu/assets/img/aboutUs/AWARD2025OLYMPIADDUBHAI.jpg' },
   { id: 51, year: '2026', title: 'Our Team Party!', description: 'We honor our staff\'s dedication & excellence, share joyful moments and strengthen our bonds. Together as One Team DE, we grow stronger every day.', video: 'https://www.youtube.com/embed/LZeuRHU9Y24?si=VaRcshmPwYWXIvht' },
   { id: 52, year: '2026', title: 'Certificate of Authorized Integrator for Signage, Solutions and Hotel TV/Pro:Centric by LG Electronics - Year 2026', description: 'Dragon Electronics was certified as an LG Authorized Integrator for Signage, Solutions and Hotel TV/Pro:Centric products, strengthening our expertise in professional electronics and business solutions.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/certificateprocentric2.webp' },
-  { id: 53, year: '2026', title: 'Honouring Our Founder’s Legacy', description: `With profound sadness, Dragon Electronics announces the passing of our Managing Director, Mr. Michel Lan Kwet Hian, G.O.S.K. [1933–2026].
+  { id: 53, year: '2026', title: 'Honouring Our Late Founder’s Legacy', description: `With profound sadness, Dragon Electronics announces the passing of our late Managing Director, Mr. Michel Lan Kwet Hian, G.O.S.K. [1933–2026].
 
     As the founder of Dragon de Chine [Electronics], he dedicated more than six decades to building a trusted name in Mauritius, guided by his vision, determination, and unwavering commitment to excellence. His values of innovation, service, and integrity remain at the heart of Dragon Electronics as we continue the journey he began.
 
     We will forever honour his memory and the remarkable legacy he leaves behind.`,
-  image: '/images/about/MD-ABOUT.webp'
+  image: '/images/about/MD-ABOUT_V2.webp'
 },    
 ])
 
