@@ -194,6 +194,30 @@ const jobPositions: JobPosition[] = [
       'Reliable, punctual and able to work under pressure.'
     ]
   },
+  
+  {
+    id: 'graphic designer',
+    title: 'Graphic Designer',
+    location: 'Head Office (Mauritius)',
+    type: 'Full Time',
+    description:
+      'Dragon Electronics is looking for a creative and passionate Graphic Designer to join our Marketing Team!',
+    keyResponsibilities: [
+      'Create engaging graphics for social media, websites and digital campaigns/Videography/Fluent with AI/Creation contents',
+      'Design eye-catching promotional materials and marketing content.',
+      'Work closely with the Marketing Team to bring creative ideas to life.',
+      'Ensure all designs are accurate, consistent and aligned with our brand.',
+      'Stay up to date with the latest design trends and creative tools.'
+    
+    ],
+    requirements: [
+      'A creative mindset and a strong eye for detail.',
+      'Experience with graphic design software (Adobe Creative Suite or similar).',
+      'Good communication and teamwork skills.',
+      'The ability to manage multiple projects and meet deadlines.',
+      'A positive attitude and willingness to learn.'
+    ]
+  },
   //   {
   //   id: 'assistant-accountant',
   //   title: 'Assistant Accountant',
@@ -225,8 +249,8 @@ const jobPositions: JobPosition[] = [
   // }
 ];
 
-const DEFAULT_CLOSING_DATE = 'Fri 31 Jul';
-const ASSISTANT_ACCOUNTANT_CLOSING_DATE = 'Fri 31 Jul';
+const DEFAULT_CLOSING_DATE = 'Mon 24 Aug';
+const ASSISTANT_ACCOUNTANT_CLOSING_DATE = 'Mon 24 Aug';
 const SHOW_CLOSING_DATE = true;
 
 const getClosingDate = (jobId: string) =>
