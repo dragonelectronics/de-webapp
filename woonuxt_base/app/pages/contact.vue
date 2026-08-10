@@ -241,8 +241,7 @@ const handleSubmit = async () => {
                 <div>
                   <h4 class="font-semibold">Business Hours</h4>
                   <p class="text-gray-500">Mon to Fri: 08:00 - 16:00</p>
-                  <!-- <p class="text-gray-500">Sat: 08:00 - 12:00</p> -->
-                  <p class="text-gray-500">Sat 01 Aug: Closed</p>
+                  <p class="text-gray-500">Sat: 08:00 - 12:00</p>
                   <p class="text-gray-500">Sun & Public Holidays: Closed</p>
                 </div>
               </div>
@@ -286,7 +285,7 @@ const handleSubmit = async () => {
           <!-- B2B Enquiries -->
           <div class="bg-white rounded-lg border shadow-sm">
             <div class="p-4 border-b">
-              <h3 class="text-lg font-semibold">B2B Enquiries</h3>
+              <h3 class="text-lg font-semibold">B2B Enquiry</h3>
             </div>
             <div class="p-4 space-y-4">
               <!-- Industrial Laundry -->
