@@ -114,10 +114,10 @@
                   {{ milestone.title }}
                 </h3>
                 <p
-                    v-if="milestone.description"
-                    class="text-gray-600 text-base md:text-lg leading-relaxed whitespace-pre-line">
-                    {{ milestone.description }}
-                 </p>
+                v-if="milestone.description"
+                v-html="milestone.description"
+                class="text-gray-600 text-base md:text-lg leading-relaxed whitespace-pre-line"
+              ></p>
               </div>
 
               <!-- Image or Video -->
@@ -246,6 +246,19 @@ const milestones = ref([
     We will forever honour his memory and the remarkable legacy he leaves behind.`,
   image: '/images/about/MD-ABOUT_V2.webp'
 },    
+{
+  id: 54,year: '2026',title: 'Service Excellence Recognition 2026: Driven by Skill, Defined by Excellence',description: `Guided by the Dragon Electronics LG Service Skill Olympiad
+motto, "Driven by Skill, Defined by Excellence," this second
+edition introduced a new highlight: dedicated TV and Air
+Conditioner Installation Competitions, showcasing the
+technical expertise of our Service Team while strengthening
+collaboration with LG.
+
+<a href="https://youtu.be/bdWc4YedFRw" target="_blank" rel="noopener noreferrer" class="text-accent font-semibold hover:underline">See More</a>`,
+
+  image: '/images/about/skillolympiad.webp'
+},  
+
 ])
 
 const itemRefs = ref([])
