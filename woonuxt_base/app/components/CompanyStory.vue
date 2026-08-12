@@ -254,7 +254,7 @@ Conditioner Installation Competitions, showcasing the
 technical expertise of our Service Team while strengthening
 collaboration with LG.
 
-<a href="https://youtu.be/bdWc4YedFRw" target="_blank" rel="noopener noreferrer" class="text-accent font-semibold hover:underline">See More</a>`,
+<a href="https://youtu.be/bdWc4YedFRw" target="_blank" rel="noopener noreferrer" class="text-accent font-semibold hover:underline">Watch Video</a>`,
 
   image: '/images/about/skillolympiad.webp'
 },  
