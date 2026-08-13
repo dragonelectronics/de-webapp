@@ -128,36 +128,6 @@ useHead({
   </div>
   <HeroBannerCarouselV2 />
 
-<!-- Temporary hide the sections below -->
-  <!-- <ProductCategories /> -->
-
-  <!-- Shop by Brands Section -->
-  <!-- <section class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-8 md:mb-12">
-        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop by Brand</h2>
-      </div> -->
-      
-      <!-- Brands Grid -->
-      <!-- <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto">
-        <a
-          v-for="brand in brands"
-          :key="brand.name"
-          :href="`/brand/${brand.slug}`"
-          class="bg-white rounded-lg shadow-sm p-6 md:p-8 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 flex items-center justify-center"
-        >
-          <img
-            :src="brand.logo"
-            :alt="brand.name"
-            loading="lazy"
-            decoding="async"
-            class="w-full h-20 md:h-24 object-contain"
-          >
-        </a>
-      </div>
-    </div>
-  </section> -->
-
     <!-- <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
       <Banner 
         image-src="/images/hero/SOLARDOM_AFBUYNOW.webp"
@@ -167,17 +137,17 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/about" class="block mb-10">
+      <NuxtLink to="/dehumidifier/lg-dehumidifier-with-ionizer-md16gqsa1" class="block mb-10">
         <img
-          src="/images/hero/new_banners/AboutUsDesk.webp"
-          alt="About Dragon Electronics"
+          src="/images/hero/300726/MD16GQSA1DESKv2.webp"
+          alt="MD16GQSA1 Promotional Banner"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/new_banners/AboutUsMob.webp"
-          alt="About Dragon Electronics"
+          src="/images/hero/300726/MD16GQSA1MOBv2.webp"
+          alt="MD16GQSA1 Promotional Banner"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
@@ -228,6 +198,36 @@ useHead({
 
     <HomepagePromoBanners />
 
+    <!-- Temporary hide the sections below -->
+  <ProductCategories />
+
+<!-- Shop by Brands Section -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-8 md:mb-12">
+      <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-gray-900 px-4">Shop by Brand</h2>
+    </div> 
+    
+    <!-- Brands Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto">
+      <a
+        v-for="brand in brands"
+        :key="brand.name"
+        :href="`/brand/${brand.slug}`"
+        class="bg-white rounded-lg shadow-sm p-6 md:p-8 hover:shadow-md transition-all duration-300 cursor-pointer hover:-translate-y-1 flex items-center justify-center"
+      >
+        <img
+          :src="brand.logo"
+          :alt="brand.name"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-20 md:h-24 object-contain"
+        >
+      </a>
+    </div>
+  </div>
+  
+</section> 
         </main>
 </template>
 

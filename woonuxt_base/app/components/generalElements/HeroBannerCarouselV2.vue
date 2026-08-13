@@ -155,6 +155,16 @@ type HeroPromotion = {
 
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
+{
+    id: 'hero-solardom-slide-2',
+    name: 'MA3884VC BF AUG',
+    creative_slot: 'hero_carousel_slide_2',
+    image: '/images/hero/300726/solardom.webp',
+    to: '/microwave/lg-solardom-microwave-grill-convection-steam-38l-ma3884vc',
+    ariaLabel: 'Shop MA3884VC',
+    paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
+    buttonText: 'Shop now',
+  },
   {
     id: 'hero-qned-slide-1',
     name: '65QNED72B6T BF AUG',
@@ -164,16 +174,6 @@ const heroSlides: HeroPromotion[] = [
     ariaLabel: 'Shop 65QNED72B6T',
     paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
     buttonText: 'Shop now',
-  },
-  {
-    id: 'hero-microwave-slide-2',
-    name: 'MS3032JAS BF AUG',
-    creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/300726/MS3032JAS_BF_AUG_carousel_slide2.webp',
-    to: '/microwave/lg-30l-microwave-only-ms3032jas',
-    ariaLabel: 'Shop MS3032JAS',
-    paragraph: 'Fits a 32cm plate for bigger meals, while offering the perfect fit for your kitchen',
-    buttonText: 'Learn more',
   },
   {
     id: 'hero-vacuum-slide-3',
@@ -199,13 +199,13 @@ const sideCallouts = {
     buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-s12eq-bottom-right',
-    name: 'S12EQ BF AUG',
+    id: 'hero-a9k-core-bottom-right',
+    name: 'A9K-CORE BF AUG',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/300726/S12EQ_BF_AUG_bottom-right.webp',
-    to: '/menu-aircon/lg-dualcool-inverter-air-conditioner-12kbtuhr-s12eq',
-    ariaLabel: 'Shop S12EQ Air Conditioner',
-    buttonText: 'Explore DUALCOOL series',
+    image: '/images/hero/300726/A9k-corev2.webp',
+    to: '/vacuum-cleaner/lg-590w-kompressor-vacuum-cleaner-a9k-core',
+    ariaLabel: 'Shop A9K-CORE Vacuum Cleaner',
+    buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }
 
