@@ -955,7 +955,7 @@ if (import.meta.client) {
               <div class="text-sm text-gray-600">
                 <p class="font-medium mb-1">Application Disclaimer</p>
                 <p>
-                  By submitting this application you consent to Dragon Electronics storing and processing your personal information for recruitment purposes. We review applications on an ongoing basis and we will contact shortlisted candidates promptly. If you do not hear from us please consider your application unsuccessful for this particular role.
+                  By submitting this application you consent to Dragon Electronics storing and processing your personal information for recruitment purposes. We review applications on an ongoing basis and we will contact shortlisted candidates promptly. Please consider your application unsuccessful if we do not contact you back.
                 </p>
               </div>
             </div>
