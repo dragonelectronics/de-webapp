@@ -11,9 +11,11 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [643, 683, 678];
-const carousel2Ids = [1380, 2007, 38];
-const carousel3Ids = [3198, 3196, 2501];
+const carousel1Ids = [644, 2900, 650];
+const carousel2Ids = [607, 40, 678];
+const carousel3Ids = [669, 683, 84];
+const carousel4Ids = [2007, 2901, 687];
+const carousel5Ids = [2899, 38, 651];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
@@ -22,8 +24,8 @@ const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
 const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
-
-
+const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
+const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 3 });
 
 const [
   { data, error: categoriesError },
@@ -31,17 +33,21 @@ const [
   { data: c1Data },
   { data: c2Data },
   { data: c3Data },
+  { data: c4Data },
+  { data: c5Data },
 
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise,
+  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise, carousel5Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
 const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
+const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
+const carousel5 = computed(() => orderNodesByInclude(c5Data.value?.products?.nodes || [], carousel5Ids));
 
 
 if (categoriesError.value) {
@@ -142,16 +148,16 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/dehumidifier/lg-dehumidifier-with-ionizer-md16gqsa1" class="block mb-10">
+      <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
         <img
-          src="/images/hero/300726/MD16GQSA1DESKv4.webp"
+          src="/images/hero/aug_promo/spiderWACRTDESK.webp"
           alt="MD16GQSA1 Promotional Banner"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/300726/MD16GQSA1MOBv4.webp"
+          src="/images/hero/aug_promo/spiderWACRTMOB.webp"
           alt="MD16GQSA1 Promotional Banner"
           loading="lazy"
           decoding="async"
@@ -163,10 +169,10 @@ useHead({
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          Curated for the season
+          This Month’s Favourites
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Your <span class="text-primary">Winter</span> Essentials
+          Our <span class="text-primary">August</span> Selection
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
@@ -185,8 +191,15 @@ useHead({
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel4" card-type="alternate" />
+    </section>
 
-    <div class="container">
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel4" card-type="alternate" />
+    </section>
+
+    <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
         <img
           src="/images/hero/300726/HERO_BANNER_CRT_DESK.webp"
@@ -203,9 +216,9 @@ useHead({
           class="md:hidden w-full object-cover rounded-[60px]"
         >
       </NuxtLink>
-    </div>
+    </div> -->
 
-    <HomepagePromoBanners />
+    <!-- <HomepagePromoBanners /> -->
 
     <!-- Temporary hide the sections below -->
   <ProductCategories />

@@ -31,11 +31,11 @@
                     <h4 class="text-sm sm:text-base md:text-lg font-semibold text-white drop-shadow-md max-w-[60%] leading-snug">
                       {{ slide.paragraph }}
                     </h4>
-                    <span
+                    <!-- <span
                       class="shrink-0 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
                     >
                       {{ slide.buttonText }}
-                    </span>
+                    </span> -->
                   </div>
                 </NuxtLink>
               </div>
@@ -100,11 +100,11 @@
                 decoding="async"
                 class="w-full h-auto block"
               >
-              <span
+              <!-- <span
                 class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-transparent border-2 border-white text-white text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 hover:bg-white/20"
               >
                 {{ sideCallouts.top.buttonText }}
-              </span>
+              </span> -->
             </NuxtLink>
           </div>
 
@@ -125,11 +125,11 @@
                 decoding="async"
                 class="w-full h-auto block"
               >
-              <span
+              <!-- <span
                 class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
               >
                 {{ sideCallouts.bottom.buttonText }}
-              </span>
+              </span> -->
             </NuxtLink>
           </div>
         
@@ -157,55 +157,55 @@ type HeroPromotion = {
 const heroSlides: HeroPromotion[] = [
 {
     id: 'hero-solardom-slide-2',
-    name: 'MA3884VC BF AUG',
+    name: 'FA3530HBLA OVEN AUG PROMO',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/300726/solardom.webp',
-    to: '/microwave/lg-solardom-microwave-grill-convection-steam-38l-ma3884vc',
-    ariaLabel: 'Shop MA3884VC',
-    paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
-    buttonText: 'Shop now',
+    image: '/images/hero/aug_promo/FA3530HBLA_AUGPRO.webp',
+    to: '/built-in-appliance/ariston-built-in-ventilated-oven-60cm-66l-fa3530hbla',
+    ariaLabel: 'Shop FA3530HBLA',
+    // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
+    // buttonText: 'Shop now',
   },
   {
     id: 'hero-qned-slide-1',
-    name: '65QNED72B6T BF AUG',
+    name: 'PCN641TIXA HOB AUG PROMO',
     creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/300726/65QNED72B6T_BF_AUG_carousel_slide1.webp',
-    to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
-    ariaLabel: 'Shop 65QNED72B6T',
-    paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
-    buttonText: 'Shop now',
+    image: '/images/hero/aug_promo/PCN641TIXA_AUGPRO.webp',
+    to: '/built-in-appliance/ariston-60cm-built-in-gas-hob-pcn641tixa',
+    ariaLabel: 'Shop PCN641TIXA',
+    // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
+    // buttonText: 'Shop now',
   },
   {
     id: 'hero-vacuum-slide-3',
-    name: 'VC5420NHT BF AUG',
+    name: 'S12EQ AC AUG PROMO',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/300726/VC5420NHT_BF_AUG_carousel_slide3.webp',
+    image: '/images/hero/aug_promo/S12EQ_AUGPRO.webp',
     to: '/vacuum-cleaner/lg-2000w-bagless-vacuum-cleaner-vc5420nht',
-    ariaLabel: 'Shop VC5420NHT',
-    paragraph: 'Control your vacuum directly from the handle for easy operation',
-    buttonText: 'Shop now',
+    ariaLabel: 'Shop S12EQ',
+    // paragraph: 'Control your vacuum directly from the handle for easy operation',
+    // buttonText: 'Shop now',
   },
 ]
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-s70ty-top-right',
-    name: 'S70TY BF AUG',
+    id: 'hero-crustyfry-top-right',
+    name: 'CRUSTYFRY3000 UFESA 50 AUG PROMO',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/300726/S70TY_BF_AUG_top-right.webp',
-    to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
-    ariaLabel: 'Shop S70TY Sound Bar',
-    buttonText: 'Shop now',
+    image: '/images/hero/aug_promo/CRUSTYFRY3000_AUGPRO.webp',
+    to: '/small-appliance/ufesa-deep-fryer-3l-crusty-fry-3000',
+    ariaLabel: 'Shop CRUSTYFRY3000 Ufesa',
+    // buttonText: 'Shop now',
   },
   bottom: {
     id: 'hero-a9k-core-bottom-right',
-    name: 'A9K-CORE BF AUG',
+    name: 'CERTOSAIXA60 Hood AUG PROMO',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/300726/A9k-corev2.webp',
-    to: '/vacuum-cleaner/lg-590w-kompressor-vacuum-cleaner-a9k-core',
-    ariaLabel: 'Shop A9K-CORE Vacuum Cleaner',
-    buttonText: 'Buy Now',
+    image: '/images/hero/aug_promo/CERTOSAIXA60_AUGPRO.webp',
+    to: '/kitchen-hood/turboair-chimney-hood-60cm-certosaixa60',
+    ariaLabel: 'Shop CERTOSAIXA60 HOOD',
+    // buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }
 
