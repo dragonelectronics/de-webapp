@@ -196,7 +196,7 @@ useHead({
     </section>
 
     <section class="container gap-y-4">
-      <ProductCarousel :products="carousel4" card-type="alternate" />
+      <ProductCarousel :products="carousel5" card-type="alternate" />
     </section>
 
     <!-- <div class="container">
