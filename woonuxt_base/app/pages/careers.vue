@@ -54,6 +54,37 @@ const jobPositions: JobPosition[] = [
     ]
   },
   {
+    id: 'customer service clerk',
+    title: 'Customer Service Clerk',
+    location: 'Head Office (Mauritius)',
+    type: 'Full Time',
+    description:
+      'We are looking for a friendly and customer-focused Customer Service Clerk to join our team. If you have good communication skills, enjoy helping customers and work well in a fast-paced environment, We would love to hear from you.',
+    keyResponsibilities: [
+      'Comply with all operational procedures, administrative processes, company policies and internal rules and regulations.',
+      'Adhere to all health and safety policies and contribute to maintaining a safe working environment.',
+      'Deliver excellent customer service and provide prompt and professional support to customers.',
+      'Ensure every customer receives a positive and high quality service experience.',
+      'Complete all assigned tasks within the required deadlines and ensure there are no outstanding or delayed work items.',
+      'Maintain the Front Office in a clean, tidy and well-organised condition at all times.',
+      'Work collaboratively with colleagues and promote teamwork in line with Dragon Electronics values.',
+      'Keep your workstation clean, organised and presentable throughout the working day.',
+      'Report any operational issues, risks or potential problems to Management promptly and proactively.',
+      'Perform any other related duties as assigned by Management in the best interest of the Company.'
+
+    ],
+    requirements: [
+      'Minimum School Certificate (SC) or equivalent.',
+      'Previous experience in customer service or a front office role will be an advantage.',
+      'Good communication and interpersonal skills.',
+      'Customer focused with a professional and positive attitude.',
+      'Basic computer literacy (Microsoft Office).',
+      'Good organisational skills and attention to detail.',
+      'Ability to work independently and as part of a team.',
+      'Reliable, punctual and able to work under pressure.'
+    ]
+  },
+  {
     id: 'sales-demonstrator',
     title: 'Sales Demonstrator',
     location: 'Multiple Locations',
@@ -187,38 +218,7 @@ const jobPositions: JobPosition[] = [
       'Willing to work flexible hours when needed'
     ]
   },
-  {
-    id: 'customer service clerk',
-    title: 'Customer Service Clerk',
-    location: 'Head Office (Mauritius)',
-    type: 'Full Time',
-    description:
-      'We are looking for a friendly and customer-focused Customer Service Clerk to join our team. If you have good communication skills, enjoy helping customers and work well in a fast-paced environment, We would love to hear from you.',
-    keyResponsibilities: [
-      'Comply with all operational procedures, administrative processes, company policies and internal rules and regulations.',
-      'Adhere to all health and safety policies and contribute to maintaining a safe working environment.',
-      'Deliver excellent customer service and provide prompt and professional support to customers.',
-      'Ensure every customer receives a positive and high quality service experience.',
-      'Complete all assigned tasks within the required deadlines and ensure there are no outstanding or delayed work items.',
-      'Maintain the Front Office in a clean, tidy and well-organised condition at all times.',
-      'Work collaboratively with colleagues and promote teamwork in line with Dragon Electronics values.',
-      'Keep your workstation clean, organised and presentable throughout the working day.',
-      'Report any operational issues, risks or potential problems to Management promptly and proactively.',
-      'Perform any other related duties as assigned by Management in the best interest of the Company.'
 
-    ],
-    requirements: [
-      'Minimum School Certificate (SC) or equivalent.',
-      'Previous experience in customer service or a front office role will be an advantage.',
-      'Good communication and interpersonal skills.',
-      'Customer focused with a professional and positive attitude.',
-      'Basic computer literacy (Microsoft Office).',
-      'Good organisational skills and attention to detail.',
-      'Ability to work independently and as part of a team.',
-      'Reliable, punctual and able to work under pressure.'
-    ]
-  },
-  
   //   {
   //   id: 'assistant-accountant',
   //   title: 'Assistant Accountant',
