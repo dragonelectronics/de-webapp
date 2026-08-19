@@ -176,7 +176,7 @@ useHead({
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
-          <Icon name="ion:snow-outline" size="20" class="text-accent" />
+          <Icon name="mdi:island" size="20" class="text-accent" />
           <span class="h-px w-10 md:w-16 bg-accent/50" />
         </div>
       </div>
