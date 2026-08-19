@@ -5,7 +5,7 @@
         <!-- Left Side - Carousel (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 relative flex flex-col min-[1024px]:min-h-0">
           <div
-            class="swiper carousel-v2 overflow-hidden border-2 border-red-500"
+            class="swiper carousel-v2 overflow-hidden border-2 border-black"
             :class="hasMultipleSlides ? 'carousel-v2--with-controls rounded-t-[60px]' : 'carousel-v2--single rounded-[60px]'"
             ref="swiperContainer"
           >
