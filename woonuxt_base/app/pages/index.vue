@@ -150,7 +150,7 @@ useHead({
     <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
         <img
-          src="/images/hero/aug_promo/spiderWACRTDESKv2.webp"
+          src="/images/hero/aug_promo/spiderWACRTDESKv3.webp"
           alt="MD16GQSA1 Promotional Banner"
           loading="lazy"
           decoding="async"
