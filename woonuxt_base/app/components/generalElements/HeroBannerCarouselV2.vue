@@ -84,7 +84,7 @@
         <!-- Right Side - Callout Cards (50% width) — heights follow image aspect ratios -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
           <!-- Top right: shorter landscape asset -->
-          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-4 border-black">
             <NuxtLink
               :to="sideCallouts.top.to"
               :aria-label="sideCallouts.top.ariaLabel"
@@ -109,7 +109,7 @@
           </div>
 
           <!-- Bottom right: taller asset — same horizontal inset as top callout -->
-          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-4 border-black">
             <NuxtLink
               :to="sideCallouts.bottom.to"
               :aria-label="sideCallouts.bottom.ariaLabel"
@@ -202,7 +202,7 @@ const sideCallouts = {
     id: 'hero-a9k-core-bottom-right',
     name: 'CERTOSAIXA60 Hood AUG PROMO',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/aug_promo/CERTOSAIXA60_AUGPRO.webp',
+    image: '/images/hero/aug_promo/CERTOSAIXA60_AUGPROv2.webp',
     to: '/kitchen-hood/turboair-chimney-hood-60cm-certosaixa60',
     ariaLabel: 'Shop CERTOSAIXA60 HOOD',
     // buttonText: 'Buy Now',
