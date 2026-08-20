@@ -193,7 +193,7 @@ const sideCallouts = {
     id: 'hero-crustyfry-top-right',
     name: 'CRUSTYFRY3000 UFESA 50 AUG PROMO',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/aug_promo/CRUSTYFRY3000_AUGPROv3.webp',
+    image: '/images/hero/aug_promo/CRUSTYFRY3000_AUGPROv4.webp',
     to: '/small-appliance/ufesa-deep-fryer-3l-crusty-fry-3000',
     ariaLabel: 'Shop CRUSTYFRY3000 Ufesa',
     // buttonText: 'Shop now',
