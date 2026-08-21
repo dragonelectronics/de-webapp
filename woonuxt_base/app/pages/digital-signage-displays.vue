@@ -89,9 +89,6 @@
           Explore our comprehensive range of digital signage solutions tailored for every business need
         </p>
         <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
-          Explore our comprehensive range of digital signage solutions tailored for every business need
-        </p>
-        <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
           *Images displayed on this page are for illustrative purposes only.
         </p>
 
