@@ -180,7 +180,7 @@ const heroSlides: HeroPromotion[] = [
     name: 'S12EQ AC AUG PROMO',
     creative_slot: 'hero_carousel_slide_3',
     image: '/images/hero/aug_promo/S12EQ_AUGPRO.webp',
-    to: '/vacuum-cleaner/lg-2000w-bagless-vacuum-cleaner-vc5420nht',
+    to: '/menu-aircon/lg-dualcool-inverter-air-conditioner-12kbtuhr-s12eq',
     ariaLabel: 'Shop S12EQ',
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
     // buttonText: 'Shop now',
