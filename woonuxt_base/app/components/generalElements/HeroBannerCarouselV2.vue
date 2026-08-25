@@ -190,16 +190,16 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-crustyfry-top-right',
-    name: 'CRUSTYFRY3000 UFESA 50 AUG PROMO',
+    id: 'hero-venezia-top-right',
+    name: 'VENEZIA UFESA 50 AUG PROMO',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/aug_promo/CRUSTYFRY3000_AUGPROv4.webp',
-    to: '/small-appliance/ufesa-deep-fryer-3l-crusty-fry-3000',
-    ariaLabel: 'Shop CRUSTYFRY3000 Ufesa',
+    image: '/images/hero/aug_promo/VENEZIA_AUGPRO.webp',
+    to: '/small-appliance/ufesa-coffee-espresso-maker-1400w-venezia',
+    ariaLabel: 'Shop VENEZIA Ufesa',
     // buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-a9k-core-bottom-right',
+    id: 'hero-certosaixa60-bottom-right',
     name: 'CERTOSAIXA60 Hood AUG PROMO',
     creative_slot: 'hero_bottom_right',
     image: '/images/hero/aug_promo/CERTOSAIXA60_AUGPROv2.webp',
