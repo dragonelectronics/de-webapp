@@ -157,11 +157,11 @@ type HeroPromotion = {
 const heroSlides: HeroPromotion[] = [
 {
     id: 'hero-solardom-slide-2',
-    name: 'FA3530HBLA OVEN AUG PROMO',
+    name: 'AO458H1X OVEN AUG PROMO',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/aug_promo/FA3530HBLA_AUGPRO.webp',
-    to: '/built-in-appliance/ariston-built-in-ventilated-oven-60cm-66l-fa3530hbla',
-    ariaLabel: 'Shop FA3530HBLA',
+    image: '/images/hero/aug_promo/AO458H1X_AUGPRO.webp',
+    to: '/built-in-appliance/ariston-71l-built-in-ventilated-oven-5-ao458h1x',
+    ariaLabel: 'Shop AO458H1X',
     // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
     // buttonText: 'Shop now',
   },
