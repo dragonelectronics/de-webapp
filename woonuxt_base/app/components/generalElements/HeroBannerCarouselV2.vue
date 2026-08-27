@@ -169,7 +169,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-qned-slide-1',
     name: 'PCN641TIXA HOB AUG PROMO',
     creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/aug_promo/PCN641TIXA_AUGPRO.webp',
+    image: '/images/hero/aug_promo/PCN641TIXA_AUGPROv2.webp',
     to: '/built-in-appliance/ariston-60cm-built-in-gas-hob-pcn641tixa',
     ariaLabel: 'Shop PCN641TIXA',
     // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
