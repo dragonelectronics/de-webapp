@@ -133,6 +133,7 @@ const formatRegularPrice = (product: any) => {
             <div class="bg-primary text-white p-6">
               <h2 class="text-2xl font-bold mb-2">Choose the Right Air Conditioner</h2>
               <p class="text-sm opacity-90">Calculate cooling capacity required for my room</p>
+              <p class="text-sm opacity-90">We offer on-demand AC surveys to help you assess your cooling requirements, installation feasibility and any other specific needs you may have</p>
             </div>
 
             <!-- Step 1: Input Form -->
