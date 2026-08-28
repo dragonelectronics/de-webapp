@@ -18,6 +18,7 @@ const categories = [
   { id: 'AC', label: 'Air Conditioner' },
   { id: 'Hob', label: 'Built in Hob' },
   { id: 'Hood', label: 'Hood' },
+  { id: 'Dehumidifier', label: 'Dehumidifier' },
   { id: 'Dishwasher', label: 'Dishwasher' },
   { id: 'Dryer', label: 'Dryer' },
   { id: 'MWO', label: 'Microwave' },
@@ -29,7 +30,8 @@ const categories = [
 
 // Video data from dragonelectronics.mu
 const videos = [
-  { id: 'cPzgNHSq4lQ', title: 'Tips for Your Kitchen Hood', category: 'Hood', youtubeId: '4-gHtKSzBRQ' },
+  { id: 'mDJ8ySRO248', title: 'LG Dehumidifier - Simple Care & Maintenance Tips', category: 'Dehumidifier', youtubeId: 'mDJ8ySRO248' },
+  { id: '4-gHtKSzBRQ', title: 'Tips for Your Kitchen Hood', category: 'Hood', youtubeId: '4-gHtKSzBRQ' },
   { id: 'cPzgNHSq4lQ', title: 'How to Clean Your TV Screen & Remote Control Safely', category: 'TV', youtubeId: 'cPzgNHSq4lQ' },
   { id: '4ue2U7hek6c', title: 'Tips for Your LG Top Loader Washer', category: 'Washer', youtubeId: '4ue2U7hek6c' },
   { id: 'E1VUaYj6ADY', title: 'Microwave - Tips for Long-Term Performance', category: 'MWO', youtubeId: 'E1VUaYj6ADY' },
