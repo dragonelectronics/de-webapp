@@ -156,6 +156,16 @@ type HeroPromotion = {
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
 {
+    id: 'hero-vacuum-slide-3',
+    name: 'S70TY SB AUG PROMO',
+    creative_slot: 'hero_carousel_slide_3',
+    image: '/images/hero/aug_promo/S70TY_AUGPROv2.webp',
+    to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
+    ariaLabel: 'Shop S70TY',
+    // paragraph: 'Control your vacuum directly from the handle for easy operation',
+    // buttonText: 'Shop now',
+  },
+{
     id: 'hero-solardom-slide-2',
     name: 'AO458H1X OVEN AUG PROMO',
     creative_slot: 'hero_carousel_slide_2',
@@ -173,16 +183,6 @@ const heroSlides: HeroPromotion[] = [
     to: '/built-in-appliance/ariston-60cm-built-in-gas-hob-pcn641tixa',
     ariaLabel: 'Shop PCN641TIXA',
     // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
-    // buttonText: 'Shop now',
-  },
-  {
-    id: 'hero-vacuum-slide-3',
-    name: 'S70TY SB AUG PROMO',
-    creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/aug_promo/S70TY_AUGPRO.webp',
-    to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
-    ariaLabel: 'Shop S70TY',
-    // paragraph: 'Control your vacuum directly from the handle for easy operation',
     // buttonText: 'Shop now',
   },
 ]
