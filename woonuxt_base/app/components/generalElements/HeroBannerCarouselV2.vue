@@ -190,12 +190,12 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-venezia-top-right',
-    name: 'VENEZIA UFESA 50 AUG PROMO',
+    id: 'hero-sunrisevie-top-right',
+    name: 'SUNRISEVIE UFESA 50 AUG PROMO',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/aug_promo/VENEZIA_AUGPRO.webp',
-    to: '/small-appliance/ufesa-coffee-espresso-maker-1400w-venezia',
-    ariaLabel: 'Shop VENEZIA Ufesa',
+    image: '/images/hero/aug_promo/SUNRISEVIE_AUGPRO.webp',
+    to: '/small-appliance/ufesa-cordless-kettle-1-7l-sunrise-vie',
+    ariaLabel: 'Shop SUNRISEVIE Ufesa',
     // buttonText: 'Shop now',
   },
   bottom: {

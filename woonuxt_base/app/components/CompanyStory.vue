@@ -258,7 +258,7 @@ collaboration with LG.
 
   image: '/images/about/skillolympiad.webp'
 },  
-{ id: 55, year: '2026', title: 'Certificate of Appreciation', description: '', image: '/images/about/COFA.jpg' },
+{ id: 55, year: '2026', title: 'Certificate of Appreciation', description: '', image: '/images/about/COFAv2.jpg' },
 
 ])
 
