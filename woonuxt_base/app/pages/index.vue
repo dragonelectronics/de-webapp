@@ -11,11 +11,11 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [644, 2901, 3196];
-const carousel2Ids = [607, 2900, 678];
-const carousel3Ids = [669, 683, 2101];
-const carousel4Ids = [2007, 40, 38];
-const carousel5Ids = [2899, 630, 84];
+const carousel1Ids = [3196, 2423, 2901];
+const carousel2Ids = [3192, 727, 2900];
+const carousel3Ids = [40, 532, 2901];
+const carousel4Ids = [511, 712, 38];
+const carousel5Ids = [2094, 84, 630];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
@@ -148,17 +148,17 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/dehumidifier/lg-dehumidifier-with-ionizer-md16gqsa1" class="block mb-10">
+      <NuxtLink to="/refrigerator-freezer/lg-instaview-french-door-door-in-door-850l-net-capacity-4-door-refrigerator-gc-x31ffcrb" class="block mb-10">
         <img
-          src="/images/hero/300726/MD16GQSA1DESKv4.webp"
-          alt="MD16GQSA1 Promotional Banner"
+          src="/images/hero/aug_promo/GC-X31FFCRBdesk.webp"
+          alt="GC-X31FFCRB Promotional Banner"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/300726/MD16GQSA1MOBv4.webp"
-          alt="MD16GQSA1 Promotional Banner"
+          src="/images/hero/aug_promo/GC-X31FFCRBmob.webp"
+          alt="GC-X31FFCRB Promotional Banner"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
