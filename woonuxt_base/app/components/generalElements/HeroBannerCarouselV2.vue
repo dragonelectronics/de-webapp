@@ -166,16 +166,6 @@ const heroSlides: HeroPromotion[] = [
     // buttonText: 'Shop now',
   },
 {
-    id: 'hero-solardom-slide-2',
-    name: 'AO458H1X OVEN AUG PROMO',
-    creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/aug_promo/AO458H1X_AUGPROv3.webp',
-    to: '/built-in-appliance/ariston-71l-built-in-ventilated-oven-5-ao458h1x',
-    ariaLabel: 'Shop AO458H1X',
-    // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
-    // buttonText: 'Shop now',
-  },
-  {
     id: 'hero-qned-slide-1',
     name: 'PCN641TIXA HOB AUG PROMO',
     creative_slot: 'hero_carousel_slide_1',
@@ -185,6 +175,17 @@ const heroSlides: HeroPromotion[] = [
     // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
     // buttonText: 'Shop now',
   },
+{
+    id: 'hero-solardom-slide-2',
+    name: 'AO458H1X OVEN AUG PROMO',
+    creative_slot: 'hero_carousel_slide_2',
+    image: '/images/hero/aug_promo/AO458H1X_AUGPROv3.webp',
+    to: '/built-in-appliance/ariston-71l-built-in-ventilated-oven-5-ao458h1x',
+    ariaLabel: 'Shop AO458H1X',
+    // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
+    // buttonText: 'Shop now',
+  },
+
 ]
 
 /** Edit `to` values for the right-side callout banners. */
