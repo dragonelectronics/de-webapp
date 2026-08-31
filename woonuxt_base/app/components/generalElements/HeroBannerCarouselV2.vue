@@ -199,12 +199,12 @@ const sideCallouts = {
     // buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-certosaixa60-bottom-right',
-    name: 'CERTOSAIXA60 Hood AUG PROMO',
+    id: 'hero-rnc7-bottom-right',
+    name: 'RNC7 Audio AUG PROMO',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/aug_promo/CERTOSAIXA60_AUGPROv2.webp',
-    to: '/kitchen-hood/turboair-chimney-hood-60cm-certosaixa60',
-    ariaLabel: 'Shop CERTOSAIXA60 HOOD',
+    image: '/images/hero/aug_promo/RNC7_AUGPROv2.webp',
+    to: '/audio/lg-xboom-1-body-3-way-5-speaker-rnc7',
+    ariaLabel: 'Shop RNC7 Audio',
     // buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }
