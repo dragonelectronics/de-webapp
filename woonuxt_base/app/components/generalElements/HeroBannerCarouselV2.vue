@@ -159,7 +159,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-vacuum-slide-3',
     name: 'S70TY SB AUG PROMO',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/aug_promo/S70TY_AUGPROv2.webp',
+    image: '/images/hero/aug_promo/S70TY_AUGPROv3.webp',
     to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
     ariaLabel: 'Shop S70TY',
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
