@@ -172,7 +172,7 @@ useHead({
           This Month’s Favourites
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Perfect <span class="text-primary">September</span> Picks
+          Perfect <span class="text-primary">Selection</span> For You
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
