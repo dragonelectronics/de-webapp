@@ -148,17 +148,17 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/refrigerator-freezer/lg-instaview-french-door-door-in-door-850l-net-capacity-4-door-refrigerator-gc-x31ffcrb" class="block mb-10">
+      <NuxtLink to="/dehumidifier/lg-dehumidifier-with-ionizer-md16gqsa1" class="block mb-10">
         <img
-          src="/images/hero/aug_promo/GC-X31FFCRBdesk.webp"
-          alt="GC-X31FFCRB Promotional Banner"
+          src="/images/hero/300726/MD16GQSA1DESKv4.webp"
+          alt="MD16GQSA1Promotional Banner"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/aug_promo/GC-X31FFCRBmob.webp"
-          alt="GC-X31FFCRB Promotional Banner"
+          src="/images/hero/300726/MD16GQSA1MOBv4.webp"
+          alt="MD16GQSA1 Promotional Banner"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
@@ -172,7 +172,7 @@ useHead({
           This Month’s Favourites
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Our <span class="text-primary">August</span> Selection
+          Perfect <span class="text-primary">September</span> Picks
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
