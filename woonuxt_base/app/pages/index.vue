@@ -150,15 +150,15 @@ useHead({
     <div class="container">
       <NuxtLink to="/vacuum-cleaner/lg-590w-kompressor-vacuum-cleaner-a9k-core" class="block mb-10">
         <img
-          src="/images/hero/aug_promo/a9k-core_desk.webp"
-          alt="MD16GQSA1Promotional Banner"
+          src="/images/hero/aug_promo/a9k-core_deskv2.webp"
+          alt="A9K-CORE Promotional Banner"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/aug_promo/a9k-core_mob.webp"
-          alt="MD16GQSA1 Promotional Banner"
+          src="/images/hero/aug_promo/a9k-core_mobv2.webp"
+          alt="A9K-CORE Promotional Banner"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
