@@ -148,16 +148,16 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/dehumidifier/lg-dehumidifier-with-ionizer-md16gqsa1" class="block mb-10">
+      <NuxtLink to="/vacuum-cleaner/lg-590w-kompressor-vacuum-cleaner-a9k-core" class="block mb-10">
         <img
-          src="/images/hero/300726/MD16GQSA1DESKv4.webp"
+          src="/images/hero/aug_promo/a9k-core_desk.webp"
           alt="MD16GQSA1Promotional Banner"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/300726/MD16GQSA1MOBv4.webp"
+          src="/images/hero/aug_promo/a9k-core_mob.webp"
           alt="MD16GQSA1 Promotional Banner"
           loading="lazy"
           decoding="async"
