@@ -250,8 +250,8 @@ const jobPositions: JobPosition[] = [
   // }
 ];
 
-const DEFAULT_CLOSING_DATE = 'Mon 31 Aug';
-const ASSISTANT_ACCOUNTANT_CLOSING_DATE = 'Mon 31 Aug';
+const DEFAULT_CLOSING_DATE = 'Wed 30 Sep';
+const ASSISTANT_ACCOUNTANT_CLOSING_DATE = 'Wed 30 Sep';
 const SHOW_CLOSING_DATE = true;
 
 const getClosingDate = (jobId: string) =>
