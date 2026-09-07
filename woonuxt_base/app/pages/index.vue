@@ -157,7 +157,7 @@ useHead({
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/aug_promo/F0P2CYV2EDESKMOB.webp"
+          src="/images/hero/after_aug/F0P2CYV2EDESKMOB.webp"
           alt="F0P2CYV2E Washer 23 Kg Promotional Banner"
           loading="lazy"
           decoding="async"
