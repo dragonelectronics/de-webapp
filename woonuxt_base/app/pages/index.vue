@@ -148,17 +148,17 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/vacuum-cleaner/lg-590w-kompressor-vacuum-cleaner-a9k-core" class="block mb-10">
+      <NuxtLink to="/washing-machine-dryer/lg-21kg-front-loader-washer-f0p2cyv2e" class="block mb-10">
         <img
-          src="/images/hero/aug_promo/a9k-core_deskv2.webp"
-          alt="A9K-CORE Promotional Banner"
+          src="/images/hero/after_aug/F0P2CYV2EDESK.webp"
+          alt="F0P2CYV2E Washer 23 Kg Promotional Banner"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/aug_promo/a9k-core_mobv2.webp"
-          alt="A9K-CORE Promotional Banner"
+          src="/images/hero/aug_promo/F0P2CYV2EDESKMOB.webp"
+          alt="F0P2CYV2E Washer 23 Kg Promotional Banner"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
@@ -169,10 +169,10 @@ useHead({
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          This Month’s Favourites
+          Smart Technology. Better Living.
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Perfect <span class="text-primary">Selection</span> For You
+          Innovation <span class="text-primary">Meets</span> Lifestyle
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
