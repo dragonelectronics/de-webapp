@@ -194,7 +194,7 @@ const sideCallouts = {
     id: 'hero-crt-bottom-right',
     name: 'Whatsapp Customer Relationship Team',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/after_aug/CRT_Web-Banner-2026-WEB-FORMAT.webp',
+    image: '/images/hero/after_aug/CRT_Web-Banner-2026-WEB-FORMAT-2.webp',
     to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
     ariaLabel: 'Whatsapp Customer Relationship Team',
     // buttonText: 'Shop now',
