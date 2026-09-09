@@ -148,16 +148,16 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/washing-machine-dryer/lg-21kg-front-loader-washer-f0p2cyv2e" class="block mb-10">
+      <NuxtLink to="/refrigerator-freezer/lg-instaview-french-door-door-in-door-850l-net-capacity-4-door-refrigerator-gc-x31ffcrb" class="block mb-10">
         <img
-          src="/images/hero/after_aug/F0P2CYV2EDESK.webp"
+          src="/images/hero/after_aug/GC-X31FFCRBv2.webp"
           alt="F0P2CYV2E Washer 23 Kg Promotional Banner"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/after_aug/F0P2CYV2EDESKMOB.webp"
+          src="/images/hero/after_aug/GC-X31FFCRBmobv2.webp"
           alt="F0P2CYV2E Washer 23 Kg Promotional Banner"
           loading="lazy"
           decoding="async"
