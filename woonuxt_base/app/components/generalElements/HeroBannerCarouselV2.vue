@@ -179,7 +179,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-washer-f02cyv2e-slide-3',
     name: 'Front Loader Washer 21Kg F0P2CYV2E',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/after_aug/F0P2CYV2Ev2_carousel.webp',
+    image: '/images/hero/after_aug/F0P2CYV2Ev3_carousel.webp',
     to: '/washing-machine-dryer/lg-21kg-front-loader-washer-f0p2cyv2e',
     ariaLabel: 'Shop Front Loader Washer 21Kg F0P2CYV2E',
     // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
