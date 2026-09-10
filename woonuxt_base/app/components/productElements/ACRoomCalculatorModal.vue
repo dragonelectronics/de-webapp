@@ -29,14 +29,18 @@ const dimensions = ref<RoomDimensions>({
   elevationMeters: null
 });
 
-// Address / elevation state
+// Location / elevation state
 const addressQuery = ref('');
 const selectedAddress = ref('');
+const locationSource = ref<'gps' | 'town' | null>(null);
 const placeSuggestions = ref<PlaceSuggestion[]>([]);
 const showSuggestions = ref(false);
+const showTownFallback = ref(false);
 const isSearchingPlaces = ref(false);
 const isResolvingElevation = ref(false);
+const isRequestingGps = ref(false);
 const locationError = ref('');
+const locationReadyLabel = ref('');
 const resolvedRegion = ref('');
 const resolvedCoeff = ref<number | null>(null);
 let placesDebounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -54,6 +58,7 @@ const canCalculate = computed(() => {
   return (
     dimensions.value.elevationMeters !== null &&
     !isResolvingElevation.value &&
+    !isRequestingGps.value &&
     !locationError.value
   );
 });
@@ -61,9 +66,103 @@ const canCalculate = computed(() => {
 const clearLocation = () => {
   dimensions.value.elevationMeters = null;
   selectedAddress.value = '';
+  locationSource.value = null;
+  locationReadyLabel.value = '';
   resolvedRegion.value = '';
   resolvedCoeff.value = null;
   locationError.value = '';
+};
+
+const resolveElevation = async (lat: number, lng: number, label: string, source: 'gps' | 'town') => {
+  isResolvingElevation.value = true;
+  locationError.value = '';
+  dimensions.value.elevationMeters = null;
+  resolvedRegion.value = '';
+  resolvedCoeff.value = null;
+
+  try {
+    const data = await $fetch<{
+      elevationMeters: number;
+      coeff: number;
+      region: string;
+    }>('/api/ac-calculator/elevation', {
+      query: { lat, lng }
+    });
+
+    console.log('[AC Calculator] elevation', {
+      address: label,
+      source,
+      lat,
+      lng,
+      elevationMeters: data.elevationMeters,
+      coeff: data.coeff,
+      region: data.region
+    });
+
+    dimensions.value.elevationMeters = data.elevationMeters;
+    resolvedRegion.value = data.region;
+    resolvedCoeff.value = data.coeff;
+    selectedAddress.value = label;
+    locationSource.value = source;
+    locationReadyLabel.value = label;
+    addressQuery.value = source === 'town' ? label : '';
+  } catch (error) {
+    console.error('Elevation resolve failed:', error);
+    locationError.value = 'Could not resolve elevation for this location. Please try again.';
+    clearLocation();
+  } finally {
+    isResolvingElevation.value = false;
+  }
+};
+
+const useMyLocation = () => {
+  if (!import.meta.client || !navigator.geolocation) {
+    locationError.value = 'Location is not supported on this device. Please select a town instead.';
+    showTownFallback.value = true;
+    return;
+  }
+
+  clearLocation();
+  isRequestingGps.value = true;
+  locationError.value = '';
+
+  navigator.geolocation.getCurrentPosition(
+    async (position) => {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      let label = 'Current location';
+
+      try {
+        const reverse = await $fetch<{ label: string }>('/api/ac-calculator/reverse', {
+          query: { lat, lng }
+        });
+        if (reverse?.label) label = reverse.label;
+      } catch {
+        // Label is optional — elevation still works from GPS coords
+      }
+
+      isRequestingGps.value = false;
+      await resolveElevation(lat, lng, label, 'gps');
+    },
+    (error) => {
+      isRequestingGps.value = false;
+      showTownFallback.value = true;
+      if (error.code === error.PERMISSION_DENIED) {
+        locationError.value = 'Location permission denied. Please allow access or select a town below.';
+      } else if (error.code === error.POSITION_UNAVAILABLE) {
+        locationError.value = 'Could not get your location. Please select a town below.';
+      } else if (error.code === error.TIMEOUT) {
+        locationError.value = 'Location request timed out. Please try again or select a town.';
+      } else {
+        locationError.value = 'Could not get your location. Please select a town below.';
+      }
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 60000
+    }
+  );
 };
 
 const searchPlaces = async (q: string) => {
@@ -105,50 +204,24 @@ const onAddressBlur = () => {
 
 const selectPlace = async (place: PlaceSuggestion) => {
   addressQuery.value = place.label;
-  selectedAddress.value = place.label;
   placeSuggestions.value = [];
   showSuggestions.value = false;
-  isResolvingElevation.value = true;
-  locationError.value = '';
-  dimensions.value.elevationMeters = null;
-  resolvedRegion.value = '';
-  resolvedCoeff.value = null;
-
-  try {
-    const data = await $fetch<{
-      elevationMeters: number;
-      coeff: number;
-      region: string;
-    }>('/api/ac-calculator/elevation', {
-      query: { lat: place.lat, lng: place.lng }
-    });
-
-    console.log('[AC Calculator] elevation', {
-      address: place.label,
-      lat: place.lat,
-      lng: place.lng,
-      elevationMeters: data.elevationMeters,
-      coeff: data.coeff,
-      region: data.region
-    });
-
-    dimensions.value.elevationMeters = data.elevationMeters;
-    resolvedRegion.value = data.region;
-    resolvedCoeff.value = data.coeff;
-  } catch (error) {
-    console.error('Elevation resolve failed:', error);
-    locationError.value = 'Could not resolve elevation for this town. Please try another.';
-    clearLocation();
-    addressQuery.value = place.label;
-  } finally {
-    isResolvingElevation.value = false;
-  }
+  await resolveElevation(place.lat, place.lng, place.label, 'town');
 };
 
 const handleCalculate = async () => {
   if (!canCalculate.value) return;
 
   recommendation.value = calculateBTU(dimensions.value);
+
+  trackAcEvent('ac_calculator_use', {
+    required_btu: recommendation.value.requiredBTU,
+    cubic_meters: recommendation.value.cubicMeters,
+    facing_sunset: dimensions.value.facingSunset,
+    iron_roof: dimensions.value.ironRoof,
+    location_source: locationSource.value || undefined,
+    town: selectedAddress.value || undefined
+  });
 
   isLoadingProducts.value = true;
   try {
@@ -177,6 +250,7 @@ const handleReset = () => {
   addressQuery.value = '';
   placeSuggestions.value = [];
   showSuggestions.value = false;
+  showTownFallback.value = false;
   clearLocation();
   dimensions.value = {
     length: 10,
@@ -203,6 +277,25 @@ const formatBTU = (btu: number) => {
 const getProductModel = (product: any) => product?.sku || null;
 
 const { generateProductUrl } = useHelpers();
+
+const trackAcEvent = (event: string, params: Record<string, string | number | boolean | undefined> = {}) => {
+  if (!import.meta.client) return;
+  try {
+    const { gtag } = useGtag();
+    gtag('event', event, params);
+  } catch (error) {
+    console.warn('[AC Calculator] analytics failed:', error);
+  }
+};
+
+const trackProductClick = (product: any) => {
+  trackAcEvent('ac_calculator_product_click', {
+    item_id: product?.databaseId || product?.id || '',
+    item_name: product?.name || '',
+    item_sku: product?.sku || '',
+    required_btu: recommendation.value?.requiredBTU
+  });
+};
 
 const formatPrice = (product: any) => {
   const rawPrice = product.rawSalePrice || product.rawRegularPrice;
@@ -309,39 +402,69 @@ onBeforeUnmount(() => {
                     Room Volume: <span class="font-semibold text-primary">{{ cubicMeters }} m³</span>
                   </div>
 
-                  <!-- Town (Mapbox autocomplete) -->
-                  <div class="mb-4 relative">
+                  <!-- Location: GPS primary, town fallback -->
+                  <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
-                      Town <span class="text-gray-400">(Mauritius)</span>
+                      Room location
                     </label>
-                    <input
-                      v-model="addressQuery"
-                      type="text"
-                      autocomplete="off"
-                      placeholder="start typing town"
-                      required
-                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-                      @input="onAddressInput"
-                      @focus="showSuggestions = placeSuggestions.length > 0"
-                      @blur="onAddressBlur"
-                    />
 
-                    <ul
-                      v-if="showSuggestions && placeSuggestions.length"
-                      class="absolute z-20 left-0 right-0 mt-1 max-h-48 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg"
+                    <button
+                      type="button"
+                      class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                      :disabled="isRequestingGps || isResolvingElevation"
+                      @click="useMyLocation"
                     >
-                      <li
-                        v-for="place in placeSuggestions"
-                        :key="place.id"
-                        class="px-3 py-2 text-sm text-gray-800 cursor-pointer hover:bg-gray-50"
-                        @mousedown.prevent="selectPlace(place)"
-                      >
-                        {{ place.label }}
-                      </li>
-                    </ul>
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      <span v-if="isRequestingGps">Getting your location…</span>
+                      <span v-else-if="isResolvingElevation && locationSource !== 'town'">Resolving elevation…</span>
+                      <span v-else>Use my location</span>
+                    </button>
 
+                    <p v-if="locationReadyLabel && !locationError" class="text-xs text-primary font-medium mt-2">
+                      Location set{{ locationReadyLabel !== 'Current location' ? `: ${locationReadyLabel}` : '' }}
+                    </p>
                     <p v-if="locationError" class="text-xs text-red-600 mt-2">{{ locationError }}</p>
-                    <p v-else class="text-xs text-gray-500 mt-2">Select a town as we need elevation data (sea-level) for better precision</p>
+                    <p v-else-if="!locationReadyLabel" class="text-xs text-gray-500 mt-2">
+                      Use your location for accurate elevation (sea-level). Be at or near the room.
+                    </p>
+
+                    <button
+                      type="button"
+                      class="mt-3 text-sm text-primary underline underline-offset-2"
+                      @click="showTownFallback = !showTownFallback"
+                    >
+                      {{ showTownFallback ? 'Hide town search' : 'Or select a town instead' }}
+                    </button>
+
+                    <div v-if="showTownFallback" class="mt-3 relative">
+                      <input
+                        v-model="addressQuery"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="start typing town"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                        @input="onAddressInput"
+                        @focus="showSuggestions = placeSuggestions.length > 0"
+                        @blur="onAddressBlur"
+                      />
+
+                      <ul
+                        v-if="showSuggestions && placeSuggestions.length"
+                        class="absolute z-20 left-0 right-0 mt-1 max-h-48 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg"
+                      >
+                        <li
+                          v-for="place in placeSuggestions"
+                          :key="place.id"
+                          class="px-3 py-2 text-sm text-gray-800 cursor-pointer hover:bg-gray-50"
+                          @mousedown.prevent="selectPlace(place)"
+                        >
+                          {{ place.label }}
+                        </li>
+                      </ul>
+                    </div>
                   </div>
 
                   <!-- Environmental Factors -->
@@ -414,6 +537,7 @@ onBeforeUnmount(() => {
                         :key="product.databaseId"
                         :to="generateProductUrl(product)"
                         class="block border border-gray-200 rounded-lg p-4 hover:border-primary hover:shadow-md transition-all duration-200"
+                        @click="trackProductClick(product)"
                       >
                         <div class="flex items-center gap-4">
                           <div class="w-20 h-20 flex-shrink-0">
@@ -488,6 +612,7 @@ onBeforeUnmount(() => {
                             :key="product.databaseId"
                             :to="generateProductUrl(product)"
                             class="block border border-gray-200 bg-white rounded-lg p-3 hover:border-primary hover:shadow-md transition-all duration-200"
+                            @click="trackProductClick(product)"
                           >
                             <div class="flex items-center gap-3">
                               <div class="w-16 h-16 flex-shrink-0">
