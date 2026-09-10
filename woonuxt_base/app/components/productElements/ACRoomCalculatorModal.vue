@@ -137,7 +137,7 @@ const selectPlace = async (place: PlaceSuggestion) => {
     resolvedCoeff.value = data.coeff;
   } catch (error) {
     console.error('Elevation resolve failed:', error);
-    locationError.value = 'Could not resolve elevation for this address. Please try another location.';
+    locationError.value = 'Could not resolve elevation for this town. Please try another.';
     clearLocation();
     addressQuery.value = place.label;
   } finally {
@@ -309,16 +309,16 @@ onBeforeUnmount(() => {
                     Room Volume: <span class="font-semibold text-primary">{{ cubicMeters }} m³</span>
                   </div>
 
-                  <!-- Room location (Mapbox autocomplete) -->
+                  <!-- Town (Mapbox autocomplete) -->
                   <div class="mb-4 relative">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
-                      Room location
+                      Town <span class="text-gray-400">(Mauritius)</span>
                     </label>
                     <input
                       v-model="addressQuery"
                       type="text"
                       autocomplete="off"
-                      placeholder="start typing town or street"
+                      placeholder="start typing town"
                       required
                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                       @input="onAddressInput"
@@ -341,7 +341,7 @@ onBeforeUnmount(() => {
                     </ul>
 
                     <p v-if="locationError" class="text-xs text-red-600 mt-2">{{ locationError }}</p>
-                    <p v-else class="text-xs text-gray-500 mt-2">Select an address as we need elevation data (sea-level) for better precision</p>
+                    <p v-else class="text-xs text-gray-500 mt-2">Select a town as we need elevation data (sea-level) for better precision</p>
                   </div>
 
                   <!-- Environmental Factors -->

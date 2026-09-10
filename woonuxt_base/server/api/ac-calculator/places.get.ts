@@ -1,5 +1,5 @@
 /**
- * Mapbox forward geocode proxy — Mauritius only (country=mu)
+ * Mapbox town/locality geocode proxy — Mauritius only (country=mu)
  * GET /api/ac-calculator/places?q=
  */
 export default defineEventHandler(async (event) => {
@@ -16,20 +16,19 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, message: 'MAPBOX_TOKEN is not configured' })
   }
 
-  // Bias + hard-bound to Mauritius so street queries don't drift to distant towns
   const proximity = '57.5522,-20.3484'
-  const bbox = '56.8,-20.55,57.85,-19.95'
 
   const url =
     `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(q)}.json` +
-    `?autocomplete=true&country=mu&types=address,neighborhood,locality,place` +
-    `&proximity=${proximity}&bbox=${bbox}&limit=5&access_token=${token}`
+    `?autocomplete=true&country=mu&types=place,locality` +
+    `&proximity=${proximity}&language=en,fr&limit=8&access_token=${token}`
 
   try {
     const response = await $fetch<{
       features?: Array<{
         id: string
         place_name: string
+        text?: string
         center: [number, number]
       }>
     }>(url)
@@ -44,6 +43,6 @@ export default defineEventHandler(async (event) => {
     return { places }
   } catch (error: any) {
     console.error('Mapbox places lookup failed:', error?.message || error)
-    throw createError({ statusCode: 502, message: 'Failed to look up address suggestions' })
+    throw createError({ statusCode: 502, message: 'Failed to look up town suggestions' })
   }
 })
