@@ -11,21 +11,21 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [3196, 2423, 2899];
-const carousel2Ids = [3192, 727, 2900];
-const carousel3Ids = [40, 532, 2901];
-const carousel4Ids = [511, 712, 38];
-const carousel5Ids = [2094, 84, 630];
+const carousel1Ids = [555, 669, 645, 2900];
+const carousel2Ids = [2401, 643, 511, 727];
+const carousel3Ids = [44, 40, 38, 721];
+const carousel4Ids = [ 543, 3192, 650];
+const carousel5Ids = [2094, 704, 628, 630];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
-const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
-const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
-const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
-const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 3 });
+const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 4 });
+const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 4 });
+const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 4 });
+const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 4 });
+const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 4 });
 
 const [
   { data, error: categoriesError },
@@ -148,17 +148,17 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/vacuum-cleaner/lg-590w-kompressor-vacuum-cleaner-a9k-core" class="block mb-10">
+      <NuxtLink to="/refrigerator-freezer/lg-instaview-french-door-door-in-door-850l-net-capacity-4-door-refrigerator-gc-x31ffcrb" class="block mb-10">
         <img
-          src="/images/hero/aug_promo/a9k-core_deskv2.webp"
-          alt="A9K-CORE Promotional Banner"
+          src="/images/hero/after_aug/GC-X31FFCRBv4.webp"
+          alt="GC-X31FFCRB InstaView™ French Door [Door-in-Door™] 4 Door Refrigerator 850L Net Capacity"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/aug_promo/a9k-core_mobv2.webp"
-          alt="A9K-CORE Promotional Banner"
+          src="/images/hero/after_aug/GC-X31FFCRBmobv4.webp"
+          alt="GC-X31FFCRB InstaView™ French Door [Door-in-Door™] 4 Door Refrigerator 850L Net Capacity"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
@@ -169,10 +169,10 @@ useHead({
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          This Month’s Favourites
+          Smart Technology. Better Living.
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Perfect <span class="text-primary">Selection</span> For You
+          Innovation <span class="text-primary">Meets</span> Lifestyle
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />

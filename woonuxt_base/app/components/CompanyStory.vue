@@ -234,7 +234,7 @@ const milestones = ref([
   { id: 45, year: '2024', title: 'Excellence Performance Award', description: 'Our Service Technician won the Excellent Performer Home Entertainment [HE] title at the 14th LG MEA Service Skill Olympiad', image: 'https://dragonelectronics.mu/assets/img/aboutUs/Prize-4th-MEA-SVC-Skill-Olympiad-2024-AWARDING-CEREMONY.jpg' },
   { id: 46, year: '2025', title: 'Most Improved in Africa', description: 'Dragon Electronics was awarded the Most Improved title in LG Electronics Middle East & Africa.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/mostimproved2025.jpg' },
   { id: 47, year: '2025', title: 'Curepipe Shop Renovation', description: 'Full Renovation of the LG Brand Shop at Curepipe, Arcade Salaffa - A total transformation of the shop, now offering a fresh look and a brand-new shopping experience.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/Dragon_electronics_Curepipe_renovation_new_shop.jpg' },
-  { id: 48, year: '2025', title: 'Service Excellence Recognition', description: 'LG Dragon Electronics Service Skill Olympiad 2025 - For continuous improvement Our Promise, The Service. The Service Skill Olympiad celebrates the talent, innovation and dedication of our Service Team in serving Our Customers at their very best.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/olympiad2025.jpg' },
+  { id: 48, year: '2025', title: 'LG Skill Olympiad 2025 – First Edition', description: 'LG Dragon Electronics Service Skill Olympiad 2025 - For continuous improvement Our Promise, The Service. The Service Skill Olympiad celebrates the talent, innovation and dedication of our Service Team in serving Our Customers at their very best.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/olympiad2025.jpg' },
   { id: 49, year: '2025', title: 'Certificate of Appreciation', description: 'Dragon Electronics awarded a Certificate of Appreciation in recognition of conducting an outstanding 2025 Internal Skill Olympiad.', image: 'https://dragonelectronics.mu/assets/img/aboutUs/15th%20Skill%20Olympiad%20Certificate%20of%20Appreciation.jpg' },
   { id: 50, year: '2025', title: 'MASTER Technicians', description: 'Dragon Electronics Service Technicians were awarded MASTER Home Appliance Solution [HS] & MASTER Media Entertainment Solution [MS]', image: 'https://dragonelectronics.mu/assets/img/aboutUs/AWARD2025OLYMPIADDUBHAI.jpg' },
   { id: 51, year: '2026', title: 'Our Team Party!', description: 'We honor our staff\'s dedication & excellence, share joyful moments and strengthen our bonds. Together as One Team DE, we grow stronger every day.', video: 'https://www.youtube.com/embed/LZeuRHU9Y24?si=VaRcshmPwYWXIvht' },
@@ -247,7 +247,7 @@ const milestones = ref([
   image: '/images/about/MD-ABOUT_V2.webp'
 },    
 {
-  id: 54,year: '2026',title: 'Service Excellence Recognition 2026: Driven by Skill, Defined by Excellence',description: `Guided by the Dragon Electronics LG Service Skill Olympiad
+  id: 54,year: '2026',title: 'LG Skill Olympiad 2026 – Second Edition',description: `Guided by the Dragon Electronics LG Service Skill Olympiad
 motto, "Driven by Skill, Defined by Excellence," this second
 edition introduced a new highlight: dedicated TV and Air
 Conditioner Installation Competitions, showcasing the

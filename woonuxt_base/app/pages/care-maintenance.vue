@@ -30,6 +30,7 @@ const categories = [
 
 // Video data from dragonelectronics.mu
 const videos = [
+  { id: 'N6UZY0MKLIM', title: 'LG AIR CONDITIONER: Step-by-Step Guide to Cleaning & Caring for Your AC at Home', category: 'AC', youtubeId: 'N6UZY0MKLIM' },
   { id: 'mDJ8ySRO248', title: 'LG Dehumidifier - Simple Care & Maintenance Tips', category: 'Dehumidifier', youtubeId: 'mDJ8ySRO248' },
   { id: '4-gHtKSzBRQ', title: 'Tips for Your Kitchen Hood', category: 'Hood', youtubeId: '4-gHtKSzBRQ' },
   { id: 'cPzgNHSq4lQ', title: 'How to Clean Your TV Screen & Remote Control Safely', category: 'TV', youtubeId: 'cPzgNHSq4lQ' },

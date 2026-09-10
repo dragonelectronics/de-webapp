@@ -83,6 +83,32 @@
 
         <!-- Right Side - Callout Cards (50% width) — heights follow image aspect ratios -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
+
+                    <!-- Bottom right: taller asset — same horizontal inset as top callout -->
+                    <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
+            <NuxtLink
+              :to="sideCallouts.bottom.to"
+              :aria-label="sideCallouts.bottom.ariaLabel"
+              :target="isExternalLink(sideCallouts.bottom.to) ? '_blank' : undefined"
+              :rel="isExternalLink(sideCallouts.bottom.to) ? 'noopener noreferrer' : undefined"
+              class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              @click="onPromotionClick(sideCallouts.bottom)"
+            >
+              <img
+                :src="sideCallouts.bottom.image"
+                :alt="sideCallouts.bottom.ariaLabel"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block"
+              >
+              <!-- <span
+                class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
+              >
+                {{ sideCallouts.bottom.buttonText }}
+              </span> -->
+            </NuxtLink>
+          </div>
+
           <!-- Top right: shorter landscape asset -->
           <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
             <NuxtLink
@@ -107,32 +133,6 @@
               </span> -->
             </NuxtLink>
           </div>
-
-          <!-- Bottom right: taller asset — same horizontal inset as top callout -->
-          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
-            <NuxtLink
-              :to="sideCallouts.bottom.to"
-              :aria-label="sideCallouts.bottom.ariaLabel"
-              :target="isExternalLink(sideCallouts.bottom.to) ? '_blank' : undefined"
-              :rel="isExternalLink(sideCallouts.bottom.to) ? 'noopener noreferrer' : undefined"
-              class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-              @click="onPromotionClick(sideCallouts.bottom)"
-            >
-              <img
-                :src="sideCallouts.bottom.image"
-                :alt="sideCallouts.bottom.ariaLabel"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-auto block"
-              >
-              <!-- <span
-                class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
-              >
-                {{ sideCallouts.bottom.buttonText }}
-              </span> -->
-            </NuxtLink>
-          </div>
-        
         </div>
       </div>
     </div>
@@ -156,33 +156,33 @@ type HeroPromotion = {
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
 {
-    id: 'hero-vacuum-slide-3',
-    name: 'S70TY SB AUG PROMO',
-    creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/aug_promo/S70TY_AUGPROv3.webp',
-    to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
-    ariaLabel: 'Shop S70TY',
+    id: 'hero-dehumidifier-ionizer-slide-1',
+    name: 'Dehumidifier with Ionizer MD16GQSA1',
+    creative_slot: 'hero_carousel_slide_1',
+    image: '/images/hero/after_aug/md16_carousel.webp',
+    to: '/dehumidifier/lg-dehumidifier-with-ionizer-md16gqsa1',
+    ariaLabel: 'Dehumidifier with Ionizer MD16GQSA1',
+    // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
+    // buttonText: 'Shop now',
+  },
+{
+    id: 'hero-wash-tower-slide-2',
+    name: 'HOTPOINT ARISTON Built-In Gas Hob 75cm',
+    creative_slot: 'hero_carousel_slide_2',
+    image: '/images/hero/after_aug/FTGHG751DHAv2_carousel.webp',
+    to: '/built-in-appliance/hotpoint-ariston-75cm-built-in-gas-hob-ftghg751dha',
+    ariaLabel: 'Shop HOTPOINT ARISTON Built-In Gas Hob 75cm',
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
     // buttonText: 'Shop now',
   },
 {
-    id: 'hero-qned-slide-1',
-    name: 'PCN641TIXA HOB AUG PROMO',
-    creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/aug_promo/PCN641TIXA_AUGPROv2.webp',
-    to: '/built-in-appliance/ariston-60cm-built-in-gas-hob-pcn641tixa',
-    ariaLabel: 'Shop PCN641TIXA',
+    id: 'hero-washer-f02cyv2e-slide-3',
+    name: 'Front Loader Washer 21Kg F0P2CYV2E',
+    creative_slot: 'hero_carousel_slide_3',
+    image: '/images/hero/after_aug/F0P2CYV2Ev3_carousel.webp',
+    to: '/washing-machine-dryer/lg-21kg-front-loader-washer-f0p2cyv2e',
+    ariaLabel: 'Shop Front Loader Washer 21Kg F0P2CYV2E',
     // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
-    // buttonText: 'Shop now',
-  },
-{
-    id: 'hero-solardom-slide-2',
-    name: 'AO458H1X OVEN AUG PROMO',
-    creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/aug_promo/AO458H1X_AUGPROv3.webp',
-    to: '/built-in-appliance/ariston-71l-built-in-ventilated-oven-5-ao458h1x',
-    ariaLabel: 'Shop AO458H1X',
-    // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
     // buttonText: 'Shop now',
   },
 
@@ -191,21 +191,21 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-sunrisevie-top-right',
-    name: 'SUNRISEVIE UFESA 50 AUG PROMO',
+    id: 'hero-crt-bottom-right',
+    name: 'Whatsapp Customer Relationship Team',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/aug_promo/SUNRISEVIE_AUGPRO.webp',
-    to: '/small-appliance/ufesa-cordless-kettle-1-7l-sunrise-vie',
-    ariaLabel: 'Shop SUNRISEVIE Ufesa',
+    image: '/images/hero/after_aug/CRT_Web-Banner-2026-WEB-FORMAT-2.webp',
+    to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
+    ariaLabel: 'Whatsapp Customer Relationship Team',
     // buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-rnc7-bottom-right',
-    name: 'RNC7 Audio AUG PROMO',
-    creative_slot: 'hero_bottom_right',
-    image: '/images/hero/aug_promo/RNC7_AUGPROv2.webp',
-    to: '/audio/lg-xboom-1-body-3-way-5-speaker-rnc7',
-    ariaLabel: 'Shop RNC7 Audio',
+    id: 'hero-ac-servicing-top-right',
+    name: 'Air Conditioner Servicing',
+    creative_slot: 'hero_top_right',
+    image: '/images/hero/after_aug/AC-Technicien-AW-WEB.webp',
+    to: '/service-request',
+    ariaLabel: 'Air Conditioner Servicing In-Home Service',
     // buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }
