@@ -350,7 +350,7 @@ const activeTab = ref<'shop' | 'more'>('shop');
                 class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
                 @click="toggleMobileMenu(false)"
               >
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Service Support</span>
+                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Service Request</span>
               </NuxtLink>
             </div>
           </div>

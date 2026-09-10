@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import type { RoomDimensions } from '~/composables/useACCalculator';
 
+interface PlaceSuggestion {
+  id: string;
+  label: string;
+  lng: number;
+  lat: number;
+}
+
 const props = defineProps({
   modelOpen: { type: Boolean, default: false },
   currentProduct: { type: Object as PropType<any>, default: null }
@@ -8,7 +15,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close']);
 
-const { calculateBTU, extractProductBTU, findBestACCombination } = useACCalculator();
+const { calculateBTU, findBestACCombination } = useACCalculator();
 const { isAirConditioner } = useProductExtensions();
 
 // Form state
@@ -16,39 +23,140 @@ const step = ref<'input' | 'results'>('input');
 const dimensions = ref<RoomDimensions>({
   length: 10,
   width: 10,
-  height: 2,
+  height: 2.8,
   facingSunset: false,
-  ironRoof: false
+  ironRoof: false,
+  elevationMeters: null
 });
+
+// Address / elevation state
+const addressQuery = ref('');
+const selectedAddress = ref('');
+const placeSuggestions = ref<PlaceSuggestion[]>([]);
+const showSuggestions = ref(false);
+const isSearchingPlaces = ref(false);
+const isResolvingElevation = ref(false);
+const locationError = ref('');
+const resolvedRegion = ref('');
+const resolvedCoeff = ref<number | null>(null);
+let placesDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 
 // Results state
 const recommendation = ref<any>(null);
 const acCombination = ref<any>(null);
 const isLoadingProducts = ref(false);
 
-// Calculate cubic meters for display
 const cubicMeters = computed(() => {
   return (dimensions.value.length * dimensions.value.width * dimensions.value.height).toFixed(1);
 });
 
-// Handle form submission
+const canCalculate = computed(() => {
+  return (
+    dimensions.value.elevationMeters !== null &&
+    !isResolvingElevation.value &&
+    !locationError.value
+  );
+});
+
+const locationSummary = computed(() => {
+  if (dimensions.value.elevationMeters === null || !resolvedRegion.value) return '';
+  const elev = Math.round(dimensions.value.elevationMeters);
+  return `${selectedAddress.value} · ~${elev} m · ${resolvedRegion.value}`;
+});
+
+const clearLocation = () => {
+  dimensions.value.elevationMeters = null;
+  selectedAddress.value = '';
+  resolvedRegion.value = '';
+  resolvedCoeff.value = null;
+  locationError.value = '';
+};
+
+const searchPlaces = async (q: string) => {
+  if (q.trim().length < 2) {
+    placeSuggestions.value = [];
+    return;
+  }
+
+  isSearchingPlaces.value = true;
+  locationError.value = '';
+  try {
+    const data = await $fetch<{ places: PlaceSuggestion[] }>('/api/ac-calculator/places', {
+      query: { q: q.trim() }
+    });
+    placeSuggestions.value = data.places || [];
+    showSuggestions.value = placeSuggestions.value.length > 0;
+  } catch (error) {
+    console.error('Places search failed:', error);
+    placeSuggestions.value = [];
+    showSuggestions.value = false;
+  } finally {
+    isSearchingPlaces.value = false;
+  }
+};
+
+const onAddressInput = () => {
+  clearLocation();
+  if (placesDebounceTimer) clearTimeout(placesDebounceTimer);
+  placesDebounceTimer = setTimeout(() => {
+    searchPlaces(addressQuery.value);
+  }, 300);
+};
+
+const onAddressBlur = () => {
+  setTimeout(() => {
+    showSuggestions.value = false;
+  }, 200);
+};
+
+const selectPlace = async (place: PlaceSuggestion) => {
+  addressQuery.value = place.label;
+  selectedAddress.value = place.label;
+  placeSuggestions.value = [];
+  showSuggestions.value = false;
+  isResolvingElevation.value = true;
+  locationError.value = '';
+  dimensions.value.elevationMeters = null;
+  resolvedRegion.value = '';
+  resolvedCoeff.value = null;
+
+  try {
+    const data = await $fetch<{
+      elevationMeters: number;
+      coeff: number;
+      region: string;
+    }>('/api/ac-calculator/elevation', {
+      method: 'POST',
+      body: { lat: place.lat, lng: place.lng }
+    });
+
+    dimensions.value.elevationMeters = data.elevationMeters;
+    resolvedRegion.value = data.region;
+    resolvedCoeff.value = data.coeff;
+  } catch (error) {
+    console.error('Elevation resolve failed:', error);
+    locationError.value = 'Could not resolve elevation for this address. Please try another location.';
+    clearLocation();
+    addressQuery.value = place.label;
+  } finally {
+    isResolvingElevation.value = false;
+  }
+};
+
 const handleCalculate = async () => {
-  // Calculate BTU recommendation
+  if (!canCalculate.value) return;
+
   recommendation.value = calculateBTU(dimensions.value);
-  
-  // Fetch all air conditioner products
+
   isLoadingProducts.value = true;
   try {
     const { data } = await useAsyncGql('getProducts', {
       slug: ['menu-aircon', 'air-conditioner'],
       first: 100
     });
-    
+
     if (data.value?.products?.nodes) {
-      // Filter air conditioner products
       const allProducts = data.value.products.nodes.filter((p: any) => isAirConditioner(p));
-      
-      // Find best combination
       acCombination.value = findBestACCombination(allProducts, recommendation.value.requiredBTU);
     }
   } catch (error) {
@@ -56,28 +164,35 @@ const handleCalculate = async () => {
   } finally {
     isLoadingProducts.value = false;
   }
-  
-  // Move to results step
+
   step.value = 'results';
 };
 
-// Reset and go back to input
 const handleReset = () => {
   step.value = 'input';
   recommendation.value = null;
   acCombination.value = null;
+  addressQuery.value = '';
+  placeSuggestions.value = [];
+  showSuggestions.value = false;
+  clearLocation();
+  dimensions.value = {
+    length: 10,
+    width: 10,
+    height: 2.8,
+    facingSunset: false,
+    ironRoof: false,
+    elevationMeters: null
+  };
 };
 
-// Close modal
 const handleClose = () => {
   emit('close');
-  // Reset after transition
   setTimeout(() => {
     handleReset();
   }, 300);
 };
 
-// Format BTU for display
 const formatBTU = (btu: number) => {
   if (!btu || btu === 0) return '0 BTU|Hr';
   return `${btu.toLocaleString()} BTU|Hr`;
@@ -85,10 +200,8 @@ const formatBTU = (btu: number) => {
 
 const getProductModel = (product: any) => product?.sku || null;
 
-// Generate product URL helper
 const { generateProductUrl } = useHelpers();
 
-// Format price from raw value with Rs prefix
 const formatPrice = (product: any) => {
   const rawPrice = product.rawSalePrice || product.rawRegularPrice;
   if (!rawPrice) return '';
@@ -96,12 +209,15 @@ const formatPrice = (product: any) => {
   return `Rs ${num.toLocaleString()}`;
 };
 
-// Format regular price specifically
 const formatRegularPrice = (product: any) => {
   if (!product.rawRegularPrice) return '';
   const num = parseFloat(product.rawRegularPrice);
   return `Rs ${num.toLocaleString()}`;
 };
+
+onBeforeUnmount(() => {
+  if (placesDebounceTimer) clearTimeout(placesDebounceTimer);
+});
 </script>
 
 <template>
@@ -142,9 +258,8 @@ const formatRegularPrice = (product: any) => {
                 <!-- Room Size Calculator -->
                 <div class="mb-6">
                   <h3 class="text-lg font-semibold mb-4">What is your Room Size?</h3>
-                  
+
                   <div class="grid grid-cols-3 gap-4 mb-4">
-                    <!-- Length -->
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
                         L <span class="text-gray-400">[m]</span>
@@ -159,7 +274,6 @@ const formatRegularPrice = (product: any) => {
                       />
                     </div>
 
-                    <!-- Width -->
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
                         W <span class="text-gray-400">[m]</span>
@@ -174,7 +288,6 @@ const formatRegularPrice = (product: any) => {
                       />
                     </div>
 
-                    <!-- Height -->
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
                         H <span class="text-gray-400">[m]</span>
@@ -190,9 +303,46 @@ const formatRegularPrice = (product: any) => {
                     </div>
                   </div>
 
-                  <!-- Cubic Meters Display -->
                   <div class="text-center text-sm text-gray-600 mb-4">
                     Room Volume: <span class="font-semibold text-primary">{{ cubicMeters }} m³</span>
+                  </div>
+
+                  <!-- Room location (Mapbox autocomplete) -->
+                  <div class="mb-4 relative">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                      Room location <span class="text-gray-400">(Mauritius)</span>
+                    </label>
+                    <input
+                      v-model="addressQuery"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="Start typing street or town…"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                      @input="onAddressInput"
+                      @focus="showSuggestions = placeSuggestions.length > 0"
+                      @blur="onAddressBlur"
+                    />
+
+                    <ul
+                      v-if="showSuggestions && placeSuggestions.length"
+                      class="absolute z-20 left-0 right-0 mt-1 max-h-48 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg"
+                    >
+                      <li
+                        v-for="place in placeSuggestions"
+                        :key="place.id"
+                        class="px-3 py-2 text-sm text-gray-800 cursor-pointer hover:bg-gray-50"
+                        @mousedown.prevent="selectPlace(place)"
+                      >
+                        {{ place.label }}
+                      </li>
+                    </ul>
+
+                    <p v-if="isSearchingPlaces" class="text-xs text-gray-500 mt-2">Searching addresses…</p>
+                    <p v-else-if="isResolvingElevation" class="text-xs text-gray-500 mt-2">Resolving elevation…</p>
+                    <p v-else-if="locationSummary" class="text-xs text-primary font-medium mt-2">{{ locationSummary }}</p>
+                    <p v-else-if="locationError" class="text-xs text-red-600 mt-2">{{ locationError }}</p>
+                    <p v-else class="text-xs text-gray-500 mt-2">Select an address so we can apply the correct altitude coefficient.</p>
                   </div>
 
                   <!-- Environmental Factors -->
@@ -220,13 +370,15 @@ const formatRegularPrice = (product: any) => {
                 <!-- Disclaimer -->
                 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
                   <p class="text-xs text-gray-600">
-                    For multi-storeys & apartments, we recommend a survey to assess site conditions and accessibility, to determine whether or not the installation of the Outdoor Unit is in compliance with syndic Terms of Reference [aka "Cahier des Charges"]                  </p>
+                    For multi-storeys & apartments, we recommend a survey to assess site conditions and accessibility, to determine whether or not the installation of the Outdoor Unit is in compliance with syndic Terms of Reference [aka "Cahier des Charges"]
+                  </p>
                 </div>
 
                 <!-- Calculate Button -->
                 <button
                   type="submit"
-                  class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200"
+                  :disabled="!canCalculate"
+                  class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Calculate Recommended Cooling Capacity
                 </button>
@@ -240,6 +392,11 @@ const formatRegularPrice = (product: any) => {
                 <p class="text-sm opacity-90 mb-2">Recommended Cooling Capacity</p>
                 <p class="text-4xl font-bold mb-1">{{ formatBTU(recommendation.requiredBTU) }}</p>
                 <p class="text-xs opacity-75">Based on {{ cubicMeters }} m³ room volume</p>
+                <p v-if="recommendation.region" class="text-xs opacity-75 mt-2">
+                  {{ recommendation.region }}
+                  · ~{{ Math.round(recommendation.elevationMeters) }} m
+                  · coeff {{ recommendation.coeff }}
+                </p>
               </div>
 
               <!-- Loading State -->
@@ -265,7 +422,6 @@ const formatRegularPrice = (product: any) => {
                         class="block border border-gray-200 rounded-lg p-4 hover:border-primary hover:shadow-md transition-all duration-200"
                       >
                         <div class="flex items-center gap-4">
-                          <!-- Product Image -->
                           <div class="w-20 h-20 flex-shrink-0">
                             <NuxtImg
                               v-if="product.image?.sourceUrl"
@@ -276,29 +432,27 @@ const formatRegularPrice = (product: any) => {
                             />
                           </div>
 
-                          <!-- Product Info -->
                           <div class="flex-1 min-w-0">
                             <h4 class="font-semibold text-gray-900 mb-1 line-clamp-2">{{ product.name }}</h4>
                             <p v-if="getProductModel(product)" class="text-xs text-gray-500 uppercase font-bold mb-2">MODEL {{ getProductModel(product) }}</p>
                             <div class="flex items-center gap-2 flex-wrap">
-                              <p 
-                                class="text-lg font-bold" 
+                              <p
+                                class="text-lg font-bold"
                                 :class="product.salePrice ? 'text-primary' : 'text-gray-800'"
                               >{{ formatPrice(product) }}</p>
-                              <span 
-                                v-if="product.salePrice" 
+                              <span
+                                v-if="product.salePrice"
                                 class="text-xs font-semibold bg-primary text-white px-2 py-0.5 rounded"
                               >
                                 Promo
                               </span>
                             </div>
-                            <p 
-                              v-if="product.salePrice && product.regularPrice" 
+                            <p
+                              v-if="product.salePrice && product.regularPrice"
                               class="text-xs text-gray-500 line-through mt-1"
                             >{{ formatRegularPrice(product) }}</p>
                           </div>
 
-                          <!-- Arrow -->
                           <div class="flex-shrink-0">
                             <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -318,14 +472,12 @@ const formatRegularPrice = (product: any) => {
                       Your room requires multiple AC units for optimal cooling
                     </p>
 
-                    <!-- BTU Category Groups -->
                     <div class="space-y-6 mb-6">
                       <div
                         v-for="(unit, unitIndex) in acCombination.units"
                         :key="unitIndex"
                         class="border border-gray-300 rounded-lg p-4 bg-gray-50"
                       >
-                        <!-- Category Header -->
                         <div class="flex items-center gap-3 mb-4 pb-3 border-b border-gray-200">
                           <div class="flex-shrink-0 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg">
                             {{ unit.count }}×
@@ -336,7 +488,6 @@ const formatRegularPrice = (product: any) => {
                           </div>
                         </div>
 
-                        <!-- Product Options -->
                         <div class="space-y-3">
                           <NuxtLink
                             v-for="product in unit.products"
@@ -345,7 +496,6 @@ const formatRegularPrice = (product: any) => {
                             class="block border border-gray-200 bg-white rounded-lg p-3 hover:border-primary hover:shadow-md transition-all duration-200"
                           >
                             <div class="flex items-center gap-3">
-                              <!-- Product Image -->
                               <div class="w-16 h-16 flex-shrink-0">
                                 <NuxtImg
                                   v-if="product.image?.sourceUrl"
@@ -356,29 +506,27 @@ const formatRegularPrice = (product: any) => {
                                 />
                               </div>
 
-                              <!-- Product Info -->
                               <div class="flex-1 min-w-0">
                                 <h4 class="font-semibold text-gray-900 text-sm line-clamp-2">{{ product.name }}</h4>
                                 <p v-if="getProductModel(product)" class="text-xs text-gray-500 uppercase font-bold">MODEL {{ getProductModel(product) }}</p>
                                 <div class="flex items-center gap-2 flex-wrap mt-1">
-                                  <p 
-                                    class="text-sm font-bold" 
+                                  <p
+                                    class="text-sm font-bold"
                                     :class="product.salePrice ? 'text-primary' : 'text-gray-800'"
                                   >{{ formatPrice(product) }}</p>
-                                  <span 
-                                    v-if="product.salePrice" 
+                                  <span
+                                    v-if="product.salePrice"
                                     class="text-xs font-semibold bg-primary text-white px-1.5 py-0.5 rounded"
                                   >
                                     Promo
                                   </span>
                                 </div>
-                                <p 
-                                  v-if="product.salePrice && product.regularPrice" 
+                                <p
+                                  v-if="product.salePrice && product.regularPrice"
                                   class="text-xs text-gray-500 line-through mt-0.5"
                                 >{{ formatRegularPrice(product) }}</p>
                               </div>
 
-                              <!-- Arrow -->
                               <div class="flex-shrink-0">
                                 <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -390,7 +538,6 @@ const formatRegularPrice = (product: any) => {
                       </div>
                     </div>
 
-                    <!-- Total BTU Summary -->
                     <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
                       <div class="flex justify-between items-center">
                         <span class="font-semibold text-gray-700">Total:</span>
@@ -452,4 +599,3 @@ const formatRegularPrice = (product: any) => {
   transform: scale(0.9);
 }
 </style>
-

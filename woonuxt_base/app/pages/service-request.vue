@@ -771,7 +771,7 @@ if (import.meta.client) {
                     <div class="mt-5 p-3 bg-blue-50 rounded-md">
                       <p class="text-sm text-blue-800">
                         <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
-                        <strong>Note:</strong> Our team will contact you to arrange aircon servicing.
+                        <strong>Note:</strong> Our team will contact you to arrange the aircon servicing.
                       </p>
                     </div>
                   </template>

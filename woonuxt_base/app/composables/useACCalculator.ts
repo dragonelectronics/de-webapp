@@ -1,6 +1,7 @@
 /**
  * Composable for Air Conditioner BTU calculations
- * Calculates recommended BTU based on room dimensions and environmental factors
+ * Engineer formula: L(m) × W(m) × H(m) × elevationCoeff × heatLoadFactor
+ * Plus optional +12% for sunset / iron roof
  */
 
 export interface RoomDimensions {
@@ -9,45 +10,62 @@ export interface RoomDimensions {
   height: number;
   facingSunset: boolean;
   ironRoof: boolean;
+  elevationMeters: number | null;
 }
 
 export interface BTURecommendation {
   requiredBTU: number;
   cubicMeters: number;
   multiplier: number;
+  coeff: number;
+  region: string;
+  elevationMeters: number;
+}
+
+/** Derived from engineer sheet: 76770 / (10 × 10 × 2.8 × 0.225) */
+export const HEAT_LOAD_FACTOR = 76770 / (10 * 10 * 2.8 * 0.225);
+
+/**
+ * Elevation band → engineer coefficient
+ * >600 → 0.22 (Vacoas), 200–600 → 0.225 (R.Hill), <200 → 0.23 (P.L + Coastal)
+ */
+export function getElevationCoeff(elevationMeters: number): number {
+  if (elevationMeters > 600) return 0.22;
+  if (elevationMeters >= 200) return 0.225;
+  return 0.23;
+}
+
+export function getElevationRegion(elevationMeters: number): string {
+  if (elevationMeters > 600) return 'Vacoas';
+  if (elevationMeters >= 200) return 'R.Hill';
+  return 'P.L + Coastal';
 }
 
 export function useACCalculator() {
-  const METRES_TO_FEET = 3.28084;
-
-  /**
-   * Convert metres to feet, limited to 2 decimal places
-   */
-  function metresToFeet(m: number): number {
-    return parseFloat((m * METRES_TO_FEET).toFixed(2));
-  }
-
   /**
    * Calculate required BTU for a room
-   * Formula: L(ft) × W(ft) × H(ft) × 7
-   * If room facing sunset: add 12%
-   * If iron roof: add 12%
+   * Formula: L(m) × W(m) × H(m) × coeff × HEAT_LOAD_FACTOR
+   * If room facing sunset: × 1.12
+   * If iron roof: × 1.12
    */
   function calculateBTU(dimensions: RoomDimensions): BTURecommendation {
-    const { length, width, height, facingSunset, ironRoof } = dimensions;
+    const { length, width, height, facingSunset, ironRoof, elevationMeters } = dimensions;
 
-    const lengthFt = metresToFeet(length);
-    const widthFt = metresToFeet(width);
-    const heightFt = metresToFeet(height);
+    if (elevationMeters === null || Number.isNaN(elevationMeters)) {
+      throw new Error('Room elevation is required to calculate BTU');
+    }
 
-    let btu = lengthFt * widthFt * heightFt * 7;
+    const coeff = getElevationCoeff(elevationMeters);
+    const region = getElevationRegion(elevationMeters);
+
+    let btu = length * width * height * coeff * HEAT_LOAD_FACTOR;
 
     if (facingSunset) btu *= 1.12;
     if (ironRoof) btu *= 1.12;
 
     const requiredBTU = Math.round(btu);
-
     const cubicMeters = length * width * height;
+
     let multiplier = 1.0;
     if (facingSunset) multiplier *= 1.12;
     if (ironRoof) multiplier *= 1.12;
@@ -55,7 +73,10 @@ export function useACCalculator() {
     return {
       requiredBTU,
       cubicMeters,
-      multiplier
+      multiplier,
+      coeff,
+      region,
+      elevationMeters
     };
   }
 
@@ -64,12 +85,11 @@ export function useACCalculator() {
    * Checks metaData for _aircon_btu or aircon_btu field only
    */
   function extractProductBTU(product: any): number | null {
-    // Try to get from metaData
     if (product.metaData) {
-      const btuMeta = product.metaData.find((meta: any) => 
+      const btuMeta = product.metaData.find((meta: any) =>
         meta.key === '_aircon_btu' || meta.key === 'aircon_btu'
       );
-      
+
       if (btuMeta?.value) {
         const btuValue = parseInt(btuMeta.value);
         if (!isNaN(btuValue)) {
@@ -109,9 +129,8 @@ export function useACCalculator() {
     totalBTU: number;
     units: Array<{ products: any[]; count: number; btu: number }>;
   } | null {
-    // Group ALL products by BTU capacity
     const productsByBTU = new Map<number, any[]>();
-    
+
     products.forEach(product => {
       const btu = extractProductBTU(product);
       if (btu) {
@@ -122,14 +141,12 @@ export function useACCalculator() {
       }
     });
 
-    const availableBTUs = Array.from(productsByBTU.keys()).sort((a, b) => b - a); // Sort descending
+    const availableBTUs = Array.from(productsByBTU.keys()).sort((a, b) => b - a);
 
     if (availableBTUs.length === 0) return null;
 
-    // Check if a single unit is sufficient - find the smallest BTU that meets requirement
     const suitableBTUs = availableBTUs.filter(btu => btu >= requiredBTU);
     if (suitableBTUs.length > 0) {
-      // Get the smallest suitable BTU (most efficient match)
       const bestBTU = Math.min(...suitableBTUs);
       return {
         isSingleUnit: true,
@@ -142,26 +159,22 @@ export function useACCalculator() {
       };
     }
 
-    // Need multiple units - find best combination
-    // Try combinations up to 5 units of each type
     let bestCombo: any = null;
-
-    // Get the 3 largest capacities (typically 24K, 18K, 12K)
     const capacities = availableBTUs.slice(0, 3);
-    
+
     for (let i = 0; i <= 5; i++) {
       for (let j = 0; j <= 5; j++) {
         for (let k = 0; k <= 5; k++) {
-          const totalBTU = 
-            (capacities[0] || 0) * i + 
-            (capacities[1] || 0) * j + 
+          const totalBTU =
+            (capacities[0] || 0) * i +
+            (capacities[1] || 0) * j +
             (capacities[2] || 0) * k;
-          
+
           if (totalBTU >= requiredBTU && totalBTU !== 0) {
             const totalUnits = i + j + k;
-            
-            if (!bestCombo || 
-                totalBTU < bestCombo.totalBTU || 
+
+            if (!bestCombo ||
+                totalBTU < bestCombo.totalBTU ||
                 (totalBTU === bestCombo.totalBTU && totalUnits < bestCombo.totalUnits)) {
               bestCombo = {
                 totalBTU,
@@ -176,7 +189,6 @@ export function useACCalculator() {
 
     if (!bestCombo) return null;
 
-    // Build units array with ALL products for each BTU capacity
     const units = [];
     capacities.forEach((btu, index) => {
       const count = bestCombo.counts[index];
@@ -201,7 +213,8 @@ export function useACCalculator() {
     extractProductBTU,
     matchesBTURequirement,
     filterProductsByBTU,
-    findBestACCombination
+    findBestACCombination,
+    getElevationCoeff,
+    getElevationRegion
   };
 }
-
