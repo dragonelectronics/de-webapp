@@ -10,7 +10,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: 'Query must be at least 2 characters' })
   }
 
-  const token = process.env.MAPBOX_TOKEN
+  const config = useRuntimeConfig(event)
+  const token = (config.public.MAPBOX_TOKEN as string) || process.env.MAPBOX_TOKEN || ''
   if (!token) {
     throw createError({ statusCode: 500, message: 'MAPBOX_TOKEN is not configured' })
   }
