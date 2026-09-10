@@ -18,27 +18,43 @@ useHead({
 const { customer } = useAuth()
 
 // Booking type & step state
-const bookingType = ref<'appointment' | 'collection' | null>(null)
+const bookingType = ref<'appointment' | 'collection' | 'servicing' | null>(null)
 const currentStep = ref(1)
-const totalSteps = computed(() => bookingType.value === 'appointment' ? 2 : 3)
+const totalSteps = computed(() => {
+  if (bookingType.value === 'servicing') return 1
+  if (bookingType.value === 'appointment') return 2
+  return 3
+})
 
-const stepLabels = computed(() =>
-  bookingType.value === 'appointment'
-    ? ['Contact Details', 'Product Info']
-    : ['Contact Details', 'Product Info', 'Issue & Attachments']
-)
+const stepLabels = computed(() => {
+  if (bookingType.value === 'servicing') return ['Contact Details']
+  if (bookingType.value === 'appointment') return ['Contact Details', 'Product Info']
+  return ['Contact Details', 'Product Info', 'Issue & Attachments']
+})
 
-const stepTitles = computed(() =>
-  bookingType.value === 'appointment'
-    ? ['Contact Details', 'Product Information']
-    : ['Contact Details', 'Product Information', 'Issue Description']
-)
+const stepTitles = computed(() => {
+  if (bookingType.value === 'servicing') return ['Request Aircon Servicing']
+  if (bookingType.value === 'appointment') return ['Contact Details', 'Product Information']
+  return ['Contact Details', 'Product Information', 'Issue Description']
+})
 
-const stepIcons = computed(() =>
-  bookingType.value === 'appointment'
-    ? ['ion:person', 'ion:cube']
-    : ['ion:person', 'ion:cube', 'ion:alert-circle']
-)
+const stepIcons = computed(() => {
+  if (bookingType.value === 'servicing') return ['ion:snow']
+  if (bookingType.value === 'appointment') return ['ion:person', 'ion:cube']
+  return ['ion:person', 'ion:cube', 'ion:alert-circle']
+})
+
+const bookingTypeLabel = computed(() => {
+  if (bookingType.value === 'appointment') return 'Carry-In Service'
+  if (bookingType.value === 'servicing') return 'Aircon Servicing'
+  return 'In-home Service'
+})
+
+const bookingTypeIcon = computed(() => {
+  if (bookingType.value === 'appointment') return 'ion:storefront'
+  if (bookingType.value === 'servicing') return 'ion:snow'
+  return 'ion:home'
+})
 
 // All product types
 const allProductTypes = [
@@ -158,6 +174,7 @@ const isStep3Valid = computed(() =>
 )
 
 const isFormValid = computed(() => {
+  if (bookingType.value === 'servicing') return isStep1Valid.value
   if (bookingType.value === 'appointment') return isStep1Valid.value && isStep2Valid.value
   return isStep1Valid.value && isStep2Valid.value && isStep3Valid.value
 })
@@ -200,11 +217,12 @@ const scrollToBookingSection = () => {
   })
 }
 
-const selectBookingType = (type: 'appointment' | 'collection') => {
+const selectBookingType = (type: 'appointment' | 'collection' | 'servicing') => {
   bookingType.value = type
   currentStep.value = 1
   form.productType = ''
   form.productTypeOther = ''
+  form.faultDescription = ''
   scrollToBookingSection()
 }
 
@@ -390,15 +408,20 @@ const handleSubmit = async () => {
     payload.append('email', form.email)
     payload.append('phoneNumber', form.phoneNumber)
     payload.append('requestType', bookingType.value || '')
-    payload.append('productType', productTypeDisplay)
-    payload.append('model', form.model)
-    if (form.alternativePhone.trim()) payload.append('alternativePhone', form.alternativePhone)
-    if (form.serialNumber.trim()) payload.append('serialNumber', form.serialNumber)
-    if (form.dateOfPurchase) payload.append('dateOfPurchase', form.dateOfPurchase)
-    if (form.address.trim()) payload.append('address', form.address)
-    if (form.locationPin.trim()) payload.append('locationPin', form.locationPin)
-    if (form.faultDescription.trim()) payload.append('faultDescription', form.faultDescription)
-    if (form.errorCode.trim()) payload.append('errorCode', form.errorCode)
+
+    if (bookingType.value === 'servicing') {
+      if (form.faultDescription.trim()) payload.append('faultDescription', form.faultDescription)
+    } else {
+      payload.append('productType', productTypeDisplay)
+      payload.append('model', form.model)
+      if (form.alternativePhone.trim()) payload.append('alternativePhone', form.alternativePhone)
+      if (form.serialNumber.trim()) payload.append('serialNumber', form.serialNumber)
+      if (form.dateOfPurchase) payload.append('dateOfPurchase', form.dateOfPurchase)
+      if (form.address.trim()) payload.append('address', form.address)
+      if (form.locationPin.trim()) payload.append('locationPin', form.locationPin)
+      if (form.faultDescription.trim()) payload.append('faultDescription', form.faultDescription)
+      if (form.errorCode.trim()) payload.append('errorCode', form.errorCode)
+    }
 
     if (bookingType.value === 'collection') {
       for (const file of labelFiles.value) {
@@ -427,9 +450,11 @@ const handleSubmit = async () => {
     }
 
     submitMessage.value =
-      bookingType.value === 'appointment'
-        ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
-        : 'Thank you for contacting Dragon Electronics Service Centre.  Your request for In-Home Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+      bookingType.value === 'servicing'
+        ? 'Thank you for contacting Dragon Electronics Service Centre. Your aircon servicing request has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+        : bookingType.value === 'appointment'
+          ? 'Thank you for contacting Dragon Electronics Service Centre.  Your request for Carry-in Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
+          : 'Thank you for contacting Dragon Electronics Service Centre.  Your request for In-Home Service has been submitted. One of our representatives will get in touch with you at the earliest convenience.'
 
     // Reset form
     form.firstName = customer.value?.firstName || ''
@@ -539,7 +564,7 @@ if (import.meta.client) {
               <p class="text-gray-500 text-sm md:text-base">Select the service type that best suits your needs</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
 
               <!-- Carry-In Service Card -->
               <button
@@ -581,6 +606,26 @@ if (import.meta.client) {
                 </div>
               </button>
 
+              <!-- Aircon Servicing Card -->
+              <button
+                @click="selectBookingType('servicing')"
+                class="group text-left p-6 md:p-8 border-2 border-gray-200 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-200 bg-white"
+              >
+                <div class="flex items-start gap-4">
+                  <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Icon name="ion:snow" class="w-6 h-6 text-primary" />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">Aircon Servicing</h3>
+                    <p class="text-sm text-gray-500">Request routine aircon servicing. Leave your details and our team will contact you.</p>
+                  </div>
+                </div>
+                <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
+                  <span>Request Servicing</span>
+                  <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </button>
+
             </div>
           </div>
 
@@ -590,8 +635,8 @@ if (import.meta.client) {
             <!-- Booking Type Badge + Change Link -->
             <div class="flex items-center justify-between mb-6">
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary">
-                <Icon :name="bookingType === 'appointment' ? 'ion:storefront' : 'ion:home'" class="w-4 h-4" />
-                {{ bookingType === 'appointment' ? 'Carry-In Service' : 'In-home Service' }}
+                <Icon :name="bookingTypeIcon" class="w-4 h-4" />
+                {{ bookingTypeLabel }}
               </span>
               <button
                 @click="resetBookingType"
@@ -602,8 +647,8 @@ if (import.meta.client) {
               </button>
             </div>
 
-            <!-- Step Indicator -->
-            <div class="flex items-center mb-8">
+            <!-- Step Indicator (multi-step only) -->
+            <div v-if="totalSteps > 1" class="flex items-center mb-8">
               <template v-for="step in totalSteps" :key="step">
                 <div class="flex items-center gap-2">
                   <div
@@ -649,7 +694,10 @@ if (import.meta.client) {
                   <h2 class="text-base font-semibold">
                     {{ stepTitles[currentStep - 1] }}
                   </h2>
-                  <p class="text-xs text-gray-500 mt-0.5">Step {{ currentStep }} of {{ totalSteps }} — Required fields marked *</p>
+                  <p class="text-xs text-gray-500 mt-0.5">
+                    <template v-if="totalSteps > 1">Step {{ currentStep }} of {{ totalSteps }} — </template>
+                    Required fields marked *
+                  </p>
                 </div>
               </div>
 
@@ -708,7 +756,27 @@ if (import.meta.client) {
                     </div>
                   </div>
 
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                  <!-- Aircon servicing: optional note only -->
+                  <template v-if="bookingType === 'servicing'">
+                    <div class="mt-4">
+                      <label for="servicingNote" class="block text-sm font-medium mb-1">Note</label>
+                      <textarea
+                        id="servicingNote"
+                        v-model="form.faultDescription"
+                        placeholder="Any details you'd like us to know (optional)"
+                        rows="3"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
+                      />
+                    </div>
+                    <div class="mt-5 p-3 bg-blue-50 rounded-md">
+                      <p class="text-sm text-blue-800">
+                        <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
+                        <strong>Note:</strong> Our team will contact you to arrange aircon servicing.
+                      </p>
+                    </div>
+                  </template>
+
+                  <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                     <div>
                       <label for="alternativePhone" class="block text-sm font-medium mb-1">{{ $t('messages.form.homePhone') }}</label>
                       <input
@@ -1025,7 +1093,10 @@ if (import.meta.client) {
                     />
                   </div>
                   <p class="text-xs text-center text-gray-600">{{ submitActionLabel }}</p>
-                  <p class="text-xs text-center text-amber-800 bg-amber-50 rounded-md px-3 py-2 border border-amber-100">
+                  <p
+                    v-if="bookingType === 'collection'"
+                    class="text-xs text-center text-amber-800 bg-amber-50 rounded-md px-3 py-2 border border-amber-100"
+                  >
                     Do not close this tab until the upload finishes — large files can take several minutes.
                   </p>
                 </div>
