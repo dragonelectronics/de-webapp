@@ -16,9 +16,14 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, message: 'MAPBOX_TOKEN is not configured' })
   }
 
+  // Bias + hard-bound to Mauritius so street queries don't drift to distant towns
+  const proximity = '57.5522,-20.3484'
+  const bbox = '56.8,-20.55,57.85,-19.95'
+
   const url =
     `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(q)}.json` +
-    `?autocomplete=true&country=mu&types=address,place,locality&limit=5&access_token=${token}`
+    `?autocomplete=true&country=mu&types=address,neighborhood,locality,place` +
+    `&proximity=${proximity}&bbox=${bbox}&limit=5&access_token=${token}`
 
   try {
     const response = await $fetch<{

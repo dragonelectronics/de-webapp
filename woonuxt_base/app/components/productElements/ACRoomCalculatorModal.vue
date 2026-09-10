@@ -58,12 +58,6 @@ const canCalculate = computed(() => {
   );
 });
 
-const locationSummary = computed(() => {
-  if (dimensions.value.elevationMeters === null || !resolvedRegion.value) return '';
-  const elev = Math.round(dimensions.value.elevationMeters);
-  return `${selectedAddress.value} · ~${elev} m · ${resolvedRegion.value}`;
-});
-
 const clearLocation = () => {
   dimensions.value.elevationMeters = null;
   selectedAddress.value = '';
@@ -318,13 +312,13 @@ onBeforeUnmount(() => {
                   <!-- Room location (Mapbox autocomplete) -->
                   <div class="mb-4 relative">
                     <label class="block text-sm font-medium text-gray-700 mb-2">
-                      Room location <span class="text-gray-400">(Mauritius)</span>
+                      Room location
                     </label>
                     <input
                       v-model="addressQuery"
                       type="text"
                       autocomplete="off"
-                      placeholder="Start typing street or town…"
+                      placeholder="start typing town or street"
                       required
                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                       @input="onAddressInput"
@@ -346,11 +340,8 @@ onBeforeUnmount(() => {
                       </li>
                     </ul>
 
-                    <p v-if="isSearchingPlaces" class="text-xs text-gray-500 mt-2">Searching addresses…</p>
-                    <p v-else-if="isResolvingElevation" class="text-xs text-gray-500 mt-2">Resolving elevation…</p>
-                    <p v-else-if="locationSummary" class="text-xs text-primary font-medium mt-2">{{ locationSummary }}</p>
-                    <p v-else-if="locationError" class="text-xs text-red-600 mt-2">{{ locationError }}</p>
-                    <p v-else class="text-xs text-gray-500 mt-2">Select an address so we can apply the correct altitude coefficient.</p>
+                    <p v-if="locationError" class="text-xs text-red-600 mt-2">{{ locationError }}</p>
+                    <p v-else class="text-xs text-gray-500 mt-2">Select an address as we need elevation data (sea-level) for better precision</p>
                   </div>
 
                   <!-- Environmental Factors -->
@@ -400,11 +391,6 @@ onBeforeUnmount(() => {
                 <p class="text-sm opacity-90 mb-2">Recommended Cooling Capacity</p>
                 <p class="text-4xl font-bold mb-1">{{ formatBTU(recommendation.requiredBTU) }}</p>
                 <p class="text-xs opacity-75">Based on {{ cubicMeters }} m³ room volume</p>
-                <p v-if="recommendation.region" class="text-xs opacity-75 mt-2">
-                  {{ recommendation.region }}
-                  · ~{{ Math.round(recommendation.elevationMeters) }} m
-                  · coeff {{ recommendation.coeff }}
-                </p>
               </div>
 
               <!-- Loading State -->
