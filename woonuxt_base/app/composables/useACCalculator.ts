@@ -57,18 +57,35 @@ export function useACCalculator() {
 
     const coeff = getElevationCoeff(elevationMeters);
     const region = getElevationRegion(elevationMeters);
+    const cubicMeters = length * width * height;
+    const baseBtu = cubicMeters * coeff * HEAT_LOAD_FACTOR;
 
-    let btu = length * width * height * coeff * HEAT_LOAD_FACTOR;
-
+    let btu = baseBtu;
     if (facingSunset) btu *= 1.12;
     if (ironRoof) btu *= 1.12;
 
     const requiredBTU = Math.round(btu);
-    const cubicMeters = length * width * height;
 
     let multiplier = 1.0;
     if (facingSunset) multiplier *= 1.12;
     if (ironRoof) multiplier *= 1.12;
+
+    console.log('[AC Calculator] calculation', {
+      length,
+      width,
+      height,
+      cubicMeters,
+      elevationMeters,
+      region,
+      coeff,
+      heatLoadFactor: HEAT_LOAD_FACTOR,
+      baseBtu,
+      facingSunset,
+      ironRoof,
+      multiplier,
+      btuBeforeRound: btu,
+      requiredBTU
+    });
 
     return {
       requiredBTU,

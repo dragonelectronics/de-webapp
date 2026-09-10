@@ -130,6 +130,15 @@ const selectPlace = async (place: PlaceSuggestion) => {
       body: { lat: place.lat, lng: place.lng }
     });
 
+    console.log('[AC Calculator] elevation', {
+      address: place.label,
+      lat: place.lat,
+      lng: place.lng,
+      elevationMeters: data.elevationMeters,
+      coeff: data.coeff,
+      region: data.region
+    });
+
     dimensions.value.elevationMeters = data.elevationMeters;
     resolvedRegion.value = data.region;
     resolvedCoeff.value = data.coeff;
