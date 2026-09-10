@@ -1,6 +1,6 @@
 /**
  * Resolve elevation + engineer coeff/region for a lat/lng
- * POST /api/ac-calculator/elevation  { lat, lng }
+ * GET /api/ac-calculator/elevation?lat=&lng=
  */
 
 function getElevationCoeff(elevationMeters: number): number {
@@ -16,9 +16,9 @@ function getElevationRegion(elevationMeters: number): string {
 }
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<{ lat?: number; lng?: number }>(event)
-  const lat = Number(body?.lat)
-  const lng = Number(body?.lng)
+  const query = getQuery(event)
+  const lat = Number(query.lat)
+  const lng = Number(query.lng)
 
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
     throw createError({ statusCode: 400, message: 'lat and lng are required' })

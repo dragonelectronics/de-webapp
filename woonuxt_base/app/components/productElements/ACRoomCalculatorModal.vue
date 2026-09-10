@@ -126,8 +126,7 @@ const selectPlace = async (place: PlaceSuggestion) => {
       coeff: number;
       region: string;
     }>('/api/ac-calculator/elevation', {
-      method: 'POST',
-      body: { lat: place.lat, lng: place.lng }
+      query: { lat: place.lat, lng: place.lng }
     });
 
     console.log('[AC Calculator] elevation', {
