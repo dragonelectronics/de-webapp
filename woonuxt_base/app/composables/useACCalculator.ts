@@ -27,16 +27,16 @@ export const HEAT_LOAD_FACTOR = 76770 / (10 * 10 * 2.8 * 0.225);
 
 /**
  * Elevation band → engineer coefficient
- * >600 → 0.22 (Vacoas), 200–600 → 0.225 (R.Hill), <200 → 0.23 (P.L + Coastal)
+ * >400 → 0.22 (Vacoas), 200–400 → 0.225 (R.Hill), <200 → 0.23 (P.L + Coastal)
  */
 export function getElevationCoeff(elevationMeters: number): number {
-  if (elevationMeters > 600) return 0.22;
+  if (elevationMeters > 400) return 0.22;
   if (elevationMeters >= 200) return 0.225;
   return 0.23;
 }
 
 export function getElevationRegion(elevationMeters: number): string {
-  if (elevationMeters > 600) return 'Vacoas';
+  if (elevationMeters > 400) return 'Vacoas';
   if (elevationMeters >= 200) return 'R.Hill';
   return 'P.L + Coastal';
 }

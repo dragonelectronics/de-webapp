@@ -4,13 +4,13 @@
  */
 
 function getElevationCoeff(elevationMeters: number): number {
-  if (elevationMeters > 600) return 0.22
+  if (elevationMeters > 400) return 0.22
   if (elevationMeters >= 200) return 0.225
   return 0.23
 }
 
 function getElevationRegion(elevationMeters: number): string {
-  if (elevationMeters > 600) return 'Vacoas'
+  if (elevationMeters > 400) return 'Vacoas'
   if (elevationMeters >= 200) return 'R.Hill'
   return 'P.L + Coastal'
 }
