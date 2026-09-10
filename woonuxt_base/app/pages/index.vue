@@ -150,15 +150,15 @@ useHead({
     <div class="container">
       <NuxtLink to="/refrigerator-freezer/lg-instaview-french-door-door-in-door-850l-net-capacity-4-door-refrigerator-gc-x31ffcrb" class="block mb-10">
         <img
-          src="/images/hero/after_aug/GC-X31FFCRBv2.webp"
-          alt="F0P2CYV2E Washer 23 Kg Promotional Banner"
+          src="/images/hero/after_aug/GC-X31FFCRBv4.webp"
+          alt="GC-X31FFCRB InstaView™ French Door [Door-in-Door™] 4 Door Refrigerator 850L Net Capacity"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/after_aug/GC-X31FFCRBmobv3.webp"
-          alt="F0P2CYV2E Washer 23 Kg Promotional Banner"
+          src="/images/hero/after_aug/GC-X31FFCRBmobv4.webp"
+          alt="GC-X31FFCRB InstaView™ French Door [Door-in-Door™] 4 Door Refrigerator 850L Net Capacity"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
