@@ -148,17 +148,17 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/refrigerator-freezer/lg-instaview-french-door-door-in-door-850l-net-capacity-4-door-refrigerator-gc-x31ffcrb" class="block mb-10">
+      <NuxtLink to="/refrigerator-freezer/lg-637l-net-capacity-4-door-refrigerator-gml960pyfe" class="block mb-10">
         <img
-          src="/images/hero/after_aug/GC-X31FFCRBv4.webp"
-          alt="GC-X31FFCRB InstaView™ French Door [Door-in-Door™] 4 Door Refrigerator 850L Net Capacity"
+          src="/images/hero/after_aug/GML960PYFE_hero-banner-desk.webp"
+          alt="GML960PYFE French Door Side by Side 4 Door Refrigerator 637L Net Capacity"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/after_aug/GC-X31FFCRBmobv4.webp"
-          alt="GC-X31FFCRB InstaView™ French Door [Door-in-Door™] 4 Door Refrigerator 850L Net Capacity"
+          src="/images/hero/after_aug/GML960PYFE_hero-banner-mob.webp"
+          alt="GML960PYFE French Door Side by Side 4 Door Refrigerator 637L Net Capacity"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
