@@ -95,7 +95,7 @@
       </div>
 
       <p class="text-xs text-gray-500 mt-3">
-        * Above Ground Floor please contact +230 5288-1888
+        * Above {{ aboveFloorLabel }} please contact +230 5288-1888
       </p>
       <p class="text-xs text-gray-500 mt-1">
         Please ensure there is clear and safe access from the delivery vehicle to the installation area. Refunds will not be provided if access is restricted or unsuitable for delivery or installation.        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Refund | Cancellation | Exchange Policy</NuxtLink>
@@ -136,6 +136,11 @@ const emit = defineEmits<{
 
 const includeInstallation = ref(false);
 const selectedFloor = ref<string>('Ground Floor');
+
+const aboveFloorLabel = computed(() => {
+  const hasUpperFloors = !!(props.deliveryOptions?.firstFloor || props.deliveryOptions?.secondFloor);
+  return hasUpperFloors ? '2nd Floor' : 'Ground Floor';
+});
 
 const installationFeeAmount = computed(() => {
   if (!includeInstallation.value || !props.installationFee) return 0;
