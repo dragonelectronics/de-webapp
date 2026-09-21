@@ -201,9 +201,10 @@ export function useHelpers() {
   };
 
   /**
-   * Scrolls to the top of the page.
+   * Scrolls to the top of the page (client-only — window is undefined during SSR).
    */
   const scrollToTop = () => {
+    if (!import.meta.client) return;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
