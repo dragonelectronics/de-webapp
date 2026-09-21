@@ -69,7 +69,7 @@
             <span class="text-sm text-gray-900">1st Floor | Basement</span>
           </div>
           <span class="text-sm font-semibold" :class="deliveryOptions.firstFloor.price === 0 ? 'text-green-600' : 'text-accent'">
-            {{ deliveryOptions.firstFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.firstFloor.price) }}
+            {{ deliveryOptions.firstFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.firstFloor.price) }}{{ isSpecialisedDeliveryFee(deliveryOptions.firstFloor.price) ? '*' : '' }}
           </span>
         </label>
 
@@ -89,20 +89,77 @@
             <span class="text-sm text-gray-900">2nd Floor</span>
           </div>
           <span class="text-sm font-semibold" :class="deliveryOptions.secondFloor.price === 0 ? 'text-green-600' : 'text-accent'">
-            {{ deliveryOptions.secondFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.secondFloor.price) }}
+            {{ deliveryOptions.secondFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.secondFloor.price) }}{{ isSpecialisedDeliveryFee(deliveryOptions.secondFloor.price) ? '*' : '' }}
           </span>
         </label>
       </div>
 
+      <p
+        v-if="showSpecialisedDeliveryDisclaimer"
+        class="mt-3 p-3 text-xs text-gray-600 bg-white rounded border border-gray-200"
+      >
+        * Due to the size and weight, delivery requires a specialised team of 3–4 handlers to ensure safe and proper handling. A transport fee applies to cover the additional manpower and professional handling required.
+      </p>
+
       <p class="text-xs text-gray-500 mt-3">
-        * Above {{ aboveFloorLabel }} please contact +230 5288-1888
+      Above {{ aboveFloorLabel }} please contact +230 5288-1888
       </p>
-      <p class="text-xs text-gray-500 mt-1">
-        Please ensure there is clear and safe access from the delivery vehicle to the installation area. Refunds will not be provided if access is restricted or unsuitable for delivery or installation.        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Refund | Cancellation | Exchange Policy</NuxtLink>
+      <p class="text-xs text-gray-500 mt-2">
+        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Refund | Cancellation | Exchange Policy</NuxtLink>
       </p>
+
+      <button
+        v-if="deliveryChecklist?.url"
+        type="button"
+        class="mt-2 text-sm font-medium text-accent underline hover:text-accent-dark transition-colors"
+        @click="showChecklist = true"
+      >
+        View Delivery Checklist
+      </button>
      
     </div>
     </div>
+
+    <!-- Delivery Checklist Modal -->
+    <Teleport to="body">
+      <Transition name="fade">
+        <div
+          v-if="showChecklist && deliveryChecklist?.url"
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 p-4"
+          @click="showChecklist = false"
+        >
+          <div
+            class="relative bg-white rounded-lg p-4 max-w-[95vw] max-h-[95vh] flex flex-col"
+            @click.stop
+          >
+            <button
+              type="button"
+              class="absolute top-2 right-2 z-10 p-2 bg-white rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+              @click="showChecklist = false"
+            >
+              <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <img
+              :src="deliveryChecklist.url"
+              :alt="deliveryChecklist.title || 'Delivery Checklist'"
+              class="max-w-full max-h-[85vh] object-contain"
+            />
+            <a
+              :href="deliveryChecklist.url"
+              download
+              class="absolute bottom-4 right-4 p-2 bg-accent text-white rounded-full shadow-lg hover:bg-accent-dark transition-colors"
+              title="Download"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
@@ -123,9 +180,15 @@ interface DeliveryOptions {
   secondFloor?: DeliveryOption;
 }
 
+interface DeliveryChecklist {
+  url: string;
+  title?: string;
+}
+
 interface Props {
   installationFee?: InstallationFee | null;
   deliveryOptions?: DeliveryOptions | null;
+  deliveryChecklist?: DeliveryChecklist | null;
 }
 
 const props = defineProps<Props>();
@@ -136,6 +199,21 @@ const emit = defineEmits<{
 
 const includeInstallation = ref(false);
 const selectedFloor = ref<string>('Ground Floor');
+const showChecklist = ref(false);
+
+const SPECIALISED_DELIVERY_FEE = 4000;
+
+const isSpecialisedDeliveryFee = (price: number) => price === SPECIALISED_DELIVERY_FEE;
+
+onMounted(() => {
+  const handleEscape = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') showChecklist.value = false;
+  };
+  window.addEventListener('keydown', handleEscape);
+  onUnmounted(() => {
+    window.removeEventListener('keydown', handleEscape);
+  });
+});
 
 const aboveFloorLabel = computed(() => {
   const hasUpperFloors = !!(props.deliveryOptions?.firstFloor || props.deliveryOptions?.secondFloor);
@@ -161,6 +239,10 @@ const deliveryFeeAmount = computed(() => {
   return 0;
 });
 
+const showSpecialisedDeliveryDisclaimer = computed(() => {
+  return deliveryFeeAmount.value === SPECIALISED_DELIVERY_FEE;
+});
+
 const formatPrice = (price: number) => {
   if (isNaN(price) || price === null || price === undefined) {
     return 'Rs 0';
@@ -175,6 +257,16 @@ watch([includeInstallation, installationFeeAmount, selectedFloor, deliveryFeeAmo
 </script>
 
 <style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
 /* Remove default radio button styling */
 input[type="radio"] {
   appearance: none;

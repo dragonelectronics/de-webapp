@@ -2,6 +2,7 @@ query getMediaItem($id: ID!) {
   mediaItem(id: $id, idType: DATABASE_ID) {
     sourceUrl
     mediaItemUrl
+    title
   }
 }
 

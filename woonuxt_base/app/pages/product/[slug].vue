@@ -678,6 +678,9 @@ onMounted(async () => {
       // Energy efficiency label (EEI_image_url)
       const energyLabelUrl = product.value.metaData.find((m: any) => m.key === 'EEI_image_url')?.value;
 
+      // Delivery checklist (attachment ID)
+      const deliveryChecklistId = product.value.metaData.find((m: any) => m.key === '_delivery_checklist_attachment_id')?.value;
+
       const documents: any = {};
       
       // Handle owner manual - external URL
@@ -701,6 +704,22 @@ onMounted(async () => {
       // Handle energy efficiency label - direct URL
       if (energyLabelUrl) {
         documents.energyEfficiencyLabel = { url: energyLabelUrl };
+      }
+
+      // Handle delivery checklist - fetch from media library
+      if (deliveryChecklistId) {
+        try {
+          const { data: mediaData } = await useAsyncGql('getMediaItem', { id: deliveryChecklistId });
+          const checklistUrl = mediaData.value?.mediaItem?.mediaItemUrl || mediaData.value?.mediaItem?.sourceUrl;
+          if (checklistUrl) {
+            documents.deliveryChecklist = {
+              url: checklistUrl,
+              title: mediaData.value?.mediaItem?.title || 'Delivery Checklist',
+            };
+          }
+        } catch (error) {
+          console.error('Failed to fetch delivery checklist:', error);
+        }
       }
 
       // Only set if we have at least one document
@@ -961,6 +980,7 @@ onMounted(async () => {
                 v-if="showDeliveryOptions"
                 :installation-fee="productExtensions.flat_installation_fee"
                 :delivery-options="productExtensions.delivery_options"
+                :delivery-checklist="productDocuments?.deliveryChecklist"
                 @delivery-changed="handleDeliveryChange"
                 class="mb-6 md:mb-8"
               />
