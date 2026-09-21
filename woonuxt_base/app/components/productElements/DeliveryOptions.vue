@@ -111,7 +111,7 @@
       <button
         v-if="deliveryChecklist?.url"
         type="button"
-        class="mt-2 text-sm font-medium text-accent underline hover:text-accent-dark transition-colors"
+        class="mt-2 px-4 py-2 text-sm font-medium text-white bg-accent rounded hover:bg-accent-dark transition-colors"
         @click="showChecklist = true"
       >
         View Delivery Checklist
