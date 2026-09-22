@@ -169,7 +169,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-wash-tower-slide-2',
     name: 'LG WashTower™ 12Kg Washer | 10Kg Dryer W4W8BVPKZHM',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/after_aug/FTGHG751DHAv2_carousel.webp',
+    image: '/images/hero/after_aug/washtower_carousel.webp',
     to: '/washing-machine-dryer/lg-12kg-washer-10kg-dryer-w4w8bvpkzhm',
     ariaLabel: 'LG WashTower™ 12Kg Washer | 10Kg Dryer W4W8BVPKZHM',
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
