@@ -432,6 +432,15 @@ const specsSections = computed(() => {
     });
   }
 
+  if (productSpecsHtml.value.weight) {
+    sections.push({
+      key: 'weight',
+      label: 'Weight',
+      icon: 'ph:scales',
+      html: productSpecsHtml.value.weight as string,
+    });
+  }
+
   if (productSpecsHtml.value.pipingLengthElevationLimits) {
     sections.push({
       key: 'pipingLengthElevationLimits',
@@ -448,15 +457,6 @@ const specsSections = computed(() => {
       icon: 'ph:shield-check',
       html: productSpecsHtml.value.warranty as string,
       showLink: true,
-    });
-  }
-
-  if (productSpecsHtml.value.weight) {
-    sections.push({
-      key: 'weight',
-      label: 'Weight',
-      icon: 'ph:scales',
-      html: productSpecsHtml.value.weight as string,
     });
   }
 
