@@ -148,17 +148,17 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/refrigerator-freezer/lg-637l-net-capacity-4-door-refrigerator-gml960pyfe" class="block mb-10">
+      <NuxtLink to="/washing-machine-dryer/lg-front-loader-washer-dryer-11kg-washer-6kg-dryer-f4y7erpyz" class="block mb-10">
         <img
-          src="/images/hero/after_aug/GML960PYFE_hero-banner-desk.webp"
-          alt="GML960PYFE French Door Side by Side 4 Door Refrigerator 637L Net Capacity"
+          src="/images/hero/after_aug/F4Y7ERPYZDESK2.webp"
+          alt="LG Front Loader Washer Dryer 11Kg Washer | 6Kg Dryer F4Y7ERPYZ"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[60px]"
         >
         <img
-          src="/images/hero/after_aug/GML960PYFE_hero-banner-mob.webp"
-          alt="GML960PYFE French Door Side by Side 4 Door Refrigerator 637L Net Capacity"
+          src="/images/hero/after_aug/F4Y7ERPYZmob1.webp"
+          alt="LG Front Loader Washer Dryer 11Kg Washer | 6Kg Dryer F4Y7ERPYZ"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[60px]"
