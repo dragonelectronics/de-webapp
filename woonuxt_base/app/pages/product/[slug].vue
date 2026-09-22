@@ -374,7 +374,7 @@ const productSpecsHtml = computed(() => {
   const pipingLimitsMeta = metaData.find(
     (meta: any) => meta.key === 'piping_length_elevation_limits' || meta.key === '_piping_length_elevation_limits',
   );
-  const weightMeta = metaData.find((meta: any) => meta.key === 'weight');
+  const weightMeta = metaData.find((meta: any) => meta.key === 'weight_specs');
   const refSpecsMeta = metaData.find((meta: any) => meta.key === '_ref_specs' || meta.key === 'ref_specs');
   const airflowLevelMeta = metaData.find((meta: any) => meta.key === '_airflow_level' || meta.key === 'airflow_level');
 
