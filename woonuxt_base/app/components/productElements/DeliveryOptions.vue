@@ -110,7 +110,7 @@
       Above {{ aboveFloorLabel }} please contact +230 5288-1888
       </p>
       <p class="text-xs text-gray-500 mt-2">
-        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Cancellation of Order Policy – Refund Policy – Exchange Policy</NuxtLink>
+        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Cancellation of Order Policy | Refund Policy | Exchange Policy</NuxtLink>
       </p>
 
       <button
