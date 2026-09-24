@@ -157,7 +157,7 @@ useHead({
           alt="LG Front Loader Dual Inverter HeatPump Compressor™ Dryer 9.0Kg [Made in Korea] RC90V9EV2W"
           loading="lazy"
           decoding="async"
-          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
     </div>
