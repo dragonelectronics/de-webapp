@@ -11,21 +11,19 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [3839, 2900, 555, 669, 645];
-const carousel2Ids = [727, 2401, 643, 511];
-const carousel3Ids = [721, 44, 40, 38];
-const carousel4Ids = [650, 543, 3192];
-const carousel5Ids = [630, 2094, 704, 628];
+const carousel1Ids = [532, 533, 2901];
+const carousel2Ids = [1380, 3196, 2902];
+const carousel3Ids = [44, 2899, 2903];
+const carousel4Ids = [2101, 2900, 2413];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 5 });
-const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 4 });
-const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 4 });
+const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
+const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
+const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
 const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 4 });
-const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 4 });
 
 const [
   { data, error: categoriesError },
@@ -34,12 +32,11 @@ const [
   { data: c2Data },
   { data: c3Data },
   { data: c4Data },
-  { data: c5Data },
 
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise, carousel5Promise,
+  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
@@ -47,7 +44,6 @@ const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nod
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
 const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
 const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
-const carousel5 = computed(() => orderNodesByInclude(c5Data.value?.products?.nodes || [], carousel5Ids));
 
 
 if (categoriesError.value) {
@@ -148,20 +144,20 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/washing-machine-dryer/lg-front-loader-washer-dryer-11kg-washer-6kg-dryer-f4y7erpyz" class="block mb-10">
+      <NuxtLink to="/washing-machine-dryer/front-loader-dual-inverter-heatpump-compressor-dryer-9-0kg-made-in-korea-rc90v9ev2w" class="block mb-10">
         <img
-          src="/images/hero/after_aug/F4Y7ERPYZDESK2.webp"
-          alt="LG Front Loader Washer Dryer 11Kg Washer | 6Kg Dryer F4Y7ERPYZ"
+          src="/images/hero/sep_pick/RC90V9EV2W_SEPT_PICK_DESK.webp"
+          alt="LG Front Loader Dual Inverter HeatPump Compressor™ Dryer 9.0Kg [Made in Korea] RC90V9EV2W"
           loading="lazy"
           decoding="async"
-          class="hidden md:block w-full object-cover rounded-[60px]"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/after_aug/F4Y7ERPYZmob1.webp"
-          alt="LG Front Loader Washer Dryer 11Kg Washer | 6Kg Dryer F4Y7ERPYZ"
+          src="/images/hero/sep_pick/RC90V9EV2W_SEPT_PICK_MOB.webp"
+          alt="LG Front Loader Dual Inverter HeatPump Compressor™ Dryer 9.0Kg [Made in Korea] RC90V9EV2W"
           loading="lazy"
           decoding="async"
-          class="md:hidden w-full object-cover rounded-[60px]"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
     </div>
@@ -169,10 +165,10 @@ useHead({
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          Smart Technology. Better Living.
+          Smart Choices for Your Home
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Innovation <span class="text-primary">Meets</span> Lifestyle
+          Our <span class="text-primary">September</span> Picks
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
@@ -195,9 +191,7 @@ useHead({
       <ProductCarousel :products="carousel4" card-type="alternate" />
     </section>
 
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel5" card-type="alternate" />
-    </section>
+
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
