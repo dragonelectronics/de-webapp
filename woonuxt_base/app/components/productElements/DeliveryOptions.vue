@@ -33,10 +33,15 @@
         <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
         </svg>
-        <h3 class="text-lg font-semibold">Delivery Options</h3>
+        <h3 class="text-lg font-semibold">Delivery Fee</h3>
       </div>
     
-    <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">              
+    <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
+      <!-- Measure-first callout — high visibility so shoppers check fit before buying -->
+      <div class="mb-3 px-3 py-2.5 bg-black text-white text-center rounded">
+        <p class="text-sm sm:text-base font-bold uppercase tracking-wide">First measure then Buy</p>
+      </div>
+
       <div class="space-y-2">
         <!-- Ground Floor (Free) -->
         <label class="flex items-center justify-between p-3 rounded bg-white hover:bg-gray-50 cursor-pointer transition-colors">
@@ -98,14 +103,14 @@
         v-if="showSpecialisedDeliveryDisclaimer"
         class="mt-3 p-3 text-xs text-gray-600 bg-white rounded border border-gray-200"
       >
-        * Due to the size and weight, delivery requires a specialised team of 3–4 handlers to ensure safe and proper handling. A transport fee applies to cover the additional manpower and professional handling required.
+        * To ensure safe and proper handling, your delivery will be managed by a dedicated team of 3 to 4 handlers.
       </p>
 
       <p class="text-xs text-gray-500 mt-3">
       Above {{ aboveFloorLabel }} please contact +230 5288-1888
       </p>
       <p class="text-xs text-gray-500 mt-2">
-        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Refund | Cancellation | Exchange Policy</NuxtLink>
+        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Cancellation of Order Policy – Refund Policy – Exchange Policy</NuxtLink>
       </p>
 
       <button

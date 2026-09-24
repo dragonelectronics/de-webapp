@@ -432,14 +432,15 @@ const specsSections = computed(() => {
     });
   }
 
-  if (productSpecsHtml.value.weight) {
-    sections.push({
-      key: 'weight',
-      label: 'Weight',
-      icon: 'ph:scales',
-      html: productSpecsHtml.value.weight as string,
-    });
-  }
+  // Weight section hidden — not using weight_specs for now
+  // if (productSpecsHtml.value.weight) {
+  //   sections.push({
+  //     key: 'weight',
+  //     label: 'Weight',
+  //     icon: 'ph:scales',
+  //     html: productSpecsHtml.value.weight as string,
+  //   });
+  // }
 
   if (productSpecsHtml.value.pipingLengthElevationLimits) {
     sections.push({
@@ -1009,44 +1010,31 @@ onMounted(async () => {
                 class="mb-6 md:mb-8"
               />
 
-              <!-- Stock Status with dot indicator -->
-              <div class="flex items-center gap-2 mb-4 text-sm font-medium">
-                <!-- Last on Display overrides normal stock status -->
+              <!-- Stock Status: only show last-on-display, limited, out of stock, or backorder (hide plain In Stock) -->
+              <div
+                v-if="isLastOnDisplay || isLimitedStockMeta || stockStatus === StockStatusEnum.OUT_OF_STOCK || stockStatus === StockStatusEnum.ON_BACKORDER"
+                class="flex items-center gap-2 mb-4 text-sm font-medium"
+              >
                 <template v-if="isLastOnDisplay">
                   <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
                   <span class="text-violet-600">Last on Display</span>
                 </template>
-                <!-- Normal stock status -->
-                <template v-else>
-                  <span 
-                    class="w-2.5 h-2.5 rounded-full"
-                    :class="{
-                      'bg-green-500': stockStatus === StockStatusEnum.IN_STOCK,
-                      'bg-red-500': stockStatus === StockStatusEnum.OUT_OF_STOCK,
-                      'bg-yellow-500': stockStatus === StockStatusEnum.ON_BACKORDER
-                    }"
-                  ></span>
-                  <span 
-                    class="inline-flex flex-wrap items-center gap-x-2 gap-y-1"
-                    :class="{
-                      'text-green-600': stockStatus === StockStatusEnum.IN_STOCK,
-                      'text-red-600': stockStatus === StockStatusEnum.OUT_OF_STOCK,
-                      'text-yellow-600': stockStatus === StockStatusEnum.ON_BACKORDER
-                    }"
-                  >
-                    <template v-if="stockStatus === StockStatusEnum.IN_STOCK">
-                      <span>{{ $t('messages.shop.inStock') }}</span>
-                      <span
-                        v-if="isLimitedStockMeta"
-                        class="rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide bg-amber-400 text-red-600 shadow-sm">
-                        Limited Stock
-                      </span>
-                    </template>
-                    <template v-else-if="stockStatus === StockStatusEnum.OUT_OF_STOCK">
-                      {{ $t('messages.shop.outOfStock') }}
-                      <span v-if="arrivalDate" class="text-gray-600"> - Arrival on or about {{ arrivalDate }}</span>
-                    </template>
-                    <template v-else-if="stockStatus === StockStatusEnum.ON_BACKORDER">{{ $t('messages.shop.onBackorder') }}</template>
+                <template v-else-if="stockStatus === StockStatusEnum.OUT_OF_STOCK">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                  <span class="text-red-600">
+                    {{ $t('messages.shop.outOfStock') }}
+                    <span v-if="arrivalDate" class="text-gray-600"> - Arrival on or about {{ arrivalDate }}</span>
+                  </span>
+                </template>
+                <template v-else-if="stockStatus === StockStatusEnum.ON_BACKORDER">
+                  <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                  <span class="text-yellow-600">{{ $t('messages.shop.onBackorder') }}</span>
+                </template>
+                <template v-else-if="isLimitedStockMeta">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span
+                    class="rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide bg-amber-400 text-red-600 shadow-sm">
+                    Limited Stock
                   </span>
                 </template>
               </div>
