@@ -203,7 +203,7 @@ const sideCallouts = {
     id: 'hero-sound-bar-s70ty-top-right',
     name: 'LG Sound Bar 3.1.1 Channel 400W',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/sep_pick/S70TY_SEPT_PICKv2.webp',
+    image: '/images/hero/sep_pick/S70TY_SEPT_PICKv3.webp',
     to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
     ariaLabel: 'LG Sound Bar 3.1.1 Channel 400W',
     // buttonText: 'Buy Now',
