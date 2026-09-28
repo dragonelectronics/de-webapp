@@ -59,6 +59,9 @@ function filterAndSortSearchResults(products: Product[], query: string): Product
 export function useSearching() {
   const route = useRoute();
   const router = useRouter();
+  // Captured during setup: the paginated loops below keep calling Gql* after an await,
+  // and SSR drops the implicit Nuxt instance past the first one.
+  const nuxtApp = useNuxtApp();
 
   const isShowingSearch = useState<boolean>('isShowingSearch', () => false);
   const searchQuery = useState<string>('searchQuery', () => (route.query.search as string) || '');
@@ -145,7 +148,7 @@ export function useSearching() {
       const maxPages = 100;
 
       while (hasNextPage && safetyCounter < maxPages) {
-        const res = await GqlGetProductsSearchIndex({ first: perPage, after });
+        const res = await nuxtApp.runWithContext(() => GqlGetProductsSearchIndex({ first: perPage, after }));
         const pageNodes = (res?.products?.nodes || []) as Product[];
         index.push(...pageNodes);
 
@@ -172,7 +175,7 @@ export function useSearching() {
 
     for (let i = 0; i < ids.length; i += SEARCH_FULL_PRODUCT_BATCH_SIZE) {
       const batch = ids.slice(i, i + SEARCH_FULL_PRODUCT_BATCH_SIZE);
-      const res = await GqlGetProducts({ include: batch, first: batch.length });
+      const res = await nuxtApp.runWithContext(() => GqlGetProducts({ include: batch, first: batch.length }));
       allProducts.push(...((res?.products?.nodes || []) as Product[]));
     }
 

@@ -5,6 +5,25 @@ import { CANONICAL_SITE_URL } from './app/config/canonical-site-url'
 
 const { resolve } = createResolver(import.meta.url)
 const legacyRouteRules = buildLegacyRouteRules(LEGACY_REDIRECTS)
+
+// Hand-written content pages. They carry no live pricing or stock, so they only
+// change on deploy and can outlive the short catalog TTL by a wide margin.
+// /careers and /service-request are excluded on purpose (kept uncached below).
+const STATIC_CONTENT_PATHS = [
+  '/about',
+  '/contact',
+  '/faq',
+  '/care-maintenance',
+  '/care-guide',
+  '/terms-and-conditions',
+  '/digital-signage-displays',
+  '/commercial-aircon',
+  '/commercial-laundry',
+  '/iptv-displays',
+]
+const staticContentRouteRules = Object.fromEntries(
+  STATIC_CONTENT_PATHS.map((path) => [path, { swr: 86400 }]),
+)
 const siteUrl = (process.env.APP_HOST || CANONICAL_SITE_URL).replace(/\/$/, '')
 
 export default defineNuxtConfig({
@@ -123,7 +142,7 @@ export default defineNuxtConfig({
    */
   image: {
     quality: 80,
-    format: ['webp', 'avif'],
+    format: ['webp'],
     screens: {
       xs: 320,
       sm: 640,
@@ -142,8 +161,9 @@ export default defineNuxtConfig({
     ],
     // Enable lazy loading by default
     loading: 'lazy',
-    // Enable placeholder blur
-    placeholder: true,
+    // Placeholders are deliberately not enabled: @nuxt/image renders only the
+    // placeholder in SSR HTML and swaps in the real src after hydration, so
+    // images silently never appear if hydration is slow or fails.
     // Optimize for different densities
     densities: [1, 2],
     // Enable responsive images
@@ -304,13 +324,25 @@ export default defineNuxtConfig({
       '/robots.txt': { swr: false, cache: false, appMiddleware: false },
       '/__sitemap__/**': { swr: false, cache: false, appMiddleware: false },
       ...legacyRouteRules,
+      // Catalog pages (home, categories, products, brands) carry live prices,
+      // so they stay on a short TTL. SWR serves the stale copy instantly and
+      // revalidates in the background, so this costs backend calls, not TTFB.
       '/**': { swr: 300 },
-      '/service-request': { swr: false },
-      '/careers': { swr: false },
-      '/my-account/**': { swr: false },
-      '/checkout/**': { swr: false },
-      '/cart': { swr: false },
-      '/api/**': { swr: false },
+      // Transformed images are immutable per URL — the transform and the source
+      // are both encoded in the path, so a changed image yields a new URL.
+      '/_ipx/**': { swr: 86400 },
+      ...staticContentRouteRules,
+      // `swr: false` alone does not opt out of the `/**` rule above — Nitro
+      // merges the matched rules, so `cache: false` is required to actually
+      // disable the cached handler (same pairing as the sitemap rules above).
+      '/service-request': { swr: false, cache: false },
+      '/careers': { swr: false, cache: false },
+      '/my-account': { swr: false, cache: false },
+      '/my-account/**': { swr: false, cache: false },
+      '/checkout': { swr: false, cache: false },
+      '/checkout/**': { swr: false, cache: false },
+      '/cart': { swr: false, cache: false },
+      '/api/**': { swr: false, cache: false },
       '/checkout/order-received/**': { ssr: false },
       '/order-summary/**': { ssr: false },
     },
@@ -320,6 +352,9 @@ export default defineNuxtConfig({
         max: 500,
       },
     },
+    // Pre-compresses /_nuxt and /public at build time; the node-server preset
+    // serves the .br/.gz variants when the client accepts them.
+    compressPublicAssets: { gzip: true, brotli: true },
     preset: 'node-server',
     dev: process.env.NODE_ENV === 'development',
     minify: process.env.NODE_ENV !== 'development'
