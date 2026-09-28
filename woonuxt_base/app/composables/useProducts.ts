@@ -1,4 +1,7 @@
 export function useProducts() {
+  // Captured during setup: callers await before calling updateProductList (e.g. search.vue),
+  // and SSR drops the implicit Nuxt instance past that await.
+  const nuxtApp = useNuxtApp();
   const products = useState<Product[]>('products');
   const allProducts = useState<Product[]>('allProducts', () => []);
 
@@ -9,23 +12,28 @@ export function useProducts() {
   }
 
   const updateProductList = async (): Promise<void> => {
-    const { scrollToTop } = useHelpers();
-    const { isSortingActive, sortProducts } = useSorting();
-    const { isFiltersActive, filterProducts } = useFiltering();
-    const { isSearchActive, searchProducts } = useSearching();
+    // These composables call useRoute()/useState(), which need the Nuxt instance.
+    // They cannot be resolved eagerly in useProducts(): useSorting()/useFiltering()
+    // call useProducts() themselves, which would recurse.
+    nuxtApp.runWithContext(() => {
+      const { scrollToTop } = useHelpers();
+      const { isSortingActive, sortProducts } = useSorting();
+      const { isFiltersActive, filterProducts } = useFiltering();
+      const { isSearchActive, searchProducts } = useSearching();
 
-    scrollToTop();
+      scrollToTop();
 
-    try {
-      let newProducts = [...allProducts.value];
-      if (isFiltersActive.value) newProducts = filterProducts(newProducts);
-      if (isSearchActive.value) newProducts = searchProducts(newProducts);
-      newProducts = sortProducts(newProducts);
+      try {
+        let newProducts = [...allProducts.value];
+        if (isFiltersActive.value) newProducts = filterProducts(newProducts);
+        if (isSearchActive.value) newProducts = searchProducts(newProducts);
+        newProducts = sortProducts(newProducts);
 
-      products.value = newProducts;
-    } catch (error) {
-      console.error(error);
-    }
+        products.value = newProducts;
+      } catch (error) {
+        console.error(error);
+      }
+    });
   };
 
   return { products, allProducts, setProducts, updateProductList };
