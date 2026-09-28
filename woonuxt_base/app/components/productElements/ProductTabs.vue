@@ -6,6 +6,20 @@ const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings ?? {};
 
 const show = ref(0); // 0 for description, 1 for reviews
+
+/** iOS WebKit fullscreens autoplay videos unless playsinline is set — keep aesthetic muted loops on-page. */
+const descriptionHtml = computed(() => {
+  const html = product.description || '';
+  if (!html.includes('<video')) return html;
+
+  return html.replace(/<video\b([^>]*)>/gi, (_match, attrs: string) => {
+    let next = attrs;
+    if (!/\bplaysinline\b/i.test(next)) next += ' playsinline';
+    if (!/\bwebkit-playsinline\b/i.test(next)) next += ' webkit-playsinline';
+    if (/\bautoplay\b/i.test(next) && !/\bmuted\b/i.test(next)) next += ' muted';
+    return `<video${next}>`;
+  });
+});
 </script>
 
 <template>
@@ -18,7 +32,7 @@ const show = ref(0); // 0 for description, 1 for reviews
     
     <div class="tab-contents">
       <!-- Description -->
-      <div v-if="show === 0 && product.description" class="font-light mt-8 prose prose-lg max-w-none" v-html="product.description" />
+      <div v-if="show === 0 && product.description" class="font-light mt-8 prose prose-lg max-w-none" v-html="descriptionHtml" />
       
       <!-- Reviews -->
       <ProductReviews v-if="show === 1" :product="product" />
