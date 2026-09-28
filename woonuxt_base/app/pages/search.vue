@@ -28,7 +28,11 @@ async function refreshSearchResults(): Promise<void> {
 
 watch(searchTerm, () => {
   refreshSearchResults();
-}, { immediate: true });
+});
+
+// Awaited in setup (not an immediate watcher) so SSR serialises the results
+// instead of the loading state.
+await refreshSearchResults();
 
 watch(
   () => [route.query.orderby, route.query.order],
