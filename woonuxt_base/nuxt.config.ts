@@ -123,7 +123,7 @@ export default defineNuxtConfig({
    */
   image: {
     quality: 80,
-    format: ['webp', 'avif'],
+    format: ['webp'],
     screens: {
       xs: 320,
       sm: 640,
@@ -142,8 +142,9 @@ export default defineNuxtConfig({
     ],
     // Enable lazy loading by default
     loading: 'lazy',
-    // Enable placeholder blur
-    placeholder: true,
+    // Placeholders are deliberately not enabled: @nuxt/image renders only the
+    // placeholder in SSR HTML and swaps in the real src after hydration, so
+    // images silently never appear if hydration is slow or fails.
     // Optimize for different densities
     densities: [1, 2],
     // Enable responsive images
@@ -304,7 +305,7 @@ export default defineNuxtConfig({
       '/robots.txt': { swr: false, cache: false, appMiddleware: false },
       '/__sitemap__/**': { swr: false, cache: false, appMiddleware: false },
       ...legacyRouteRules,
-      '/**': { swr: 300 },
+      '/**': { swr: 1800 },
       '/service-request': { swr: false },
       '/careers': { swr: false },
       '/my-account/**': { swr: false },
@@ -320,6 +321,9 @@ export default defineNuxtConfig({
         max: 500,
       },
     },
+    // Pre-compresses /_nuxt and /public at build time; the node-server preset
+    // serves the .br/.gz variants when the client accepts them.
+    compressPublicAssets: { gzip: true, brotli: true },
     preset: 'node-server',
     dev: process.env.NODE_ENV === 'development',
     minify: process.env.NODE_ENV !== 'development'

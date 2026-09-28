@@ -177,9 +177,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
           :loading="index <= 3 ? 'eager' : 'lazy'"
           :sizes="`sm:${imgWidth / 2}px md:${imgWidth}px`"
           preset="product"
-          class="w-full aspect-square object-contain"
-          placeholder
-          placeholder-class="blur-xl" />
+          class="w-full aspect-square object-contain" />
       </NuxtLink>
       
       <!-- AC Calculator CTA (Air Conditioners only) -->
