@@ -1,5 +1,15 @@
 # Performance Audit — Learnings & Decisions
 
+## 2026-09-29 — WP CPU from getProducts first: 9999
+
+Backend (`de-migrate-wp`) hit ~97% CPU after Cloudflare came back. Apache logs showed browser GET `/graphql` with `getProducts` and no `first`, so the schema default `9999` applied. Fragments also pull 100 variations + 20 gallery images. CORS OPTIONS doubled every client call (`www` → `be`).
+
+Dokploy Logs tab was empty because `docker logs` stalls; `tail` the container json log instead. Do not enable `WORDPRESS_DEBUG` for this.
+
+Fix: default `$first` is now 150; category pages pass `first: 150` explicitly.
+
+---
+
 ## 2026-04-22 — First Performance Audit
 
 ### What Was Done

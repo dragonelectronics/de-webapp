@@ -66,7 +66,7 @@ if (!props.products && (props.featured || props.categorySlug || props.include?.l
     queryParams.first = props.include.length;
   } else if (props.featured) {
     queryParams.featured = true;
-    queryParams.limit = props.limit || 8;
+    queryParams.first = props.first || props.limit || 8;
   } else if (props.categorySlug) {
     queryParams.slug = Array.isArray(props.categorySlug) ? props.categorySlug : [props.categorySlug];
     queryParams.first = props.first || 8;

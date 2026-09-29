@@ -18,7 +18,7 @@ const route = useRoute();
 const { t } = useI18n();
 const slug = computed(() => route.params.categorySlug as string);
 
-const { data } = await useAsyncGql('getProducts', { slug: slug.value });
+const { data } = await useAsyncGql('getProducts', { slug: slug.value, first: 150 });
 const productsInCategory = computed(() => (data.value?.products?.nodes || []) as Product[]);
 
 if (!productsInCategory.value.length) {
