@@ -143,7 +143,7 @@ useHead({
       />
     </NuxtLink> -->
 
-    <div class="container">
+    <!-- <div class="container">
       <NuxtLink to="/washing-machine-dryer/front-loader-dual-inverter-heatpump-compressor-dryer-9-0kg-made-in-korea-rc90v9ev2w" class="block mb-10">
         <img
           src="/images/hero/sep_pick/RC90V9EV2W_SEPT_PICK_DESK.webp"
@@ -160,7 +160,7 @@ useHead({
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
-    </div>
+    </div> -->
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
