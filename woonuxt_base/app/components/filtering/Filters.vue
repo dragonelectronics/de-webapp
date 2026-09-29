@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { TaxonomyEnum } from '#woo';
 import ResetFiltersButton from './ResetFiltersButton.vue';
+import { APPLIANCE_SIZE_FILTER_KEY, isApplianceSizeCategorySlug } from '~/utils/appliance-size-filter';
 
-const { isFiltersActive, setCategoryTerms, getSelectedCategories } = useFiltering();
+const { isFiltersActive, setCategoryTerms, getSelectedCategories, getFilter, setFilter } = useFiltering();
 const { removeBodyClass } = useHelpers();
 const runtimeConfig = useRuntimeConfig();
 const appConfig = useAppConfig() as any;
@@ -123,6 +124,17 @@ const childCategories = computed(() => {
   return filteredChildren;
 });
 
+const showApplianceSizeFilter = computed(() => {
+  const pageSlug = route.params.categorySlug as string | undefined;
+  if (pageSlug && isApplianceSizeCategorySlug(pageSlug, productCategoryTerms)) return true;
+  return getSelectedCategories().some((slug) => isApplianceSizeCategorySlug(slug, productCategoryTerms));
+});
+
+watch(showApplianceSizeFilter, (visible) => {
+  if (visible || !getFilter(APPLIANCE_SIZE_FILTER_KEY).length) return;
+  setFilter(APPLIANCE_SIZE_FILTER_KEY, []);
+});
+
 // Step 3: Use runtime config attributes for proper filtering
 const globalProductAttributes = (runtimeConfig?.public?.GLOBAL_PRODUCT_ATTRIBUTES as WooNuxtFilter[]) || [];
 
@@ -176,6 +188,7 @@ const filteredAttributes = computed(() => {
       <PriceFilter />
       <CategoryFilter v-if="!hideCategories" :terms="productCategoryTerms" />
       <CategoryFilter v-if="hideCategories && childCategories.length > 0" :terms="childCategories" label="Subcategory" />
+      <SizeFilter v-if="showApplianceSizeFilter" />
       <div v-if="!hideBrandFilter && availableBrands.length > 1" class="pt-4">
         <BrandFilter :brands="availableBrands" />
       </div>

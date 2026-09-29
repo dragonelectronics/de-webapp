@@ -1,3 +1,5 @@
+import { productMatchesApplianceSizeFilter, APPLIANCE_SIZE_FILTER_KEY } from '~/utils/appliance-size-filter';
+
 /**
  * @name useFiltering
  * @description A composable that handles the filtering of products. For reference this
@@ -235,7 +237,10 @@ export function useFiltering() {
       const onSale = getFilter('sale');
       const saleItemsOnlyCondition = onSale.length ? product.onSale : true;
 
-      return ratingCondition && priceCondition && attributeCondition && categoryCondition && brandCondition && saleItemsOnlyCondition;
+      // Cutout size for hob, oven, and kitchen hood only
+      const sizeCondition = productMatchesApplianceSizeFilter(product, getFilter(APPLIANCE_SIZE_FILTER_KEY) || []);
+
+      return ratingCondition && priceCondition && attributeCondition && categoryCondition && brandCondition && saleItemsOnlyCondition && sizeCondition;
     });
   }
 
