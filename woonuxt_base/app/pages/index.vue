@@ -143,24 +143,24 @@ useHead({
       />
     </NuxtLink> -->
 
-    <!-- <div class="container">
-      <NuxtLink to="/washing-machine-dryer/front-loader-dual-inverter-heatpump-compressor-dryer-9-0kg-made-in-korea-rc90v9ev2w" class="block mb-10">
+    <div class="container">
+      <NuxtLink to="/refrigerator-freezer/top-mount-315l-net-capacity-refrigerator-gn-b312pfgb" class="block mb-10">
         <img
-          src="/images/hero/sep_pick/RC90V9EV2W_SEPT_PICK_DESK.webp"
-          alt="LG Front Loader Dual Inverter HeatPump Compressor™ Dryer 9.0Kg [Made in Korea] RC90V9EV2W"
+          src="/images/hero/sep_pick/GN-B312PFGB_SEP_PICK_DESK.webp"
+          alt="LG Top Mount Refrigerator 315L Net Capacity GN-B312PFGB"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/sep_pick/RC90V9EV2W_SEPT_PICK_MOB.webp"
-          alt="LG Front Loader Dual Inverter HeatPump Compressor™ Dryer 9.0Kg [Made in Korea] RC90V9EV2W"
+          src="/images/hero/sep_pick/GN-B312PFGB_SEP_PICK_MOB.webp"
+          alt="LG Top Mount Refrigerator 315L Net Capacity GN-B312PFGB"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
-    </div> -->
+    </div>
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
