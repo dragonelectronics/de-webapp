@@ -426,7 +426,7 @@ const specsSections = computed(() => {
   if (productSpecsHtml.value.dimension) {
     sections.push({
       key: 'dimension',
-      label: 'Dimensions',
+      label: 'Dimensions & Weight',
       icon: 'ph:ruler',
       html: productSpecsHtml.value.dimension as string,
     });

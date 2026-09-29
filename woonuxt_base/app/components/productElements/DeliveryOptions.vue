@@ -38,7 +38,7 @@
     
     <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
       <!-- Measure-first callout — high visibility so shoppers check fit before buying -->
-      <div class="mb-3 px-3 py-2.5 bg-black text-white text-center rounded">
+      <div class="mb-3 px-3 py-2.5 bg-accent text-white text-center rounded">
         <p class="text-sm sm:text-base font-bold uppercase tracking-wide">First measure then Buy</p>
       </div>
 
