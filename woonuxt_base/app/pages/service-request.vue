@@ -33,7 +33,7 @@ const stepLabels = computed(() => {
 })
 
 const stepTitles = computed(() => {
-  if (bookingType.value === 'servicing') return ['Request Aircon Servicing']
+  if (bookingType.value === 'servicing') return ['Request Air Conditioner Servicing']
   if (bookingType.value === 'appointment') return ['Contact Details', 'Product Information']
   return ['Contact Details', 'Product Information', 'Issue Description']
 })
@@ -46,7 +46,7 @@ const stepIcons = computed(() => {
 
 const bookingTypeLabel = computed(() => {
   if (bookingType.value === 'appointment') return 'Carry-In Service'
-  if (bookingType.value === 'servicing') return 'Aircon Servicing'
+  if (bookingType.value === 'servicing') return 'Air Conditioner Servicing'
   return 'In-home Service'
 })
 
@@ -535,12 +535,11 @@ if (import.meta.client) {
 
       <div class="relative h-full flex items-center justify-center">
         <div class="container mx-auto px-4 text-center text-white">
-          <p class="text-xs md:text-sm uppercase tracking-widest text-white/70 mb-3">Dragon Electronics Service Centre</p>
           <h1 class="text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg leading-tight">
-            Expert Appliance Support,<br class="hidden sm:block" /> Your Way
+            Expert Support,<br class="hidden sm:block" /> Your Way
           </h1>
           <p class="text-sm md:text-lg max-w-xl mx-auto mb-8 text-white/90 drop-shadow-md">
-            Bring your appliances to us or let our team come to you. Choose the service that suits you best.
+            Bring your appliances to us or let our team come to you. <br> Choose the service that suits you best
           </p>
 
           <div class="inline-flex items-center gap-2 text-xs md:text-sm bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/20">
@@ -561,7 +560,6 @@ if (import.meta.client) {
           <div v-if="!bookingType" key="cards">
             <div class="text-center mb-8">
               <h2 class="text-2xl md:text-3xl font-bold mb-2">How would you like to proceed?</h2>
-              <p class="text-gray-500 text-sm md:text-base">Select the service type that best suits your needs</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -576,8 +574,8 @@ if (import.meta.client) {
                     <Icon name="ion:storefront" class="w-6 h-6 text-primary" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">Carry-In Service</h3>
-                    <p class="text-sm text-gray-500">Bring your appliances directly to our service centre for fast, expert repairs.</p>
+                    <h3 class="text-[1em] font-bold mb-1 group-hover:text-primary transition-colors">Carry-In Service</h3>
+                    <p class="text-sm text-gray-500">Bring your appliances directly to our Service Center for fast, expert repairs</p>
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
@@ -596,8 +594,8 @@ if (import.meta.client) {
                     <Icon name="ion:home" class="w-6 h-6 text-primary" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">In-Home Service</h3>
-                    <p class="text-sm text-gray-500">Our team comes to you. Ideal for large or non-portable appliances at your home.</p>
+                    <h3 class="text-[1em] font-bold mb-1 group-hover:text-primary transition-colors">In-Home Service</h3>
+                    <p class="text-sm text-gray-500">Our team comes to you. Ideal for large or non-portable appliances at your home</p>
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
@@ -606,7 +604,7 @@ if (import.meta.client) {
                 </div>
               </button>
 
-              <!-- Aircon Servicing Card -->
+              <!-- Air Conditioner Servicing Card -->
               <button
                 @click="selectBookingType('servicing')"
                 class="group text-left p-6 md:p-8 border-2 border-gray-200 rounded-xl hover:border-primary hover:shadow-lg transition-all duration-200 bg-white"
@@ -616,12 +614,12 @@ if (import.meta.client) {
                     <Icon name="ion:snow" class="w-6 h-6 text-primary" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base md:text-lg font-bold mb-1 group-hover:text-primary transition-colors">Aircon Servicing</h3>
-                    <p class="text-sm text-gray-500">Request routine aircon servicing. Leave your details and our team will contact you.</p>
+                    <h3 class="text-[1em] font-bold mb-1 group-hover:text-primary transition-colors">Air Conditioner Servicing</h3>
+                    <p class="text-sm text-gray-500">Book routine Air Conditioner Servicing and our team will contact you</p>
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
-                  <span>Request Servicing</span>
+                  <span>Request Air Conditioner Servicing</span>
                   <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </button>
@@ -1179,8 +1177,8 @@ if (import.meta.client) {
           <div class="flex items-center gap-3 md:col-span-2">
             <Icon name="ion:time" class="w-5 h-5 text-primary" />
             <div>
-              <span class="font-medium">Office Hours:</span>
-              <span class="ml-1 text-gray-600">Monday – Friday, 08:00 – 17:00</span>
+              <span class="font-medium">Service Center Business Hours:</span>
+              <span class="ml-1 text-gray-600">Monday – Friday, 08:00 – 17:00 (excl. Public Holiday)</span>
             </div>
           </div>
         </div>

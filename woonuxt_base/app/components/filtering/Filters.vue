@@ -188,7 +188,7 @@ const filteredAttributes = computed(() => {
       <PriceFilter />
       <CategoryFilter v-if="!hideCategories" :terms="productCategoryTerms" />
       <CategoryFilter v-if="hideCategories && childCategories.length > 0" :terms="childCategories" label="Subcategory" />
-      <SizeFilter v-if="showApplianceSizeFilter" />
+      <SizeFilter v-if="showApplianceSizeFilter" :category-terms="productCategoryTerms" />
       <div v-if="!hideBrandFilter && availableBrands.length > 1" class="pt-4">
         <BrandFilter :brands="availableBrands" />
       </div>

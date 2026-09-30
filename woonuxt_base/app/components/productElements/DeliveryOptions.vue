@@ -33,7 +33,7 @@
         <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
         </svg>
-        <h3 class="text-lg font-semibold">Delivery Fee</h3>
+        <h3 class="text-lg font-semibold">Delivery</h3>
       </div>
     
     <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
@@ -41,6 +41,18 @@
       <div class="mb-3 px-3 py-2.5 bg-accent text-white text-center rounded">
         <p class="text-sm sm:text-base font-bold uppercase tracking-wide">First measure, then Buy</p>
       </div>
+
+      <button
+        v-if="deliveryChecklist?.url"
+        type="button"
+        class="mb-3 mx-auto flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded hover:bg-black transition-colors"
+        @click="showChecklist = true"
+      >
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        Delivery Access Checklist
+      </button>
 
       <div class="space-y-2">
         <!-- Ground Floor (Free) -->
@@ -55,7 +67,7 @@
             />
             <span class="text-sm text-gray-900">Ground Floor</span>
           </div>
-          <span class="text-sm font-semibold text-green-600">FREE</span>
+          <span class="text-sm font-semibold text-green-600">Free Delivery</span>
         </label>
 
         <!-- 1st Floor -->
@@ -74,7 +86,7 @@
             <span class="text-sm text-gray-900">1st Floor | Basement</span>
           </div>
           <span class="text-sm font-semibold" :class="deliveryOptions.firstFloor.price === 0 ? 'text-green-600' : 'text-accent'">
-            {{ deliveryOptions.firstFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.firstFloor.price) }}{{ isSpecialisedDeliveryFee(deliveryOptions.firstFloor.price) ? '*' : '' }}
+            {{ deliveryOptions.firstFloor.price === 0 ? 'Free Delivery' : formatPrice(deliveryOptions.firstFloor.price) }}{{ isSpecialisedDeliveryFee(deliveryOptions.firstFloor.price) ? '*' : '' }}
           </span>
         </label>
 
@@ -94,33 +106,25 @@
             <span class="text-sm text-gray-900">2nd Floor</span>
           </div>
           <span class="text-sm font-semibold" :class="deliveryOptions.secondFloor.price === 0 ? 'text-green-600' : 'text-accent'">
-            {{ deliveryOptions.secondFloor.price === 0 ? 'FREE' : formatPrice(deliveryOptions.secondFloor.price) }}{{ isSpecialisedDeliveryFee(deliveryOptions.secondFloor.price) ? '*' : '' }}
+            {{ deliveryOptions.secondFloor.price === 0 ? 'Free Delivery' : formatPrice(deliveryOptions.secondFloor.price) }}{{ isSpecialisedDeliveryFee(deliveryOptions.secondFloor.price) ? '*' : '' }}
           </span>
         </label>
       </div>
 
       <p
         v-if="showSpecialisedDeliveryDisclaimer"
-        class="mt-3 p-3 text-xs text-gray-600 bg-white rounded border border-gray-200"
+        class="mt-3 p-3 text-xs text-gray-600 bg-white rounded border border-gray-200 flex gap-1"
       >
-        * To ensure safe and proper handling, your delivery will be managed by a dedicated team of 3 to 4 handlers.
+        <span aria-hidden="true">*</span>
+        <span>To ensure safe and proper handling, your delivery will be managed by a dedicated team of 3 to 4 handlers.</span>
       </p>
 
       <p class="text-xs text-gray-500 mt-3">
-      Above {{ aboveFloorLabel }} please contact +230 5288-1888
+      Above {{ aboveFloorLabel }}, please contact +230 5288-1888
       </p>
       <p class="text-xs text-gray-500 mt-2">
         <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Cancellation of Order Policy | Refund Policy | Exchange Policy</NuxtLink>
       </p>
-
-      <button
-        v-if="deliveryChecklist?.url"
-        type="button"
-        class="mt-2 px-4 py-2 text-sm font-medium text-white bg-accent rounded hover:bg-accent-dark transition-colors"
-        @click="showChecklist = true"
-      >
-        View Delivery Checklist
-      </button>
      
     </div>
     </div>
