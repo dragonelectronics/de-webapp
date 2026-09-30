@@ -107,7 +107,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/STYLER2.webp',
+      image: '/images/category-pages/under-filters/Styler2.webp',
       alt: 'Styler Clothing Care Warranty Information'
     }
   ],
