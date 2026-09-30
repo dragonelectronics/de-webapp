@@ -146,14 +146,14 @@ useHead({
     <div class="container">
       <NuxtLink to="/refrigerator-freezer/top-mount-315l-net-capacity-refrigerator-gn-b312pfgb" class="block mb-10">
         <img
-          src="/images/hero/sep_pick/GN-B312PFGB_SEP_PICK_DESK.webp"
+          src="/images/hero/sep_pick/GN-B312PFGB_SEP_PICK_DESKv2.webp"
           alt="LG Top Mount Refrigerator 315L Net Capacity GN-B312PFGB"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/sep_pick/GN-B312PFGB_SEP_PICK_MOB.webp"
+          src="/images/hero/sep_pick/GN-B312PFGB_SEP_PICK_MOBv2.webp"
           alt="LG Top Mount Refrigerator 315L Net Capacity GN-B312PFGB"
           loading="lazy"
           decoding="async"
