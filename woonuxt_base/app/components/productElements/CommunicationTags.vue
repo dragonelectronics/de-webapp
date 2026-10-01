@@ -4,10 +4,23 @@ import { useCommunicationTags } from '../../composables/useCommunicationTags';
 const { getCommunicationTags } = useCommunicationTags();
 
 const props = defineProps<{
-  metaData: Array<{ key: string; value: string }>
+  metaData?: Array<{ key: string; value: string }> | null
+  /** When true, show a No Stock pill if WooCommerce is out of stock and no stock meta tag already covers it */
+  showOutOfStock?: boolean
 }>();
 
-const tags = computed(() => getCommunicationTags(props.metaData));
+const tags = computed(() => {
+  const list = getCommunicationTags(props.metaData || []);
+  if (!props.showOutOfStock) return list;
+
+  const hasStockTag = list.some((t) =>
+    ['no-stock', 'sold', 'no-stock-until'].includes(t.class)
+  );
+  if (!hasStockTag) {
+    list.push({ label: 'No Stock', class: 'no-stock' });
+  }
+  return list;
+});
 </script>
 
 <template>

@@ -118,37 +118,11 @@ const stockStatus = computed(() => {
   return type.value?.stockStatus || StockStatusEnum.OUT_OF_STOCK;
 });
 
-// Format date helper for arrival date
-const formatArrivalDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
-  return date.toLocaleDateString('en-US', options);
-};
-
-// Computed for arrival date from meta tag
-const arrivalDate = computed(() => {
-  if (!product.value?.metaData) return null;
-  const noStockUntil = product.value.metaData.find((m: any) => m.key === '_no_stock_until');
-  const noStockUntilDate = product.value.metaData.find((m: any) => m.key === '_no_stock_until_date');
-  if (noStockUntil?.value === 'yes' && noStockUntilDate?.value) {
-    return formatArrivalDate(noStockUntilDate.value);
-  }
-  return null;
-});
-
-// Computed for "Last on Display" meta tag
-const isLastOnDisplay = computed(() => {
-  if (!product.value?.metaData) return false;
-  const lastOnDisplay = product.value.metaData.find((m: any) => m.key === '_last_on_display');
-  return lastOnDisplay?.value === 'yes';
-});
-
-// Same rule as CommunicationTags / product cards (`_limited_stock` ACF meta)
-const isLimitedStockMeta = computed(() => {
+// Meta for CommunicationTags (same filter as product cards)
+const productMetaForTags = computed(() => {
   const meta = product.value?.metaData;
-  if (!meta) return false;
-  const limited = meta.find((m: any) => m.key === '_limited_stock');
-  return limited?.value === 'yes';
+  if (!meta) return [];
+  return meta.filter((m: any) => m && m.key && m.value) as { key: string; value: string }[];
 });
 
 const disabledAddToCart = computed(() => {
@@ -1010,34 +984,12 @@ onMounted(async () => {
                 class="mb-6 md:mb-8"
               />
 
-              <!-- Stock Status: only show last-on-display, limited, out of stock, or backorder (hide plain In Stock) -->
-              <div
-                v-if="isLastOnDisplay || isLimitedStockMeta || stockStatus === StockStatusEnum.OUT_OF_STOCK || stockStatus === StockStatusEnum.ON_BACKORDER"
-                class="flex items-center gap-2 mb-4 text-sm font-medium"
-              >
-                <template v-if="isLastOnDisplay">
-                  <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
-                  <span class="text-violet-600">Last on Display</span>
-                </template>
-                <template v-else-if="stockStatus === StockStatusEnum.OUT_OF_STOCK">
-                  <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                  <span class="text-red-600">
-                    {{ $t('messages.shop.outOfStock') }}
-                    <span v-if="arrivalDate" class="text-gray-600"> - Arrival on or about {{ arrivalDate }}</span>
-                  </span>
-                </template>
-                <template v-else-if="stockStatus === StockStatusEnum.ON_BACKORDER">
-                  <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
-                  <span class="text-yellow-600">{{ $t('messages.shop.onBackorder') }}</span>
-                </template>
-                <template v-else-if="isLimitedStockMeta">
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                  <span
-                    class="rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide bg-amber-400 text-red-600 shadow-sm">
-                    Limited Stock
-                  </span>
-                </template>
-              </div>
+              <!-- Communication tags — same component/styles as product cards -->
+              <CommunicationTags
+                :meta-data="productMetaForTags"
+                :show-out-of-stock="stockStatus === StockStatusEnum.OUT_OF_STOCK"
+                class="mb-4"
+              />
               
               <!-- Mobile/Tablet: Fixed bottom bar (< 1000px), Desktop: Static (see scoped CSS) -->
               <div

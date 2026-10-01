@@ -97,9 +97,6 @@ const tabsRef = ref<HTMLElement | null>(null)
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 drop-shadow-lg">
           Care & Maintenance
         </h1>
-        <p class="text-lg md:text-xl text-white/90 max-w-2xl">
-          Learn how to care for your appliances with our expert video guides
-        </p>
       </div>
     </section>
 
