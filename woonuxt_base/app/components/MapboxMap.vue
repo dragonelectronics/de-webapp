@@ -185,7 +185,8 @@ const stores = [
     imageUrl: "/images/storefronts/DRC/DRC.jpg",
     openingHours: [
       "Mon to Fri: 09:30 – 17:00",
-      "Sat: 09:00 – 17:00",
+      // "Sat: 09:00 – 17:00",
+      "Sat 03 Oct: 09:00 – 12:00",
       "Sun & Public Holidays: Closed"
     ]
   },
