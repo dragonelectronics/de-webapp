@@ -11,39 +11,35 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [519, 3196, 3198];
-const carousel2Ids = [644, 532, 650];
-const carousel3Ids = [44, 533, 98];
-const carousel4Ids = [582, 2101, 2899];
+const carousel1Ids = [545, 1373, 1378];
+const carousel2Ids = [517, 3165, 690, 2080 ];
+
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
-const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
-const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
-const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 4 });
+const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 4 });
+
 
 const [
   { data, error: categoriesError },
   { data: brandsData },
   { data: c1Data },
   { data: c2Data },
-  { data: c3Data },
-  { data: c4Data },
+
 
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise,
+  carousel1Promise, carousel2Promise, 
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
-const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
-const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
+
 
 
 if (categoriesError.value) {
@@ -144,17 +140,17 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/refrigerator-freezer/top-mount-315l-net-capacity-refrigerator-gn-b312pfgb" class="block mb-10">
+      <NuxtLink to="/washing-machine-dryer/lg-12kg-washer-10kg-dryer-w4w8bvpkzhm" class="block mb-10">
         <img
-          src="/images/hero/sep_pick/GN-B312PFGB_SEP_PICK_DESKv2.webp"
-          alt="LG Top Mount Refrigerator 315L Net Capacity GN-B312PFGB"
+          src="/images/hero/after_sep/washtowerdesk.webp"
+          alt="LG Washing Machine WashTower 12Kg Washer | 10Kg Dryer W4W8BVPKZHM"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/sep_pick/GN-B312PFGB_SEP_PICK_MOBv2.webp"
-          alt="LG Top Mount Refrigerator 315L Net Capacity GN-B312PFGB"
+          src="/images/hero/after_sep/washtowermob.webp"
+          alt="LG Washing Machine WashTower 12Kg Washer | 10Kg Dryer W4W8BVPKZHM"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
@@ -165,14 +161,14 @@ useHead({
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          Smart Choices for Your Home
+          Discover Exclusive Innovation
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Our <span class="text-primary">September</span> Picks
+          Technology <span class="text-primary">Designed</span> Around You
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
-          <Icon name="ion:cart-outline" size="20" class="text-accent" />
+          <Icon name="ion:bulb-outline" size="20" class="text-accent" />
           <span class="h-px w-10 md:w-16 bg-accent/50" />
         </div>
       </div>
@@ -183,13 +179,6 @@ useHead({
       <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
 
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel3" card-type="alternate" />
-    </section>
-
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel4" card-type="alternate" />
-    </section>
 
 
 
