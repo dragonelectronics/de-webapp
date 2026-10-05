@@ -179,7 +179,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-microwave-ms3032jas-slide-3',
     name: 'LG Microwave Only 30L MS3032JAS',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/sep_pick/MS3032JAS_SEPT_PICKV4.webp',
+    image: '/images/hero/sep_pick/MS3032JAS_SEPT_PICKV5.webp',
     to: '/microwave/lg-30l-microwave-only-ms3032jas',
     ariaLabel: 'LG Microwave Only 30L MS3032JAS',
     // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
