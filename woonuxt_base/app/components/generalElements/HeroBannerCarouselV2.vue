@@ -203,7 +203,7 @@ const sideCallouts = {
     id: 'hero-care-and-maintenace-top-right',
     name: 'Step-by-Step Guide to Cleaning & Caring Care and Maintenance',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/sep_pick/cmbanner.webp',
+    image: '/images/hero/after_sep/cmbanner.webp',
     to: '/care-maintenance',
     ariaLabel: 'Step-by-Step Guide to Cleaning & Caring Care and Maintenance',
     // buttonText: 'Buy Now',
