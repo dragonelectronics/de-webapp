@@ -191,12 +191,12 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-whatsapp-crt-right',
-    name: 'Customer Relationship Team',
+    id: 'hero-iron-steam-right',
+    name: 'UFESA SDA Steam Iron 2600W PV2600 GLIDE',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/after_aug/CRT_Web-Banner-2026-WEB-FORMAT-2.webp',
+    image: '/images/hero/sep_pick/PV2600_SEPT_PICKV4.webp',
     to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
-    ariaLabel: 'Customer Relationship Team',
+    ariaLabel: 'UFESA SDA Steam Iron 2600W PV2600 GLIDE',
     // buttonText: 'Shop now',
   },
   bottom: {
