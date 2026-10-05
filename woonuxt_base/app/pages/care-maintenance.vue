@@ -85,20 +85,21 @@ const tabsRef = ref<HTMLElement | null>(null)
   <main class="care-maintenance-page min-h-screen bg-gray-950">
     <!-- Hero Banner (placeholder) -->
     <section class="relative h-[40vh] min-h-[280px] md:h-[45vh] lg:h-[50vh] overflow-hidden">
-      <div
-        class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-primary/20"
-        aria-hidden="true"
-      />
-      <div
-        class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"
-        aria-hidden="true"
-      />
-      <div class="container relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 drop-shadow-lg">
-          Care & Maintenance
-        </h1>
-      </div>
-    </section>
+  <picture>
+    <!-- Mobile -->
+    <source
+      media="(max-width: 767px)"
+      srcset="/images/banners/C_M_BANNERmob.webp"
+    />
+
+    <!-- Desktop / Tablet -->
+    <img
+      src="/images/banners/C_M_BANNER.webp"
+      alt="Care & Maintenance"
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+  </picture>
+</section>
 
     <!-- Banner Image (replaces service highlights) -->
     <section class="relative z-20 -mt-12 md:-mt-16 px-4">
