@@ -18,8 +18,10 @@ export function useProducts() {
     nuxtApp.runWithContext(() => {
       const { scrollToTop } = useHelpers();
       const { isSortingActive, sortProducts } = useSorting();
-      const { isFiltersActive, filterProducts } = useFiltering();
+      const { syncFilterQueryFromRoute, isFiltersActive, filterProducts } = useFiltering();
       const { isSearchActive, searchProducts } = useSearching();
+
+      syncFilterQueryFromRoute();
 
       scrollToTop();
 

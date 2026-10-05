@@ -1,4 +1,5 @@
 import { productMatchesApplianceSizeFilter, APPLIANCE_SIZE_FILTER_KEY } from '~/utils/appliance-size-filter';
+import { LISTING_ROUTE_NAMES } from '~/composables/useSearch';
 
 /**
  * @name useFiltering
@@ -18,6 +19,13 @@ export function useFiltering() {
     filterQuery.value = (route.query.filter as string) || '';
   };
 
+  /** URL is source of truth; filterQuery covers in-flight router updates. */
+  function getActiveFilterQuery(): string {
+    const fromRoute = route.query.filter as string | undefined;
+    if (fromRoute) return fromRoute;
+    return filterQuery.value || '';
+  }
+
   syncFilterQueryFromRoute();
 
   const hasRouteSyncWatcher = useState<boolean>('filterRouteSyncWatcher', () => false);
@@ -26,12 +34,20 @@ export function useFiltering() {
     hasRouteSyncWatcher.value = true;
 
     watch(
-      () => [route.path, route.query.filter],
-      () => {
-        const nextFilter = (route.query.filter as string) || '';
-        if (filterQuery.value === nextFilter) return;
-        filterQuery.value = nextFilter;
-        updateProductList();
+      () => [route.path, route.query.filter] as const,
+      ([, filter], prev) => {
+        syncFilterQueryFromRoute();
+        const prevPath = prev?.[0];
+        const prevFilter = prev?.[1];
+        const pathChanged = prevPath !== undefined && prevPath !== route.path;
+        const filterChanged = prevFilter !== filter;
+        const onListingPage = LISTING_ROUTE_NAMES.has(route.name as string);
+
+        if (onListingPage && (pathChanged || filterChanged)) {
+          updateProductList();
+        } else if (filterChanged) {
+          updateProductList();
+        }
       },
     );
   }
@@ -113,7 +129,8 @@ export function useFiltering() {
    * @example getFilter('pa_color') // ["green", "blue"]
    */
   function getFilter(filterName: string): string[] {
-    return filterQuery.value?.split(`${filterName}[`)[1]?.split(']')[0]?.split(',') || [];
+    const activeQuery = getActiveFilterQuery();
+    return activeQuery?.split(`${filterName}[`)[1]?.split(']')[0]?.split(',') || [];
   }
 
   /**
@@ -123,16 +140,17 @@ export function useFiltering() {
    * @example Just like the example above, but in reverse. setFilter('pa_color', ['green', 'blue'])
    */
   function setFilter(filterName: string, filterValue: string[]) {
-    let newFilterQuery = filterQuery.value || '';
+    const currentQuery = getActiveFilterQuery();
+    let newFilterQuery = currentQuery || '';
 
     // If there are filters and filterName is not one of them, add the filter query
-    if (!filterQuery.value?.includes(filterName)) {
-      newFilterQuery = filterQuery.value ? `${filterQuery.value},${filterName}[${filterValue}]` : `${filterName}[${filterValue}]`;
+    if (!currentQuery?.includes(filterName)) {
+      newFilterQuery = currentQuery ? `${currentQuery},${filterName}[${filterValue}]` : `${filterName}[${filterValue}]`;
     } else {
       // If filterValue is empty, remove the filter query
       newFilterQuery = !filterValue.length
-        ? filterQuery.value.replace(`${filterName}[${getFilter(filterName)}]`, '')
-        : filterQuery.value.replace(`${filterName}[${getFilter(filterName)}]`, `${filterName}[${filterValue}]`);
+        ? currentQuery.replace(`${filterName}[${getFilter(filterName)}]`, '')
+        : currentQuery.replace(`${filterName}[${getFilter(filterName)}]`, `${filterName}[${filterValue}]`);
     }
 
     // remove the first or last comma
@@ -185,7 +203,7 @@ export function useFiltering() {
    * Check if there are any filters active
    * @returns {boolean}
    */
-  const isFiltersActive = computed<boolean>(() => !!filterQuery.value);
+  const isFiltersActive = computed<boolean>(() => !!getActiveFilterQuery());
 
   /**
    * Filter the products based on the active filters
@@ -252,5 +270,14 @@ export function useFiltering() {
     return getFilter('category') || [];
   }
 
-  return { getFilter, setFilter, resetFilter, isFiltersActive, filterProducts, setCategoryTerms, getSelectedCategories };
+  return {
+    getFilter,
+    setFilter,
+    resetFilter,
+    isFiltersActive,
+    filterProducts,
+    setCategoryTerms,
+    getSelectedCategories,
+    syncFilterQueryFromRoute,
+  };
 }

@@ -9,15 +9,27 @@ const props = defineProps({
 });
 
 const isOpen = ref(props.openByDefault);
-const selectedTerms = ref(getFilter('category') || []);
+const selectedTerms = ref([]);
 const selectedMainCategory = ref(null);
 
 const route = useRoute();
 const categorySlug = route.params.categorySlug;
-// Only auto-select category if it's in the terms list (not when showing child categories only)
-if (categorySlug && props.terms.some(term => term.slug === categorySlug)) {
-  selectedTerms.value = [categorySlug];
+
+function syncSelectedTermsFromRoute() {
+  const categories = getFilter('category') || [];
+  if (categories.length) {
+    selectedTerms.value = categories;
+    return;
+  }
+  // Only auto-select category if it's in the terms list (not when showing child categories only)
+  if (categorySlug && props.terms.some((term) => term.slug === categorySlug)) {
+    selectedTerms.value = [categorySlug];
+  } else {
+    selectedTerms.value = [];
+  }
 }
+
+watch(() => route.query.filter, syncSelectedTermsFromRoute, { immediate: true });
 
 // Separate main categories (no parent) from subcategories
 const mainCategories = computed(() => {

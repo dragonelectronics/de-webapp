@@ -1,6 +1,6 @@
 // `searchQuery` useState is the single reactive source for isSearchActive / searchProducts.
 // The URL `?search=` param stays in sync with it (two-way) for shareable links and back/forward.
-const LISTING_ROUTE_NAMES = new Set([
+export const LISTING_ROUTE_NAMES = new Set([
   'product-category-page',
   'product-category-page-pager',
   'brand-page',

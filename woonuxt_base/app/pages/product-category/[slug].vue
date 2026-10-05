@@ -55,6 +55,7 @@ watch(
     if (route.name !== 'product-category-page' && route.name !== 'product-category-page-pager') return;
     updateProductList();
   },
+  { immediate: true },
 );
 
 const { baseUrl } = useAppConfig();
