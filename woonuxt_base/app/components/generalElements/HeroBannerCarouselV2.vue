@@ -191,12 +191,12 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-ac-s12eq-right',
-    name: 'LG DUALCOOL™ Inverter Air Conditioner 12KBtu|Hr S12EQ',
+    id: 'hero-whatsapp-crt-right',
+    name: 'Customer Relationship Team',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/sep_pick/S12EQ_SEPT_PICKV4.webp',
-    to: '/menu-aircon/lg-dualcool-inverter-air-conditioner-12kbtuhr-s12eq',
-    ariaLabel: 'LG DUALCOOL™ Inverter Air Conditioner 12KBtu|Hr S12EQ',
+    image: '/images/hero/after_aug/CRT_Web-Banner-2026-WEB-FORMAT-2.webp',
+    to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
+    ariaLabel: 'Customer Relationship Team',
     // buttonText: 'Shop now',
   },
   bottom: {
