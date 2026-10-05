@@ -541,8 +541,7 @@ const formattedSaleEndDate = computed(() => {
   if (!saleEndDate.value) return null;
   const day = String(saleEndDate.value.getDate()).padStart(2, '0');
   const month = saleEndDate.value.toLocaleDateString('en-US', { month: 'short' });
-  const year = saleEndDate.value.getFullYear();
-  return `${day} ${month} ${year}`;
+  return `${day} ${month}`;
 });
 
 // Whether the effective price is non-zero (hides all price UI when 0)
