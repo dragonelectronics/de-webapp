@@ -195,7 +195,7 @@ const sideCallouts = {
     name: 'UFESA SDA Steam Iron 2600W PV2600 GLIDE',
     creative_slot: 'hero_top_right',
     image: '/images/hero/sep_pick/PV2600_SEPT_PICKV4.webp',
-    to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
+    to: '/small-appliance/ufesa-steam-iron-2600w-pv2600-glide',
     ariaLabel: 'UFESA SDA Steam Iron 2600W PV2600 GLIDE',
     // buttonText: 'Shop now',
   },
