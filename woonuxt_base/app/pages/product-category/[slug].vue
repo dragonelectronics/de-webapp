@@ -15,6 +15,7 @@ definePageMeta({
 });
 
 const { setProducts, updateProductList } = useProducts();
+const { syncFilterQueryFromRoute } = useFiltering();
 const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrderByDropdown: true };
 const route = useRoute();
@@ -60,6 +61,12 @@ watch(
   },
   { immediate: true },
 );
+
+// KeepAlive restore: re-apply URL filters (product pages strip ?filter= from the route).
+onActivated(() => {
+  syncFilterQueryFromRoute();
+  updateProductList();
+});
 
 const { baseUrl } = useAppConfig();
 

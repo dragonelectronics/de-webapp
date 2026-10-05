@@ -15,12 +15,29 @@ export function useFiltering() {
   const filterQuery = useState<string>('filter', () => '');
   const categoryTerms = useState<any[]>('categoryTerms', () => []);
 
+  const isListingRoute = (): boolean => LISTING_ROUTE_NAMES.has(route.name as string);
+
+  /**
+   * Sync filter state from the URL only on listing routes.
+   * Product pages drop ?filter= from the URL — clearing state there was wiping
+   * the subcategory selection before Back restored the listing.
+   */
   const syncFilterQueryFromRoute = (): void => {
-    filterQuery.value = (route.query.filter as string) || '';
+    const fromRoute = route.query.filter as string | undefined;
+    if (fromRoute) {
+      filterQuery.value = fromRoute;
+      return;
+    }
+    if (isListingRoute()) {
+      filterQuery.value = '';
+    }
   };
 
-  /** URL is source of truth; filterQuery covers in-flight router updates. */
+  /** URL wins on listing pages; retained filterQuery covers product → Back. */
   function getActiveFilterQuery(): string {
+    if (isListingRoute()) {
+      return (route.query.filter as string) || filterQuery.value || '';
+    }
     const fromRoute = route.query.filter as string | undefined;
     if (fromRoute) return fromRoute;
     return filterQuery.value || '';
@@ -34,20 +51,12 @@ export function useFiltering() {
     hasRouteSyncWatcher.value = true;
 
     watch(
-      () => [route.path, route.query.filter] as const,
-      ([, filter], prev) => {
+      () => [route.name, route.path, route.query.filter] as const,
+      () => {
+        // Never treat "left listing → product" as a filter reset.
+        if (!isListingRoute()) return;
         syncFilterQueryFromRoute();
-        const prevPath = prev?.[0];
-        const prevFilter = prev?.[1];
-        const pathChanged = prevPath !== undefined && prevPath !== route.path;
-        const filterChanged = prevFilter !== filter;
-        const onListingPage = LISTING_ROUTE_NAMES.has(route.name as string);
-
-        if (onListingPage && (pathChanged || filterChanged)) {
-          updateProductList();
-        } else if (filterChanged) {
-          updateProductList();
-        }
+        updateProductList();
       },
     );
   }

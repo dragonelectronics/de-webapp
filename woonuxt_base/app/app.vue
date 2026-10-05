@@ -3,6 +3,8 @@ import { useSchemaOrg, defineOrganization } from '#imports';
 import { CANONICAL_SITE_URL } from '~/config/canonical-site-url';
 
 const route = useRoute();
+const router = useRouter();
+const nuxtApp = useNuxtApp();
 const { isShowingCart, toggleCart } = useCart();
 const { isShowingMobileMenu, toggleMobileMenu, addBodyClass, removeBodyClass } = useHelpers();
 const { siteName } = useAppConfig();
@@ -11,6 +13,35 @@ const siteOgImage = useSiteOgImage();
 const PRODUCT_OG_ROUTE_NAMES = new Set(['product-page', 'product-page-hierarchical']);
 
 const isProductOgRoute = computed(() => PRODUCT_OG_ROUTE_NAMES.has(String(route.name ?? '')));
+
+/**
+ * Freeze the outgoing page HTML until the next page finishes loading.
+ * Stops the header/footer "empty sandwich" flash on every client navigation.
+ * Query-only changes (filters) are skipped — path must change.
+ */
+const mainRef = ref<HTMLElement | null>(null);
+const frozenHtml = ref('');
+
+function clearPageFreeze(): void {
+  frozenHtml.value = '';
+}
+
+if (import.meta.client) {
+  router.beforeEach((to, from) => {
+    if (to.path === from.path) return;
+    const live = mainRef.value?.querySelector('.page-live') as HTMLElement | null;
+    if (live?.innerHTML?.trim()) {
+      frozenHtml.value = live.innerHTML;
+    }
+  });
+
+  const endFreeze = () => {
+    nextTick(() => clearPageFreeze());
+  };
+  nuxtApp.hook('page:finish', endFreeze);
+  nuxtApp.hook('page:loading:end', endFreeze);
+  nuxtApp.hook('app:error', clearPageFreeze);
+}
 
 const closeCartAndMenu = () => {
   toggleCart(false);
@@ -72,7 +103,18 @@ useSchemaOrg([
       <MobileMenu v-if="isShowingMobileMenu" />
     </Transition>
 
-    <NuxtPage />
+    <main ref="mainRef" class="relative flex-1 w-full min-h-[60vh]">
+      <!-- Snapshot of previous page stays visible until the next route resolves -->
+      <div
+        v-if="frozenHtml"
+        class="page-nav-freeze bg-white"
+        aria-hidden="true"
+        v-html="frozenHtml"
+      />
+      <div v-show="!frozenHtml" class="page-live">
+        <NuxtPage :keepalive="{ max: 8 }" />
+      </div>
+    </main>
 
     <Transition name="fade">
       <div v-if="isShowingCart || isShowingMobileMenu" class="bg-black opacity-25 inset-0 z-40 fixed" @click="closeCartAndMenu" />
@@ -302,10 +344,12 @@ body::-webkit-scrollbar-thumb:active {
   }
 }
 
-img.skeleton {
+img.skeleton,
+.page-nav-placeholder .skeleton {
   animation: skelaton 2000ms infinite cubic-bezier(0.4, 0, 0.2, 1);
   background-image: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
   background-size: 200% 100%;
+  background-color: #f0f0f0;
 }
 
 input[type='checkbox'],

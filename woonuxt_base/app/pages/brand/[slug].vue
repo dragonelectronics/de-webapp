@@ -67,6 +67,10 @@ watch(
   },
 );
 
+onActivated(() => {
+  updateProductList();
+});
+
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
