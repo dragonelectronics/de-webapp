@@ -335,6 +335,8 @@ export default defineNuxtConfig({
       // `swr: false` alone does not opt out of the `/**` rule above — Nitro
       // merges the matched rules, so `cache: false` is required to actually
       // disable the cached handler (same pairing as the sitemap rules above).
+      // Hashed build assets must not share the page SWR/LRU cache.
+      '/_nuxt/**': { swr: false, cache: false },
       '/service-request': { swr: false, cache: false },
       '/careers': { swr: false, cache: false },
       '/my-account': { swr: false, cache: false },

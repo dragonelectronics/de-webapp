@@ -1,4 +1,8 @@
 <script setup lang="ts">
+definePageMeta({
+  keepalive: true,
+});
+
 const { setProducts, updateProductList } = useProducts();
 const { loadSearchPageProducts } = useSearching();
 const { storeSettings } = useAppConfig();

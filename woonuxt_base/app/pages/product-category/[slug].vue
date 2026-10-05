@@ -3,6 +3,9 @@ import { isProtectedRouteSlug } from '~/config/protected-route-slugs'
 import { isLikelyLegacySkuSlug } from '~/utils/legacy-url'
 
 definePageMeta({
+  // Keep listing in memory so Back from a product restores instantly
+  // (no remount / no fresh /_nuxt chunk storm).
+  keepalive: true,
   key: (route) => route.path,
   validate(route) {
     const slug = route.params.categorySlug as string
