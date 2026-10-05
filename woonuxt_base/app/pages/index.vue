@@ -11,8 +11,8 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [545, 1373, 1378];
-const carousel2Ids = [517, 3165, 690, 2080 ];
+const carousel1Ids = [545, 517, 1378];
+const carousel2Ids = [3165, 690, 2080 ];
 
 
 
@@ -20,7 +20,7 @@ const carousel2Ids = [517, 3165, 690, 2080 ];
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
-const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 4 });
+const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
 
 
 const [
@@ -164,7 +164,7 @@ useHead({
           Discover Exclusive Innovation
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Technology <span class="text-primary">Designed</span> Around You
+          Technology <span class="text-primary">Designed</span> For You
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />

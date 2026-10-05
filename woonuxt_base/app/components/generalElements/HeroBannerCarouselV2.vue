@@ -191,21 +191,21 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-iron-steam-right',
-    name: 'UFESA SDA Steam Iron 2600W PV2600 GLIDE',
+    id: 'hero-crt-whatsapp-right',
+    name: 'Customer Relationship Team Live Chat Whatsapp',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/sep_pick/PV2600_SEPT_PICKV4.webp',
-    to: '/small-appliance/ufesa-steam-iron-2600w-pv2600-glide',
-    ariaLabel: 'UFESA SDA Steam Iron 2600W PV2600 GLIDE',
+    image: '/images/hero/after_aug/CRT_Web-Banner-2026-WEB-FORMAT-2.webp',
+    to: 'https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0',
+    ariaLabel: 'Customer Relationship Team Live Chat Whatsapp',
     // buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-sound-bar-s70ty-top-right',
-    name: 'LG Sound Bar 3.1.1 Channel 400W',
+    id: 'hero-care-and-maintenace-top-right',
+    name: 'Step-by-Step Guide to Cleaning & Caring Care and Maintenance',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/sep_pick/S70TY_SEPT_PICKV4.webp',
-    to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
-    ariaLabel: 'LG Sound Bar 3.1.1 Channel 400W',
+    image: '/images/hero/sep_pick/cmbanner.webp',
+    to: '/care-maintenance',
+    ariaLabel: 'Step-by-Step Guide to Cleaning & Caring Care and Maintenance',
     // buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }
