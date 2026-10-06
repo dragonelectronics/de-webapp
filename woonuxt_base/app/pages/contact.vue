@@ -342,7 +342,7 @@ const handleSubmit = async () => {
             <form @submit.prevent="handleSubmit" class="space-y-4">
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label for="firstName" class="block text-sm font-medium mb-1">{{ $t('messages.billing.firstName') }}</label>
+                  <label for="firstName" class="block text-sm font-medium mb-1">{{ $t('messages.billing.firstName') }} <span class="text-red-500">*</span></label>
                   <input 
                     id="firstName" 
                     v-model="form.firstName"
@@ -352,7 +352,7 @@ const handleSubmit = async () => {
                   />
                 </div>
                 <div>
-                  <label for="lastName" class="block text-sm font-medium mb-1">{{ $t('messages.billing.lastName') }}</label>
+                  <label for="lastName" class="block text-sm font-medium mb-1">{{ $t('messages.billing.lastName') }} <span class="text-red-500">*</span></label>
                   <input 
                     id="lastName" 
                     v-model="form.lastName"
@@ -365,7 +365,7 @@ const handleSubmit = async () => {
               
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label for="email" class="block text-sm font-medium mb-1">{{ $t('messages.billing.email') }}</label>
+                  <label for="email" class="block text-sm font-medium mb-1">{{ $t('messages.billing.email') }} <span class="text-red-500">*</span></label>
                   <input 
                     id="email" 
                     type="email" 
@@ -389,7 +389,7 @@ const handleSubmit = async () => {
               </div>
               
               <div>
-                <label for="subject" class="block text-sm font-medium mb-1">{{ $t('messages.form.subject') }}</label>
+                <label for="subject" class="block text-sm font-medium mb-1">{{ $t('messages.form.subject') }} <span class="text-red-500">*</span></label>
                 <input 
                   id="subject" 
                   v-model="form.subject"

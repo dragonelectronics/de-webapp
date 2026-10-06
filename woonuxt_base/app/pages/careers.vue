@@ -250,12 +250,27 @@ const jobPositions: JobPosition[] = [
   // }
 ];
 
-const DEFAULT_CLOSING_DATE = 'Wed 30 Sep';
-const ASSISTANT_ACCOUNTANT_CLOSING_DATE = 'Wed 30 Sep';
 const SHOW_CLOSING_DATE = true;
+const CLOSING_INTERVAL_DAYS = 16;
+const BASE_CLOSING_DATE = new Date(2026, 8, 30); // 30 Sep 2026
 
-const getClosingDate = (jobId: string) =>
-  jobId === 'customer service clerk' ? ASSISTANT_ACCOUNTANT_CLOSING_DATE : DEFAULT_CLOSING_DATE;
+const getRollingClosingDate = (): string => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const closing = new Date(BASE_CLOSING_DATE);
+  closing.setHours(0, 0, 0, 0);
+
+  while (closing <= today) {
+    closing.setDate(closing.getDate() + CLOSING_INTERVAL_DAYS);
+  }
+
+  return closing.toLocaleDateString('en-GB', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  });
+};
 
 const openJobId = ref<string | null>(null);
 
@@ -707,7 +722,7 @@ if (import.meta.client) {
                 >
                   <span v-show="SHOW_CLOSING_DATE" class="inline-flex items-center gap-1.5 text-sm text-gray-500">
                     <Icon name="ion:calendar-outline" class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    Closing date: <span class="font-medium text-gray-700">{{ getClosingDate(job.id) }}</span>
+                    Closing date: <span class="font-medium text-gray-700">{{ getRollingClosingDate() }}</span>
                   </span>
                   <button
                     type="button"
