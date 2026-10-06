@@ -169,7 +169,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-mwo-solardom-slide-2',
     name: 'LG Microwave Oven SolarDom 38L MA3884VC',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/after_sep/A9k-Core_carousel.webp',
+    image: '/images/hero/after_sep/MA3884VC_carousel.webp',
     to: '/microwave/lg-solardom-microwave-grill-convection-steam-38l-ma3884vc',
     ariaLabel: 'LG Microwave Oven SolarDom 38L MA3884VC',
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
