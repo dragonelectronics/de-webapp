@@ -62,9 +62,10 @@ watch(
   { immediate: true },
 );
 
-// KeepAlive restore: re-apply URL filters (product pages strip ?filter= from the route).
+// KeepAlive: global useProducts() is shared — restore this category's catalog when re-shown.
 onActivated(() => {
   syncFilterQueryFromRoute();
+  setProducts(productsInCategory.value);
   updateProductList();
 });
 

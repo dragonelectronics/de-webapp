@@ -46,6 +46,11 @@ watch(
   },
 );
 
+onActivated(() => {
+  if (route.name !== 'search') return;
+  refreshSearchResults();
+});
+
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({

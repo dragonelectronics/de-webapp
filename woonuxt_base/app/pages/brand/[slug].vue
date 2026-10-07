@@ -68,6 +68,7 @@ watch(
 );
 
 onActivated(() => {
+  setProducts(productsByBrand);
   updateProductList();
 });
 
