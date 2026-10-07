@@ -446,7 +446,7 @@ const handleSubmit = async () => {
             <h3 class="text-lg font-semibold">Extended Holiday Hours</h3>
           </div>
           <p class="text-gray-500">
-            During public holidays and special events, some shops may have extended hours. 
+            During public holidays and special events, some shops may have special trading hours. 
             Please call your nearest shop to confirm opening times before visiting.
           </p>
         </div>
