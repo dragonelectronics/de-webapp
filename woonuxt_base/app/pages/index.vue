@@ -144,14 +144,14 @@ useHead({
     <div class="container">
       <NuxtLink to="/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la" class="block mb-10">
         <img
-          src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_DESK.webp"
+          src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_DESKv2.webp"
           alt="LG TV Nano UHD AI 50” 50NU840B6LA"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_MOB.webp"
+          src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_MOBv2.webp"
           alt="LG TV Nano UHD AI 50” 50NU840B6LA"
           loading="lazy"
           decoding="async"
