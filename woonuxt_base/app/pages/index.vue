@@ -11,9 +11,9 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [545, 1378, 705];
-const carousel2Ids = [3165, 582, 2080 ];
-
+const carousel1Ids = [2094, 2007, 2413];
+const carousel2Ids = [612, 1373, 3165 ];
+const carousel3Ids = [545, 576, 582];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
@@ -21,6 +21,7 @@ const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
+const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
 
 
 const [
@@ -28,17 +29,18 @@ const [
   { data: brandsData },
   { data: c1Data },
   { data: c2Data },
-
+  { data: c3Data },
 
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, 
+  carousel1Promise, carousel2Promise, carousel3Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
+const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
 
 
 
@@ -140,23 +142,26 @@ useHead({
     </NuxtLink> -->
 
     <div class="container">
-      <NuxtLink to="/washing-machine-dryer/lg-12kg-washer-10kg-dryer-w4w8bvpkzhm" class="block mb-10">
+      <NuxtLink to="/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la" class="block mb-10">
         <img
-          src="/images/hero/after_sep/washtowerdesk.webp"
-          alt="LG Washing Machine WashTower 12Kg Washer | 10Kg Dryer W4W8BVPKZHM"
+          src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_DESK.webp"
+          alt="LG TV Nano UHD AI 50” 50NU840B6LA"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/after_sep/washtowermob.webp"
-          alt="LG Washing Machine WashTower 12Kg Washer | 10Kg Dryer W4W8BVPKZHM"
+          src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_MOB.webp"
+          alt="LG TV Nano UHD AI 50” 50NU840B6LA"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
     </div>
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel1" card-type="alternate" />
+    </section>
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
@@ -172,11 +177,11 @@ useHead({
           <span class="h-px w-10 md:w-16 bg-accent/50" />
         </div>
       </div>
-      <ProductCarousel :products="carousel1" card-type="alternate" />
+      <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
 
     <section class="container gap-y-4">
-      <ProductCarousel :products="carousel2" card-type="alternate" />
+      <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
 
