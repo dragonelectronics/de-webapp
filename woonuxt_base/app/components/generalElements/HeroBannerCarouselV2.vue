@@ -179,7 +179,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-soundbar-home-theater-400w-slide-3',
     name: 'LG Home Theater Sound Bar 3.1.1 Channel 400W S70TY',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/oct-pick/S70TY_OCT_PICKv2.webp',
+    image: '/images/hero/oct-pick/S70TY_OCT_PICKv3.webp',
     to: '/audio/lg-3-1-1-channel-400w-sound-bar-s70ty',
     ariaLabel: 'LG Home Theater Sound Bar 3.1.1 Channel 400W S70TY',
     // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
