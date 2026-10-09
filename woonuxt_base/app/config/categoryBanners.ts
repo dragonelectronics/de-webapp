@@ -35,7 +35,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/Washer.webp',
+      image: '/images/category-pages/under-filters/washermachine.webp',
       alt: 'Washing Machine Warranty Information'
     }
   ],
