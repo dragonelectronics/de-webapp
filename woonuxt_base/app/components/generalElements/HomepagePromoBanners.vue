@@ -2,7 +2,7 @@
   <section class="container mx-auto px-4 mb-10">
     <div class="flex flex-col min-[768px]:flex-row gap-6">
       <!-- Left: video banner — plays inline on click -->
-      <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
+      <!-- <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
         <img
           src="/images/banners/AI_DD_bottom_left.webp"
           alt="Watch Dragon Electronics video"
@@ -46,27 +46,50 @@
             <Icon name="ion:close" size="20" />
           </button>
         </div>
-      </div>
+      </div> -->
+
+<!-- Left-aligned care & maintenance CTA -->
+<div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
+  <NuxtLink
+    to="/tv/lg-qned-miniled-4k-smart-tv-55-55qned72b6t"
+    aria-label="LG TV QNED AI MiniLED 55” 55QNED72B6T"
+    class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+  >
+    <img
+      src="/images/hero/oct-pick/55QNED72B6T_OCT_PICK.webp"
+      alt="Care and maintenance tips for your appliances"
+      loading="lazy"
+      decoding="async"
+      class="w-full h-auto block"
+    >
+<!-- 
+    <span
+      class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
+    >
+      Extend your products' life
+    </span> -->
+  </NuxtLink>
+</div>
 
       <!-- Right: care & maintenance CTA -->
       <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
         <NuxtLink
-          to="/care-maintenance"
-          aria-label="Care and maintenance tips"
+          to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t"
+          aria-label="LG TV QNED AI MiniLED 65” 65QNED72B6T"
           class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <img
-            src="/images/banners/CM_bottom-rightv2.webp"
-            alt="Care and maintenance tips for your appliances"
+            src="/images/hero/oct-pick/65QNED72B6T_OCT_PICK.webp"
+            alt="LG TV QNED AI MiniLED 65” 65QNED72B6T"
             loading="lazy"
             decoding="async"
             class="w-full h-auto block"
           >
-          <span
+          <!-- <span
             class="absolute bottom-4 left-1/2 -translate-x-1/2 sm:bottom-6 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
           >
             Extend your products' life
-          </span>
+          </span> -->
         </NuxtLink>
       </div>
     </div>

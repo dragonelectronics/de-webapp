@@ -11,7 +11,7 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [2094, 2007, 2413];
+const carousel1Ids = [2007, 2413, 2094];
 const carousel2Ids = [612, 1373, 3165 ];
 const carousel3Ids = [545, 576, 582];
 
@@ -141,7 +141,7 @@ useHead({
       />
     </NuxtLink> -->
 
-    <div class="container">
+    <!-- <div class="container">
       <NuxtLink to="/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la" class="block mb-10">
         <img
           src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_DESKv2.webp"
@@ -158,7 +158,10 @@ useHead({
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
-    </div>
+    </div> -->
+
+    <HomepagePromoBanners />
+
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
@@ -206,7 +209,7 @@ useHead({
       </NuxtLink>
     </div> -->
 
-    <!-- <HomepagePromoBanners /> -->
+
 
     <!-- Temporary hide the sections below -->
   <ProductCategories />
