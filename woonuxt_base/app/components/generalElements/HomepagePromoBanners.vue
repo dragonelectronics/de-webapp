@@ -49,7 +49,7 @@
       </div> -->
 
 <!-- Left-aligned care & maintenance CTA -->
-<div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
+<div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
   <NuxtLink
     to="/tv/lg-qned-miniled-4k-smart-tv-55-55qned72b6t"
     aria-label="LG TV QNED AI MiniLED 55” 55QNED72B6T"
@@ -72,7 +72,7 @@
 </div>
 
       <!-- Right: care & maintenance CTA -->
-      <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem]">
+      <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
         <NuxtLink
           to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t"
           aria-label="LG TV QNED AI MiniLED 65” 65QNED72B6T"

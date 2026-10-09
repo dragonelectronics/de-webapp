@@ -169,7 +169,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-tv-50nu8840b6la-slide-2',
     name: 'LG TV Nano UHD AI 50” 50NU840B6LA',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/oct-pick/50NU840B6LA_OCT_PICK.webp',
+    image: '/images/hero/oct-pick/50NU840B6LA_OCT_PICKv2.webp',
     to: '/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la',
     ariaLabel: 'LG TV Nano UHD AI 50” 50NU840B6LA',
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
