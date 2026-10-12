@@ -156,6 +156,16 @@ type HeroPromotion = {
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
 {
+    id: 'hero-xboom-rnc9-lg-promo-slide-1',
+    name: 'LG XBOOM Party Speaker 2 Way 4 Speaker RNC9',
+    creative_slot: 'hero_carousel_slide_1',
+    image: '/images/hero/oct-pick/RNC9_OCT_PICK.webp',
+    to: '/audio/lg-xboom-1-body-2-way-4-speaker-rnc9',
+    ariaLabel: 'LG XBOOM Party Speaker 2 Way 4 Speaker RNC9',
+    // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
+    // buttonText: 'Shop now',
+  },
+{
     id: 'hero-fan-stand-de-promo-slide-1',
     name: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
     creative_slot: 'hero_carousel_slide_1',
