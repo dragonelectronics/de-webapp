@@ -1,10 +1,22 @@
 <script setup lang="ts">
+const route = useRoute()
+
 const email = ref('')
 const consent = ref(true)
 const honeypot = ref('')
 const pending = ref(false)
 const success = ref('')
 const errorMessage = ref('')
+
+let clearSuccessTimer: ReturnType<typeof setTimeout> | null = null
+
+const clearSuccess = () => {
+  if (clearSuccessTimer) {
+    clearTimeout(clearSuccessTimer)
+    clearSuccessTimer = null
+  }
+  success.value = ''
+}
 
 const submit = async () => {
   pending.value = true
@@ -21,12 +33,20 @@ const submit = async () => {
     })
     success.value = response.message || 'Thanks for subscribing.'
     email.value = ''
+    clearSuccessTimer = setTimeout(clearSuccess, 5000)
   } catch (error: any) {
     errorMessage.value = error?.data?.statusMessage || 'Could not complete signup. Please try again.'
   } finally {
     pending.value = false
   }
 }
+
+watch(() => route.path, () => {
+  clearSuccess()
+  errorMessage.value = ''
+})
+
+onBeforeUnmount(clearSuccess)
 </script>
 
 <template>
