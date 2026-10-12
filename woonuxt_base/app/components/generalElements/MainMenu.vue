@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { wishlistLink } = useAuth();
+const route = useRoute();
 const careButtonRef = ref<HTMLElement | null>(null);
 const careDropdownPosition = ref({ top: 0, left: 0 });
 
@@ -115,6 +116,37 @@ const openBusinessDropdown = () => {
 const closeBusinessDropdown = () => {
   emit('close-business-dropdown');
 };
+
+const shopPaths = [
+  '/menu-aircon',
+  '/audio',
+  '/built-in-appliance',
+  '/dehumidifier',
+  '/dishwashers',
+  '/electric-fan',
+  '/cooker',
+  '/kitchen-hood',
+  '/microwave',
+  '/refrigerator-freezer',
+  '/small-appliance',
+  '/steam-clothing-care',
+  '/tv',
+  '/vacuum-cleaner',
+  '/washing-machine-dryer',
+];
+
+const businessPaths = [
+  '/commercial-aircon',
+  '/digital-signage-displays',
+  '/iptv-displays',
+];
+
+function pathMatches(paths: string[]) {
+  return paths.some((path) => route.path === path || route.path.startsWith(`${path}/`));
+}
+
+const isShopActive = computed(() => pathMatches(shopPaths));
+const isBusinessActive = computed(() => pathMatches(businessPaths));
 </script>
 
 <template>
@@ -124,7 +156,9 @@ const closeBusinessDropdown = () => {
       <button 
         @click="toggleShopDropdown"
         @mouseenter="openShopDropdown"
-        class="flex items-center gap-1 hover:text-primary transition-colors text-white"
+        class="flex items-center gap-1 transition-colors"
+        :class="isShopActive ? 'text-accent' : 'text-white hover:text-primary'"
+        :aria-current="isShopActive ? 'page' : undefined"
       >
         {{ $t('messages.shop.shop') }}
         <svg 
@@ -145,7 +179,9 @@ const closeBusinessDropdown = () => {
         ref="businessButtonRef"
         @click="toggleBusinessDropdown"
         @mouseenter="openBusinessDropdown"
-        class="flex items-center gap-1 hover:text-primary transition-colors text-white"
+        class="flex items-center gap-1 transition-colors"
+        :class="isBusinessActive ? 'text-accent' : 'text-white hover:text-primary'"
+        :aria-current="isBusinessActive ? 'page' : undefined"
       >
         Business
         <svg
@@ -171,7 +207,7 @@ const closeBusinessDropdown = () => {
             v-if="isBusinessDropdownOpen"
             @mouseenter="openBusinessDropdown"
             @mouseleave="closeBusinessDropdown"
-            class="fixed bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-80 -translate-x-1/2"
+            class="menu-panel fixed bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-80 -translate-x-1/2"
             :style="{ top: `${businessDropdownPosition.top}px`, left: `${businessDropdownPosition.left}px` }"
           >
             <div class="p-6">
@@ -260,7 +296,7 @@ const closeBusinessDropdown = () => {
             v-if="isCareDropdownOpen"
             @mouseenter="openCareDropdown"
             @mouseleave="closeCareDropdown"
-            class="fixed bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-80 -translate-x-1/2"
+            class="menu-panel fixed bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-80 -translate-x-1/2"
             :style="{ top: `${careDropdownPosition.top}px`, left: `${careDropdownPosition.left}px` }"
           >
           <div class="p-6">
@@ -337,5 +373,15 @@ nav a {
 
 nav a:hover {
   text-decoration: none;
+}
+
+nav :deep(a.router-link-active:not([href="/"])),
+nav :deep(a.router-link-exact-active) {
+  color: var(--color-accent);
+}
+
+.menu-panel :deep(a.router-link-active span),
+.menu-panel :deep(a.router-link-exact-active span) {
+  color: var(--color-accent);
 }
 </style>

@@ -229,7 +229,7 @@ onUnmounted(() => {
         v-if="isShopDropdownOpen" 
         @mouseenter="openShopDropdown"
         @mouseleave="closeShopDropdown"
-        class="bg-zinc-200 fixed left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-1/2"
+        class="shop-menu bg-zinc-200 fixed left-1/2 transform -translate-x-1/2 bg-white border-l border-r border-b border-gray-200 rounded-b-[20px] shadow-xl z-50 w-1/2"
         :style="{ top: `${desktopDropdownTop}px` }"
       >
         <div class="p-6">
@@ -451,3 +451,10 @@ onUnmounted(() => {
 
   </header>
 </template>
+
+<style scoped>
+.shop-menu :deep(a.router-link-active span),
+.shop-menu :deep(a.router-link-exact-active span) {
+  color: var(--color-accent);
+}
+</style>

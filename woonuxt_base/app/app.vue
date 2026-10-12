@@ -123,6 +123,7 @@ useSchemaOrg([
     <BackToTop />
     <CompareBar />
     <WhatsAppFloat />
+    <LazyNewsletterSignup hydrate-on-visible />
     <LazyAppFooter hydrate-on-visible />
   </div>
 </template>

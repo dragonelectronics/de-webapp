@@ -4,7 +4,7 @@ const activeTab = ref<'shop' | 'more'>('shop');
 </script>
 
 <template>
-  <div class="bg-white flex flex-col inset-0 z-50 fixed overflow-y-auto">
+  <div class="mobile-menu bg-white flex flex-col inset-0 z-50 fixed overflow-y-auto">
     <CloseIcon
       class="absolute top-4 right-4 z-10 bg-white rounded-xl shadow-xl p-1.5 cursor-pointer"
       @click="toggleMobileMenu(false)"
@@ -359,3 +359,10 @@ const activeTab = ref<'shop' | 'more'>('shop');
     </div>
   </div>
 </template>
+
+<style scoped>
+.mobile-menu :deep(a.router-link-active:not([href="/"]) span),
+.mobile-menu :deep(a.router-link-exact-active span) {
+  color: var(--color-accent);
+}
+</style>
