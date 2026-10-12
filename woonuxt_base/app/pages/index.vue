@@ -11,11 +11,11 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [2901, 1380, 2413];
+const carousel1Ids = [2901, 1380, 2899];
 const carousel2Ids = [612, 1373, 3165 ];
 const carousel3Ids = [545, 576, 582];
-const carousel4Ids = [2902, 2007, 2094];
-const carousel5Ids = [2903, 2900];
+const carousel4Ids = [2902, 2007, 2413];
+const carousel5Ids = [2903, 2900, 2094];
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
@@ -24,7 +24,7 @@ const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, fir
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
 const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
 const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
-const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 2 });
+const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 3 });
 
 
 const [
@@ -146,7 +146,7 @@ useHead({
       />
     </NuxtLink> -->
 
-    <div class="container">
+    <!-- <div class="container">
       <NuxtLink to="/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la" class="block mb-10">
         <img
           src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_DESKv2.webp"
@@ -163,7 +163,7 @@ useHead({
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
-    </div>
+    </div> -->
 
     <!-- <HomepagePromoBanners /> -->
 
