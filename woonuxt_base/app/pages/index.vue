@@ -24,7 +24,7 @@ const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, fir
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
 const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
 const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
-const carousel5Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 2 });
+const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 2 });
 
 
 const [
