@@ -116,14 +116,14 @@
         class="mt-3 p-3 text-xs text-gray-600 bg-white rounded border border-gray-200 flex gap-1"
       >
         <span aria-hidden="true">*</span>
-        <span>To ensure safe and proper handling, your delivery will be managed by a dedicated team of 3 to 4 handlers.</span>
+        <span>To ensure safe and proper handling, your delivery will be managed by a dedicated team of 3 to 4 handlers</span>
       </p>
 
-      <p class="text-xs text-gray-500 mt-3">
+      <p class="text-xs text-gray-500 mt-3 font-bold">
       Above {{ aboveFloorLabel }}, please contact +230 5288-1888
       </p>
-      <p class="text-xs text-gray-500 mt-2">
-        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-primary">Cancellation of Order Policy | Refund Policy | Exchange Policy</NuxtLink>
+      <p class="text-xs text-gray-500 mt-2 font-bold">
+        <NuxtLink to="/terms-and-conditions#cancellation-refund-exchange" class="underline hover:text-accent hover:font-bold">Cancellation of Order Policy | Refund Policy | Exchange Policy</NuxtLink>
       </p>
      
     </div>

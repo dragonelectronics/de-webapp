@@ -411,6 +411,7 @@ const handleSubmit = async () => {
 
     if (bookingType.value === 'servicing') {
       if (form.faultDescription.trim()) payload.append('faultDescription', form.faultDescription)
+      if (form.locationPin.trim()) payload.append('locationPin', form.locationPin)
     } else {
       payload.append('productType', productTypeDisplay)
       payload.append('model', form.model)
@@ -579,7 +580,7 @@ if (import.meta.client) {
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
-                  <span>Book Carry-In Service</span>
+                  <span>Request Carry-In Service</span>
                   <Icon name="ion:arrow-forward" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </button>
@@ -615,7 +616,7 @@ if (import.meta.client) {
                   </div>
                   <div class="flex-1 min-w-0">
                     <h3 class="text-[1em] font-bold mb-1 group-hover:text-primary transition-colors">Air Conditioner Servicing</h3>
-                    <p class="text-sm text-gray-500">Book routine Air Conditioner Servicing and our team will contact you</p>
+                    <p class="text-sm text-gray-500">Request routine Air Conditioner Servicing and our team will contact you</p>
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
@@ -754,7 +755,7 @@ if (import.meta.client) {
                     </div>
                   </div>
 
-                  <!-- Aircon servicing: optional note only -->
+                  <!-- Aircon servicing: optional note + location pin -->
                   <template v-if="bookingType === 'servicing'">
                     <div class="mt-4">
                       <label for="servicingNote" class="block text-sm font-medium mb-1">Note</label>
@@ -766,10 +767,13 @@ if (import.meta.client) {
                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                       />
                     </div>
+                    <div class="mt-4">
+                      <LocationPin v-model="form.locationPin" />
+                    </div>
                     <div class="mt-5 p-3 bg-blue-50 rounded-md">
                       <p class="text-sm text-blue-800">
                         <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
-                        <strong>Note:</strong> Our team will contact you to arrange the aircon servicing.
+                        <strong>Note:</strong> Our team will contact you to arrange the Air Conditioner servicing.
                       </p>
                     </div>
                   </template>
@@ -1178,7 +1182,7 @@ if (import.meta.client) {
             <Icon name="ion:time" class="w-5 h-5 text-primary" />
             <div>
               <span class="font-medium">Service Center Business Hours:</span>
-              <span class="ml-1 text-gray-600">Monday – Friday, 08:00 – 17:00 (excl. Public Holiday)</span>
+              <span class="ml-1 text-gray-600">Monday – Friday, 08:00 – 17:00 (Excluding Public Holiday)</span>
             </div>
           </div>
         </div>

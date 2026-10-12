@@ -53,9 +53,8 @@ onBeforeUnmount(clearSuccess)
   <section class="border-t border-gray-200 bg-gray-50" aria-labelledby="newsletter-heading">
     <div class="container py-10 md:py-14">
       <div class="mx-auto max-w-3xl text-center md:text-left">
-        <p class="text-sm font-medium uppercase tracking-wide text-accent">Stay in the loop</p>
-        <h2 id="newsletter-heading" class="mt-2 text-2xl font-semibold tracking-tight text-gray-900 md:text-3xl">
-          Get updates &amp; special offers
+        <h2 id="newsletter-heading" class="text-sm font-medium uppercase tracking-wide text-accent">
+          Stay in the loop
         </h2>
         <p class="mt-3 text-sm leading-6 text-gray-600 md:text-base md:leading-7">
           Be first to hear about new products, promotions and seasonal offers from Dragon Electronics.
