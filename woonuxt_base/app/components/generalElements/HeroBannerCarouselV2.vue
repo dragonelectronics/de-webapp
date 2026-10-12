@@ -203,7 +203,7 @@ const sideCallouts = {
     id: 'hero-fan-de-fs4050t2-5-top-right',
     name: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/oct-pick/FAN_GROS_OCT_PICK.webp',
+    image: '/images/hero/oct-pick/FAN_GROS_OCT_PICKv2.webp',
     to: '/electric-fan/dragon-electronics-16-stand-fan',
     ariaLabel: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
     // buttonText: 'Buy Now',
