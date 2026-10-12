@@ -30,6 +30,7 @@ const categories = [
 
 // Video data from dragonelectronics.mu
 const videos = [
+  { id: '17TM8q2yV9w', title: 'A Little Extra Care: For Better Cooling & Lower Energy Consumption of Your Refrigerator', category: 'Refrigerator', youtubeId: '17TM8q2yV9w' },
   { id: 'm_jAQyTtAbc', title: 'LG AIR CONDITIONER: Step-by-Step Guide Auto Cleaning', category: 'AC', youtubeId: 'm_jAQyTtAbc' },
   { id: 'N6UZY0MKLIM', title: 'LG AIR CONDITIONER: Step-by-Step Guide to Cleaning & Caring for Your AC at Home', category: 'AC', youtubeId: 'N6UZY0MKLIM' },
   { id: 'mDJ8ySRO248', title: 'LG Dehumidifier - Simple Care & Maintenance Tips', category: 'Dehumidifier', youtubeId: 'mDJ8ySRO248' },
