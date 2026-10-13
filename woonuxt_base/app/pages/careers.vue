@@ -194,6 +194,33 @@ const jobPositions: JobPosition[] = [
       'Willing to work flexible hours when needed'
     ]
   },
+  {
+    id: 'maintenance-staff',
+    title: 'Maintenance Staff',
+    location: 'Mauritius',
+    type: 'Full Time',
+    description:
+      'We are looking for a reliable and hardworking Maintenance Staff member to join our team and ensure the proper upkeep and maintenance of our premises and facilities.',
+    keyResponsibilities: [
+      'Carry out routine maintenance and repair work on buildings and facilities',
+      'Perform basic electrical, plumbing, painting and general repair tasks',
+      'Inspect premises regularly to identify maintenance issues and ensure timely repairs',
+      'Assist with the installation, servicing and maintenance of equipment',
+      'Assist with shop renovations and other projects',
+      'Respond promptly to maintenance requests and breakdowns',
+      'Ensure that all maintenance work is carried out safely and efficiently',
+      'Maintain cleanliness and proper organisation of tools and maintenance areas'
+    ],
+    requirements: [
+      'Previous experience in general maintenance or a similar role',
+      'Basic knowledge of electrical, plumbing and general repair work',
+      'Ability to use maintenance tools and equipment safely',
+      'Good problem-solving skills and attention to detail',
+      'Ability to work independently and as part of a team',
+      'Reliable, hardworking and physically fit',
+      'Valid driving licence is an advantage'
+    ]
+  },
 
   //   {
   //   id: 'assistant-accountant',
