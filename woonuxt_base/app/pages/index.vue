@@ -136,7 +136,7 @@ useHead({
         class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
       <img
-        src="/images/banners/Early_Closure_14.webp"
+        src="/images/banners/EarlyClosure14.webp"
         alt="Important Notice"
         loading="eager"
         decoding="async"
