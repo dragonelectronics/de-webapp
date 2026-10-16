@@ -120,7 +120,8 @@ const stores = [
     imageUrl: "/images/storefronts/DF/DF.jpg",
     openingHours: [
       "Mon to Thu: 10:00 – 19:00",
-      "Fri to Sat: 10:00 – 20:00",
+      "Fri 16 Oct: 10:00 – 18:45",
+      "Sat: 10:00 – 20:00",
       "Sun & Public Holidays: 10:00 – 14:00"
  
     ]
