@@ -135,13 +135,13 @@ useHead({
         decoding="async"
         class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
-      <img
+      <!-- <img
         src="/images/banners/nouvo15.webp"
         alt="Important Notice"
         loading="eager"
         decoding="async"
         class="mt-4 md:mt-6 w-full object-cover"
-      >
+      > -->
   </div>
   <HeroBannerCarouselV2 />
 
