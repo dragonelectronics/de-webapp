@@ -88,7 +88,8 @@ const stores = [
     imageUrl: "/images/storefronts/DB/DB.jpg",
     openingHours: [
       "Mon to Thu: 09:30 – 20:30",
-      "Fri: 09:30 – 22:00",
+      // "Fri & Sat: 09:30 – 22:00",
+      "Fri 16 & Sat 17 Oct : 09:30 – 20:30",
       "Sun & Public Holidays: 09:30 – 17:00"
     ]
   },
@@ -120,8 +121,8 @@ const stores = [
     imageUrl: "/images/storefronts/DF/DF.jpg",
     openingHours: [
       "Mon to Thu: 10:00 – 19:00",
-      "Fri 16 Oct: 10:00 – 18:45",
-      "Sat: 10:00 – 20:00",
+      // "Fri to Sat: 10:00 – 20:00",
+      "Fri 16 & Sat 17 Oct : 10:00 – 18:45",
       "Sun & Public Holidays: 10:00 – 14:00"
  
     ]
@@ -138,7 +139,8 @@ const stores = [
     imageUrl: "/images/storefronts/DG/DG.jpg",
     openingHours: [
       "Mon to Thu: 09:30 – 19:30",
-      "Fri to Sat: 09:30 – 20:30",
+      // "Fri to Sat: 09:30 – 20:30",
+      "Fri 16 & Sat 17 Oct : 09:30 – 19:30",
       "Sun & Public Holidays: 09:30 – 16:00"
     ]
   },
@@ -154,7 +156,8 @@ const stores = [
     imageUrl: "/images/storefronts/DV/DV.jpg",
     openingHours: [
       "Mon to Thu: 09:30 – 20:00",
-      "Fri to Sat: 09:30 – 21:00",
+      // "Fri to Sat: 09:30 – 21:00",
+      "Fri 16 & Sat 17 Oct : 09:30 – 20:00",
       "Sun & Public Holidays: 09:30 – 15:00"
     ]
   },
@@ -186,7 +189,8 @@ const stores = [
     imageUrl: "/images/storefronts/DRC/DRC.jpg",
     openingHours: [
       "Mon to Fri: 09:30 – 17:00",
-      "Sat: 09:00 – 17:00",
+      // "Sat: 09:00 – 17:00",
+      "Sat 18 Oct: Closed",
       "Sun & Public Holidays: Closed"
     ]
   },
@@ -218,7 +222,8 @@ const stores = [
     imageUrl: "/images/storefronts/DT/DT.jpg",
     openingHours: [
       "Mon to Thu: 09:30 – 20:30",
-      "Fri to Sat: 09:30 – 22:00",
+      // "Fri to Sat: 09:30 – 22:00",
+      "Fri 16 & Sat 17 Oct : 09:30 – 20:00",
       "Sun & Public Holidays: 09:30 – 17:00"
     ]
   }
