@@ -169,7 +169,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-tv-55QNED72B6T-slide-2',
     name: 'LG TV QNED AI MiniLED 55” 55QNED72B6T',
     creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/oct-pick/55qned72.webp',
+    image: '/images/hero/oct-pick/55qned72v2.webp',
     to: '/tv/lg-qned-miniled-4k-smart-tv-55-55qned72b6t',
     ariaLabel: 'LG TV QNED AI MiniLED 55” 55QNED72B6T',
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
