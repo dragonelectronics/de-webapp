@@ -382,7 +382,7 @@ const specsSections = computed(() => {
   if (isRefrigerator && productSpecsHtml.value.refSpecs) {
     sections.push({
       key: 'refSpecs',
-      label: 'Net Capacity',
+      label: 'Capacity',
       icon: 'ph:drop',
       html: productSpecsHtml.value.refSpecs as string,
     });
