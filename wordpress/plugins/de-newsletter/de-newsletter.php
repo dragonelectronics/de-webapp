@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dragon Electronics Newsletter
  * Description: Stores newsletter signups in a custom table with CSV export. No ESP lock-in.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Dragon Electronics
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('DE_NEWSLETTER_VERSION', '1.0.0');
+define('DE_NEWSLETTER_VERSION', '1.1.0');
 define('DE_NEWSLETTER_TABLE', 'de_newsletter_subscribers');
 
 register_activation_hook(__FILE__, 'de_newsletter_activate');
@@ -37,14 +37,21 @@ function de_newsletter_activate(): void
         ip varchar(45) DEFAULT NULL,
         user_agent varchar(255) DEFAULT NULL,
         unsubscribed_at datetime DEFAULT NULL,
+        unsub_token varchar(64) DEFAULT NULL,
         PRIMARY KEY  (id),
         UNIQUE KEY email (email),
+        UNIQUE KEY unsub_token (unsub_token),
         KEY created_at (created_at)
     ) {$charset};";
 
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     dbDelta($sql);
     update_option('de_newsletter_db_version', DE_NEWSLETTER_VERSION);
+}
+
+function de_newsletter_new_token(): string
+{
+    return bin2hex(random_bytes(16));
 }
 
 add_action('rest_api_init', function () {
@@ -66,6 +73,19 @@ add_action('rest_api_init', function () {
             ],
             'consent' => [
                 'required' => true,
+            ],
+        ],
+    ]);
+
+    register_rest_route('dragon-electronics/v1', '/newsletter/unsubscribe', [
+        'methods' => 'POST',
+        'callback' => 'de_newsletter_unsubscribe',
+        'permission_callback' => '__return_true',
+        'args' => [
+            'token' => [
+                'required' => true,
+                'type' => 'string',
+                'sanitize_callback' => 'sanitize_text_field',
             ],
         ],
     ]);
@@ -124,11 +144,15 @@ function de_newsletter_subscribe(WP_REST_Request $request): WP_REST_Response|WP_
         : null;
 
     $existing = $wpdb->get_row(
-        $wpdb->prepare("SELECT id, unsubscribed_at FROM {$table} WHERE email = %s LIMIT 1", $email)
+        $wpdb->prepare(
+            "SELECT id, unsubscribed_at, unsub_token FROM {$table} WHERE email = %s LIMIT 1",
+            $email
+        )
     );
 
     if ($existing) {
         if (!empty($existing->unsubscribed_at)) {
+            $token = de_newsletter_new_token();
             $wpdb->update(
                 $table,
                 [
@@ -137,9 +161,10 @@ function de_newsletter_subscribe(WP_REST_Request $request): WP_REST_Response|WP_
                     'unsubscribed_at' => null,
                     'ip' => $ip,
                     'user_agent' => $ua,
+                    'unsub_token' => $token,
                 ],
                 ['id' => (int) $existing->id],
-                ['%s', '%s', '%s', '%s', '%s'],
+                ['%s', '%s', '%s', '%s', '%s', '%s'],
                 ['%d']
             );
 
@@ -147,6 +172,7 @@ function de_newsletter_subscribe(WP_REST_Request $request): WP_REST_Response|WP_
                 'ok' => true,
                 'status' => 'resubscribed',
                 'message' => 'You are subscribed to the Dragon Electronics newsletter.',
+                'unsub_token' => $token,
             ], 200);
         }
 
@@ -157,6 +183,7 @@ function de_newsletter_subscribe(WP_REST_Request $request): WP_REST_Response|WP_
         ], 200);
     }
 
+    $token = de_newsletter_new_token();
     $inserted = $wpdb->insert(
         $table,
         [
@@ -166,8 +193,9 @@ function de_newsletter_subscribe(WP_REST_Request $request): WP_REST_Response|WP_
             'created_at' => $now,
             'ip' => $ip,
             'user_agent' => $ua,
+            'unsub_token' => $token,
         ],
-        ['%s', '%s', '%s', '%s', '%s', '%s']
+        ['%s', '%s', '%s', '%s', '%s', '%s', '%s']
     );
 
     if ($inserted === false) {
@@ -178,7 +206,52 @@ function de_newsletter_subscribe(WP_REST_Request $request): WP_REST_Response|WP_
         'ok' => true,
         'status' => 'subscribed',
         'message' => 'Thanks for subscribing.',
+        'unsub_token' => $token,
     ], 201);
+}
+
+function de_newsletter_unsubscribe(WP_REST_Request $request): WP_REST_Response|WP_Error
+{
+    $token = sanitize_text_field((string) $request->get_param('token'));
+    if ($token === '' || strlen($token) > 64) {
+        return new WP_Error('invalid_token', 'Invalid unsubscribe link.', ['status' => 400]);
+    }
+
+    global $wpdb;
+    $table = $wpdb->prefix . DE_NEWSLETTER_TABLE;
+    $row = $wpdb->get_row(
+        $wpdb->prepare(
+            "SELECT id, unsubscribed_at FROM {$table} WHERE unsub_token = %s LIMIT 1",
+            $token
+        )
+    );
+
+    if (!$row) {
+        return new WP_Error('not_found', 'This unsubscribe link is invalid or has expired.', ['status' => 404]);
+    }
+
+    if (!empty($row->unsubscribed_at)) {
+        return new WP_REST_Response([
+            'ok' => true,
+            'status' => 'already_unsubscribed',
+            'message' => 'You are already unsubscribed.',
+        ], 200);
+    }
+
+    $now = current_time('mysql');
+    $wpdb->update(
+        $table,
+        ['unsubscribed_at' => $now],
+        ['id' => (int) $row->id],
+        ['%s'],
+        ['%d']
+    );
+
+    return new WP_REST_Response([
+        'ok' => true,
+        'status' => 'unsubscribed',
+        'message' => 'You have been unsubscribed from the Dragon Electronics newsletter.',
+    ], 200);
 }
 
 add_action('admin_menu', function () {

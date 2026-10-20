@@ -1,4 +1,6 @@
 import { getWordPressBackendUrl } from '../utils/wordpress-backend-url'
+import { resolvePublicSiteUrl } from '../utils/resolve-site-url'
+import { sendNewsletterWelcomeEmail } from '../utils/send-newsletter-welcome'
 
 interface NewsletterBody {
   email?: string
@@ -6,6 +8,13 @@ interface NewsletterBody {
   source?: string
   /** Honeypot — must stay empty */
   website?: string
+}
+
+interface WpNewsletterResponse {
+  ok: boolean
+  status: string
+  message: string
+  unsub_token?: string
 }
 
 export default defineEventHandler(async (event) => {
@@ -38,7 +47,7 @@ export default defineEventHandler(async (event) => {
   const source = (body.source?.trim() || 'website-footer').slice(0, 64)
 
   try {
-    const response = await $fetch<{ ok: boolean; status: string; message: string }>(
+    const response = await $fetch<WpNewsletterResponse>(
       `${wordpressBase}/wp-json/dragon-electronics/v1/newsletter`,
       {
         method: 'POST',
@@ -50,9 +59,23 @@ export default defineEventHandler(async (event) => {
       },
     )
 
+    const status = response.status || 'subscribed'
+    const shouldSendWelcome =
+      (status === 'subscribed' || status === 'resubscribed') && !!response.unsub_token
+
+    if (shouldSendWelcome && response.unsub_token) {
+      const siteUrl = resolvePublicSiteUrl(event)
+      const unsubscribeUrl = `${siteUrl}/newsletter/unsubscribe?token=${encodeURIComponent(response.unsub_token)}`
+      try {
+        await sendNewsletterWelcomeEmail(email, unsubscribeUrl)
+      } catch (mailError: any) {
+        console.error('Newsletter welcome email failed:', mailError?.message || mailError)
+      }
+    }
+
     return {
       ok: true,
-      status: response.status || 'subscribed',
+      status,
       message: response.message || 'Thanks for subscribing.',
     }
   } catch (error: any) {

@@ -47,7 +47,7 @@ const stepIcons = computed(() => {
 const bookingTypeLabel = computed(() => {
   if (bookingType.value === 'appointment') return 'Carry-In Service'
   if (bookingType.value === 'servicing') return 'Air Conditioner Servicing'
-  return 'In-home Service'
+  return 'In-Home Service'
 })
 
 const bookingTypeIcon = computed(() => {
@@ -773,7 +773,7 @@ if (import.meta.client) {
                     <div class="mt-5 p-3 bg-blue-50 rounded-md">
                       <p class="text-sm text-blue-800">
                         <Icon name="ion:information-circle" class="inline w-4 h-4 mr-1" />
-                        <strong>Note:</strong> Our team will contact you to arrange the Air Conditioner servicing.
+                        <strong>Note:</strong> Our team will contact you to arrange the Air Conditioner servicing
                       </p>
                     </div>
                   </template>
@@ -1181,7 +1181,7 @@ if (import.meta.client) {
           <div class="flex items-center gap-3 md:col-span-2">
             <Icon name="ion:time" class="w-5 h-5 text-primary" />
             <div>
-              <span class="font-medium">Service Center Business Hours:</span>
+              <span class="font-medium">Service Centre Business Hours:</span>
               <span class="ml-1 text-gray-600">Monday – Friday, 08:00 – 17:00 (Excluding Public Holiday)</span>
             </div>
           </div>
