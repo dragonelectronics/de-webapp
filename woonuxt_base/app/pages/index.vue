@@ -143,8 +143,8 @@ useHead({
         class="mt-4 md:mt-6 w-full object-cover"
       > -->
   </div>
-  <HeroBannerCarouselV2 />
-
+  <!-- <HeroBannerCarouselV2 /> -->
+  <HeroCarousel_Mobile_Fixed/>
     <!-- <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
       <Banner 
         image-src="/images/hero/SOLARDOM_AFBUYNOW.webp"
