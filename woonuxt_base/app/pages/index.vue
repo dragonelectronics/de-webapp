@@ -12,10 +12,10 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
 }
 
 const carousel1Ids = [3192, 3198, 682];
-const carousel2Ids = [2423, 734, 2094];
+const carousel2Ids = [2423, 734, 582];
 const carousel3Ids = [2900, 695, 678];
-const carousel4Ids = [84, 40, 38];
-const carousel5Ids = [3159, 3165, 582];
+const carousel4Ids = [3159, 40, 38];
+const carousel5Ids = [84, 3165, 2094];
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
@@ -136,7 +136,7 @@ useHead({
         class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
       <img
-        src="/images/hero/GP/bannerpromogp.webp"
+        src="/images/hero/GP/bannerpromogpv2.webp"
         alt="GP 25%"
         loading="eager"
         decoding="async"
