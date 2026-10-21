@@ -11,11 +11,11 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [2901, 1380, 2899];
-const carousel2Ids = [612, 1373, 3165 ];
-const carousel3Ids = [545, 576, 582];
-const carousel4Ids = [2902, 650, 2413];
-const carousel5Ids = [2903, 2094, 2007];
+const carousel1Ids = [3192, 3198, 682];
+const carousel2Ids = [2423, 734, 2094];
+const carousel3Ids = [2900, 695, 678];
+const carousel4Ids = [84, 40, 38];
+const carousel5Ids = [3159, 3165, 582];
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
@@ -135,13 +135,13 @@ useHead({
         decoding="async"
         class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
-      <!-- <img
-        src="/images/banners/nouvo15.webp"
-        alt="Important Notice"
+      <img
+        src="/images/hero/GP/bannerpromogp.webp"
+        alt="GP 25%"
         loading="eager"
         decoding="async"
         class="mt-4 md:mt-6 w-full object-cover"
-      > -->
+      >
   </div>
   <!-- <HeroBannerCarouselV2 /> -->
   <HeroCarousel_No_White_Gap/>
@@ -174,32 +174,24 @@ useHead({
 
     <!-- <HomepagePromoBanners /> -->
 
-    <section class="container gap-y-4">
+    <section class="py-16 container gap-y-4">
+      <div class="text-center mb-8 md:mb-10 px-4">
+        <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
+          CELEBRATING 62 YEARS WITH BIG SAVINGS!
+        </p>
+        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
+          Celebrate With <span class="text-primary">Exclusive Offers</span> on Your Favourite Product
+        </h2>
+        <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
+          <span class="h-px w-10 md:w-16 bg-accent/50" />
+          <Icon name="twemoji:fireworks" size="20" class="text-accent" />
+          <span class="h-px w-10 md:w-16 bg-accent/50" />
+        </div>
+      </div>
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
 
     <section class="container gap-y-4">
-      <ProductCarousel :products="carousel4" card-type="alternate" />
-    </section>
-
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel5" card-type="alternate" />
-    </section>
-
-    <section class="py-16 container gap-y-4">
-      <div class="text-center mb-8 md:mb-10 px-4">
-        <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          Discover Exclusive Innovation
-        </p>
-        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Technology <span class="text-primary">Designed</span> For You
-        </h2>
-        <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
-          <span class="h-px w-10 md:w-16 bg-accent/50" />
-          <Icon name="ion:bulb-outline" size="20" class="text-accent" />
-          <span class="h-px w-10 md:w-16 bg-accent/50" />
-        </div>
-      </div>
       <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
 
@@ -207,8 +199,35 @@ useHead({
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel4" card-type="alternate" />
+    </section>
 
 
+
+    <section class="container gap-y-4">
+      <ProductCarousel :products="carousel5" card-type="alternate" />
+    </section>
+
+
+    <div class="container">
+      <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
+        <img
+          src="/images/hero/GP/VMSERIES_GP_DESK"
+          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
+          loading="lazy"
+          decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
+        >
+        <img
+          src="/images/hero/GP/VMSERIES_GP_MOB"
+          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
+          loading="lazy"
+          decoding="async"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
+        >
+      </NuxtLink>
+    </div>
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
