@@ -136,7 +136,7 @@ useHead({
         class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
       <img
-        src="/images/hero/GP/bannerpromogpv2.webp"
+        src="/images/hero/GP/gp25bannerdiscount.webp"
         alt="GP 25%"
         loading="eager"
         decoding="async"
