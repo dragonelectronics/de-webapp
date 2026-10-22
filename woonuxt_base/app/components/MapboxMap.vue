@@ -193,7 +193,7 @@ const stores = [
     id: 7,
     name: "Rivière Noire Ruisseau Créole",
     markerLabel: "Ruisseau Créole Shop",
-    address: "Our shop is temporarily closed for renovation. Stay tuned for updates on our reopening date. We thank you for your understanding",
+    address: "Our shop is temporarily closed for renovation. Stay tuned for updates on our reopening date. We thank you for your understanding ",
     // phone: "+230 484-0406",
     // whatsapp: "+230 5862-7998",
     // mapUrl: "https://maps.google.com/?cid=5865540276327401711&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed",
