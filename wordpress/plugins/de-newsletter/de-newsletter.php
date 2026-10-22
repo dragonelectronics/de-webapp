@@ -271,7 +271,27 @@ add_action('admin_init', function () {
         return;
     }
 
-    if (!isset($_GET['page'], $_GET['de_newsletter_export']) || $_GET['page'] !== 'de-newsletter') {
+    if (!isset($_GET['page']) || $_GET['page'] !== 'de-newsletter') {
+        return;
+    }
+
+    // Permanent delete from admin list
+    if (isset($_GET['de_newsletter_delete'], $_GET['id'])) {
+        $id = (int) $_GET['id'];
+        if ($id < 1 || !isset($_GET['_wpnonce']) || !wp_verify_nonce((string) $_GET['_wpnonce'], 'de_newsletter_delete_' . $id)) {
+            wp_die('Invalid delete request.');
+        }
+
+        global $wpdb;
+        $table = $wpdb->prefix . DE_NEWSLETTER_TABLE;
+        $wpdb->delete($table, ['id' => $id], ['%d']);
+
+        wp_safe_redirect(admin_url('admin.php?page=de-newsletter&de_newsletter_deleted=1'));
+        exit;
+    }
+
+    // CSV export
+    if (!isset($_GET['de_newsletter_export'])) {
         return;
     }
 
@@ -319,7 +339,7 @@ function de_newsletter_admin_page(): void
     $table = $wpdb->prefix . DE_NEWSLETTER_TABLE;
     $total = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table} WHERE unsubscribed_at IS NULL");
     $rows = $wpdb->get_results(
-        "SELECT email, source, consented_at, created_at, unsubscribed_at FROM {$table} ORDER BY created_at DESC LIMIT 100",
+        "SELECT id, email, source, consented_at, created_at, unsubscribed_at FROM {$table} ORDER BY created_at DESC LIMIT 100",
         ARRAY_A
     );
     $export_url = wp_nonce_url(
@@ -329,6 +349,9 @@ function de_newsletter_admin_page(): void
     ?>
     <div class="wrap">
         <h1>Newsletter subscribers</h1>
+        <?php if (isset($_GET['de_newsletter_deleted'])) : ?>
+            <div class="notice notice-success is-dismissible"><p>Subscriber removed.</p></div>
+        <?php endif; ?>
         <p>
             <strong><?php echo esc_html((string) $total); ?></strong> active subscribers.
             <a class="button button-primary" style="margin-left:12px" href="<?php echo esc_url($export_url); ?>">Export CSV</a>
@@ -342,19 +365,33 @@ function de_newsletter_admin_page(): void
                     <th>Consented</th>
                     <th>Created</th>
                     <th>Status</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($rows)) : ?>
-                    <tr><td colspan="5">No subscribers yet.</td></tr>
+                    <tr><td colspan="6">No subscribers yet.</td></tr>
                 <?php else : ?>
                     <?php foreach ($rows as $row) : ?>
+                        <?php
+                        $delete_url = wp_nonce_url(
+                            admin_url('admin.php?page=de-newsletter&de_newsletter_delete=1&id=' . (int) $row['id']),
+                            'de_newsletter_delete_' . (int) $row['id']
+                        );
+                        ?>
                         <tr>
                             <td><?php echo esc_html($row['email']); ?></td>
                             <td><?php echo esc_html($row['source']); ?></td>
                             <td><?php echo esc_html($row['consented_at']); ?></td>
                             <td><?php echo esc_html($row['created_at']); ?></td>
                             <td><?php echo empty($row['unsubscribed_at']) ? 'subscribed' : 'unsubscribed'; ?></td>
+                            <td>
+                                <a
+                                    class="button button-small"
+                                    href="<?php echo esc_url($delete_url); ?>"
+                                    onclick="return confirm('Remove this subscriber permanently?');"
+                                >Remove</a>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>

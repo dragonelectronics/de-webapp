@@ -123,7 +123,7 @@ export function useSearching() {
     },
   );
 
-  /** Title, SKU, model, price, slug, and category slugs — not full product payloads. */
+  /** Title, SKU, model, price, slug, and category slugs — built and cached once on the server. */
   async function getSearchIndex(): Promise<Product[]> {
     const now = Date.now();
     if (
@@ -140,23 +140,7 @@ export function useSearching() {
     isLoadingSearchIndex.value = true;
 
     try {
-      const index: Product[] = [];
-      const perPage = 100;
-      let after: string | null = null;
-      let hasNextPage = true;
-      let safetyCounter = 0;
-      const maxPages = 100;
-
-      while (hasNextPage && safetyCounter < maxPages) {
-        const res = await nuxtApp.runWithContext(() => GqlGetProductsSearchIndex({ first: perPage, after }));
-        const pageNodes = (res?.products?.nodes || []) as Product[];
-        index.push(...pageNodes);
-
-        hasNextPage = !!res?.products?.pageInfo?.hasNextPage;
-        after = res?.products?.pageInfo?.endCursor || null;
-        safetyCounter++;
-      }
-
+      const index = await $fetch<Product[]>('/api/search-index');
       searchIndex.value = index;
       searchIndexTime.value = Date.now();
       return index;

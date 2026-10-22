@@ -268,6 +268,11 @@ export default defineNuxtConfig({
         clients: {
           default: {
             host: process.env.GQL_HOST || 'http://localhost:8080/graphql',
+            // Codegen reads this file instead of introspecting the live API, so public
+            // introspection can stay off. Regenerate after WPGraphQL plugin changes.
+            schema: resolve('./app/schemas/wpgraphql.graphql'),
+            // Browser requests go through the same-origin Nitro proxy (server/api/gql.ts).
+            clientHost: `${siteUrl}/api/gql`,
             preferGETQueries: true,
             tokenStorage: {
               mode: 'cookie',
@@ -352,6 +357,11 @@ export default defineNuxtConfig({
       cache: {
         driver: 'lruCache',
         max: 500,
+      },
+      // Catalog GraphQL responses + search index, kept apart so they never evict cached pages.
+      'gql-cache': {
+        driver: 'lruCache',
+        max: 1000,
       },
     },
     // Pre-compresses /_nuxt and /public at build time; the node-server preset
