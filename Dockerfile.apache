@@ -1,4 +1,4 @@
-FROM wordpress:latest
+FROM wordpress:7.1.3-php8.3-apache
 
 # Copy the Apache configuration files
 COPY apache2.conf /etc/apache2/apache2.conf
