@@ -191,6 +191,26 @@ useHead({
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
 
+
+    <div class="container">
+      <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
+        <img
+          src="/images/hero/GP/VMSERIES_GP_DESKv3.webp"
+          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
+          loading="lazy"
+          decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
+        >
+        <img
+          src="/images/hero/GP/VMSERIES_GP_MOBv3.webp"
+          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
+          loading="lazy"
+          decoding="async"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
+        >
+      </NuxtLink>
+    </div>
+
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
@@ -209,25 +229,6 @@ useHead({
       <ProductCarousel :products="carousel5" card-type="alternate" />
     </section>
 
-
-    <div class="container">
-      <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
-        <img
-          src="/images/hero/GP/VMSERIES_GP_DESK.webp"
-          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
-          loading="lazy"
-          decoding="async"
-          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
-        >
-        <img
-          src="/images/hero/GP/VMSERIES_GP_MOB.webp"
-          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
-          loading="lazy"
-          decoding="async"
-          class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
-        >
-      </NuxtLink>
-    </div>
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
