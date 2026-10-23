@@ -53,7 +53,7 @@ const clear = () => {
   <div>
     <label class="block text-sm font-medium mb-1">
       Pinned Location
-      <span class="text-gray-400 font-normal">(optional)</span>
+      <span class="text-gray-400 font-normal">[optional]</span>
     </label>
 
     <div v-if="status !== 'success'" class="flex items-center gap-2">

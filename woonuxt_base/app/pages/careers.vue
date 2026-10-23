@@ -824,7 +824,7 @@ if (import.meta.client) {
                 <!-- Message -->
                 <div>
                   <label for="message" class="block text-sm font-medium mb-1">
-                    Additional Message <span class="text-gray-400 font-normal">(optional)</span>
+                    Additional Message <span class="text-gray-400 font-normal">[optional]</span>
                   </label>
                   <textarea
                     id="message"

@@ -277,7 +277,7 @@ const handleLabelFileSelect = (event: Event) => {
   }
   const newLabelTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
   if (newLabelTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
-    labelFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`
+    labelFileError.value = `Adding these files would exceed the 30MB total limit [current: ${formatFileSize(totalAttachmentSize.value)}].`
     input.value = ''
     return
   }
@@ -303,7 +303,7 @@ const handleLabelDrop = (e: DragEvent) => {
   }
   const newLabelDropTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
   if (newLabelDropTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
-    labelFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`; return
+    labelFileError.value = `Adding these files would exceed the 30MB total limit [current: ${formatFileSize(totalAttachmentSize.value)}].`; return
   }
   labelFiles.value = [...labelFiles.value, ...newFiles]
 }
@@ -333,7 +333,7 @@ const handleMediaFileSelect = (event: Event) => {
   }
   const newMediaTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
   if (newMediaTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
-    mediaFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`
+    mediaFileError.value = `Adding these files would exceed the 30MB total limit [current: ${formatFileSize(totalAttachmentSize.value)}].`
     input.value = ''
     return
   }
@@ -359,7 +359,7 @@ const handleMediaDrop = (e: DragEvent) => {
   }
   const newMediaDropTotal = totalAttachmentSize.value + newFiles.reduce((sum, f) => sum + f.size, 0)
   if (newMediaDropTotal > MAX_TOTAL_ATTACHMENT_SIZE) {
-    mediaFileError.value = `Adding these files would exceed the 30MB total limit (current: ${formatFileSize(totalAttachmentSize.value)}).`; return
+    mediaFileError.value = `Adding these files would exceed the 30MB total limit [current: ${formatFileSize(totalAttachmentSize.value)}].`; return
   }
   mediaFiles.value = [...mediaFiles.value, ...newFiles]
 }
@@ -576,7 +576,7 @@ if (import.meta.client) {
                   </div>
                   <div class="flex-1 min-w-0">
                     <h3 class="text-[1em] font-bold mb-1 group-hover:text-primary transition-colors">Carry-In Service</h3>
-                    <p class="text-sm text-gray-500">Bring your appliances directly to our Service Center for fast, expert repairs</p>
+                    <p class="text-sm text-gray-500">Bring your appliances directly to our Service Centre for fast, expert repairs</p>
                   </div>
                 </div>
                 <div class="mt-5 flex items-center gap-2 text-primary font-medium text-sm">
@@ -762,7 +762,7 @@ if (import.meta.client) {
                       <textarea
                         id="servicingNote"
                         v-model="form.faultDescription"
-                        placeholder="Any details you'd like us to know (optional)"
+                        placeholder="Any details you'd like us to know [optional]"
                         rows="3"
                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                       />
@@ -908,12 +908,12 @@ if (import.meta.client) {
                       {{ formatFileSize(totalAttachmentSize) }} / 30 MB
                     </span>
                   </div>
-                  <p class="text-xs text-gray-500 mb-4">* At least one attachment is required (label picture or photo/video)</p>
+                  <p class="text-xs text-gray-500 mb-4">* At least one attachment is required [label picture or photo/video]</p>
 
                   <!-- Label Picture Upload -->
                   <div class="mb-4">
                     <div class="flex items-center justify-between mb-2">
-                      <label class="text-sm font-medium">Label Picture (Product Label/Sticker)</label>
+                      <label class="text-sm font-medium">Label Picture [Product Label/Sticker]</label>
                       <span class="text-xs text-gray-400">{{ labelFiles.length }}/{{ MAX_LABEL_FILES }} files</span>
                     </div>
                     <input
@@ -991,7 +991,7 @@ if (import.meta.client) {
                   <!-- Media Upload -->
                   <div class="mb-6">
                     <div class="flex items-center justify-between mb-2">
-                      <label class="text-sm font-medium">Video/Photo (Additional Photos or Videos)</label>
+                      <label class="text-sm font-medium">Video/Photo [Additional Photos or Videos]</label>
                       <span class="text-xs text-gray-400">{{ mediaFiles.length }}/{{ MAX_MEDIA_FILES }} files</span>
                     </div>
                     <input
@@ -1182,7 +1182,7 @@ if (import.meta.client) {
             <Icon name="ion:time" class="w-5 h-5 text-primary" />
             <div>
               <span class="font-medium">Service Centre Business Hours:</span>
-              <span class="ml-1 text-gray-600">Monday – Friday, 08:00 – 17:00 (Excluding Public Holiday)</span>
+              <span class="ml-1 text-gray-600">Monday – Friday, 08:00 – 17:00 [Excluding Public Holiday]</span>
             </div>
           </div>
         </div>
