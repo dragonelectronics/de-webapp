@@ -195,14 +195,14 @@ useHead({
     <div class="container">
       <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
         <img
-          src="/images/hero/GP/VMSERIES_GP_DESKv3.webp"
+          src="/images/hero/GP/VMSERIES_GP_DESKv4.webp"
           alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/GP/VMSERIES_GP_MOBv3.webp"
+          src="/images/hero/GP/VMSERIES_GP_MOBv4.webp"
           alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
           loading="lazy"
           decoding="async"
