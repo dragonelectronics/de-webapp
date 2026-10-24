@@ -386,30 +386,6 @@ onUnmounted(() => {
                 <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Small Appliance</span>
               </NuxtLink>
 
-              <NuxtLink 
-                to="/steam-clothing-care" 
-                class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"
-                @click="closeShopDropdown"
-              >
-                <div class="w-6 h-6 rounded flex items-center justify-center">
-                  <svg class="w-6 h-6 text-primary" xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none">
-                 <!-- Outer rounded rectangle -->
-                <rect x="8.72" y="0.74" width="6.55" height="22.44" rx="0.68" ry="0.68"/>
-  
-                  <!-- Horizontal lines -->
-                <line x1="10.29" y1="6.38" x2="11.2" y2="6.38"/>
-              <line x1="11.54" y1="6.38" x2="12.46" y2="6.38"/>
-              <line x1="12.8"  y1="6.38" x2="13.71" y2="6.38"/>
-    
-              <line x1="10.29" y1="8.29" x2="11.2" y2="8.29"/>
-              <line x1="11.54" y1="8.29" x2="12.46" y2="8.29"/>
-              <line x1="12.8"  y1="8.29" x2="13.71" y2="8.29"/>
-                </svg>
-                </div>
-                <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Steam Clothing Care</span>
-              </NuxtLink>
-
               <NuxtLink
                 to="/tv"
                 class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors group"

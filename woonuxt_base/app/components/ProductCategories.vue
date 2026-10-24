@@ -192,11 +192,6 @@ const categories = [
     slug: '/cooker'
   },
   {
-    title: 'Steam Clothing Care',
-    image: '/images/categories/plpselect-styler.avif',
-    slug: '/steam-clothing-care'
-  },
-  {
     title: 'Soundbar',
     image: '/images/categories/plpselect-soundbars.avif',
     slug: '/audio'

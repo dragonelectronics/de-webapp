@@ -129,7 +129,6 @@ const shopPaths = [
   '/microwave',
   '/refrigerator-freezer',
   '/small-appliance',
-  '/steam-clothing-care',
   '/tv',
   '/vacuum-cleaner',
   '/washing-machine-dryer',
