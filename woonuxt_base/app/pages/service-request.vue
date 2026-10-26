@@ -532,7 +532,7 @@ if (import.meta.client) {
           class="w-full h-full object-cover"
         />
       </div>
-      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30"></div>
+      <!-- <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30"></div> -->
 
       <div class="relative h-full flex items-center justify-center">
         <div class="container mx-auto px-4 text-center text-white">
