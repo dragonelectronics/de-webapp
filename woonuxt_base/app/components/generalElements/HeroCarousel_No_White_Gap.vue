@@ -203,7 +203,7 @@ const sideCallouts = {
     id: 'hero-hood-moran-60-right',
     name: 'Turboair Kitchen Hood Visor 60cm MORAN 60',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/GP/MORAN60_GPv2.webp',
+    image: '/images/hero/GP/MORAN60_GPV2.webp',
     to: '/kitchen-hood/turboair-60cm-visor-hood-moran60',
     ariaLabel: 'Turboair Kitchen Hood Visor 60cm MORAN 60',
     // buttonText: 'Shop now',
