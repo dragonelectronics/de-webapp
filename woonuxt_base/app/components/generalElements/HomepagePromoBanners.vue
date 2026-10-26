@@ -56,7 +56,7 @@
     class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <img
-      src="/images/hero/GP/FS4050T2-5_GP.webp"
+      src="/images/hero/GP/FS4050T2-5_GPV2.webp"
       alt="Dragon Electronics Fan Stand 16” FS4050T2-5"
       loading="lazy"
       decoding="async"
@@ -79,7 +79,7 @@
           class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <img
-            src="/images/hero/GP/FW4027_GP.webp"
+            src="/images/hero/GP/FW4027_GPV2.webp"
             alt="Dragon Electronics Fan Wall 16” FW4027"
             loading="lazy"
             decoding="async"
