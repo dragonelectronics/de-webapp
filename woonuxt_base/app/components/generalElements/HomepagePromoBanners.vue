@@ -51,13 +51,13 @@
 <!-- Left-aligned care & maintenance CTA -->
 <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
   <NuxtLink
-    to="/tv/lg-qned-miniled-4k-smart-tv-55-55qned72b6t"
-    aria-label="LG TV QNED AI MiniLED 55” 55QNED72B6T"
+    to="/electric-fan/dragon-electronics-16-stand-fan"
+    aria-label="Dragon Electronics Fan Stand 16” FS4050T2-5"
     class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <img
-      src="/images/hero/oct-pick/55QNED72B6T_OCT_PICK.webp"
-      alt="Care and maintenance tips for your appliances"
+      src="/images/hero/GP/FS4050T2-5_GP.webp"
+      alt="Dragon Electronics Fan Stand 16” FS4050T2-5"
       loading="lazy"
       decoding="async"
       class="w-full h-auto block"
@@ -74,13 +74,13 @@
       <!-- Right: care & maintenance CTA -->
       <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
         <NuxtLink
-          to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t"
-          aria-label="LG TV QNED AI MiniLED 65” 65QNED72B6T"
+          to="/electric-fan/dragon-electronics-16-wall-fan"
+          aria-label="Dragon Electronics Fan Wall 16” FW4027"
           class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <img
-            src="/images/hero/oct-pick/65QNED72B6T_OCT_PICK.webp"
-            alt="LG TV QNED AI MiniLED 65” 65QNED72B6T"
+            src="/images/hero/GP/FW4027_GP.webp"
+            alt="Dragon Electronics Fan Wall 16” FW4027"
             loading="lazy"
             decoding="async"
             class="w-full h-auto block"

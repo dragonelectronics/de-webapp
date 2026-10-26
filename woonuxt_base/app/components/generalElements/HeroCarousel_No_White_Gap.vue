@@ -165,12 +165,12 @@ type HeroPromotion = {
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
 {
-    id: 'hero-sb-s30a-gp-promo-slide-1',
-    name: 'LG Home Theater Sound Bar 2.1 Channel 130W S30A',
+    id: 'hero-sb-s65tr-gp-promo-slide-1',
+    name: 'LG Home Theater Sound Bar 5.1 Channel 600W S65TR',
     creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/GP/S30A_GPv3.webp',
-    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'LG Home Theater Sound Bar 2.1 Channel 130W S30A',
+    image: '/images/hero/GP/S65TR_GP.webp',
+    to: '/audio/lg-5-1-channel-600w-sound-bar-s65tr',
+    ariaLabel: 'LG Home Theater Sound Bar 5.1 Channel 600W S65TR',
     // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
     // buttonText: 'Shop now',
   },
@@ -200,12 +200,12 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-lg-mwo-right',
-    name: 'LG Microwave Oven NeoChef Solo 42L MS4295DIS',
+    id: 'hero-hood-moran-60-right',
+    name: 'Turboair Kitchen Hood Visor 60cm MORAN 60',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/GP/MS4295DIS_GPv3.webp',
-    to: '/microwave/lg-42l-microwave-only-2-ms4295dis',
-    ariaLabel: 'LG Microwave Oven NeoChef Solo 42L MS4295DIS',
+    image: '/images/hero/GP/MORAN60_GP.webp',
+    to: '/kitchen-hood/turboair-60cm-visor-hood-moran60',
+    ariaLabel: 'Turboair Kitchen Hood Visor 60cm MORAN 60',
     // buttonText: 'Shop now',
   },
   bottom: {

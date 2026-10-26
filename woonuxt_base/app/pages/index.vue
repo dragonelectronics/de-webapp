@@ -11,20 +11,20 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [3192, 4200, 682];
-const carousel2Ids = [2423, 734, 582];
-const carousel3Ids = [2900, 695, 678];
-const carousel4Ids = [3159, 40, 38];
-const carousel5Ids = [84, 3165, 2094];
+const carousel1Ids = [40, 2900, 735, 2653];
+const carousel2Ids = [683, 583, 3159, 695];
+const carousel3Ids = [727, 4254, 510, 2901];
+const carousel4Ids = [543, 517, 595, 38];
+const carousel5Ids = [650, 2413, 574, 678];
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
-const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
-const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
-const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
-const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 3 });
+const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 4 });
+const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 4 });
+const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 4 });
+const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 4 });
+const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 4 });
 
 
 const [
@@ -172,7 +172,6 @@ useHead({
       </NuxtLink>
     </div> -->
 
-    <!-- <HomepagePromoBanners /> -->
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
@@ -229,6 +228,8 @@ useHead({
       <ProductCarousel :products="carousel5" card-type="alternate" />
     </section>
 
+
+    <HomepagePromoBanners />
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
