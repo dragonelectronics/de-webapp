@@ -181,7 +181,7 @@ const activeTab = ref<'shop' | 'more'>('shop');
             <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
               <path stroke-linecap="round" d="M16.47 11.36v2.548M3.053 7.56h17.894C21.53 7.56 22 7.11 22 6.554V5.025C22 2.802 20.115 2 17.79 2H6.21C3.886 2 2 2.802 2 5.025v1.53c0 .555.471 1.006 1.053 1.006Zm.706 0h3.038c.088 0 .16.068.16.152v11.535c0 .085.071.153.16.153h13.27c.089 0 .16.069.16.153v2.507a.157.157 0 0 1-.16.152H2.16A.157.157 0 0 1 2 22.06v-2.507c0-.084.072-.153.16-.153h1.279c.088 0 .16-.068.16-.153V7.713c0-.084.072-.152.16-.152ZM16.31 19.4c2.727 0 4.949-2.073 5.034-4.662.002-.084-.07-.153-.158-.153h-9.753a.154.154 0 0 0-.158.153c.085 2.589 2.306 4.662 5.035 4.662Zm-2.16-8.949h4.478c.088 0 .16-.068.16-.153V7.701a.157.157 0 0 0-.16-.153h-4.477a.157.157 0 0 0-.16.153v2.598c0 .085.072.153.16.153Z"></path>
             </svg>
-            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Small Appliance</span>
+            <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">Small Domestic Appliance</span>
           </NuxtLink>
 
           <NuxtLink

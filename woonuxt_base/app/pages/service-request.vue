@@ -68,7 +68,7 @@ const allProductTypes = [
   'Kitchen Hood',
   'Microwave Oven',
   'Refrigerator & Freezer',
-  'Small Appliance',
+  'Small Domestic Appliance',
   'Steam Clothing Care',
   'TV',
   'Vacuum Cleaner',
@@ -77,7 +77,7 @@ const allProductTypes = [
 ]
 
 // Portable/small appliances excluded from home collection
-const excludedFromCollection = ['Audio', 'Fan', 'Microwave Oven', 'Small Appliance', 'Vacuum Cleaner', 'Dehumidifier']
+const excludedFromCollection = ['Audio', 'Fan', 'Microwave Oven', 'Small Domestic Appliance', 'Vacuum Cleaner', 'Dehumidifier']
 
 const availableProductTypes = computed(() => {
   if (bookingType.value === 'collection') {

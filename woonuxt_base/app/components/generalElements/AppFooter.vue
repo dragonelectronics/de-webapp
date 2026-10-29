@@ -29,7 +29,7 @@ const { wishlistLink } = useAuth();
           <div class="mb-1 font-semibold text-white invisible">{{ $t('messages.general.customerService') }}</div>
           <a href="/microwave" class="py-1.5 block hover:text-white transition-colors">Microwave Oven</a>
           <a href="/refrigerator-freezer" class="py-1.5 block hover:text-white transition-colors">Refrigerator & Freezer</a>
-          <a href="/small-appliance" class="py-1.5 block hover:text-white transition-colors">Small Appliance</a>
+          <a href="/small-appliance" class="py-1.5 block hover:text-white transition-colors">Small Domestic Appliance</a>
           <a href="/tv" class="py-1.5 block hover:text-white transition-colors">TV</a>
           <a href="/vacuum-cleaner" class="py-1.5 block hover:text-white transition-colors">Vacuum Cleaner</a>
           <a href="/washing-machine-dryer" class="py-1.5 block hover:text-white transition-colors">Washer & Dryer</a>

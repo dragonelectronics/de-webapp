@@ -122,7 +122,7 @@ export const COMPARE_CATEGORY_LINKS: ReadonlyArray<{ slug: CompareEnabledRootSlu
   { slug: 'kitchen-hood', label: 'Kitchen Hood' },
   { slug: 'microwave', label: 'Microwave Oven' },
   { slug: 'refrigerator-freezer', label: 'Refrigerator & Freezer' },
-  { slug: 'small-appliance', label: 'Small Appliance' },
+  { slug: 'small-appliance', label: 'Small Domestic Appliance' },
   { slug: 'tv', label: 'TV' },
   { slug: 'vacuum-cleaner', label: 'Vacuum Cleaner' },
   { slug: 'washing-machine-dryer', label: 'Washer & Dryer' },
