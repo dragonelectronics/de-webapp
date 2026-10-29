@@ -93,8 +93,33 @@
         <!-- Right Side - Callout Cards (50% width) — heights follow image aspect ratios -->
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
 
-                    <!-- Bottom right: taller asset — same horizontal inset as top callout -->
-                    <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
+          <!-- Top right -->
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
+            <NuxtLink
+              :to="sideCallouts.top.to"
+              :aria-label="sideCallouts.top.ariaLabel"
+              :target="isExternalLink(sideCallouts.top.to) ? '_blank' : undefined"
+              :rel="isExternalLink(sideCallouts.top.to) ? 'noopener noreferrer' : undefined"
+              class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              @click="onPromotionClick(sideCallouts.top)"
+            >
+              <img
+                :src="sideCallouts.top.image"
+                :alt="sideCallouts.top.ariaLabel"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block"
+              >
+              <!-- <span
+                class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-transparent border-2 border-white text-white text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 hover:bg-white/20"
+              >
+                {{ sideCallouts.top.buttonText }}
+              </span> -->
+            </NuxtLink>
+          </div>
+
+          <!-- Bottom right -->
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
             <NuxtLink
               :to="sideCallouts.bottom.to"
               :aria-label="sideCallouts.bottom.ariaLabel"
@@ -114,31 +139,6 @@
                 class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-accent text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-accent-dark transition-colors duration-200"
               >
                 {{ sideCallouts.bottom.buttonText }}
-              </span> -->
-            </NuxtLink>
-          </div>
-
-          <!-- Top right: shorter landscape asset -->
-          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
-            <NuxtLink
-              :to="sideCallouts.top.to"
-              :aria-label="sideCallouts.top.ariaLabel"
-              :target="isExternalLink(sideCallouts.top.to) ? '_blank' : undefined"
-              :rel="isExternalLink(sideCallouts.top.to) ? 'noopener noreferrer' : undefined"
-              class="relative block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-              @click="onPromotionClick(sideCallouts.top)"
-            >
-              <img
-                :src="sideCallouts.top.image"
-                :alt="sideCallouts.top.ariaLabel"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-auto block"
-              >
-              <!-- <span
-                class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-4 py-2 sm:px-6 sm:py-3 bg-transparent border-2 border-white text-white text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 hover:bg-white/20"
-              >
-                {{ sideCallouts.top.buttonText }}
               </span> -->
             </NuxtLink>
           </div>
@@ -198,21 +198,21 @@ const heroSlides: HeroPromotion[] = [  {
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-hood-moran-60-right',
-    name: 'Turboair Kitchen Hood Visor 60cm MORAN 60',
+    id: 'hero-coffee-ufesa-venezia-top-right',
+    name: 'Ufesa Coffee Espresso Maker 1400W VENEZIA',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/GP/MORAN60_GPV2.webp',
-    to: '/kitchen-hood/turboair-60cm-visor-hood-moran60',
-    ariaLabel: 'Turboair Kitchen Hood Visor 60cm MORAN 60',
+    image: '/images/hero/GP/3WAVEGP_VENEZIA-topright.jpg',
+    to: '/small-appliance/coffee-maker/ufesa-coffee-espresso-maker-1400w-venezia',
+    ariaLabel: 'Ufesa Coffee Espresso Maker 1400W VENEZIA',
     // buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-hob-ariston-pcn641tixa-top-right',
-    name: 'ARISTON Built-In Hob Gas 60cm 641 T/IX/A',
-    creative_slot: 'hero_top_right',
-    image: '/images/hero/GP/PCN641TIXA_GPv3.webp',
-    to: '/built-in-appliance/ariston-60cm-built-in-gas-hob-pcn641tixa',
-    ariaLabel: 'ARISTON Built-In Hob Gas 60cm 641 T/IX/A',
+    id: 'hero-microwave-ms3032jas-bottom-right',
+    name: 'LG Microwave Oven Solo 30L MS3032JAS',
+    creative_slot: 'hero_bottom_right',
+    image: '/images/hero/GP/3WAVEGP_MS303-bottomright.jpg',
+    to: '/microwave/lg-30l-microwave-only-ms3032jas',
+    ariaLabel: 'LG Microwave Oven Solo 30L MS3032JAS',
     // buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }
