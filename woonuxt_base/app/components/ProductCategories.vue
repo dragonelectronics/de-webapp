@@ -153,7 +153,7 @@ import {
 const categories = [
   {
     title: 'TV',
-    image: '/images/categories/plpselect-oledtvs-v3.avif',
+    image: '/images/categories/OLED83C66LA.jpg',
     slug: '/tv'
   },
   {
@@ -163,22 +163,22 @@ const categories = [
   },
   {
     title: 'Refrigerator',
-    image: '/images/categories/plpselect-refrigerators.avif',
+    image: '/images/categories/GC-X31FFCRB.jpg',
     slug: '/refrigerator-freezer'
   },
   {
     title: 'Laundry',
-    image: '/images/categories/plpselect-laundry.avif',
+    image: '/images/categories/WashTower.jpg',
     slug: '/washing-machine-dryer'
   },
   {
     title: 'Dishwasher',
-    image: '/images/categories/plpselect-dishwashers.avif',
+    image: '/images/categories/DFC335HD.jpg',
     slug: '/dishwashers'
   },
   {
     title: 'Vacuum Cleaner',
-    image: '/images/categories/plpselect-vacuums.avif',
+    image: '/images/categories/a9kultra.jpg',
     slug: '/vacuum-cleaner'
   },
   {
