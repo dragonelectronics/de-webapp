@@ -48,16 +48,16 @@
         </div>
       </div> -->
 
-<!-- Left-aligned care & maintenance CTA -->
+<!-- Left: Ariston built-in oven AO 235H X -->
 <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
   <NuxtLink
-    to="/electric-fan/dragon-electronics-16-stand-fan"
-    aria-label="Dragon Electronics Fan Stand 16” FS4050T2-5"
+    to="/built-in-appliance/ariston-71l-built-in-ventilated-oven-3-ao235hx"
+    aria-label="ARISTON Built-In Oven 60cm 71L AO235HX"
     class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <img
-      src="/images/hero/GP/FS4050T2-5_GPV6.webp"
-      alt="Dragon Electronics Fan Stand 16” FS4050T2-5"
+      src="/images/hero/GP/3WAVE GP-AO 235H.jpg"
+      alt="ARISTON Built-In Oven 60cm 71L AO235HX"
       loading="lazy"
       decoding="async"
       class="w-full h-auto block"
@@ -71,16 +71,16 @@
   </NuxtLink>
 </div>
 
-      <!-- Right: care & maintenance CTA -->
+      <!-- Right: Ariston built-in oven AO 435H B -->
       <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
         <NuxtLink
-          to="/electric-fan/dragon-electronics-16-wall-fan"
-          aria-label="Dragon Electronics Fan Wall 16” FW4027"
+          to="/built-in-appliance/ariston-71l-built-in-ventilated-oven-4-ao435hb"
+          aria-label="ARISTON Built-In Oven 60cm 71L AO435HB"
           class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <img
-            src="/images/hero/GP/FW4027_GPV6.webp"
-            alt="Dragon Electronics Fan Wall 16” FW4027"
+            src="/images/hero/GP/3WAVE GP-AO 435H.jpg"
+            alt="ARISTON Built-In Oven 60cm 71L AO435HB"
             loading="lazy"
             decoding="async"
             class="w-full h-auto block"

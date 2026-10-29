@@ -11,11 +11,11 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [40, 2900, 735, 2653];
-const carousel2Ids = [683, 583, 3159, 695];
-const carousel3Ids = [727, 4254, 510, 2901];
-const carousel4Ids = [543, 517, 595, 38];
-const carousel5Ids = [650, 2413, 574, 678];
+const carousel1Ids = [643, 2413, 40, 3196];
+const carousel2Ids = [2900, 511, 38, 2653];
+const carousel3Ids = [2901, 4254, 4138, 574];
+const carousel4Ids = [2902, 583, 628, 2094];
+const carousel5Ids = [2903, 517, 678, 84];
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });

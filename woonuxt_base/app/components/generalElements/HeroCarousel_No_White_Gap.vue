@@ -163,18 +163,17 @@ type HeroPromotion = {
 }
 
 /** Add more slides here when management requests additional carousel banners. */
-const heroSlides: HeroPromotion[] = [
-{
-    id: 'hero-sb-s65tr-gp-promo-slide-1',
-    name: 'LG Home Theater Sound Bar 5.1 Channel 600W S65TR',
+const heroSlides: HeroPromotion[] = [  {
+    id: 'hero-fan-de-fs4050-3wave-slide-1',
+    name: 'Dragon Electronics Fan Stand 16” FS4050',
     creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/GP/S65TR_GP.webp',
-    to: '/audio/lg-5-1-channel-600w-sound-bar-s65tr',
-    ariaLabel: 'LG Home Theater Sound Bar 5.1 Channel 600W S65TR',
-    // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
+    image: '/images/hero/GP/3WAVE GP_FS4050.jpg',
+    to: '/electric-fan/dragon-electronics-16-stand-fan',
+    ariaLabel: 'Dragon Electronics Fan Stand 16” FS4050',
+    // paragraph: '',
     // buttonText: 'Shop now',
   },
-{
+  {
     id: 'hero-tv-50NU840B6LA-gp-slide-2',
     name: 'LG TV Nano UHD AI 50” 50NU840B6LA',
     creative_slot: 'hero_carousel_slide_2',
@@ -185,16 +184,15 @@ const heroSlides: HeroPromotion[] = [
     // buttonText: 'Shop now',
   },
   {
-    id: 'hero-stage-301-gp-slide-3',
-    name: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
+    id: 'hero-sb-s65tr-gp-promo-slide-3',
+    name: 'LG Home Theater Sound Bar 5.1 Channel 600W S65TR',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/GP/STAGE301_GPv3.webp',
-    to: '/audio/lg-xboom-party-speaker-2-way-3-speaker-120w-stage301',
-    ariaLabel: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
-    // paragraph: 'Enjoy vivid colors and exceptional clarity with LG QNED’s Dynamic QNED Color, certified for 100% Color Volume.',
+    image: '/images/hero/GP/S65TR_GP.webp',
+    to: '/audio/lg-5-1-channel-600w-sound-bar-s65tr',
+    ariaLabel: 'LG Home Theater Sound Bar 5.1 Channel 600W S65TR',
+    // paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
     // buttonText: 'Shop now',
   },
-
 ]
 
 /** Edit `to` values for the right-side callout banners. */
