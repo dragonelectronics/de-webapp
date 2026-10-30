@@ -45,6 +45,12 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
       position: 'below-sidebar',
       image: '/images/category-pages/under-filters/DW.webp',
       alt: 'Dishwasher Warranty Information'
+    },
+       {
+      type: 'warranty',
+      position: 'above-grid',
+      image: '/images/hero/GP/watercycledw.webp',
+      alt: 'Dishwasher Save Water'
     }
   ],
   'vacuum-cleaner': [
