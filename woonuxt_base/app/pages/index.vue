@@ -172,6 +172,24 @@ useHead({
       </NuxtLink>
     </div> -->
 
+        <div class="container">
+      <NuxtLink to="/dishwashers?filter=brand[lg]" class="block mb-10">
+        <img
+          src="/images/hero/GP/watercycledwv2.webp"
+          alt="LG Dishwasher Save Water"
+          loading="lazy"
+          decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
+        >
+        <img
+          src="/images/hero/GP/watercycledwv2.webp"
+          alt="LG Dishwasher Save Water"
+          loading="lazy"
+          decoding="async"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
+        >
+      </NuxtLink>
+    </div>
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
@@ -209,6 +227,8 @@ useHead({
         >
       </NuxtLink>
     </div>
+
+
 
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel2" card-type="alternate" />
