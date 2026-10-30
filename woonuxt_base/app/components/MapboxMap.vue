@@ -190,7 +190,7 @@ const stores = [
       "Mon to Fri: 09:30 – 17:00",
       "Sat: 09:00 – 17:00",
       "Sun 01 Nov 09:00 - 12:00"
-      "Public Holidays: Closed"
+      "Public Holidays: Closed",
       //"Sun & Public Holidays: Closed"
     ]
   },
