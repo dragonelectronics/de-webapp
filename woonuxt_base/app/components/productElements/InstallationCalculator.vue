@@ -8,6 +8,19 @@
       <h3 class="text-lg font-semibold"> Professional Installation Service by Dragon Electronics</h3>
     </div>
     <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
+      <a
+        href="/docs/Installation%20Checklist%20-%20A4%20Colour.pdf"
+        download="Air Conditioner Installation Checklist.pdf"
+        class="mb-3 mx-auto flex w-full sm:w-auto items-center justify-center gap-2 px-4 py-2 text-sm font-bold text-center text-white bg-gray-900 rounded hover:bg-black transition-colors"
+      >
+        <span>Air Conditioner Installation Checklist</span>
+        <span class="inline-flex shrink-0 items-center gap-1 rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold leading-none tracking-wide text-white" aria-hidden="true">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          PDF
+        </span>
+      </a>
       <div>
         <div class="flex items-center space-x-2 mb-2">
           <input
