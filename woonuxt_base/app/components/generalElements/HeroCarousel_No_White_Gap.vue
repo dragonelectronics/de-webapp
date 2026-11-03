@@ -210,7 +210,7 @@ const sideCallouts = {
     id: 'hero-cm-video-bottom-right',
     name: 'Care maintenance',
     creative_slot: 'hero_bottom_right',
-    image: '/images/after_gp/GP/cmbanneruodated.webp',
+    image: '/images/hero/after_gp/cmbanneruodated.webp',
     to: '/care-maintenance',
     ariaLabel: 'Care Maintenance',
     // buttonText: 'Buy Now',
