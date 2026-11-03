@@ -51,13 +51,13 @@
 <!-- Left: Ariston built-in oven AO 235H X -->
 <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
   <NuxtLink
-    to="/built-in-appliance/ariston-71l-built-in-ventilated-oven-3-ao235hx"
-    aria-label="ARISTON Built-In Oven 60cm 71L AO235HX"
+    to="/refrigerator-freezer/lg-freezer-324l-net-capacity-gc-b414elcm"
+    aria-label="LG Freezer Upright 324L Net Capacity GC-B414ELCM"
     class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <img
-      src="/images/hero/GP/3WAVE GP-AO 235H.jpg"
-      alt="ARISTON Built-In Oven 60cm 71L AO235HX"
+      src="/images/hero/after_gp/GC-B414ELCM_after_gp.webp"
+      alt="LG Freezer Upright 324L Net Capacity GC-B414ELCM"
       loading="lazy"
       decoding="async"
       class="w-full h-auto block"
@@ -74,13 +74,13 @@
       <!-- Right: Ariston built-in oven AO 435H B -->
       <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
         <NuxtLink
-          to="/built-in-appliance/ariston-71l-built-in-ventilated-oven-4-ao435hb"
-          aria-label="ARISTON Built-In Oven 60cm 71L AO435HB"
+          to="/refrigerator-freezer/lg-refrigerator-only-386l-net-capacity-gc-b411elcm"
+          aria-label="LG Refrigerator Only 386L Net Capacity GC-B411ELCM"
           class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <img
-            src="/images/hero/GP/3WAVE GP-AO 435H.jpg"
-            alt="ARISTON Built-In Oven 60cm 71L AO435HB"
+            src="/images/hero/after_gp/GC-B411ELCM_after_gp.webp"
+            alt="LG Refrigerator Only 386L Net Capacity GC-B411ELCM"
             loading="lazy"
             decoding="async"
             class="w-full h-auto block"
