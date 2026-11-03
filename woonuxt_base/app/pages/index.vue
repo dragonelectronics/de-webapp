@@ -11,20 +11,18 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [643, 2413, 40, 3196];
-const carousel2Ids = [2900, 511, 38, 2653];
-const carousel3Ids = [2901, 4254, 4138, 574];
-const carousel4Ids = [2902, 583, 628, 2094];
-const carousel5Ids = [2903, 517, 678, 84];
+const carousel1Ids = [612, 1378, 576];
+const carousel2Ids = [1373, 3165, 655];
+const carousel3Ids = [545, 582, 174];
+
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
-const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 4 });
-const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 4 });
-const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 4 });
-const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 4 });
-const carousel5Promise = useAsyncGql('getProducts', { include: carousel5Ids, first: 4 });
+const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
+const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
+const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
+
 
 
 const [
@@ -33,20 +31,18 @@ const [
   { data: c1Data },
   { data: c2Data },
   { data: c3Data },
-  { data: c4Data },
-  { data: c5Data },
+
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise, carousel5Promise,
+  carousel1Promise, carousel2Promise, carousel3Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
 const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
-const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
-const carousel5 = computed(() => orderNodesByInclude(c5Data.value?.products?.nodes || [], carousel5Ids));
+
 
 
 if (categoriesError.value) {
@@ -135,13 +131,13 @@ useHead({
         decoding="async"
         class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
-      <img
+      <!-- <img
         src="/images/hero/GP/gp25bannerdiscount.webp"
         alt="GP 25%"
         loading="eager"
         decoding="async"
         class="mt-4 md:mt-6 w-full object-cover"
-      >
+      > -->
   </div>
   <!-- <HeroBannerCarouselV2 /> -->
   <HeroCarousel_No_White_Gap/>
@@ -171,7 +167,7 @@ useHead({
         >
       </NuxtLink>
     </div> -->
-
+<!-- 
         <div class="container">
       <NuxtLink to="/dishwashers?filter=brand[lg]" class="block mb-10">
         <img
@@ -189,15 +185,18 @@ useHead({
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
-    </div>
+    </div> -->
+
+
+    <HomepagePromoBanners />
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          CELEBRATING 62 YEARS WITH BIG SAVINGS!
+          INNOVATION STARTS AT HOME!
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Celebrate With <span class="text-primary">Exclusive Offers</span> on Your Favourite Product
+          Upgrade Your <span class="text-primary">Lifestyle with Smarter Technology</span> & Amazing Deals.
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
@@ -209,27 +208,6 @@ useHead({
     </section>
 
 
-    <div class="container">
-      <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
-        <img
-          src="/images/hero/GP/VMSERIES_GP_DESKv9.webp"
-          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
-          loading="lazy"
-          decoding="async"
-          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
-        >
-        <img
-          src="/images/hero/GP/VMSERIES_GP_MOBv8.webp"
-          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter"
-          loading="lazy"
-          decoding="async"
-          class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
-        >
-      </NuxtLink>
-    </div>
-
-
-
     <section class="container gap-y-4">
       <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
@@ -238,18 +216,6 @@ useHead({
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel4" card-type="alternate" />
-    </section>
-
-
-
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel5" card-type="alternate" />
-    </section>
-
-
-    <HomepagePromoBanners />
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
