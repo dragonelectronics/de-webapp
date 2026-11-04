@@ -131,13 +131,13 @@ useHead({
         decoding="async"
         class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
-      <!-- <img
-        src="/images/hero/GP/gp25bannerdiscount.webp"
+      <img
+        src="/images/hero/after_gp/bannersavewatter.png"
         alt="GP 25%"
         loading="eager"
         decoding="async"
         class="mt-4 md:mt-6 w-full object-cover"
-      > -->
+      >
   </div>
   <!-- <HeroBannerCarouselV2 /> -->
   <HeroCarousel_No_White_Gap/>
