@@ -196,7 +196,7 @@ useHead({
           INNOVATION STARTS AT HOME!
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Upgrade Your <span class="text-primary">Lifestyle with Smarter Technology</span> & Amazing Deals.
+          Upgrade Your <span class="text-primary">Lifestyle with Smarter Technology</span>
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
