@@ -133,7 +133,7 @@ useHead({
       >
       <img
         src="/images/hero/after_gp/bannersavewatter.png"
-        alt="GP 25%"
+        alt="dishwasher save water"
         loading="eager"
         decoding="async"
         class="mt-4 md:mt-6 w-full object-cover"
