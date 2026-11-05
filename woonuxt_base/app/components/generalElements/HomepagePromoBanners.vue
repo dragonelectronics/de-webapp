@@ -51,13 +51,13 @@
 <!-- Left: Ariston built-in oven AO 235H X -->
 <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
   <NuxtLink
-    to="/refrigerator-freezer/lg-freezer-324l-net-capacity-gc-b414elcm"
-    aria-label="LG Freezer Upright 324L Net Capacity GC-B414ELCM"
+    to="/washing-machine-dryer/lg-8-5kg-washer-5-0kg-dryer-front-loader-washer-dryer-f2v5grpyj"
+    aria-label="LG Washer Dryer 8.5Kg Washer | 5.0Kg Dryer F2V5GRPYJ"
     class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <img
-      src="/images/hero/after_gp/PerfectDUO-01v2.webp"
-      alt="LG Freezer Upright 324L Net Capacity GC-B414ELCM"
+      src="/images/hero/nov_pick/F2V5GRPYJ.webp"
+      alt="LG Washer Dryer 8.5Kg Washer | 5.0Kg Dryer F2V5GRPYJ"
       loading="lazy"
       decoding="async"
       class="w-full h-auto block"
@@ -74,13 +74,13 @@
       <!-- Right: Ariston built-in oven AO 435H B -->
       <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
         <NuxtLink
-          to="/refrigerator-freezer/lg-refrigerator-only-386l-net-capacity-gc-b411elcm"
-          aria-label="LG Refrigerator Only 386L Net Capacity GC-B411ELCM"
+          to="/washing-machine-dryer/lg-front-loader-washer-9kg-f2v5fypyj"
+          aria-label="LG Washing Machine Front Loader 9Kg F2V5FYPYJ"
           class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <img
-            src="/images/hero/after_gp/GC-B411ELCM_after_gp.webp"
-            alt="LG Refrigerator Only 386L Net Capacity GC-B411ELCM"
+            src="/images/hero/nov_pick/F2V5FYPYJ.webp"
+            alt="LG Washing Machine Front Loader 9Kg F2V5FYPYJ"
             loading="lazy"
             decoding="async"
             class="w-full h-auto block"
