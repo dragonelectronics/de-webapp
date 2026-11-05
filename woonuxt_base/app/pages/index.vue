@@ -135,7 +135,7 @@ useHead({
       > -->
   </div>
   <!-- <HeroBannerCarouselV2 /> -->
-
+  <HeroCarousel_No_White_Gap/>
     <!-- <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
       <Banner 
         image-src="/images/hero/SOLARDOM_AFBUYNOW.webp"
@@ -183,7 +183,7 @@ useHead({
     </div> -->
 
 
-    <HomepagePromoBanners />
+
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
@@ -203,8 +203,8 @@ useHead({
     </section>
 
 
+    <HomepagePromoBanners />
 
-  <HeroCarousel_No_White_Gap/>
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
         <img
