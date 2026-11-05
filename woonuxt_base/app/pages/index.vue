@@ -11,17 +11,14 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [612, 1378, 576];
-const carousel2Ids = [1373, 3165, 655];
-const carousel3Ids = [545, 582, 174];
+const carousel1Ids = [1380, 2101, 2423];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
-const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
-const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
+
 
 
 
@@ -29,8 +26,7 @@ const [
   { data, error: categoriesError },
   { data: brandsData },
   { data: c1Data },
-  { data: c2Data },
-  { data: c3Data },
+
 
 
 ] = await Promise.all([
@@ -40,8 +36,7 @@ const [
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
-const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
-const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
+
 
 
 
@@ -131,16 +126,16 @@ useHead({
         decoding="async"
         class="md:hidden mt-4 w-full object-cover rounded-[30px]"
       >
-      <img
+      <!-- <img
         src="/images/hero/after_gp/bannersavewatter.png"
         alt="dishwasher save water"
         loading="eager"
         decoding="async"
         class="mt-4 md:mt-6 w-full object-cover"
-      >
+      > -->
   </div>
   <!-- <HeroBannerCarouselV2 /> -->
-  <HeroCarousel_No_White_Gap/>
+
     <!-- <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
       <Banner 
         image-src="/images/hero/SOLARDOM_AFBUYNOW.webp"
@@ -149,24 +144,24 @@ useHead({
       />
     </NuxtLink> -->
 
-    <!-- <div class="container">
-      <NuxtLink to="/tv/lg-nano-uhd-ai-4k-smart-tv-50-50nu840b6la" class="block mb-10">
+    <div class="container">
+      <NuxtLink to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t" class="block mb-10">
         <img
-          src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_DESKv2.webp"
-          alt="LG TV Nano UHD AI 50” 50NU840B6LA"
+          src="/images/hero/nov_pick/65QNED72B6T_DESK.webp"
+          alt="LG TV QNED AI MiniLED 65 65QNED72B6T"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/oct-pick/50NU840B6LA_OCT_PICK_MOBv2.webp"
-          alt="LG TV Nano UHD AI 50” 50NU840B6LA"
+          src="/images/hero/nov_pick/65QNED72B6T_MOB.webp"
+          alt="LG TV QNED AI MiniLED 65 65QNED72B6T"
           loading="lazy"
           decoding="async"
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
         >
       </NuxtLink>
-    </div> -->
+    </div>
 <!-- 
         <div class="container">
       <NuxtLink to="/dishwashers?filter=brand[lg]" class="block mb-10">
@@ -193,10 +188,10 @@ useHead({
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          INNOVATION STARTS AT HOME!
+         NEW MONTH, NEW DEALS!
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Upgrade Your <span class="text-primary">Lifestyle with Smarter Technology</span>
+          Upgrade <span class="text-primary">Your Home with Amazing Savings!</span>
         </h2>
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
@@ -208,15 +203,8 @@ useHead({
     </section>
 
 
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel2" card-type="alternate" />
-    </section>
 
-    <section class="container gap-y-4">
-      <ProductCarousel :products="carousel3" card-type="alternate" />
-    </section>
-
-
+  <HeroCarousel_No_White_Gap/>
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
         <img
