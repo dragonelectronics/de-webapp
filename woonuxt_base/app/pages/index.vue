@@ -31,7 +31,7 @@ const [
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise,
+  carousel1Promise
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
