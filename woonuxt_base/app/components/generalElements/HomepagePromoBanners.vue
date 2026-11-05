@@ -56,7 +56,7 @@
     class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <img
-      src="/images/hero/after_gp/GC-B414ELCM_after_gp.webp"
+      src="/images/hero/after_gp/PerfectDUO-01v2.webp"
       alt="LG Freezer Upright 324L Net Capacity GC-B414ELCM"
       loading="lazy"
       decoding="async"
