@@ -201,7 +201,7 @@ const sideCallouts = {
     id: 'hero-kettle-sunrise-novpick-top-right',
     name: 'UFESA Kettle Cordless 1.7L SUNRISE VIE',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/nov_pick/SUNRISEVIE.webp',
+    image: '/images/hero/nov_pick/SUNRISEVIEV2.webp',
     to: '/small-appliance/ufesa-cordless-kettle-1-7l-sunrise-vie',
     ariaLabel: 'UFESA Kettle Cordless 1.7L SUNRISE VIE',
     // buttonText: 'Shop now',
