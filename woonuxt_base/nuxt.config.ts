@@ -251,6 +251,7 @@ export default defineNuxtConfig({
       const productSlug = '[^/]+'
       addPage('brand-page', '/brand/:slug', 'brand/[slug].vue')
       addPage('brand-page-pager', '/brand/:slug/page/:pageNumber', 'brand/[slug].vue')
+      addPage('nov-pick-pager', '/nov-pick/page/:pageNumber', 'nov-pick.vue')
       addPage('product-category-page-pager', `/:categorySlug(${catSlug})/page/:pageNumber`, 'product-category/[slug].vue')
       addPage('product-page-hierarchical', `/:parentSlug(${catSlug})/:childSlug(${catSlug})/:productSlug(${productSlug})`, 'product/[slug].vue')
       addPage('product-page', `/:categorySlug(${catSlug})/:productSlug(${productSlug})`, 'product/[slug].vue')

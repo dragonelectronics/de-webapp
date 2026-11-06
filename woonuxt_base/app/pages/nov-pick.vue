@@ -35,7 +35,7 @@ watch(
 watch(
   () => route.query,
   () => {
-    if (route.name !== 'nov-pick') return;
+    if (route.name !== 'nov-pick' && route.name !== 'nov-pick-pager') return;
     updateProductList();
   },
   { immediate: true },
