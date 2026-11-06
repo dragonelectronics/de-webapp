@@ -110,12 +110,26 @@ useHead({
   <main>
     <h1 class="sr-only">Dragon Electronics — Official LG, Ariston, Turbo Air &amp; Ufesa Distributor in Mauritius</h1>
     <div class="container mx-auto w-full mt-8 md:mt-0">
-      <div class="relative mt-6 hidden md:block">
+      <img
+        src="/images/banners/OPTSMOBVER.webp"
+        alt="Our Promise the Service — direct service, spare parts in stock, fast repair time"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="mt-4 w-full object-cover rounded-[30px] md:hidden"
+      >
+      <img
+        src="/images/banners/OPTSSEPPICKV2.png"
+        alt="Our Promise the Service — direct service, spare parts in stock, fast repair time"
+        loading="eager"
+        decoding="async"
+        class="mt-6 hidden w-full h-auto object-cover rounded-[50px] md:block"
+      >
+      <div class="relative mt-4 md:mt-6 hidden md:block">
         <img
           src="/images/banners/nov_pick_banner_desk.webp"
           alt="November Pick — until 19 Nov or while stock lasts"
           loading="eager"
-          fetchpriority="high"
           decoding="async"
           class="w-full h-auto object-cover rounded-[50px]"
         >
@@ -131,7 +145,6 @@ useHead({
           src="/images/banners/nov_pick_banner_mob.webp"
           alt="November Pick — until 19 Nov or while stock lasts"
           loading="eager"
-          fetchpriority="high"
           decoding="async"
           class="w-full object-cover rounded-[30px]"
         >
