@@ -4,6 +4,7 @@ const { query } = useRoute();
 const { cart, isUpdatingCart, paymentGateways, refreshCart } = useCart();
 const { customer, viewer } = useAuth();
 const { orderInput, isProcessingOrder, processCheckout } = useCheckout();
+const { isAirConditioner } = useProductExtensions();
 const rcfPhone = ref('');
 const rcfNic = ref('');
 const isRCFValid = ref(false);
@@ -60,6 +61,12 @@ const isAllShopPickup = computed(() => {
   return items.every((item: any) =>
     item.product?.node?.metaData?.some((m: any) => m.key === '_shop_pickup' && m.value === 'yes')
   );
+});
+
+const hasAirconInCart = computed(() => {
+  const items = cart.value?.contents?.nodes;
+  if (!items?.length) return false;
+  return items.some((item: any) => isAirConditioner(item.product?.node));
 });
 
 const hasShippingMethods = computed(() => {
@@ -282,6 +289,16 @@ useSeoMeta({
             <div v-if="isAllShopPickup" class="flex items-start gap-2 mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
               <Icon name="ion:storefront-outline" class="w-4 h-4 flex-shrink-0 mt-0.5" />
               <p><span class="font-medium text-gray-700">Shop Pickup Only</span> - We'll contact you when your order is ready for collection.</p>
+            </div>
+            <div
+              v-if="hasAirconInCart"
+              class="flex items-start gap-3 p-3 mt-4 bg-accent/10 border border-accent/20 rounded-lg text-sm text-accent">
+              <Icon name="ion:warning-outline" class="w-5 h-5 flex-shrink-0 mt-0.5" />
+              <p>
+                The DE Warranty does not cover any failure or damage resulting from improper installation of the Air Conditioner by a third-party installer.
+                For further clarification before making your purchase, please contact Customer Relationship Team
+                <span class="font-semibold">+230 5288-1888</span>.
+              </p>
             </div>
             <label v-if="!viewer" class="flex items-start gap-2 mt-4 text-sm text-gray-600 cursor-pointer">
               <input v-model="hasAcceptedCheckoutTerms" type="checkbox" class="mt-0.5 shrink-0" />
