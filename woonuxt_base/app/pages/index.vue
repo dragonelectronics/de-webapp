@@ -119,29 +119,38 @@ useHead({
   <main>
     <h1 class="sr-only">Dragon Electronics — Official LG, Ariston, Turbo Air &amp; Ufesa Distributor in Mauritius</h1>
     <div class="container mx-auto w-full mt-8 md:mt-0">
- <img
-        src="/images/banners/OPTSSEPPICKV2.png"
-        alt="Dragon Electronics Special Offers"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="hidden md:block mt-6 h-full object-cover flex justify-center items-center rounded-[50px]"
-      >
-      <img
-        src="/images/hero/OPTSMOBVER.webp"
-        alt="Dragon Electronics Special Offers"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="md:hidden mt-4 w-full object-cover rounded-[30px]"
-      >
-      <img
-        src="/images/hero/GP/gp25bannerdiscount.webp"
-        alt="GP 25%"
-        loading="eager"
-        decoding="async"
-        class="mt-4 md:mt-6 w-full object-cover"
-      >
+      <div class="relative mt-6 hidden md:block">
+        <img
+          src="/images/banners/nov_pick_banner_desk.webp"
+          alt="November Pick — until 19 Nov or while stock lasts"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-auto object-cover rounded-[50px]"
+        >
+        <NuxtLink
+          to="/nov-pick"
+          class="nov-pick-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center bg-white font-bold text-base lg:text-lg px-7 py-2.5 lg:px-9 lg:py-3 rounded-full shadow-md hover:bg-white/90 transition-colors"
+        >
+          <span class="nov-pick-cta-label">Shop Now</span>
+        </NuxtLink>
+      </div>
+      <div class="relative mt-4 md:hidden">
+        <img
+          src="/images/banners/nov_pick_banner_mob.webp"
+          alt="November Pick — until 19 Nov or while stock lasts"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full object-cover rounded-[30px]"
+        >
+        <NuxtLink
+          to="/nov-pick"
+          class="nov-pick-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center bg-white font-bold text-base px-8 py-3 rounded-full shadow-md hover:bg-white/90 transition-colors"
+        >
+          <span class="nov-pick-cta-label">Shop Now</span>
+        </NuxtLink>
+      </div>
   </div>
   <!-- <HeroBannerCarouselV2 /> -->
   <HeroCarousel_No_White_Gap/>
@@ -310,5 +319,40 @@ useHead({
   max-height: min(8vw, 120px);
   object-fit: contain;
   object-position: center;
+}
+
+/* Shine sweep across the promo button */
+.nov-pick-cta {
+  overflow: hidden;
+}
+
+.nov-pick-cta-label {
+  background-image: linear-gradient(100deg, #a01c48 0%, #e32e2c 55%, #e77624 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nov-pick-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  transform: skewX(-18deg);
+  animation: nov-pick-shine 2.8s ease-in-out infinite;
+}
+
+@keyframes nov-pick-shine {
+  0%, 50% { left: -70%; }
+  80%, 100% { left: 140%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nov-pick-cta::after {
+    animation: none;
+  }
 }
 </style>

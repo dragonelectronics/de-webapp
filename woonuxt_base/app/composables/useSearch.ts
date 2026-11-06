@@ -6,6 +6,7 @@ export const LISTING_ROUTE_NAMES = new Set([
   'brand-page',
   'brand-page-pager',
   'search',
+  'nov-pick',
 ]);
 
 const SEARCH_INDEX_CACHE_TTL_MS = 5 * 60 * 1000;

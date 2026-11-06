@@ -10,10 +10,13 @@ const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings ?? {};
 const { allProducts } = useProducts();
 
-// hide-categories: hide category filter on product category page; hideBrandFilter: hide brand filter on brand page (already filtered by brand)
-const { hideCategories, hideBrandFilter } = defineProps({
+// hide-categories: hide full category tree (category pages / curated listings)
+// showListingSubcategories: subcategory checkboxes scoped to products in the current listing (e.g. /nov-pick)
+// hideBrandFilter: hide brand filter on brand page (already filtered by brand)
+const { hideCategories, hideBrandFilter, showListingSubcategories } = defineProps({
   hideCategories: { type: Boolean, default: false },
   hideBrandFilter: { type: Boolean, default: false },
+  showListingSubcategories: { type: Boolean, default: false },
 });
 
 // Include brand (pa_brand) and size (pa_size) attributes; fall back to string enums when necessary
@@ -33,8 +36,8 @@ const availableBrands = computed(() => {
     count: brand.count
   })) || [];
   
-  // On category pages, filter brands to only show those with products in current category
-  if (hideCategories && currentCategorySlug && allProducts.value?.length > 0) {
+  // Scope brands to products currently in the listing (category / curated promo pages)
+  if (hideCategories && allProducts.value?.length > 0) {
     const brandsInCategory = new Map<string, { name: string; slug: string; count: number }>();
     
     allProducts.value.forEach((product: Product) => {
@@ -79,6 +82,45 @@ if (productCategoryTerms.length > 0) {
 // Get current category from route (for category pages)
 const route = useRoute();
 const currentCategorySlug = route.params.categorySlug as string;
+
+/** Main categories present in the current product list (curated promo pages). */
+const listingSubcategories = computed(() => {
+  if (!showListingSubcategories || !allProducts.value?.length) return [];
+
+  const bySlug = new Map<string, { slug: string; name: string; count: number }>();
+
+  allProducts.value.forEach((product: Product) => {
+    const cats = product.productCategories?.nodes || [];
+    const mains = cats.filter((cat: any) => cat?.slug && !cat?.parent?.node);
+    const toCount = mains.length
+      ? mains
+      : cats
+          .filter((cat: any) => cat?.parent?.node?.slug)
+          .map((cat: any) => ({
+            slug: cat.parent.node.slug,
+            name: cat.parent.node.name || cat.parent.node.slug,
+          }));
+
+    // One count per product per main category
+    const seen = new Set<string>();
+    toCount.forEach((cat: any) => {
+      if (!cat.slug || seen.has(cat.slug)) return;
+      seen.add(cat.slug);
+      const existing = bySlug.get(cat.slug);
+      if (existing) {
+        existing.count++;
+      } else {
+        bySlug.set(cat.slug, {
+          slug: cat.slug,
+          name: cat.name || cat.slug,
+          count: 1,
+        });
+      }
+    });
+  });
+
+  return Array.from(bySlug.values()).sort((a, b) => a.name.localeCompare(b.name));
+});
 
 // Get child categories of current category (when on category page)
 const childCategories = computed(() => {
@@ -188,6 +230,12 @@ const filteredAttributes = computed(() => {
       <PriceFilter />
       <CategoryFilter v-if="!hideCategories" :terms="productCategoryTerms" />
       <CategoryFilter v-if="hideCategories && childCategories.length > 0" :terms="childCategories" label="Subcategory" />
+      <CategoryFilter
+        v-if="showListingSubcategories && listingSubcategories.length > 0"
+        :terms="listingSubcategories"
+        label="Category"
+        :show-count="true"
+      />
       <SizeFilter v-if="showApplianceSizeFilter" :category-terms="productCategoryTerms" />
       <div v-if="!hideBrandFilter && availableBrands.length > 1" class="pt-4">
         <BrandFilter :brands="availableBrands" />

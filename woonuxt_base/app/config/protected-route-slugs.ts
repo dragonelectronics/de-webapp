@@ -13,6 +13,7 @@ export const PROTECTED_ROUTE_SLUGS = [
   'wishlist',
   'compare',
   'search',
+  'nov-pick',
   'oauth',
   'shop',
   'api',

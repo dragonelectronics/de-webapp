@@ -18,12 +18,67 @@ const emit = defineEmits(['close']);
 const { calculateBTU, findBestACCombination } = useACCalculator();
 const { isAirConditioner } = useProductExtensions();
 
+const DEFAULT_DIMENSIONS = {
+  length: 10,
+  width: 10,
+  height: 2.8
+};
+
+/*
+ * Parked: feet / cm unit toggle. Uncomment with the template block marked the same way
+ * after the aircon engineer signs off. Formula stays in metres; convert only at the edges.
+ *
+ * type DimensionUnit = 'm' | 'ft' | 'cm';
+ * const FT_TO_M = 0.3048;
+ * const unit = ref<DimensionUnit>('m');
+ * const unitLabel = computed(() => {
+ *   if (unit.value === 'ft') return 'ft';
+ *   if (unit.value === 'cm') return 'cm';
+ *   return 'm';
+ * });
+ * const inputStep = computed(() => (unit.value === 'cm' ? '1' : '0.1'));
+ * const inputMin = computed(() => (unit.value === 'cm' ? 50 : 1));
+ * const toMeters = (value: number, from: DimensionUnit): number => {
+ *   if (from === 'ft') return value * FT_TO_M;
+ *   if (from === 'cm') return value / 100;
+ *   return value;
+ * };
+ * const fromMeters = (value: number, to: DimensionUnit): number => {
+ *   if (to === 'ft') return value / FT_TO_M;
+ *   if (to === 'cm') return value * 100;
+ *   return value;
+ * };
+ * const roundForUnit = (value: number, target: DimensionUnit): number => {
+ *   if (target === 'cm') return Math.round(value);
+ *   if (target === 'ft') return Math.round(value * 10) / 10;
+ *   return Math.round(value * 100) / 100;
+ * };
+ * const dimensionsInMeters = computed(() => ({
+ *   length: toMeters(dimensions.value.length, unit.value),
+ *   width: toMeters(dimensions.value.width, unit.value),
+ *   height: toMeters(dimensions.value.height, unit.value)
+ * }));
+ * const setUnit = (next: DimensionUnit) => {
+ *   if (next === unit.value) return;
+ *   const lengthM = toMeters(dimensions.value.length, unit.value);
+ *   const widthM = toMeters(dimensions.value.width, unit.value);
+ *   const heightM = toMeters(dimensions.value.height, unit.value);
+ *   dimensions.value.length = roundForUnit(fromMeters(lengthM, next), next);
+ *   dimensions.value.width = roundForUnit(fromMeters(widthM, next), next);
+ *   dimensions.value.height = roundForUnit(fromMeters(heightM, next), next);
+ *   unit.value = next;
+ * };
+ * handleCalculate: calculateBTU({ ...dimensions.value, ...dimensionsInMeters.value })
+ * analytics: dimension_unit: unit.value
+ * handleReset: unit.value = 'm'
+ */
+
 // Form state
 const step = ref<'input' | 'results'>('input');
 const dimensions = ref<RoomDimensions>({
-  length: 10,
-  width: 10,
-  height: 2.8,
+  length: DEFAULT_DIMENSIONS.length,
+  width: DEFAULT_DIMENSIONS.width,
+  height: DEFAULT_DIMENSIONS.height,
   facingSunset: false,
   ironRoof: false,
   elevationMeters: null
@@ -253,9 +308,9 @@ const handleReset = () => {
   showTownFallback.value = false;
   clearLocation();
   dimensions.value = {
-    length: 10,
-    width: 10,
-    height: 2.8,
+    length: DEFAULT_DIMENSIONS.length,
+    width: DEFAULT_DIMENSIONS.width,
+    height: DEFAULT_DIMENSIONS.height,
     facingSunset: false,
     ironRoof: false,
     elevationMeters: null
@@ -353,6 +408,25 @@ onBeforeUnmount(() => {
                 <!-- Room Size Calculator -->
                 <div class="mb-6">
                   <h3 class="text-lg font-semibold mb-4">What is your Room Size?</h3>
+
+                  <!--
+                    Parked: feet / cm unit toggle. Pair with the script block comment above.
+                  <div class="grid grid-cols-3 gap-2 mb-4" role="group" aria-label="Dimension unit">
+                    <button
+                      v-for="option in (['m', 'ft', 'cm'] as DimensionUnit[])"
+                      :key="option"
+                      type="button"
+                      class="py-2 px-3 text-sm font-semibold rounded-lg border transition-colors duration-200"
+                      :class="unit === option
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-white text-gray-700 border-gray-300 hover:border-primary'"
+                      :aria-pressed="unit === option"
+                      @click="setUnit(option)"
+                    >
+                      {{ option === 'm' ? 'Metres' : option === 'ft' ? 'Feet' : 'Centimetres' }}
+                    </button>
+                  </div>
+                  -->
 
                   <div class="grid grid-cols-3 gap-4 mb-4">
                     <div>
