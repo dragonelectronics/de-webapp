@@ -121,9 +121,9 @@ useHead({
         >
         <NuxtLink
           to="/nov-pick"
-          class="nov-pick-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center bg-white font-bold text-base lg:text-lg px-7 py-2.5 lg:px-9 lg:py-3 rounded-full shadow-md hover:bg-white/90 transition-colors"
+          class="nov-pick-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs lg:text-sm xl:text-base px-5 py-2 lg:px-7 lg:py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors"
         >
-          <span class="nov-pick-cta-label">Shop Now</span>
+          <span class="nov-pick-cta-label">Explore all promos | Shop now</span>
         </NuxtLink>
       </div>
       <div class="relative mt-4 md:hidden">
@@ -137,9 +137,9 @@ useHead({
         >
         <NuxtLink
           to="/nov-pick"
-          class="nov-pick-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center bg-white font-bold text-base px-8 py-3 rounded-full shadow-md hover:bg-white/90 transition-colors"
+          class="nov-pick-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs px-5 py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors"
         >
-          <span class="nov-pick-cta-label">Shop Now</span>
+          <span class="nov-pick-cta-label">Explore all promos | Shop now</span>
         </NuxtLink>
       </div>
   </div>
