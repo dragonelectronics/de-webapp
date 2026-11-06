@@ -90,7 +90,7 @@ const stores = [
       "Mon to Thu: 09:30 – 20:30",
       "Fri & Sat: 09:30 – 22:00",
       "Sun & Public Holidays: 09:30 – 17:00",
-      "Mon 02 Nov: 09:30 – 19:00"
+      // "Mon 02 Nov: 09:30 – 19:00"
     ]
   },
   {
@@ -106,8 +106,8 @@ const stores = [
     openingHours: [
       "Mon to Wed & Fri to Sat: 09:30 – 17:00",
       "Thu: 09:30 – 13:00",
-      "Sun 01 & Mon 02 Nov [Public Holiday]: 09:30 – 13:00",
-      // "Sun & Public Holidays: Closed"
+      // "Sun 01 & Mon 02 Nov [Public Holiday]: 09:30 – 13:00",
+      "Sun & Public Holidays: Closed"
     ]
   },
   {
@@ -172,8 +172,8 @@ const stores = [
     openingHours: [
       "Mon to Fri: 09:00 – 17:00",
       "Sat: 09:00 – 14:00",
-      // "Sun & Public Holidays: Closed"
-      "Sun 01 & Mon 02 Nov [Public Holiday]: 09:30 – 13:00",
+      "Sun & Public Holidays: Closed"
+      // "Sun 01 & Mon 02 Nov [Public Holiday]: 09:30 – 13:00",
     ]
   },
   {
@@ -189,9 +189,9 @@ const stores = [
     openingHours: [
       "Mon to Fri: 09:30 – 17:00",
       "Sat: 09:00 – 17:00",
-      "Sun 01 Nov 09:00 - 12:00",
-      "Public Holidays: Closed"
-      //"Sun & Public Holidays: Closed"
+      // "Sun 01 Nov 09:00 - 12:00",
+      // "Public Holidays: Closed"
+      "Sun & Public Holidays: Closed"
     ]
   },
   // {
@@ -238,7 +238,7 @@ const stores = [
       "Mon to Thu: 09:30 – 20:30",
       "Fri to Sat: 09:30 – 22:00",
       "Sun & Public Holidays: 09:30 – 17:00",
-      "Mon 02 Nov: 09:30 – 19:00"
+      // "Mon 02 Nov: 09:30 – 19:00"
     ]
   }
 ]

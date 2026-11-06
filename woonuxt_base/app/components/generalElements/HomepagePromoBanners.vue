@@ -51,13 +51,13 @@
 <!-- Left: Ariston built-in oven AO 235H X -->
 <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
   <NuxtLink
-    to="/built-in-appliance/ariston-71l-built-in-ventilated-oven-3-ao235hx"
-    aria-label="ARISTON Built-In Oven 60cm 71L AO235HX"
+    to="/washing-machine-dryer/lg-8-5kg-washer-5-0kg-dryer-front-loader-washer-dryer-f2v5grpyj"
+    aria-label="LG Washer Dryer 8.5Kg Washer | 5.0Kg Dryer F2V5GRPYJ"
     class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <img
-      src="/images/hero/GP/3WAVE GP-AO 235H.jpg"
-      alt="ARISTON Built-In Oven 60cm 71L AO235HX"
+      src="/images/hero/nov_pick/F2V5GRPYJ.webp"
+      alt="LG Washer Dryer 8.5Kg Washer | 5.0Kg Dryer F2V5GRPYJ"
       loading="lazy"
       decoding="async"
       class="w-full h-auto block"
@@ -74,13 +74,13 @@
       <!-- Right: Ariston built-in oven AO 435H B -->
       <div class="w-full min-[768px]:w-1/2 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-black">
         <NuxtLink
-          to="/built-in-appliance/ariston-71l-built-in-ventilated-oven-4-ao435hb"
-          aria-label="ARISTON Built-In Oven 60cm 71L AO435HB"
+          to="/washing-machine-dryer/lg-front-loader-washer-9kg-f2v5fypyj"
+          aria-label="LG Washing Machine Front Loader 9Kg F2V5FYPYJ"
           class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <img
-            src="/images/hero/GP/3WAVE GP-AO 435H.jpg"
-            alt="ARISTON Built-In Oven 60cm 71L AO435HB"
+            src="/images/hero/nov_pick/F2V5FYPYJ.webp"
+            alt="LG Washing Machine Front Loader 9Kg F2V5FYPYJ"
             loading="lazy"
             decoding="async"
             class="w-full h-auto block"

@@ -175,7 +175,7 @@ Should You have any query about Your order, please contact Us on the details bel
 10.3 If you wish to exchange or return any product after your payment, we will consider your request for exchange or return and if considered fit by us, accept that the product be exchanged or returned upon your payment of an Administrative Fee of Rs 500.00 inclusive of VAT and a Transport Fee as per our current rates [available on demand] if your product has already been delivered and has to be collected by us from you or is already in transit for delivery</pre>
 
         <h2 id="storage-fee" class="text-xl font-semibold mt-8">11. Storage Fee</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed">11.1 A Storage Fee of Rs 350.00 inclusive of VAT per week per item will be payable by you in case you have not taken delivery of your product as agreed. However, this Storage Fee will only be applicable after 90 days as from the date of invoice</pre>
+        <pre class="whitespace-pre-wrap leading-relaxed">11.1 A Storage Fee of Rs 350.00 inclusive of VAT per week per item will be payable by you in case you have not taken delivery of your product as agreed. However, this Storage Fee will only be applicable after 30 days as from the date of invoice</pre>
 
         <h2 id="warranty" class="text-xl font-semibold mt-8">12. Warranty</h2>
         <pre class="whitespace-pre-wrap leading-relaxed">12.1 Your DE Product will meet Your needs and to use it for many years, it is strongly recommended that You [a] read the owner's manual for Your DE Product thoroughly before using it and keep such owner’s manual handy for reference at all times and [b] comply strictly with safety instructions, installation guidelines and preventive or routine maintenance, as applicable.
