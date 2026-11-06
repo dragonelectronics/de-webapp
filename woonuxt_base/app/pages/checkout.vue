@@ -295,9 +295,10 @@ useSeoMeta({
               class="flex items-start gap-3 p-3 mt-4 bg-accent/10 border border-accent/20 rounded-lg text-sm text-accent">
               <Icon name="ion:warning-outline" class="w-5 h-5 flex-shrink-0 mt-0.5" />
               <p>
-                The DE Warranty does not cover any failure or damage resulting from improper installation of the Air Conditioner by a third-party installer.
-                For further clarification before making your purchase, please contact Customer Relationship Team
-                <span class="font-semibold">+230 5288-1888</span>.
+                The DE Warranty does not cover any failure or damage resulting from improper installation or misuse of the Air Conditioner by a third-party installer.
+                Contact our Customer Relationship Team on
+                <span class="font-semibold">+230 5288-1888</span>
+                for further clarification before purchasing.
               </p>
             </div>
             <label v-if="!viewer" class="flex items-start gap-2 mt-4 text-sm text-gray-600 cursor-pointer">
