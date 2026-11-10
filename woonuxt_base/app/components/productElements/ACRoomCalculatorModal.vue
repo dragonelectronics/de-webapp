@@ -18,63 +18,19 @@ const emit = defineEmits(['close']);
 const { calculateBTU, findBestACCombination } = useACCalculator();
 const { isAirConditioner } = useProductExtensions();
 
+type DimensionUnit = 'm' | 'ft';
+
+const FT_TO_M = 0.3048;
+const M3_TO_FT3 = 1 / (FT_TO_M ** 3);
 const DEFAULT_DIMENSIONS = {
   length: 10,
   width: 10,
   height: 2.8
 };
 
-/*
- * Parked: feet / cm unit toggle. Uncomment with the template block marked the same way
- * after the aircon engineer signs off. Formula stays in metres; convert only at the edges.
- *
- * type DimensionUnit = 'm' | 'ft' | 'cm';
- * const FT_TO_M = 0.3048;
- * const unit = ref<DimensionUnit>('m');
- * const unitLabel = computed(() => {
- *   if (unit.value === 'ft') return 'ft';
- *   if (unit.value === 'cm') return 'cm';
- *   return 'm';
- * });
- * const inputStep = computed(() => (unit.value === 'cm' ? '1' : '0.1'));
- * const inputMin = computed(() => (unit.value === 'cm' ? 50 : 1));
- * const toMeters = (value: number, from: DimensionUnit): number => {
- *   if (from === 'ft') return value * FT_TO_M;
- *   if (from === 'cm') return value / 100;
- *   return value;
- * };
- * const fromMeters = (value: number, to: DimensionUnit): number => {
- *   if (to === 'ft') return value / FT_TO_M;
- *   if (to === 'cm') return value * 100;
- *   return value;
- * };
- * const roundForUnit = (value: number, target: DimensionUnit): number => {
- *   if (target === 'cm') return Math.round(value);
- *   if (target === 'ft') return Math.round(value * 10) / 10;
- *   return Math.round(value * 100) / 100;
- * };
- * const dimensionsInMeters = computed(() => ({
- *   length: toMeters(dimensions.value.length, unit.value),
- *   width: toMeters(dimensions.value.width, unit.value),
- *   height: toMeters(dimensions.value.height, unit.value)
- * }));
- * const setUnit = (next: DimensionUnit) => {
- *   if (next === unit.value) return;
- *   const lengthM = toMeters(dimensions.value.length, unit.value);
- *   const widthM = toMeters(dimensions.value.width, unit.value);
- *   const heightM = toMeters(dimensions.value.height, unit.value);
- *   dimensions.value.length = roundForUnit(fromMeters(lengthM, next), next);
- *   dimensions.value.width = roundForUnit(fromMeters(widthM, next), next);
- *   dimensions.value.height = roundForUnit(fromMeters(heightM, next), next);
- *   unit.value = next;
- * };
- * handleCalculate: calculateBTU({ ...dimensions.value, ...dimensionsInMeters.value })
- * analytics: dimension_unit: unit.value
- * handleReset: unit.value = 'm'
- */
-
 // Form state
 const step = ref<'input' | 'results'>('input');
+const unit = ref<DimensionUnit>('m');
 const dimensions = ref<RoomDimensions>({
   length: DEFAULT_DIMENSIONS.length,
   width: DEFAULT_DIMENSIONS.width,
@@ -105,8 +61,35 @@ const recommendation = ref<any>(null);
 const acCombination = ref<any>(null);
 const isLoadingProducts = ref(false);
 
-const cubicMeters = computed(() => {
-  return (dimensions.value.length * dimensions.value.width * dimensions.value.height).toFixed(1);
+const unitLabel = computed(() => (unit.value === 'ft' ? 'ft' : 'm'));
+const volumeUnitLabel = computed(() => (unit.value === 'ft' ? 'ft³' : 'm³'));
+
+const toMeters = (value: number, from: DimensionUnit): number => {
+  return from === 'ft' ? value * FT_TO_M : value;
+};
+
+const fromMeters = (value: number, to: DimensionUnit): number => {
+  return to === 'ft' ? value / FT_TO_M : value;
+};
+
+const roundForUnit = (value: number, target: DimensionUnit): number => {
+  if (target === 'ft') return Math.round(value * 10) / 10;
+  return Math.round(value * 100) / 100;
+};
+
+const dimensionsInMeters = computed(() => ({
+  length: toMeters(dimensions.value.length, unit.value),
+  width: toMeters(dimensions.value.width, unit.value),
+  height: toMeters(dimensions.value.height, unit.value)
+}));
+
+const roomVolume = computed(() => {
+  const { length, width, height } = dimensionsInMeters.value;
+  const cubicMeters = length * width * height;
+  if (unit.value === 'ft') {
+    return (cubicMeters * M3_TO_FT3).toFixed(1);
+  }
+  return cubicMeters.toFixed(1);
 });
 
 const canCalculate = computed(() => {
@@ -117,6 +100,19 @@ const canCalculate = computed(() => {
     !locationError.value
   );
 });
+
+const setUnit = (next: DimensionUnit) => {
+  if (next === unit.value) return;
+
+  const lengthM = toMeters(dimensions.value.length, unit.value);
+  const widthM = toMeters(dimensions.value.width, unit.value);
+  const heightM = toMeters(dimensions.value.height, unit.value);
+
+  dimensions.value.length = roundForUnit(fromMeters(lengthM, next), next);
+  dimensions.value.width = roundForUnit(fromMeters(widthM, next), next);
+  dimensions.value.height = roundForUnit(fromMeters(heightM, next), next);
+  unit.value = next;
+};
 
 const clearLocation = () => {
   dimensions.value.elevationMeters = null;
@@ -267,7 +263,10 @@ const selectPlace = async (place: PlaceSuggestion) => {
 const handleCalculate = async () => {
   if (!canCalculate.value) return;
 
-  recommendation.value = calculateBTU(dimensions.value);
+  recommendation.value = calculateBTU({
+    ...dimensions.value,
+    ...dimensionsInMeters.value
+  });
 
   trackAcEvent('ac_calculator_use', {
     required_btu: recommendation.value.requiredBTU,
@@ -275,7 +274,8 @@ const handleCalculate = async () => {
     facing_sunset: dimensions.value.facingSunset,
     iron_roof: dimensions.value.ironRoof,
     location_source: locationSource.value || undefined,
-    town: selectedAddress.value || undefined
+    town: selectedAddress.value || undefined,
+    dimension_unit: unit.value
   });
 
   isLoadingProducts.value = true;
@@ -307,6 +307,7 @@ const handleReset = () => {
   showSuggestions.value = false;
   showTownFallback.value = false;
   clearLocation();
+  unit.value = 'm';
   dimensions.value = {
     length: DEFAULT_DIMENSIONS.length,
     width: DEFAULT_DIMENSIONS.width,
@@ -409,11 +410,9 @@ onBeforeUnmount(() => {
                 <div class="mb-6">
                   <h3 class="text-lg font-semibold mb-4">What is your Room Size?</h3>
 
-                  <!--
-                    Parked: feet / cm unit toggle. Pair with the script block comment above.
-                  <div class="grid grid-cols-3 gap-2 mb-4" role="group" aria-label="Dimension unit">
+                  <div class="grid grid-cols-2 gap-2 mb-4" role="group" aria-label="Dimension unit">
                     <button
-                      v-for="option in (['m', 'ft', 'cm'] as DimensionUnit[])"
+                      v-for="option in (['m', 'ft'] as DimensionUnit[])"
                       :key="option"
                       type="button"
                       class="py-2 px-3 text-sm font-semibold rounded-lg border transition-colors duration-200"
@@ -423,15 +422,14 @@ onBeforeUnmount(() => {
                       :aria-pressed="unit === option"
                       @click="setUnit(option)"
                     >
-                      {{ option === 'm' ? 'Metres' : option === 'ft' ? 'Feet' : 'Centimetres' }}
+                      {{ option === 'm' ? 'Metres' : 'Feet' }}
                     </button>
                   </div>
-                  -->
 
                   <div class="grid grid-cols-3 gap-4 mb-4">
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
-                        L <span class="text-gray-400">[m]</span>
+                        L <span class="text-gray-400">[{{ unitLabel }}]</span>
                       </label>
                       <input
                         v-model.number="dimensions.length"
@@ -445,7 +443,7 @@ onBeforeUnmount(() => {
 
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
-                        W <span class="text-gray-400">[m]</span>
+                        W <span class="text-gray-400">[{{ unitLabel }}]</span>
                       </label>
                       <input
                         v-model.number="dimensions.width"
@@ -459,7 +457,7 @@ onBeforeUnmount(() => {
 
                     <div>
                       <label class="block text-sm font-medium text-gray-700 mb-2">
-                        H <span class="text-gray-400">[m]</span>
+                        H <span class="text-gray-400">[{{ unitLabel }}]</span>
                       </label>
                       <input
                         v-model.number="dimensions.height"
@@ -473,7 +471,7 @@ onBeforeUnmount(() => {
                   </div>
 
                   <div class="text-center text-sm text-gray-600 mb-4">
-                    Room Volume: <span class="font-semibold text-primary">{{ cubicMeters }} m³</span>
+                    Room Volume: <span class="font-semibold text-primary">{{ roomVolume }} {{ volumeUnitLabel }}</span>
                   </div>
 
                   <!-- Location: GPS primary, town fallback -->
@@ -587,7 +585,7 @@ onBeforeUnmount(() => {
               <div class="bg-primary text-white rounded-lg p-6 mb-6 text-center">
                 <p class="text-sm opacity-90 mb-2">Recommended Cooling Capacity</p>
                 <p class="text-4xl font-bold mb-1">{{ formatBTU(recommendation.requiredBTU) }}</p>
-                <p class="text-xs opacity-75">Based on {{ cubicMeters }} m³ room volume</p>
+                <p class="text-xs opacity-75">Based on {{ roomVolume }} {{ volumeUnitLabel }} room volume</p>
               </div>
 
               <!-- Loading State -->

@@ -1,10 +1,10 @@
 <template>
-  <div class="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-end gap-2">
+  <div class="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-end gap-2 pointer-events-none">
     <!-- Help bubble -->
     <Transition name="wa-bubble">
       <div
         v-if="showBubble"
-        class="relative max-w-[220px] sm:max-w-[260px] bg-white text-gray-800 text-sm leading-snug rounded-2xl rounded-br-sm shadow-lg px-4 py-3"
+        class="pointer-events-auto relative max-w-[220px] sm:max-w-[260px] bg-white text-gray-800 text-sm leading-snug rounded-2xl rounded-br-sm shadow-lg px-4 py-3"
         role="dialog"
         aria-label="WhatsApp help prompt"
       >
@@ -34,7 +34,7 @@
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      class="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#1ebe5d] hover:scale-110 transition-all duration-200"
+      class="pointer-events-auto relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#1ebe5d] hover:scale-110 transition-all duration-200"
     >
       <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-30 wa-ping" />
       <svg class="relative w-7 h-7" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -46,18 +46,36 @@
 
 <script setup lang="ts">
 const STORAGE_KEY = 'wa_help_bubble_dismissed'
-const DELAY_MS = 5 * 60 * 1000 // 5 minutes
+const SHOW_DELAY_MS = 5 * 60 * 1000 // 5 minutes before first show
+const AUTO_HIDE_MS = 8 * 1000 // auto-dismiss if no interaction
 
 const showBubble = ref(false)
-let timer: ReturnType<typeof setTimeout> | null = null
+let showTimer: ReturnType<typeof setTimeout> | null = null
+let hideTimer: ReturnType<typeof setTimeout> | null = null
+
+const clearHideTimer = () => {
+  if (hideTimer) {
+    clearTimeout(hideTimer)
+    hideTimer = null
+  }
+}
 
 const dismissBubble = () => {
+  clearHideTimer()
   showBubble.value = false
   try {
     sessionStorage.setItem(STORAGE_KEY, '1')
   } catch {
     // ignore storage errors
   }
+}
+
+const openBubble = () => {
+  showBubble.value = true
+  clearHideTimer()
+  hideTimer = setTimeout(() => {
+    dismissBubble()
+  }, AUTO_HIDE_MS)
 }
 
 onMounted(() => {
@@ -67,13 +85,14 @@ onMounted(() => {
     // ignore
   }
 
-  timer = setTimeout(() => {
-    showBubble.value = true
-  }, DELAY_MS)
+  showTimer = setTimeout(() => {
+    openBubble()
+  }, SHOW_DELAY_MS)
 })
 
 onBeforeUnmount(() => {
-  if (timer) clearTimeout(timer)
+  if (showTimer) clearTimeout(showTimer)
+  clearHideTimer()
 })
 </script>
 
