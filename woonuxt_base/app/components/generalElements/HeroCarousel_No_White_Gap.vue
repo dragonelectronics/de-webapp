@@ -207,12 +207,12 @@ const sideCallouts = {
     // buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-mwo-novpromo-bottom-right',
-    name: 'LG Microwave Oven Solo 30L MS3032JAS',
+    id: 'hero-kh-novpromo-bottom-right',
+    name: 'Turboair Kitchen Hood Pyramid 60cm CERTOSA IX/A/60',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/nov_pick/MS3032JASv4.webp',
-    to: '/microwave/lg-30l-microwave-only-ms3032jas',
-    ariaLabel: 'LG Microwave Oven Solo 30L MS3032JAS',
+    image: '/images/hero/nov_pick/certosa.webp',
+    to: '/kitchen-hood/turboair-chimney-hood-60cm-certosaixa60',
+    ariaLabel: 'Turboair Kitchen Hood Pyramid 60cm CERTOSA IX/A/60',
     // buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }
