@@ -11,7 +11,7 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [1380, 2101, 2423];
+const carousel1Ids = [1380, 2101, 650];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
@@ -169,14 +169,14 @@ useHead({
     <div class="container">
       <NuxtLink to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t" class="block mb-10">
         <img
-          src="/images/hero/nov_pick/65QNED72B6T_DESKv4.webp"
+          src="/images/hero/nov_pick/65QNED72B6T_DESKV6.webp"
           alt="LG TV QNED AI MiniLED 65 65QNED72B6T"
           loading="lazy"
           decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
         >
         <img
-          src="/images/hero/nov_pick/65QNED72B6T_MOBv4.webp"
+          src="/images/hero/nov_pick/65QNED72B6T_MOBV6.webp"
           alt="LG TV QNED AI MiniLED 65 65QNED72B6T"
           loading="lazy"
           decoding="async"
