@@ -49,7 +49,7 @@ const closeShopDropdown = () => {
   }
   closeShopTimeout = setTimeout(() => {
     isShopDropdownOpen.value = false;
-  }, 300);
+  }, 800);
 };
 
 const openShopDropdown = () => {

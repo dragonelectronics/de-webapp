@@ -28,37 +28,99 @@ const DEFAULT_DIMENSIONS = {
   height: 2.8
 };
 
-// Form state
-const step = ref<'input' | 'results'>('input');
-const unit = ref<DimensionUnit>('m');
-const dimensions = ref<RoomDimensions>({
-  length: DEFAULT_DIMENSIONS.length,
-  width: DEFAULT_DIMENSIONS.width,
-  height: DEFAULT_DIMENSIONS.height,
-  facingSunset: false,
-  ironRoof: false,
-  elevationMeters: null
+interface ACCalculatorSession {
+  step: 'input' | 'results';
+  unit: DimensionUnit;
+  dimensions: RoomDimensions;
+  addressQuery: string;
+  selectedAddress: string;
+  locationSource: 'gps' | 'town' | null;
+  locationReadyLabel: string;
+  resolvedRegion: string;
+  resolvedCoeff: number | null;
+  showTownFallback: boolean;
+  recommendation: any;
+  acCombination: any;
+}
+
+// Persisted across modal close / remount / "Calculate Again"
+const session = useState<ACCalculatorSession>('ac-calculator-session', () => ({
+  step: 'input',
+  unit: 'm',
+  dimensions: {
+    length: DEFAULT_DIMENSIONS.length,
+    width: DEFAULT_DIMENSIONS.width,
+    height: DEFAULT_DIMENSIONS.height,
+    facingSunset: false,
+    ironRoof: false,
+    elevationMeters: null
+  },
+  addressQuery: '',
+  selectedAddress: '',
+  locationSource: null,
+  locationReadyLabel: '',
+  resolvedRegion: '',
+  resolvedCoeff: null,
+  showTownFallback: false,
+  recommendation: null,
+  acCombination: null
+}));
+
+// Always read/write through session.value so remounts share one store
+const step = computed({
+  get: () => session.value.step,
+  set: (v) => { session.value.step = v; }
+});
+const unit = computed({
+  get: () => session.value.unit,
+  set: (v) => { session.value.unit = v; }
+});
+const dimensions = computed(() => session.value.dimensions);
+const addressQuery = computed({
+  get: () => session.value.addressQuery,
+  set: (v) => { session.value.addressQuery = v; }
+});
+const selectedAddress = computed({
+  get: () => session.value.selectedAddress,
+  set: (v) => { session.value.selectedAddress = v; }
+});
+const locationSource = computed({
+  get: () => session.value.locationSource,
+  set: (v) => { session.value.locationSource = v; }
+});
+const locationReadyLabel = computed({
+  get: () => session.value.locationReadyLabel,
+  set: (v) => { session.value.locationReadyLabel = v; }
+});
+const resolvedRegion = computed({
+  get: () => session.value.resolvedRegion,
+  set: (v) => { session.value.resolvedRegion = v; }
+});
+const resolvedCoeff = computed({
+  get: () => session.value.resolvedCoeff,
+  set: (v) => { session.value.resolvedCoeff = v; }
+});
+const showTownFallback = computed({
+  get: () => session.value.showTownFallback,
+  set: (v) => { session.value.showTownFallback = v; }
+});
+const recommendation = computed({
+  get: () => session.value.recommendation,
+  set: (v) => { session.value.recommendation = v; }
+});
+const acCombination = computed({
+  get: () => session.value.acCombination,
+  set: (v) => { session.value.acCombination = v; }
 });
 
-// Location / elevation state
-const addressQuery = ref('');
-const selectedAddress = ref('');
-const locationSource = ref<'gps' | 'town' | null>(null);
+// Ephemeral UI state (not persisted)
 const placeSuggestions = ref<PlaceSuggestion[]>([]);
 const showSuggestions = ref(false);
-const showTownFallback = ref(false);
 const isSearchingPlaces = ref(false);
 const isResolvingElevation = ref(false);
 const isRequestingGps = ref(false);
 const locationError = ref('');
-const locationReadyLabel = ref('');
-const resolvedRegion = ref('');
-const resolvedCoeff = ref<number | null>(null);
 let placesDebounceTimer: ReturnType<typeof setTimeout> | null = null;
-
-// Results state
-const recommendation = ref<any>(null);
-const acCombination = ref<any>(null);
 const isLoadingProducts = ref(false);
 
 const unitLabel = computed(() => (unit.value === 'ft' ? 'ft' : 'm'));
@@ -298,31 +360,44 @@ const handleCalculate = async () => {
   step.value = 'results';
 };
 
-const handleReset = () => {
+/** Go back to form — keep all user inputs (dimensions, location, options) */
+const handleCalculateAgain = () => {
   step.value = 'input';
-  recommendation.value = null;
-  acCombination.value = null;
-  addressQuery.value = '';
+  // Re-open town search if they previously picked a town
+  if (locationSource.value === 'town' && addressQuery.value) {
+    showTownFallback.value = true;
+  }
   placeSuggestions.value = [];
   showSuggestions.value = false;
-  showTownFallback.value = false;
-  clearLocation();
-  unit.value = 'm';
-  dimensions.value = {
-    length: DEFAULT_DIMENSIONS.length,
-    width: DEFAULT_DIMENSIONS.width,
-    height: DEFAULT_DIMENSIONS.height,
-    facingSunset: false,
-    ironRoof: false,
-    elevationMeters: null
-  };
+  locationError.value = '';
+};
+
+/** Full wipe — only if user explicitly needs a blank form later */
+const handleReset = () => {
+  session.value.step = 'input';
+  session.value.unit = 'm';
+  session.value.dimensions.length = DEFAULT_DIMENSIONS.length;
+  session.value.dimensions.width = DEFAULT_DIMENSIONS.width;
+  session.value.dimensions.height = DEFAULT_DIMENSIONS.height;
+  session.value.dimensions.facingSunset = false;
+  session.value.dimensions.ironRoof = false;
+  session.value.dimensions.elevationMeters = null;
+  session.value.addressQuery = '';
+  session.value.selectedAddress = '';
+  session.value.locationSource = null;
+  session.value.locationReadyLabel = '';
+  session.value.resolvedRegion = '';
+  session.value.resolvedCoeff = null;
+  session.value.showTownFallback = false;
+  session.value.recommendation = null;
+  session.value.acCombination = null;
+  placeSuggestions.value = [];
+  showSuggestions.value = false;
+  locationError.value = '';
 };
 
 const handleClose = () => {
   emit('close');
-  setTimeout(() => {
-    handleReset();
-  }, 300);
 };
 
 const formatBTU = (btu: number) => {
@@ -746,7 +821,7 @@ onBeforeUnmount(() => {
                 <!-- Action Buttons -->
                 <div class="flex gap-3">
                   <button
-                    @click="handleReset"
+                    @click="handleCalculateAgain"
                     type="button"
                     class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
                   >

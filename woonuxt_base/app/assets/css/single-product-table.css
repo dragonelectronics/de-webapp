@@ -116,11 +116,11 @@
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(12, 20, 30, 0.06); /* softer, subtler shadow */
   font-family: 'Segoe UI', Tahoma, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   color: #222;
   overflow: hidden;
-  margin: 18px 0;
-  padding: 6px; /* small inner padding so the grid rows can have rounded corners */
+  margin: 10px 0;
+  padding: 0;
 }
 
 /* Use CSS grid per-row for exact control (two columns only) */
@@ -129,7 +129,7 @@
   grid-template-columns: 36% 64%; /* label column narrower, value column wider */
   align-items: center;
   gap: 8px;
-  padding: 14px 18px;
+  padding: 4px 10px;
   border-bottom: 1px solid rgba(12, 20, 30, 0.04);
   background: transparent;
 }

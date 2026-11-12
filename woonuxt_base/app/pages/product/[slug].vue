@@ -398,23 +398,19 @@ const specsSections = computed(() => {
   }
 
   if (productSpecsHtml.value.dimension) {
+    const hasWeight = !!productSpecsHtml.value.weight;
+    const inner = hasWeight
+      ? `${productSpecsHtml.value.dimension}${productSpecsHtml.value.weight}`
+      : (productSpecsHtml.value.dimension as string);
+
     sections.push({
       key: 'dimension',
-      label: 'Dimensions & Weight',
+      label: hasWeight ? 'Dimensions & Weight' : 'Dimensions',
       icon: 'ph:ruler',
-      html: productSpecsHtml.value.dimension as string,
+      // Same parent so both WP tables pick up .product-dimensions .table layout
+      html: `<div class="product-dimensions">${inner}</div>`,
     });
   }
-
-  // Weight section hidden — not using weight_specs for now
-  // if (productSpecsHtml.value.weight) {
-  //   sections.push({
-  //     key: 'weight',
-  //     label: 'Weight',
-  //     icon: 'ph:scales',
-  //     html: productSpecsHtml.value.weight as string,
-  //   });
-  // }
 
   if (productSpecsHtml.value.pipingLengthElevationLimits) {
     sections.push({
@@ -455,8 +451,10 @@ const deliveryFloor = ref('Ground Floor');
 const deliveryFeeAmount = ref(0);
 
 // Check if this is an air conditioner product
+const isAircon = computed(() => isAirConditioner(product.value));
+const showACCalculator = ref(false);
 const showInstallationCalculator = computed(() => {
-  return isAirConditioner(product.value) && productExtensions.value?.installation_fee;
+  return isAircon.value && productExtensions.value?.installation_fee;
 });
 
 // Show removal/cart away fee notice for aircons (both fees) and all appliances except small appliance (cart away only)
@@ -799,6 +797,17 @@ onMounted(async () => {
         <div class="flex flex-col gap-6 md:gap-10 md:flex-row md:justify-between lg:gap-24">
           <!-- Product Image Gallery - Full width on mobile -->
           <div class="w-full md:w-1/2">
+            <!-- AC Calculator CTA — under title bar, left column -->
+            <button
+              v-if="isAircon"
+              @click="showACCalculator = true"
+              type="button"
+              class="mb-3 text-primary hover:text-primary-dark font-medium text-sm underline transition-colors duration-200 bg-gray-100 px-3 py-1.5 rounded-full shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <Icon name="ion:calculator-outline" size="16" class="text-primary flex-shrink-0" />
+              <span>Choose the Right AC</span>
+            </button>
+
             <div class="sticky top-24 w-full relative">
               <!-- Energy Efficiency Badge Overlay -->
               <EnergyEfficiencyBadge :product="product" />
@@ -1071,6 +1080,13 @@ onMounted(async () => {
         </div>
       </div>
     </main>
+
+    <ACRoomCalculatorModal
+      v-if="isAircon"
+      :model-open="showACCalculator"
+      :current-product="product"
+      @close="showACCalculator = false"
+    />
   </div>
 </template>
 
