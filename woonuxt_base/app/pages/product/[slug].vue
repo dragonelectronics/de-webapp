@@ -417,7 +417,7 @@ const specsSections = computed(() => {
       key: 'pipingLengthElevationLimits',
       label: 'Piping Length and Elevation Limits',
       icon: 'ph:arrows-out-line-vertical',
-      html: productSpecsHtml.value.pipingLengthElevationLimits as string,
+      html: `<div class="product-dimensions">${productSpecsHtml.value.pipingLengthElevationLimits}</div>`,
     });
   }
 
