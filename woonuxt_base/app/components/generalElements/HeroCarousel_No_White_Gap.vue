@@ -167,7 +167,7 @@ const heroSlides: HeroPromotion[] = [  {
     id: 'hero-fan-stand-fan-novpromo-slide-1',
     name: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
     creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/nov_pick/fan1v2.webp',
+    image: '/images/hero/nov_pick/fan2v2.webp',
     to: '/electric-fan/dragon-electronics-16-stand-fan',
     ariaLabel: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
     // paragraph: '',
