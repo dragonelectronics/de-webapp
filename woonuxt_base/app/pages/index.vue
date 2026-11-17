@@ -166,24 +166,7 @@ useHead({
       />
     </NuxtLink> -->
 
-    <div class="container">
-      <NuxtLink to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t" class="block mb-10">
-        <img
-          src="/images/hero/nov_pick/65QNED72B6T_DESKV6.webp"
-          alt="LG TV QNED AI MiniLED 65 65QNED72B6T"
-          loading="lazy"
-          decoding="async"
-          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
-        >
-        <img
-          src="/images/hero/nov_pick/65QNED72B6T_MOBV6.webp"
-          alt="LG TV QNED AI MiniLED 65 65QNED72B6T"
-          loading="lazy"
-          decoding="async"
-          class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
-        >
-      </NuxtLink>
-    </div>
+
 <!-- 
         <div class="container">
       <NuxtLink to="/dishwashers?filter=brand[lg]" class="block mb-10">
@@ -224,7 +207,24 @@ useHead({
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section>
 
-
+    <div class="container">
+      <NuxtLink to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t" class="block mb-10">
+        <img
+          src="/images/hero/nov_pick/65QNED72B6T_DESKV6.webp"
+          alt="LG TV QNED AI MiniLED 65 65QNED72B6T"
+          loading="lazy"
+          decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
+        >
+        <img
+          src="/images/hero/nov_pick/65QNED72B6T_MOBV6.webp"
+          alt="LG TV QNED AI MiniLED 65 65QNED72B6T"
+          loading="lazy"
+          decoding="async"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
+        >
+      </NuxtLink>
+    </div>
     <HomepagePromoBanners />
 
     <!-- <div class="container">
