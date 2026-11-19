@@ -27,8 +27,9 @@ const textToDisplay = computed(() => {
 
 <style lang="postcss" scoped>
 .red-badge {
-  @apply rounded-md text-white tracking-tight px-1.5 leading-6 z-10;
+  @apply rounded-md tracking-tight px-1.5 leading-6 z-10;
   font-size: 1rem;
   background: #000;
+  color: #ff0000;
 }
 </style>

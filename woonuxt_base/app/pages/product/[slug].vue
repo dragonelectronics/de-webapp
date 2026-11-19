@@ -748,8 +748,8 @@ onMounted(async () => {
             <div v-if="type.salePrice && type.regularPrice" class="sticky-bar-savings flex flex-col gap-0 text-sm">
               <span
                 v-if="discountPercent"
-                class="inline-block w-fit px-1.5 py-0.5 text-xs font-bold text-white rounded mb-0.5"
-                style="background-color: #ff0000;"
+                class="inline-block w-fit px-1.5 py-0.5 text-xs font-bold rounded mb-0.5"
+                style="background-color: #000; color: #ff0000;"
               >
                 {{ discountPercent }}%
               </span>
