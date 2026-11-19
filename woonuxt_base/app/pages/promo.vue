@@ -23,12 +23,26 @@ const appConfig = useAppConfig() as any;
 const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrderByDropdown: true };
 const route = useRoute();
 
-const { data } = await useAsyncGql('getProducts', {
-  include: PROMO_IDS,
-  first: PROMO_IDS.length,
+/** Full getProducts payloads blow up past ~50 IDs — batch like search. */
+const PROMO_BATCH_SIZE = 40;
+const nuxtApp = useNuxtApp();
+
+const { data } = await useAsyncData('promo-products', async () => {
+  const nodes: Product[] = [];
+  for (let i = 0; i < PROMO_IDS.length; i += PROMO_BATCH_SIZE) {
+    const batch = PROMO_IDS.slice(i, i + PROMO_BATCH_SIZE);
+    const res = await nuxtApp.runWithContext(() =>
+      GqlGetProducts({ include: batch, first: batch.length }),
+    );
+    nodes.push(...((res?.products?.nodes || []) as Product[]));
+  }
+  const rank = new Map(PROMO_IDS.map((id, index) => [id, index]));
+  return nodes.sort(
+    (a, b) => (rank.get(a.databaseId!) ?? 999) - (rank.get(b.databaseId!) ?? 999),
+  );
 });
 
-const promoProducts = computed(() => (data.value?.products?.nodes || []) as Product[]);
+const promoProducts = computed(() => (data.value || []) as Product[]);
 
 watch(
   promoProducts,
