@@ -79,7 +79,7 @@
           class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <img
-            src="/images/hero/bfp/nepal_bfpv3.webp"
+            src="/images/hero/bfp/nepal_bfpv4.webp"
             alt="Ufesa Electric Ceiling Fan Nepal N-Robble"
             loading="lazy"
             decoding="async"
