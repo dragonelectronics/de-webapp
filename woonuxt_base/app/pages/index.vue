@@ -176,7 +176,7 @@ useHead({
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          BLACK FRIDAY BIG DISCOUNTS!
+          BLACK FRIDAY BIG DISCOUNT!
         </p>
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
           Bigger Deals, <span class="text-primary">Bigger Savings on Your Favourite Products!</span>
