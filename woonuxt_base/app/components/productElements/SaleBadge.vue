@@ -29,6 +29,6 @@ const textToDisplay = computed(() => {
 .red-badge {
   @apply rounded-md text-white tracking-tight px-1.5 leading-6 z-10;
   font-size: 1rem;
-  background: #000 linear-gradient(0deg, #c40653, #9b2a46);
+  background: #000;
 }
 </style>
