@@ -118,7 +118,7 @@ useHead({
       <img src="/images/banners/opts_mob.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time" loading="eager"
         fetchpriority="high" decoding="async" class="mt-4 w-full object-cover rounded-[30px] md:hidden">
-      <img src="/images/banners/opts_desk.webp"
+      <img src="/images/banners/opts_deskv2.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time" loading="eager"
         decoding="async" class="mt-6 hidden w-full h-auto object-cover rounded-[50px] md:block">
       <div class="relative mt-4 md:mt-6 hidden md:block">
