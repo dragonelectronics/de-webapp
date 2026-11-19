@@ -175,7 +175,6 @@ useHead({
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
-        new cta for black friday mention Big discount
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
           BLACK FRIDAY BIG DISCOUNTS!
         </p>
