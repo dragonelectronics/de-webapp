@@ -89,7 +89,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/MWOfinal.webp',
+      image: '/images/category-pages/under-filters/MWOMAGNETRON.webp',
       alt: 'Microwave Oven Warranty Information'
     }
   ],
