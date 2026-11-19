@@ -251,7 +251,7 @@ export default defineNuxtConfig({
       const productSlug = '[^/]+'
       addPage('brand-page', '/brand/:slug', 'brand/[slug].vue')
       addPage('brand-page-pager', '/brand/:slug/page/:pageNumber', 'brand/[slug].vue')
-      addPage('nov-pick-pager', '/nov-pick/page/:pageNumber', 'nov-pick.vue')
+      addPage('promo-pager', '/promo/page/:pageNumber', 'promo.vue')
       addPage('product-category-page-pager', `/:categorySlug(${catSlug})/page/:pageNumber`, 'product-category/[slug].vue')
       addPage('product-page-hierarchical', `/:parentSlug(${catSlug})/:childSlug(${catSlug})/:productSlug(${productSlug})`, 'product/[slug].vue')
       addPage('product-page', `/:categorySlug(${catSlug})/:productSlug(${productSlug})`, 'product/[slug].vue')
@@ -326,6 +326,8 @@ export default defineNuxtConfig({
   nitro: {
     routeRules: {
       '/shop': { redirect: { to: '/', statusCode: 301 } },
+      '/nov-pick': { redirect: { to: '/promo', statusCode: 301 } },
+      '/nov-pick/**': { redirect: { to: '/promo', statusCode: 301 } },
       '/sitemap.xml': { swr: false, cache: false, appMiddleware: false },
       '/robots.txt': { swr: false, cache: false, appMiddleware: false },
       '/__sitemap__/**': { swr: false, cache: false, appMiddleware: false },

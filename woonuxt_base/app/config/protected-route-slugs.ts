@@ -14,6 +14,7 @@ export const PROTECTED_ROUTE_SLUGS = [
   'compare',
   'search',
   'nov-pick',
+  'promo',
   'oauth',
   'shop',
   'api',

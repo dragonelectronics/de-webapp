@@ -4,10 +4,17 @@ definePageMeta({
   key: (route) => route.path,
 });
 
-/** Temporary November promo — curated product databaseIds (model list order). */
-const NOV_PICK_IDS = [
-  643, 4254, 3198, 519, 2581, 2653, 2423, 3159, 2901,
-  650, 1380, 2413, 2101, 628, 587, 2356, 4054,
+/** Curated promo product databaseIds (SKU list order). Swap this array for future promos. */
+const PROMO_IDS = [
+  4199, 4200, 656, 715, 1323, 3839, 3196, 685, 706, 710, 707, 727, 734, 735, 729,
+  510, 643, 615, 649, 640, 659, 511, 658, 712, 655, 624, 732, 673, 682, 4254,
+  4138, 562, 678, 679, 2401, 622, 517, 733, 3198, 518, 519, 520, 1241, 3854,
+  3192, 3194, 2501, 44, 4479, 3861, 694, 2653, 2667, 2678, 3266, 532, 533, 534,
+  535, 537, 540, 543, 545, 546, 550, 2423, 551, 598, 595, 662, 2899, 3160, 3159,
+  2889, 2890, 2891, 2900, 2901, 2902, 2903, 3173, 3157, 3155, 2887, 2888, 4550,
+  650, 693, 574, 605, 575, 576, 40, 2058, 1382, 1380, 695, 2007, 38, 1373, 1378,
+  3260, 1259, 2515, 625, 626, 582, 583, 607, 84, 660, 2413, 704, 687, 683, 2101,
+  2094, 3165, 628, 651, 630, 612, 587, 195, 588, 174, 157, 2356, 2366, 4054,
 ];
 
 const { setProducts, updateProductList } = useProducts();
@@ -17,8 +24,8 @@ const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrder
 const route = useRoute();
 
 const { data } = await useAsyncGql('getProducts', {
-  include: NOV_PICK_IDS,
-  first: NOV_PICK_IDS.length,
+  include: PROMO_IDS,
+  first: PROMO_IDS.length,
 });
 
 const promoProducts = computed(() => (data.value?.products?.nodes || []) as Product[]);
@@ -35,7 +42,7 @@ watch(
 watch(
   () => route.query,
   () => {
-    if (route.name !== 'nov-pick' && route.name !== 'nov-pick-pager') return;
+    if (route.name !== 'promo' && route.name !== 'promo-pager') return;
     updateProductList();
   },
   { immediate: true },
@@ -50,15 +57,15 @@ onActivated(() => {
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
-  title: 'November Picks',
-  ogUrl: `${baseUrl}/nov-pick`,
-  description: 'Shop our November picks at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
-  ogTitle: 'November Picks | Dragon Electronics',
-  ogDescription: 'Shop our November picks at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
+  title: 'Black Friday - Promo',
+  ogUrl: `${baseUrl}/promo`,
+  description: 'Shop Black Friday promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
+  ogTitle: 'Black Friday - Promo | Dragon Electronics',
+  ogDescription: 'Shop Black Friday promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
   twitterCard: 'summary_large_image',
 });
 useHead({
-  link: [{ rel: 'canonical', href: `${baseUrl}/nov-pick` }],
+  link: [{ rel: 'canonical', href: `${baseUrl}/promo` }],
 });
 </script>
 
@@ -72,7 +79,7 @@ useHead({
       />
 
       <div class="flex-1 min-w-0">
-        <h1 class="text-2xl font-bold mt-8">November Picks</h1>
+        <h1 class="text-2xl font-bold mt-8">Black Friday - Promo</h1>
         <div class="flex items-center justify-between w-full gap-4 md:gap-8">
           <ShowFilterTrigger v-if="storeSettings?.showFilters" class="xl:hidden" />
           <ProductResultCount class="flex-1" />

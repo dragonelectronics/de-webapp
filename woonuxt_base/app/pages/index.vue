@@ -111,7 +111,7 @@ useHead({
     <h1 class="sr-only">Dragon Electronics — Official LG, Ariston, Turbo Air &amp; Ufesa Distributor in Mauritius</h1>
     <div class="container mx-auto w-full mt-8 md:mt-0">
       <img
-        src="/images/banners/OPTSMOBVER.webp"
+        src="/images/banners/opts_mob.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time"
         loading="eager"
         fetchpriority="high"
@@ -119,7 +119,7 @@ useHead({
         class="mt-4 w-full object-cover rounded-[30px] md:hidden"
       >
       <img
-        src="/images/banners/OPTSSEPPICKV2.png"
+        src="/images/banners/opts_desk.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time"
         loading="eager"
         decoding="async"
@@ -127,32 +127,32 @@ useHead({
       >
       <div class="relative mt-4 md:mt-6 hidden md:block">
         <img
-          src="/images/banners/nov_pick_banner_desk.webp"
-          alt="November Pick — until 19 Nov or while stock lasts"
+          src="/images/banners/bfp_desk.webp"
+          alt="Black Friday Promo — special deals while stock lasts"
           loading="eager"
           decoding="async"
           class="w-full h-auto object-cover rounded-[50px]"
         >
         <NuxtLink
-          to="/nov-pick"
-          class="nov-pick-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs lg:text-sm xl:text-base px-5 py-2 lg:px-7 lg:py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors"
+          to="/promo"
+          class="promo-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs lg:text-sm xl:text-base px-5 py-2 lg:px-7 lg:py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors"
         >
-          <span class="nov-pick-cta-label">Explore all promos | Shop now</span>
+          <span class="promo-cta-label">Explore all promos | Shop now</span>
         </NuxtLink>
       </div>
       <div class="relative mt-4 md:hidden">
         <img
-          src="/images/banners/nov_pick_banner_mob.webp"
-          alt="November Pick — until 19 Nov or while stock lasts"
+          src="/images/banners/bfp_mob.webp"
+          alt="Black Friday Promo — special deals while stock lasts"
           loading="eager"
           decoding="async"
           class="w-full object-cover rounded-[30px]"
         >
         <NuxtLink
-          to="/nov-pick"
-          class="nov-pick-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs px-5 py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors"
+          to="/promo"
+          class="promo-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs px-5 py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors"
         >
-          <span class="nov-pick-cta-label">Explore all promos | Shop now</span>
+          <span class="promo-cta-label">Explore all promos | Shop now</span>
         </NuxtLink>
       </div>
   </div>
@@ -289,18 +289,18 @@ useHead({
 }
 
 /* Shine sweep across the promo button */
-.nov-pick-cta {
+.promo-cta {
   overflow: hidden;
 }
 
-.nov-pick-cta-label {
+.promo-cta-label {
   background-image: linear-gradient(100deg, #a01c48 0%, #e32e2c 55%, #e77624 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.nov-pick-cta::after {
+.promo-cta::after {
   content: '';
   position: absolute;
   top: 0;
@@ -309,16 +309,16 @@ useHead({
   width: 45%;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.9), transparent);
   transform: skewX(-18deg);
-  animation: nov-pick-shine 2.8s ease-in-out infinite;
+  animation: promo-shine 2.8s ease-in-out infinite;
 }
 
-@keyframes nov-pick-shine {
+@keyframes promo-shine {
   0%, 50% { left: -70%; }
   80%, 100% { left: 140%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nov-pick-cta::after {
+  .promo-cta::after {
     animation: none;
   }
 }

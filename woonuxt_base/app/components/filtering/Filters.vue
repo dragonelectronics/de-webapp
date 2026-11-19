@@ -11,7 +11,7 @@ const storeSettings = appConfig?.storeSettings ?? {};
 const { allProducts } = useProducts();
 
 // hide-categories: hide full category tree (category pages / curated listings)
-// showListingSubcategories: subcategory checkboxes scoped to products in the current listing (e.g. /nov-pick)
+// showListingSubcategories: subcategory checkboxes scoped to products in the current listing (e.g. /promo)
 // hideBrandFilter: hide brand filter on brand page (already filtered by brand)
 const { hideCategories, hideBrandFilter, showListingSubcategories } = defineProps({
   hideCategories: { type: Boolean, default: false },
