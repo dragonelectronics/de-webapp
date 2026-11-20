@@ -21,6 +21,8 @@
     img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; display: block; }
     body { margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #000000; }
     a { color: #ffffff; text-decoration: none; }
+    .footer-mobile { display: none !important; width: 0 !important; max-height: 0 !important; overflow: hidden !important; mso-hide: all; }
+    .footer-desktop { display: table !important; width: 100% !important; }
 
     @media only screen and (max-width: 620px) {
       .email-container { width: 100% !important; }
@@ -29,10 +31,8 @@
       .product-img { width: 100% !important; height: auto !important; }
       .fluid { width: 100% !important; height: auto !important; }
       .social-icon { width: 28px !important; height: 28px !important; }
-      .footer-brand-col { display: block !important; width: 100% !important; max-width: 100% !important; text-align: center !important; padding: 0 0 10px 0 !important; }
-      .footer-social-col { display: block !important; width: 100% !important; max-width: 100% !important; text-align: center !important; padding: 0 !important; }
-      .footer-logo { width: 260px !important; max-width: 85% !important; height: auto !important; margin: 0 auto !important; }
-      .footer-social-table { margin: 0 auto !important; }
+      .footer-desktop { display: none !important; width: 0 !important; max-height: 0 !important; overflow: hidden !important; mso-hide: all; }
+      .footer-mobile { display: table !important; width: 100% !important; max-height: none !important; overflow: visible !important; }
     }
   </style>
 </head>
@@ -176,36 +176,58 @@
             </td>
           </tr>
 
-          <!-- BOTTOM BRAND BAR -->
+          <!-- BOTTOM BRAND BAR: desktop = logo left / icons right; mobile = stacked + centered -->
           <tr>
             <td bgcolor="#ffffff" style="background-color:#ffffff; padding:14px 16px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+              <!-- Desktop -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="footer-desktop" style="width:100%;">
                 <tr>
-                  <td class="footer-brand-col" align="left" valign="middle" style="padding:0;">
-                    <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/FOOTER.png" alt="Our Promise The Service" width="300" class="footer-logo" style="display:block; width:300px; max-width:100%; height:auto;" />
+                  <td align="left" valign="middle" style="padding:0;">
+                    <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/FOOTER.png?v=2" alt="Our Promise The Service" width="280" style="display:block; width:280px; max-width:100%; height:auto;" />
                   </td>
-                  <td class="footer-social-col" align="right" valign="middle" style="padding:0; white-space:nowrap;">
-                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right" class="footer-social-table">
-                      <tr>
-                        <td align="center" style="white-space:nowrap;">
-                          <a href="https://whatsapp.com/channel/0029VajHx7Y5K3zUufPRUW1u" target="_blank" style="display:inline-block; margin:0 4px;">
-                            <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconWA.png" alt="WhatsApp" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
-                          </a>
-                          <a href="https://www.facebook.com/dragonelectronics/" target="_blank" style="display:inline-block; margin:0 4px;">
-                            <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconFB.png" alt="Facebook" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
-                          </a>
-                          <a href="https://www.instagram.com/dragonelectronics/" target="_blank" style="display:inline-block; margin:0 4px;">
-                            <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconINSTA.png" alt="Instagram" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
-                          </a>
-                          <a href="https://www.tiktok.com/@dragonelectronics?is_from_webapp=1&amp;sender_device=pc" target="_blank" style="display:inline-block; margin:0 4px;">
-                            <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconTIKTOK.png" alt="TikTok" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
-                          </a>
-                          <a href="https://www.linkedin.com/company/dragonelectronics" target="_blank" style="display:inline-block; margin:0 4px;">
-                            <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconLINKEDIN.png" alt="LinkedIn" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
-                          </a>
-                        </td>
-                      </tr>
-                    </table>
+                  <td align="right" valign="middle" style="padding:0; white-space:nowrap;">
+                    <a href="https://whatsapp.com/channel/0029VajHx7Y5K3zUufPRUW1u" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconWA.png" alt="WhatsApp" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
+                    </a>
+                    <a href="https://www.facebook.com/dragonelectronics/" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconFB.png" alt="Facebook" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
+                    </a>
+                    <a href="https://www.instagram.com/dragonelectronics/" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconINSTA.png" alt="Instagram" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
+                    </a>
+                    <a href="https://www.tiktok.com/@dragonelectronics?is_from_webapp=1&amp;sender_device=pc" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconTIKTOK.png" alt="TikTok" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
+                    </a>
+                    <a href="https://www.linkedin.com/company/dragonelectronics" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconLINKEDIN.png" alt="LinkedIn" width="32" height="32" class="social-icon" style="width:32px; height:32px;" />
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <!-- Mobile: full-width table + align=center (email-safe) -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="footer-mobile" style="width:100%;">
+                <tr>
+                  <td align="center" style="text-align:center; padding:0 0 12px 0;">
+                    <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/FOOTER.png?v=2" alt="Our Promise The Service" width="240" style="display:inline-block; width:240px; max-width:80%; height:auto;" />
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="text-align:center; padding:0; white-space:nowrap;">
+                    <a href="https://whatsapp.com/channel/0029VajHx7Y5K3zUufPRUW1u" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconWA.png" alt="WhatsApp" width="28" height="28" class="social-icon" style="width:28px; height:28px;" />
+                    </a>
+                    <a href="https://www.facebook.com/dragonelectronics/" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconFB.png" alt="Facebook" width="28" height="28" class="social-icon" style="width:28px; height:28px;" />
+                    </a>
+                    <a href="https://www.instagram.com/dragonelectronics/" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconINSTA.png" alt="Instagram" width="28" height="28" class="social-icon" style="width:28px; height:28px;" />
+                    </a>
+                    <a href="https://www.tiktok.com/@dragonelectronics?is_from_webapp=1&amp;sender_device=pc" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconTIKTOK.png" alt="TikTok" width="28" height="28" class="social-icon" style="width:28px; height:28px;" />
+                    </a>
+                    <a href="https://www.linkedin.com/company/dragonelectronics" target="_blank" style="display:inline-block; margin:0 4px;">
+                      <img src="https://www.dragonelectronics.mu/images/newsletter/BlackFriday2026/iconLINKEDIN.png" alt="LinkedIn" width="28" height="28" class="social-icon" style="width:28px; height:28px;" />
+                    </a>
                   </td>
                 </tr>
               </table>
