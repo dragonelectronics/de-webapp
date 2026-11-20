@@ -1,5 +1,5 @@
-query getProductBrands {
-  productBrands {
+query getProductBrands($first: Int = 50) {
+  productBrands(first: $first) {
     nodes {
       id
       databaseId
@@ -9,8 +9,3 @@ query getProductBrands {
     }
   }
 }
-
-
-
-
-
