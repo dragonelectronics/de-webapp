@@ -88,8 +88,13 @@ const stores = [
     imageUrl: "/images/storefronts/DB/DB.jpg",
     openingHours: [
       "Mon to Thu: 09:30 – 20:30",
-      "Fri & Sat: 09:30 – 22:00",
-      "Sun & Public Holidays: 09:30 – 17:00",
+      // "Fri & Sat: 09:30 – 22:00",
+      "Fri 20 Nov & Sat 21 Nov: 09:30 – 22:00",
+      // "Sun & Public Holidays: 09:30 – 17:00",
+      "Sun 22 Nov: 09:30 – 17:00",
+      "Fri 27 Nov: 09:30 – 00:00",
+      "Sat 28 Nov: 09:30 – 00:00",
+      "Sun 28 Nov: 09:30 – 19:00",
       // "Mon 02 Nov: 09:30 – 19:00"
     ]
   },
@@ -108,7 +113,7 @@ const stores = [
       "Thu: 09:30 – 13:00",
       "Sun 22 Nov: Closed",
       // "Sun 01 & Mon 02 Nov [Public Holiday]: 09:30 – 13:00",
-      "Sun & Public Holidays: Closed"
+      // "Sun & Public Holidays: Closed"
     ]
   },
   {
@@ -238,8 +243,14 @@ const stores = [
     imageUrl: "/images/storefronts/DT/DT.jpg",
     openingHours: [
       "Mon to Thu: 09:30 – 20:30",
-      "Fri to Sat: 09:30 – 22:00",
-      "Sun & Public Holidays: 09:30 – 17:00",
+      // "Fri to Sat: 09:30 – 22:00",
+      // "Sun & Public Holidays: 09:30 – 17:00",
+            "Fri 20 Nov & Sat 21 Nov: 09:30 – 22:00",
+      // "Sun & Public Holidays: 09:30 – 17:00",
+      "Sun 22 Nov: 09:30 – 17:00",
+      "Fri 27 Nov: 09:30 – 00:00",
+      "Sat 28 Nov: 09:30 – 00:00",
+      "Sun 28 Nov: 09:30 – 19:00",
       // "Mon 02 Nov: 09:30 – 19:00"
     ]
   }
