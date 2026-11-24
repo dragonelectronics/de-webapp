@@ -856,7 +856,7 @@ onMounted(async () => {
             <div class="mb-6 md:mb-8">
               <nav class="border-b flex gap-4 md:gap-8 tabs-inline">
                 <button type="button" :class="activeTab === 0 ? 'active' : ''" @click.prevent="activeTab = 0">Key Features</button>
-                <button type="button" :class="activeTab === 1 ? 'active' : ''" @click.prevent="activeTab = 1">Dimensions & Specs</button>
+                <button type="button" :class="activeTab === 1 ? 'active' : ''" @click.prevent="activeTab = 1">Specs & Dimensions</button>
               </nav>
               
               <div class="tab-contents-inline">
