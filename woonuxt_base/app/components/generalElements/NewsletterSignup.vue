@@ -58,7 +58,7 @@ onBeforeUnmount(clearSuccess)
           Get the Latest Updates!
         </h2>
         <p class="mt-3 text-sm leading-6 text-gray-600 md:text-base md:leading-7">
-          Be first to hear about new products, promotions and seasonal offers from Dragon Electronics
+          Be first to hear about new products, promotions and monthly offers from Dragon Electronics
         </p>
 
         <div
@@ -107,8 +107,8 @@ onBeforeUnmount(clearSuccess)
               :disabled="pending"
             >
             <span>
-              I agree to receive marketing emails from Dragon Electronics,
-              you can unsubscribe anytime — see our
+              I agree to receive marketing emails from Dragon Electronics. You can unsubscribe anytime. 
+              See our
               <NuxtLink to="/terms-and-conditions" class="underline underline-offset-2 hover:text-accent">
                 Terms &amp; Conditions
               </NuxtLink>

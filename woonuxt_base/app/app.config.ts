@@ -8,7 +8,7 @@ import { CANONICAL_SITE_URL } from './config/canonical-site-url'
 export default defineAppConfig({
   siteName: 'Dragon Electronics',
   shortDescription: 'Dragon Electronics is the official distributor of LG Electronics, Ariston, Turboair and Ufesa in Mauritius.',
-  description: `For over six decades, Dragon Electronics has proudly served as the exclusive representative of world-renowned brands like LG, Ariston, TurboAir, and Ufesa. With a legacy built on reliability, innovation, and service, we remain committed to delivering quality products and exceptional customer service to homes and businesses across the island.`,
+  description: `For over six decades, Dragon Electronics has proudly served as the exclusive representative for world-renowned brands such as LG, Ariston, TurboAir, and Ufesa. Backed by a legacy of reliability and innovation, we remain committed to bringing top-quality products and exceptional customer care to homes and businesses across the island`,
   baseUrl: CANONICAL_SITE_URL,
   /** Default og:image for non-product pages (path under public/) */
   siteImage: '/favicon/android-chrome-512x512.png',
