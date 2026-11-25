@@ -1,21 +1,11 @@
 <template>
   <div class="company-story">
-      <!-- Hero Banner -->
-      <section class="relative z-30 h-screen w-full overflow-hidden">
-        <img 
-          src="/images/about-us/ABOUTUSBANNERMob.jpg" 
-          alt="Dragon Electronics"
-          loading="eager"
-          fetchpriority="high"
-          class="w-full h-full object-cover hero-image md:hidden"
-        >
-        <img 
-          src="/images/about-us/ABOUTUSBANNERDEsKv2.jpg" 
-          alt="Dragon Electronics"
-          loading="eager"
-          fetchpriority="high"
-          class="hidden md:block w-full h-full object-cover hero-image"
-        >
+    <!-- Hero Banner -->
+    <section class="relative z-30 h-screen w-full overflow-hidden">
+      <img src="/images/about-us/ABOUTUSBANNERMobv5.webp" alt="Dragon Electronics" loading="eager" fetchpriority="high"
+        class="w-full h-full object-cover hero-image md:hidden">
+      <img src="/images/about-us/ABOUTUSBANNERDEsKv5.webp" alt="Dragon Electronics" loading="eager" fetchpriority="high"
+        class="hidden md:block w-full h-full object-cover hero-image">
       <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 flex items-center justify-center">
         <div class="text-center text-white px-4 animate-fade-in">
           <h1 class="text-5xl md:text-7xl font-bold mb-4">62 Years of Excellence</h1>
@@ -29,12 +19,18 @@
       <div class="max-w-5xl mx-auto text-center">
         <h2 class="text-4xl md:text-5xl font-bold mb-8 text-gray-900">Milestones of Dragon Electronics</h2>
         <p class="text-lg md:text-xl text-gray-600 leading-relaxed mb-6">
-          For more than six decades, Dragon Electronics has proudly represented world-renowned brands such as LG, Ariston, TurboAir, and Ufesa. Our legacy is built on trust, care, innovation, and an unwavering commitment to delivering high-quality products. We deliver an exceptional customer service to households and businesses across Mauritius.
+          For more than six decades, Dragon Electronics has proudly represented world-renowned brands such as LG,
+          Ariston, TurboAir, and Ufesa. Our legacy is built on trust, care, innovation, and an unwavering commitment to
+          delivering high-quality products. We deliver an exceptional customer service to households and businesses
+          across Mauritius
         </p>
         <p class="text-lg md:text-xl text-gray-600 leading-relaxed mb-6">
-          From our humble beginnings in Port Louis to becoming a trusted name nationwide, our journey has been guided by passion, strong partnerships, and a relentless drive to serve our customers better. Throughout the years, Dragon Electronics has remained dedicated to offering a lifetime experience—bringing quality, reliability, and value into every Mauritian home and business we serve.
+          From our humble beginnings in Port Louis to becoming a trusted name nationwide, our journey has been guided by
+          passion, strong partnerships, and a relentless drive to serve our customers better. Throughout the years,
+          Dragon Electronics has remained dedicated to offering a lifetime experience—bringing quality, reliability, and
+          value into every Mauritian home and business we serve
         </p>
-        <p class="text-xl md:text-2xl font-semibold text-primary">
+        <p class="text-2xl md:text-4xl font-semibold text-primary">
           Our Motto: Our Promise The Service
         </p>
       </div>
@@ -43,53 +39,34 @@
     <!-- Timeline Section -->
     <section ref="timelineSection" class="py-20 px-4 bg-gray-50 relative min-h-screen">
       <!-- Side Progress Bar (All Screens) - Only visible when timeline section is in view -->
-      <div 
-        v-show="showSidebar"
-        ref="sidebarContainer"
+      <div v-show="showSidebar" ref="sidebarContainer"
         class="fixed left-4 md:left-8 xl:left-20 2xl:left-32 top-1/2 -translate-y-1/2 z-20 transition-opacity duration-1000 h-[60vh] w-16 md:w-20 overflow-hidden"
-        :class="showSidebar ? 'opacity-100' : 'opacity-0'"
-      >
-        <div 
-          ref="sidebarContent"
+        :class="showSidebar ? 'opacity-100' : 'opacity-0'">
+        <div ref="sidebarContent"
           class="flex flex-col items-center gap-1 pt-8 pb-4 transition-transform duration-500 ease-out"
-          :style="{ transform: `translateY(${sidebarOffset}px)` }"
-        >
-          <div 
-            v-for="(year, yearIndex) in uniqueYears" 
-            :key="'year-' + year"
-            :ref="el => { if (el) yearRefs[yearIndex] = el }"
-            class="relative group cursor-pointer"
-            @click="scrollToYear(year)"
-          >
+          :style="{ transform: `translateY(${sidebarOffset}px)` }">
+          <div v-for="(year, yearIndex) in uniqueYears" :key="'year-' + year"
+            :ref="el => { if (el) yearRefs[yearIndex] = el }" class="relative group cursor-pointer"
+            @click="scrollToYear(year)">
             <!-- Year Label -->
-            <div 
-              class="transition-all duration-300 font-bold whitespace-nowrap mb-1"
-              :class="[
-                currentYear === year 
-                  ? 'text-primary scale-110 text-sm md:text-base' 
-                  : 'text-gray-400 hover:text-gray-600 text-xs md:text-sm'
-              ]"
-            >
+            <div class="transition-all duration-300 font-bold whitespace-nowrap mb-1" :class="[
+              currentYear === year
+                ? 'text-primary scale-110 text-sm md:text-base'
+                : 'text-gray-400 hover:text-gray-600 text-xs md:text-sm'
+            ]">
               {{ year }}
             </div>
-            
+
             <!-- Dot -->
-            <div 
-              class="transition-all duration-300 rounded-full mx-auto"
-              :class="currentYear === year 
-                ? 'w-3 h-3 md:w-4 md:h-4 bg-primary ring-2 md:ring-4 ring-primary/20' 
-                : 'w-1.5 h-1.5 md:w-2 md:h-2 bg-gray-300 hover:bg-gray-400'"
-            ></div>
-            
+            <div class="transition-all duration-300 rounded-full mx-auto" :class="currentYear === year
+              ? 'w-3 h-3 md:w-4 md:h-4 bg-primary ring-2 md:ring-4 ring-primary/20'
+              : 'w-1.5 h-1.5 md:w-2 md:h-2 bg-gray-300 hover:bg-gray-400'"></div>
+
             <!-- Connecting Line -->
-            <div 
-              v-if="yearIndex < uniqueYears.length - 1"
-              class="w-0.5 mx-auto transition-colors duration-300"
-              :class="[
-                'h-6 md:h-8',
-                isYearPassed(year) ? 'bg-primary' : 'bg-gray-300'
-              ]"
-            ></div>
+            <div v-if="yearIndex < uniqueYears.length - 1" class="w-0.5 mx-auto transition-colors duration-300" :class="[
+              'h-6 md:h-8',
+              isYearPassed(year) ? 'bg-primary' : 'bg-gray-300'
+            ]"></div>
           </div>
         </div>
       </div>
@@ -97,69 +74,44 @@
       <div class="max-w-6xl mx-auto pl-20 md:pl-24 lg:pl-32">
         <!-- Timeline Items -->
         <div class="md:space-y-32 lg:space-y-48">
-          <div 
-            v-for="(milestone, index) in milestones" 
-            :key="milestone.id"
+          <div v-for="(milestone, index) in milestones" :key="milestone.id"
             :ref="el => { if (el) itemRefs[index] = el }"
             class="timeline-item opacity-0 translate-y-8 transition-all duration-700 ease-out min-h-[85vh] md:min-h-[60vh] lg:min-h-[70vh] flex items-center snap-start md:snap-align-none"
-            :class="{ 'is-visible': visibleItems.has(index) }"
-          >
-            <div 
-              class="grid md:grid-cols-2 gap-8 md:gap-12 items-center w-full"
-              :class="index % 2 === 0 ? '' : 'md:grid-flow-dense'"
-            >
+            :class="{ 'is-visible': visibleItems.has(index) }">
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center w-full"
+              :class="index % 2 === 0 ? '' : 'md:grid-flow-dense'">
               <!-- Content -->
               <div :class="index % 2 === 0 ? '' : 'md:col-start-2'">
                 <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight">
                   {{ milestone.title }}
                 </h3>
-                <p
-                v-if="milestone.description"
-                v-html="milestone.description"
-                class="text-gray-600 text-base md:text-lg leading-relaxed whitespace-pre-line"
-              ></p>
+                <p v-if="milestone.description" v-html="milestone.description"
+                  class="text-gray-600 text-base md:text-lg leading-relaxed whitespace-pre-line"></p>
               </div>
 
               <!-- Image or Video -->
-              <div 
-                v-if="milestone.image || milestone.video"
-                :class="index % 2 === 0 ? '' : 'md:col-start-1'"
-                class="relative group"
-              >
+              <div v-if="milestone.image || milestone.video" :class="index % 2 === 0 ? '' : 'md:col-start-1'"
+                class="relative group">
                 <!-- Video -->
-                <div 
-                  v-if="milestone.video"
-                  class="overflow-hidden rounded-2xl shadow-xl transform transition-transform duration-500 group-hover:scale-105"
-                >
+                <div v-if="milestone.video"
+                  class="overflow-hidden rounded-2xl shadow-xl transform transition-transform duration-500 group-hover:scale-105">
                   <div class="relative aspect-video">
-                    <iframe
-                      :src="milestone.video"
-                      :title="milestone.title"
-                      frameborder="0"
+                    <iframe :src="milestone.video" :title="milestone.title" frameborder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerpolicy="strict-origin-when-cross-origin"
-                      allowfullscreen
-                      class="absolute inset-0 w-full h-full"
-                    ></iframe>
+                      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+                      class="absolute inset-0 w-full h-full"></iframe>
                   </div>
                 </div>
                 <!-- Image -->
-                <div 
-                  v-else
-                  class="overflow-hidden rounded-2xl shadow-xl transform transition-transform duration-500 group-hover:scale-105"
-                >
-                  <img 
-                    :src="milestone.image" 
-                    :alt="milestone.title"
-                    loading="lazy"
-                    class="w-full h-auto"
-                  >
+                <div v-else
+                  class="overflow-hidden rounded-2xl shadow-xl transform transition-transform duration-500 group-hover:scale-105">
+                  <img :src="milestone.image" :alt="milestone.title" loading="lazy" class="w-full h-auto">
                 </div>
                 <!-- Decorative element -->
-                <div 
+                <div
                   class="absolute -z-10 w-full h-full bg-primary/10 rounded-2xl transform transition-all duration-500"
-                  :class="index % 2 === 0 ? '-right-4 -bottom-4 group-hover:-right-6 group-hover:-bottom-6' : '-left-4 -bottom-4 group-hover:-left-6 group-hover:-bottom-6'"
-                ></div>
+                  :class="index % 2 === 0 ? '-right-4 -bottom-4 group-hover:-right-6 group-hover:-bottom-6' : '-left-4 -bottom-4 group-hover:-left-6 group-hover:-bottom-6'">
+                </div>
               </div>
             </div>
           </div>
@@ -172,7 +124,9 @@
       <div class="max-w-5xl mx-auto text-center">
         <h2 class="text-4xl md:text-5xl font-bold mb-6">A Journey of Trust & Innovation</h2>
         <p class="text-xl md:text-2xl leading-relaxed opacity-90">
-          From radios to smart technologies, from a small shop in Port Louis to a nationwide network of LG Brand Shops, Dragon Electronics continues to grow with Mauritius. Each milestone is a reminder of our promise – to innovate, to serve and to always put our customers at the heart of everything we do.
+          From radios to smart technologies, from a small shop in Port Louis to a nationwide network of LG Brand Shops,
+          Dragon Electronics continues to grow with Mauritius. Each milestone is a reminder of our promise – to
+          innovate, to serve and to always put our customers at the heart of everything we do
         </p>
         <p class="text-xl md:text-2xl font-semibold mt-6">
           Our Motto: Our Promise The Service
@@ -239,15 +193,16 @@ const milestones = ref([
   { id: 50, year: '2025', title: 'MASTER Technicians', description: 'Dragon Electronics Service Technicians were awarded MASTER Home Appliance Solution [HS] & MASTER Media Entertainment Solution [MS]', image: 'https://dragonelectronics.mu/assets/img/aboutUs/AWARD2025OLYMPIADDUBHAI.jpg' },
   //{ id: 51, year: '2026', title: 'Our Team Party!', description: 'We honor our staff\'s dedication & excellence, share joyful moments and strengthen our bonds. Together as One Team DE, we grow stronger every day.', video: 'https://www.youtube.com/embed/LZeuRHU9Y24?si=VaRcshmPwYWXIvht' },
   { id: 52, year: '2026', title: 'Certificate of Authorized Integrator for Signage, Solutions and Hotel TV/Pro:Centric by LG Electronics - Year 2026', description: 'Dragon Electronics was certified as an LG Authorized Integrator for Signage, Solutions and Hotel TV/Pro:Centric products, strengthening our expertise in professional electronics and business solutions', image: 'https://dragonelectronics.mu/assets/img/aboutUs/certificateprocentric2.webp' },
-  { id: 53, year: '2026', title: 'Honouring Our Late Founder’s Legacy', description: `With profound sadness, Dragon Electronics announces the passing of our late Managing Director, Mr. Michel Lan Kwet Hian, G.O.S.K. [1933–2026].
+  {
+    id: 53, year: '2026', title: 'Honouring Our Late Founder’s Legacy', description: `It is with profound sadness that Dragon Electronics announces the passing of our Founder and Managing Director, Mr. Michel Lan Kwet Hian, G.O.S.K. [1933–2026]
 
-    As the founder of Dragon de Chine [Electronics], he dedicated more than six decades to building a trusted name in Mauritius, guided by his vision, determination, and unwavering commitment to excellence. His values of innovation, service, and integrity remain at the heart of Dragon Electronics as we continue the journey he began
+Having founded Dragon de Chine [now Dragon Electronics], he dedicated over six decades to building a trusted household name across Mauritius—guided by vision, determination, and an unwavering commitment to excellence. His core values of innovation, service, and integrity remain at the very heart of our company as we carry forward the journey he began
 
     We will forever honour his memory and the remarkable legacy he leaves behind`,
-  image: '/images/about/MD-ABOUT_V2.webp'
-},    
-{
-  id: 54,year: '2026',title: 'LG Skill Olympiad 2026 – Second Edition',description: `Guided by the Dragon Electronics LG Service Skill Olympiad
+    image: '/images/about/MD-ABOUT_V2.webp'
+  },
+  {
+    id: 54, year: '2026', title: 'LG Skill Olympiad 2026 – Second Edition', description: `Guided by the Dragon Electronics LG Service Skill Olympiad
 motto, "Driven by Skill, Defined by Excellence," this second
 edition introduced a new highlight: dedicated TV and Air
 Conditioner Installation Competitions, showcasing the
@@ -256,9 +211,9 @@ collaboration with LG
 
 <a href="https://youtu.be/bdWc4YedFRw" target="_blank" rel="noopener noreferrer" class="text-accent font-semibold hover:underline">Watch Video</a>`,
 
-  image: '/images/about/skillolympiad.webp'
-},  
-{ id: 55, year: '2026', title: 'Certificate of Appreciation', description: '', image: '/images/about/COFAv2.jpg' },
+    image: '/images/about/skillolympiad.webp'
+  },
+  { id: 55, year: '2026', title: 'Certificate of Appreciation', description: '', image: '/images/about/COFAv2.jpg' },
 
 ])
 
@@ -287,23 +242,23 @@ let closingObserver = null
 // Update sidebar scroll position to center current year
 const updateSidebarScroll = () => {
   if (!sidebarContainer.value || !yearRefs.value.length) return
-  
+
   const currentYearIndex = uniqueYears.value.indexOf(currentYear.value)
   if (currentYearIndex === -1) return
-  
+
   const yearElement = yearRefs.value[currentYearIndex]
   if (!yearElement) return
-  
+
   const containerHeight = sidebarContainer.value.offsetHeight
   const yearOffsetTop = yearElement.offsetTop
-  
+
   // Center the current year in the container
   let offset = (containerHeight / 2) - yearOffsetTop - 30
-  
+
   // Prevent first year from being hidden at the top (don't scroll up too much)
   const maxOffset = 0
   offset = Math.min(offset, maxOffset)
-  
+
   sidebarOffset.value = offset
 }
 
@@ -313,12 +268,12 @@ const setupObserver = () => {
     (entries) => {
       entries.forEach((entry) => {
         const index = itemRefs.value.indexOf(entry.target)
-        
+
         // Add to visible items when entering viewport
         if (entry.isIntersecting) {
           visibleItems.value.add(index)
         }
-        
+
         // Update active index and current year based on which item is most centered
         if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
           activeIndex.value = index
@@ -344,7 +299,7 @@ const setupObserver = () => {
 // Simple logic: show sidebar when first timeline item is visible, hide when closing section appears
 const setupFirstItemObserver = () => {
   if (!itemRefs.value.length || !itemRefs.value[0]) return
-  
+
   firstItemObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -357,14 +312,14 @@ const setupFirstItemObserver = () => {
       rootMargin: '0px'
     }
   )
-  
+
   firstItemObserver.observe(itemRefs.value[0])
 }
 
 // Hide sidebar when closing section appears, re-show when scrolling back up
 const setupClosingObserver = () => {
   if (!closingSection.value) return
-  
+
   closingObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -383,7 +338,7 @@ const setupClosingObserver = () => {
       rootMargin: '0px'
     }
   )
-  
+
   closingObserver.observe(closingSection.value)
 }
 
@@ -410,7 +365,7 @@ const isYearPassed = (year) => {
 onMounted(async () => {
   await nextTick()
   setupObserver()
-  
+
   // Wait for refs to be populated
   setTimeout(() => {
     setupFirstItemObserver()
@@ -438,6 +393,7 @@ onUnmounted(() => {
   from {
     transform: scale(1.15);
   }
+
   to {
     transform: scale(1);
   }
@@ -453,6 +409,7 @@ onUnmounted(() => {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -492,4 +449,3 @@ onUnmounted(() => {
   color: var(--color-primary, #C40553);
 }
 </style>
-
