@@ -52,7 +52,7 @@ const clear = () => {
 <template>
   <div>
     <label class="block text-sm font-medium mb-1">
-      Pinned Location
+      Pin Location
       <span class="text-gray-400 font-normal">[optional]</span>
     </label>
 
