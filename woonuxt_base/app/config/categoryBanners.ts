@@ -19,7 +19,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/warrantyTV.webp',
+      image: '/images/category-pages/under-filters/warrantyTv.webp',
       alt: 'TV Warranty Information'
     }
   ],
@@ -27,7 +27,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/warrantyRefrigerator.webp',
+      image: '/images/category-pages/under-filters/warrantyRefrigirator.webp',
       alt: 'Refrigerator Warranty Information'
     }
   ],
@@ -43,7 +43,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/warrantyDishwasher.webp',
+      image: '/images/category-pages/under-filters/warrantyDishwaher.webp',
       alt: 'Dishwasher Warranty Information'
     },
        {
@@ -57,7 +57,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/warrantyVacuumCleaner.webp',
+      image: '/images/category-pages/under-filters/warrantyVaccumeCleaner.webp',
       alt: 'Vacuum Cleaner Warranty Information'
     }
   ],
