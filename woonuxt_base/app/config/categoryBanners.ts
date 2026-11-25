@@ -11,7 +11,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/AC.webp',
+      image: '/images/category-pages/under-filters/warrantyAirconditioner.webp',
       alt: 'Air Conditioner Warranty Information'
     }
   ],
@@ -19,7 +19,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/TV2.webp',
+      image: '/images/category-pages/under-filters/warrantyTV.webp',
       alt: 'TV Warranty Information'
     }
   ],
@@ -27,7 +27,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/REF2.webp',
+      image: '/images/category-pages/under-filters/warrantyRefrigerator.webp',
       alt: 'Refrigerator Warranty Information'
     }
   ],
@@ -35,7 +35,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/washermachine.webp',
+      image: '/images/category-pages/under-filters/warrantyWasher.webp',
       alt: 'Washing Machine Warranty Information'
     }
   ],
@@ -43,7 +43,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/DW.webp',
+      image: '/images/category-pages/under-filters/warrantyDishwasher.webp',
       alt: 'Dishwasher Warranty Information'
     },
        {
@@ -57,7 +57,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/VCC.webp',
+      image: '/images/category-pages/under-filters/warrantyVacuumCleaner.webp',
       alt: 'Vacuum Cleaner Warranty Information'
     }
   ],
@@ -65,7 +65,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/AV.webp',
+      image: '/images/category-pages/under-filters/warrantyAudio.webp',
       alt: 'Audio Warranty Information'
     }
   ],
@@ -73,7 +73,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/BIA.webp',
+      image: '/images/category-pages/under-filters/warrantyBuilt-InAppliance.webp',
       alt: 'Built-In Appliance Warranty Information'
     }
   ],
@@ -81,7 +81,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/KH.webp',
+      image: '/images/category-pages/under-filters/warrantyKitchenHood.webp',
       alt: 'Kitchen Hood Warranty Information'
     }
   ],
@@ -89,7 +89,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/MWOMAGNETRON.webp',
+      image: '/images/category-pages/under-filters/warrantyNeoChef.webp',
       alt: 'Microwave Oven Warranty Information'
     }
   ],
@@ -97,7 +97,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/FAN2.webp',
+      image: '/images/category-pages/under-filters/warrantyFan.webp',
       alt: 'Fan Warranty Information'
     }
   ],
@@ -105,7 +105,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/SDA.webp',
+      image: '/images/category-pages/under-filters/warrantySmallAppliance.webp',
       alt: 'Small Appliances Warranty Information'
     }
   ],
@@ -113,7 +113,7 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/Styler2.webp',
+      image: '/images/category-pages/under-filters/warrantyStyler.webp',
       alt: 'Styler Clothing Care Warranty Information'
     }
   ],
@@ -121,16 +121,16 @@ export const categoryBanners: Record<string, CategoryBanner[]> = {
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/Dehumidifier2.webp',
-      alt: 'Styler Clothing Care Warranty Information'
+      image: '/images/category-pages/under-filters/warrantyDehumidifier.webp',
+      alt: 'Dehumidifier Warranty Information'
     }
   ],
   'cooker': [
     {
       type: 'warranty',
       position: 'below-sidebar',
-      image: '/images/category-pages/under-filters/COOKER.webp',
-      alt: 'Styler Clothing Care Warranty Information'
+      image: '/images/category-pages/under-filters/warrantyCooker.webp',
+      alt: 'Cooker Warranty Information'
     }
   ],
   // Add more categories as needed
