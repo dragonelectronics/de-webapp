@@ -215,6 +215,8 @@ collaboration with LG
   },
   { id: 55, year: '2026', title: 'Certificate of Appreciation', description: '', image: '/images/about/COFAv2.jpg' },
 
+  { id: 56, year: '2026', title: 'Ruisseau Créole Shop – Beautifully Transformed!', description: 'Our Shop has been completely revamped, featuring a refreshed layout, a more spacious environment and a contemporary design. Every detail has been carefully considered to create a more comfortable and enjoyable shopping experience for our valued customers & visitors.', image: '/images/about/DRCREOP.jpg' },
+
 ])
 
 const itemRefs = ref([])

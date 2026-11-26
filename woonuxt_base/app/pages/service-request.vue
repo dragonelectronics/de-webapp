@@ -527,7 +527,7 @@ if (import.meta.client) {
     <section class="relative h-[480px] md:h-[560px] overflow-hidden">
       <div class="absolute inset-0 ken-burns">
         <img
-          src="/images/banners/Banner-3.jpg"
+          src="/images/banners/Banner-2-v3.webp"
           alt="Appliance Service"
           class="w-full h-full object-cover"
         />
