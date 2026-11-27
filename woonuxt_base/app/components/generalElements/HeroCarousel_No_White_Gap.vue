@@ -198,12 +198,12 @@ const heroSlides: HeroPromotion[] = [  {
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-kettle-sunrise-novpick-top-right',
-    name: 'LG Vacuum Cleaner Bagless 2000W VC5420NHT',
+    id: 'hero-air-fryer-bfp-top-right',
+    name: 'UFESA Air Fryer 6L PHOENIX',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/bfp/VC5420NHT_bfpv2.webp',
-    to: '/vacuum-cleaner/lg-2000w-bagless-vacuum-cleaner-vc5420nht',
-    ariaLabel: 'LG Vacuum Cleaner Bagless 2000W VC5420NHT',
+    image: '/images/hero/bfp/phoenix.webp',
+    to: '/small-appliance/ufesa-air-fryer-6l-phoenix',
+    ariaLabel: 'UFESA Air Fryer 6L PHOENIX',
     // buttonText: 'Shop now',
   },
   bottom: {
