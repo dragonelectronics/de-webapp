@@ -87,15 +87,11 @@ const stores = [
     coordinates: [57.4960, -20.2248] as [number, number],
     imageUrl: "/images/storefronts/DB/DB.jpg",
     openingHours: [
+
       "Mon to Thu: 09:30 – 20:30",
-      // "Fri & Sat: 09:30 – 22:00",
-      //"Fri 20 Nov & Sat 21 Nov: 09:30 – 22:00",
-      // "Sun & Public Holidays: 09:30 – 17:00",
-      //"Sun 22 Nov: 09:30 – 17:00",
-      "Fri 27 Nov: 09:30 – 00:00",
-      "Sat 28 Nov: 09:30 – 00:00",
-      "Sun 29 Nov: 09:30 – 19:00",
-      // "Mon 02 Nov: 09:30 – 19:00"
+      "Fri & Sat: 09:30 – 22:00",
+      "Sun & Public Holidays: 09:30 – 17:00",
+
     ]
   },
   {
@@ -111,9 +107,7 @@ const stores = [
     openingHours: [
       "Mon to Wed & Fri to Sat: 09:30 – 17:00",
       "Thu: 09:30 – 13:00",
-      "Sun: Closed",
-      // "Sun 01 & Mon 02 Nov [Public Holiday]: 09:30 – 13:00",
-      // "Sun & Public Holidays: Closed"
+      "Sun & Public Holidays: Closed"
     ]
   },
   {
@@ -178,9 +172,7 @@ const stores = [
     openingHours: [
       "Mon to Fri: 09:00 – 17:00",
       "Sat: 09:00 – 14:00",
-      //"Sun 22 Nov: Closed",
       "Sun & Public Holidays: Closed"
-      // "Sun 01 & Mon 02 Nov [Public Holiday]: 09:30 – 13:00",
     ]
   },
   {
@@ -196,8 +188,6 @@ const stores = [
     openingHours: [
       "Mon to Fri: 09:30 – 17:00",
       "Sat: 09:00 – 17:00",
-      // "Sun 01 Nov 09:00 - 12:00",
-      // "Public Holidays: Closed"
       "Sun & Public Holidays: Closed"
     ]
   },
@@ -242,16 +232,9 @@ const stores = [
     coordinates: [57.4893, -20.2293] as [number, number],
     imageUrl: "/images/storefronts/DT/DT.jpg",
     openingHours: [
-      "Mon to Thu: 09:30 – 20:30",
-      // "Fri to Sat: 09:30 – 22:00",
-      // "Sun & Public Holidays: 09:30 – 17:00",
-            //"Fri 20 Nov & Sat 21 Nov: 09:30 – 22:00",
-      // "Sun & Public Holidays: 09:30 – 17:00",
-      //"Sun 22 Nov: 09:30 – 17:00",
-      "Fri 27 Nov: 09:30 – 00:00",
-      "Sat 28 Nov: 09:30 – 00:00",
-      "Sun 29 Nov: 09:30 – 19:00",
-      // "Mon 02 Nov: 09:30 – 19:00"
+       "Mon to Thu: 09:30 – 20:30",
+       "Fri to Sat: 09:30 – 22:00",
+       "Sun & Public Holidays: 09:30 – 17:00",
     ]
   }
 ]
