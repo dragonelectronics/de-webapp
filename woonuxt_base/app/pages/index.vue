@@ -139,15 +139,27 @@ useHead({
       </div> -->
     </div>
 
-    <div class="container">
-      <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
-        <img src="/images/hero/after-bfp/crt_desk.webp" alt="Customer Service — direct service, spare parts in stock, fast repair time"
-          loading="lazy" decoding="async"
-          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black">
-        <img src="/images/hero/after-bfp/crt_mob.webp" alt="Customer Service — direct service, spare parts in stock, fast repair time"
-          loading="lazy" decoding="async" class="md:hidden w-full object-cover rounded-[20px] border-2 border-black">
-      </NuxtLink>
-    </div>
+ <div class="container">
+  <NuxtLink
+    to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0"
+    class="block mt-4 mb-10"
+  >
+    <img
+      src="/images/hero/after-bfp/crt_desk.webp"
+      alt="Contact Our Customer Relationship Team"
+      loading="lazy"
+      decoding="async"
+      class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
+    >
+    <img
+      src="/images/hero/after-bfp/crt_mob.webp"
+      alt="Contact Our Customer Relationship Team"
+      loading="lazy"
+      decoding="async"
+      class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
+    >
+  </NuxtLink>
+</div>
 
     <!-- <HeroBannerCarouselV2 /> -->
     <HeroCarousel_No_White_Gap />
@@ -221,16 +233,6 @@ useHead({
     <section>
       <ProductCarousel :products="carousel4" card-type="alternate" />
     </section> -->
-
-    <div class="container">
-      <NuxtLink to="/washing-machine-dryer/lg-12kg-washer-10kg-dryer-w4w8bvpkzhm" class="block mb-10">
-        <img src="/images/hero/after-bfp/wash-afbf-desk.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
-          loading="lazy" decoding="async"
-          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black">
-        <img src="/images/hero/after-bfp/wash-afbf-mob.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
-          loading="lazy" decoding="async" class="md:hidden w-full object-cover rounded-[20px] border-2 border-black">
-      </NuxtLink>
-    </div>
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
