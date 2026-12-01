@@ -121,7 +121,7 @@ useHead({
       <img src="/images/banners/opts_desk.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time" loading="eager"
         decoding="async" class="mt-6 hidden w-full h-auto object-cover rounded-[50px] md:block">
-      <div class="relative mt-4 md:mt-6 hidden md:block">
+      <!-- <div class="relative mt-4 md:mt-6 hidden md:block">
         <img src="/images/banners/opts_deskv2.webp" alt="Black Friday Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full h-auto object-cover rounded-[50px]">
         <NuxtLink to="/promo"
@@ -136,8 +136,19 @@ useHead({
           class="promo-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs px-5 py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
           <span class="promo-cta-label">Explore all promos | Shop now</span>
         </NuxtLink>
-      </div>
+      </div> -->
     </div>
+
+    <div class="container">
+      <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
+        <img src="/images/hero/after-bfp/crt_desk.webp" alt="Customer Service — direct service, spare parts in stock, fast repair time"
+          loading="lazy" decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black">
+        <img src="/images/hero/after-bfp/crt_mob.webp" alt="Customer Service — direct service, spare parts in stock, fast repair time"
+          loading="lazy" decoding="async" class="md:hidden w-full object-cover rounded-[20px] border-2 border-black">
+      </NuxtLink>
+    </div>
+
     <!-- <HeroBannerCarouselV2 /> -->
     <HeroCarousel_No_White_Gap />
     <!-- <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
@@ -168,12 +179,21 @@ useHead({
         >
       </NuxtLink>
     </div> -->
+    <div class="container">
+      <NuxtLink to="/washing-machine-dryer/lg-12kg-washer-10kg-dryer-w4w8bvpkzhm" class="block mb-10">
+        <img src="/images/hero/after-bfp/wash-afbf-desk.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
+          loading="lazy" decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black">
+        <img src="/images/hero/after-bfp/wash-afbf-mob.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
+          loading="lazy" decoding="async" class="md:hidden w-full object-cover rounded-[20px] border-2 border-black">
+      </NuxtLink>
+    </div>
 
     <HomepagePromoBanners />
 
 
 
-    <section class="py-16 container gap-y-4">
+    <!-- <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
           BLACK FRIDAY BIG DISCOUNT!
@@ -188,9 +208,9 @@ useHead({
         </div>
       </div>
       <ProductCarousel :products="carousel1" card-type="alternate" />
-    </section>
+    </section> -->
 
-    <section>
+    <!-- <section>
       <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
 
@@ -200,14 +220,14 @@ useHead({
 
     <section>
       <ProductCarousel :products="carousel4" card-type="alternate" />
-    </section>
+    </section> -->
 
     <div class="container">
-      <NuxtLink to="/dishwashers/lg-dishwasher-with-truesteammade-in-korea-dfc435fp" class="block mb-10">
-        <img src="/images/hero/bfp/DFC435FP_bfp_desk.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
+      <NuxtLink to="/washing-machine-dryer/lg-12kg-washer-10kg-dryer-w4w8bvpkzhm" class="block mb-10">
+        <img src="/images/hero/after-bfp/wash-afbf-desk.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
           loading="lazy" decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black">
-        <img src="/images/hero/bfp/DFC435FP_bfp_mob.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
+        <img src="/images/hero/after-bfp/wash-afbf-mob.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
           loading="lazy" decoding="async" class="md:hidden w-full object-cover rounded-[20px] border-2 border-black">
       </NuxtLink>
     </div>
