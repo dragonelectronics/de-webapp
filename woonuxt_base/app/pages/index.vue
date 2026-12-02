@@ -193,10 +193,10 @@ useHead({
     </div> -->
     <div class="container">
       <NuxtLink to="/washing-machine-dryer/lg-12kg-washer-10kg-dryer-w4w8bvpkzhm" class="block mb-10">
-        <img src="/images/hero/after-bfp/wash-afbf-desk.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
+        <img src="/images/hero/after-bfp/wash-afbf-deskv2.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
           loading="lazy" decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black">
-        <img src="/images/hero/after-bfp/wash-afbf-mob.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
+        <img src="/images/hero/after-bfp/wash-afbf-mobv2.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
           loading="lazy" decoding="async" class="md:hidden w-full object-cover rounded-[20px] border-2 border-black">
       </NuxtLink>
     </div>

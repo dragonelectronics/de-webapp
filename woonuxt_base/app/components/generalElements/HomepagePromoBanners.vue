@@ -56,7 +56,7 @@
     class="relative block hover:opacity-90 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <img
-      src="/images/hero/after-bfp/mwo-afbf-1v2.webp"
+      src="/images/hero/after-bfp/mwo-afbf-1v3.webp"
       alt="LG Microwave Oven Neochef Solo 56L MS5696HIT"
       loading="lazy"
       decoding="async"
