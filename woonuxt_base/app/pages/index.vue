@@ -204,19 +204,22 @@ useHead({
 
 
      <section class="py-16 container gap-y-4">
-      <div class="text-center mb-8 md:mb-10 px-4">
-        <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          BLACK FRIDAY BIG DISCOUNT!
-        </p>
-        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Bigger Deals, <span class="text-primary">Bigger Savings on Your Favourite Products!</span>
-        </h2>
-        <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
-          <span class="h-px w-10 md:w-16 bg-accent/50" />
-          <Icon name="twemoji:high-voltage" size="20" class="text-accent" />
-          <span class="h-px w-10 md:w-16 bg-accent/50" />
-        </div>
-      </div>
+<div class="text-center mb-8 md:mb-10 px-4">
+  <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
+    DEC PICK!
+  </p>
+
+  <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
+    Festive Deals,
+    <span class="text-primary">December Deals, Exceptional Savings!</span>
+  </h2>
+
+  <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
+    <span class="h-px w-10 md:w-16 bg-accent/50" />
+    <Icon name="twemoji:wrapped-gift" size="24" class="text-accent" />
+    <span class="h-px w-10 md:w-16 bg-accent/50" />
+  </div>
+</div>
       <ProductCarousel :products="carousel1" card-type="alternate" />
     </section> 
 
