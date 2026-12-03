@@ -67,11 +67,11 @@ onActivated(() => {
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
-  title: 'Black Friday - Promo',
+  title: 'DEC Pick! - Promo',
   ogUrl: `${baseUrl}/promo`,
-  description: 'Shop Black Friday promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
-  ogTitle: 'Black Friday - Promo | Dragon Electronics',
-  ogDescription: 'Shop Black Friday promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
+  description: 'Shop DEC Pick! promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
+  ogTitle: 'DEC Pick! - Promo | Dragon Electronics',
+  ogDescription: 'Shop DEC Pick! promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
   twitterCard: 'summary_large_image',
 });
 useHead({
@@ -89,7 +89,7 @@ useHead({
       />
 
       <div class="flex-1 min-w-0">
-        <h1 class="text-2xl font-bold mt-8">Black Friday - Promo</h1>
+        <h1 class="text-2xl font-bold mt-8">DEC Pick! - Promo</h1>
         <div class="flex items-center justify-between w-full gap-4 md:gap-8">
           <ShowFilterTrigger v-if="storeSettings?.showFilters" class="xl:hidden" />
           <ProductResultCount class="flex-1" />
