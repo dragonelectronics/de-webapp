@@ -11,10 +11,9 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [650, 2901, 587];
-const carousel2Ids = [735, 3159, 1380];
-const carousel3Ids = [510, 40, 2413];
-const carousel4Ids = [543, 651, 517];
+const carousel1Ids = [519, 587, 695];
+const carousel2Ids = [650, 195, 582];
+const carousel3Ids = [2901, 588, 2101];
 
 
 // Fire all data fetches in parallel (categories, brands, carousels)
@@ -23,7 +22,6 @@ const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
 const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
-const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
 
 const [
   { data, error: categoriesError },
@@ -31,18 +29,16 @@ const [
   { data: c1Data },
   { data: c2Data },
   { data: c3Data },
-  { data: c4Data }
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise
+  carousel1Promise, carousel2Promise, carousel3Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
 const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
-const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
 
 
 if (categoriesError.value) {
@@ -121,8 +117,9 @@ useHead({
       <img src="/images/banners/OPTSSEPPICKV2.png"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time" loading="eager"
         decoding="async" class="mt-6 hidden w-full h-auto object-cover rounded-[50px] md:block">
-      <!-- <div class="relative mt-4 md:mt-6 hidden md:block">
-        <img src="/images/banners/opts_deskv2.webp" alt="Black Friday Promo — special deals while stock lasts"
+
+     <div class="relative mt-4 md:mt-6 hidden md:block">
+        <img src="/images/Dec_Pick/desk-dec-pick.webp" alt="Black Friday Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full h-auto object-cover rounded-[50px]">
         <NuxtLink to="/promo"
           class="promo-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs lg:text-sm xl:text-base px-5 py-2 lg:px-7 lg:py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
@@ -130,13 +127,13 @@ useHead({
         </NuxtLink>
       </div>
       <div class="relative mt-4 md:hidden">
-        <img src="/images/banners/bfp_mob.webp" alt="Black Friday Promo — special deals while stock lasts"
+        <img src="/images/Dec_Pick/mob-dec-pick.webp" alt="Black Friday Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full object-cover rounded-[30px]">
         <NuxtLink to="/promo"
           class="promo-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs px-5 py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
           <span class="promo-cta-label">Explore all promos | Shop now</span>
         </NuxtLink>
-      </div> -->
+      </div> 
     </div>
 
  <div class="container">
@@ -191,21 +188,22 @@ useHead({
         >
       </NuxtLink>
     </div> -->
+
     <div class="container">
       <NuxtLink to="/washing-machine-dryer/lg-12kg-washer-10kg-dryer-w4w8bvpkzhm" class="block mb-10">
-        <img src="/images/hero/after-bfp/wash-afbf-deskv2.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
+        <img src="/images/hero/Dec_Pick/VM_BANNER_DEC_PICK_DESKTOP.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
           loading="lazy" decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black">
-        <img src="/images/hero/after-bfp/wash-afbf-mobv2.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
+        <img src="/images/hero/Dec_Pick/VM_BANNER_DEC_PICK_MOBILE.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
           loading="lazy" decoding="async" class="md:hidden w-full object-cover rounded-[20px] border-2 border-black">
       </NuxtLink>
     </div>
 
-    <HomepagePromoBanners />
+    <!-- <HomepagePromoBanners /> -->
 
 
 
-    <!-- <section class="py-16 container gap-y-4">
+     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
           BLACK FRIDAY BIG DISCOUNT!
@@ -220,9 +218,9 @@ useHead({
         </div>
       </div>
       <ProductCarousel :products="carousel1" card-type="alternate" />
-    </section> -->
+    </section> 
 
-    <!-- <section>
+<section>
       <ProductCarousel :products="carousel2" card-type="alternate" />
     </section>
 
@@ -230,9 +228,7 @@ useHead({
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
-    <section>
-      <ProductCarousel :products="carousel4" card-type="alternate" />
-    </section> -->
+
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
