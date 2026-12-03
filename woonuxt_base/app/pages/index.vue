@@ -119,7 +119,7 @@ useHead({
         decoding="async" class="mt-6 hidden w-full h-auto object-cover rounded-[50px] md:block">
 
      <div class="relative mt-4 md:mt-6 hidden md:block">
-        <img src="/images/Dec_Pick/desk-dec-pick.webp" alt="Black Friday Promo — special deals while stock lasts"
+        <img src="/images/hero/Dec_Pick/desk-dec-pick.webp" alt="Black Friday Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full h-auto object-cover rounded-[50px]">
         <NuxtLink to="/promo"
           class="promo-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs lg:text-sm xl:text-base px-5 py-2 lg:px-7 lg:py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
@@ -127,7 +127,7 @@ useHead({
         </NuxtLink>
       </div>
       <div class="relative mt-4 md:hidden">
-        <img src="/images/Dec_Pick/mob-dec-pick.webp" alt="Black Friday Promo — special deals while stock lasts"
+        <img src="/images/hero/Dec_Pick/mob-dec-pick.webp" alt="Black Friday Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full object-cover rounded-[30px]">
         <NuxtLink to="/promo"
           class="promo-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs px-5 py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
@@ -136,7 +136,7 @@ useHead({
       </div> 
     </div>
 
- <div class="container">
+ <!-- <div class="container">
   <NuxtLink
     to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0"
     class="block mt-4 mb-10"
@@ -156,7 +156,7 @@ useHead({
       class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
     >
   </NuxtLink>
-</div>
+</div> -->
 
     <!-- <HeroBannerCarouselV2 /> -->
     <HeroCarousel_No_White_Gap />
