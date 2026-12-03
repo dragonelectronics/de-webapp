@@ -211,7 +211,7 @@ useHead({
 
   <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
     Festive Deals,
-    <span class="text-primary">December Deals, Exceptional Savings!</span>
+    <span class="text-primary">Great Savings!</span>
   </h2>
 
   <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
