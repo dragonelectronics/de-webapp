@@ -759,7 +759,7 @@ onMounted(async () => {
                 {{ discountPercent }}%
               </span>
               <span class="font-semibold leading-tight" style="color: #ff0000;">
-                Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+                Save Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
               <span class="text-gray-500 font-semibold leading-tight whitespace-nowrap">
                 Retail <span class="line-through">Rs {{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
