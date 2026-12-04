@@ -213,7 +213,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
             <div class="w-px h-4 bg-gray-300"></div>
             <div class="flex-1 text-center">
               <span class="font-semibold uppercase tracking-wide" style="color: #FE0000; font-size: 0.75rem;">
-                Discount
+                Save
               </span>
             </div>
             <div class="w-px h-4 bg-gray-300"></div>
