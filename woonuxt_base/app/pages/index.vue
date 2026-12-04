@@ -119,7 +119,7 @@ useHead({
         decoding="async" class="mt-6 hidden w-full h-auto object-cover rounded-[50px] md:block">
 
       <div class="relative mt-4 md:mt-6 hidden md:block">
-        <img src="/images/hero/Dec_Pick/desk-dec-pick.webp" alt="Black Friday Promo — special deals while stock lasts"
+        <img src="/images/hero/Dec_Pick/desk-dec-pick_V2.webp" alt="Black Friday Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full h-auto object-cover rounded-[50px]">
         <NuxtLink to="/promo"
           class="promo-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex flex-col items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide leading-tight text-sm px-6 py-2 min-[1024px]:text-lg min-[1024px]:px-9 min-[1024px]:py-2.5 lg:text-2xl lg:px-12 lg:py-3 xl:text-3xl xl:px-16 xl:py-3.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
@@ -128,7 +128,7 @@ useHead({
         </NuxtLink>
       </div>
       <div class="relative mt-4 md:hidden">
-        <img src="/images/hero/Dec_Pick/mob-dec-pick.webp" alt="Black Friday Promo — special deals while stock lasts"
+        <img src="/images/hero/Dec_Pick/mob-dec-pick_V2.webp" alt="Black Friday Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full object-cover rounded-[30px]">
         <NuxtLink to="/promo"
           class="promo-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs px-5 py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
@@ -192,10 +192,10 @@ useHead({
 
     <div class="container">
       <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
-        <img src="/images/hero/Dec_Pick/VM_BANNER_DEC_PICK_DESKTOP.webp"
+        <img src="/images/hero/Dec_Pick/VM_BANNER_DEC_PICK_DESKTOP_V2.webp"
           alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP" loading="lazy" decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
-        <img src="/images/hero/Dec_Pick/VM_BANNER_DEC_PICK_MOBILE.webp"
+        <img src="/images/hero/Dec_Pick/VM_BANNER_DEC_PICK_MOBILE_V2.webp"
           alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP" loading="lazy" decoding="async"
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
       </NuxtLink>
