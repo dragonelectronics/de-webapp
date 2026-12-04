@@ -210,7 +210,7 @@ const sideCallouts = {
     id: 'hero-dehumidifier-md16gqsa1-bottom-right',
     name: 'LG Air Care Dehumidifier with Ionizer MD16GQSA1',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/Dec_Pick/MD16GQSA1_DEC_PICK_v3.webp',
+    image: '/images/hero/Dec_Pick/MD16GQSA1_DEC_PICK_V3.webp',
     to: '/dehumidifier/lg-dehumidifier-with-ionizer-md16gqsa1',
     ariaLabel: 'LG Air Care Dehumidifier with Ionizer MD16GQSA1',
     // buttonText: 'Buy Now',
