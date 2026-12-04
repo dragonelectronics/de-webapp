@@ -5,7 +5,7 @@
         <!-- Left Side - Carousel (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 relative flex flex-col min-[1024px]:min-h-0">
           <div
-            class="swiper carousel-v2 overflow-hidden border-2 border-black"
+            class="swiper carousel-v2 overflow-hidden border-2 border-white"
             :class="hasMultipleSlides ? 'carousel-v2--with-controls rounded-t-[60px]' : 'carousel-v2--single rounded-[60px]'"
             ref="swiperContainer"
           >
@@ -94,7 +94,7 @@
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
 
           <!-- Top right -->
-          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-white">
             <NuxtLink
               :to="sideCallouts.top.to"
               :aria-label="sideCallouts.top.ariaLabel"
@@ -119,7 +119,7 @@
           </div>
 
           <!-- Bottom right -->
-          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-white">
             <NuxtLink
               :to="sideCallouts.bottom.to"
               :aria-label="sideCallouts.bottom.ariaLabel"
