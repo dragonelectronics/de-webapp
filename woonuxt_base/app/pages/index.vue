@@ -114,10 +114,10 @@ useHead({
   <main>
     <h1 class="sr-only">Dragon Electronics — Official LG, Ariston, Turbo Air &amp; Ufesa Distributor in Mauritius</h1>
     <div class="container mx-auto w-full mt-8 md:mt-0">
-      <img src="/images/banners/OPTSMOBVER.webp"
+      <img src="/images/hero/eoyp/opts_eoyp_mob.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time" loading="eager"
         fetchpriority="high" decoding="async" class="mt-4 w-full object-cover rounded-[30px] md:hidden">
-      <img src="/images/banners/OPTSSEPPICKV2.png"
+      <img src="/images/hero/eoyp/opts_eoyp_desk.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time" loading="eager"
         decoding="async" class="mt-6 hidden w-full h-auto object-cover rounded-[50px] md:block">
 
