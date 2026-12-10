@@ -164,12 +164,12 @@ type HeroPromotion = {
 
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [  {
-    id: 'hero-tv-oled-65-OLED65B66LA-slide-1',
-    name: 'LG TV OLED AI 65" OLED65B66LA',
+    id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
+    name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
     creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/Dec_Pick/OLED65B66LA_DEC_PICK_V3.webp',
-    to: '/tv/lg-oled-ai-4k-smart-tv-65-oled65b66la',
-    ariaLabel: 'LG TV OLED AI 65" OLED65B66LA',
+    image: '/images/hero/eoyp/BOUNCE_EOYP.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    ariaLabel: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
     // paragraph: '',
     // buttonText: 'Shop now',
   },
@@ -198,21 +198,21 @@ const heroSlides: HeroPromotion[] = [  {
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-dryer-RH90Y1MPTNP-Dec_Pick-top-right',
-    name: 'LG Dryer HeatPump Dual Inverter Compressor 9Kg RH90Y1MPTNP',
+    id: 'hero-tv-50NU850B6LA-eoyp-promo-top-right',
+    name: 'LG TV Nano UHD AI 50” 50NU850B6LA',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/Dec_Pick/RH90Y1MPTNP_DEC_PICK_V3.webp',
-    to: '/washing-machine-dryer/lg-dryer-heatpump-condenser-9kg-rh90y1mptnp',
-    ariaLabel: 'LG Dryer HeatPump Dual Inverter Compressor 9Kg RH90Y1MPTNP',
+    image: '/images/hero/eoyp/50UHD_EOYP.webp',
+    to: '/tv/lg-tv-nano-uhd-ai-50-50nu850b6la',
+    ariaLabel: 'LG TV Nano UHD AI 50” 50NU850B6LA',
     // buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-dehumidifier-md16gqsa1-bottom-right',
-    name: 'LG Air Care Dehumidifier with Ionizer MD16GQSA1',
+    id: 'hero-sound-bar-s30a-eoyp-promo-bottom-right',
+    name: 'LG Home Theater Sound Bar 2.1 Channel 130W S30A',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/Dec_Pick/MD16GQSA1_DEC_PICK_V3.webp',
-    to: '/dehumidifier/lg-dehumidifier-with-ionizer-md16gqsa1',
-    ariaLabel: 'LG Air Care Dehumidifier with Ionizer MD16GQSA1',
+    image: '/images/hero/eoyp/S30A_EOYP.webp',
+    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
+    ariaLabel: 'LG Home Theater Sound Bar 2.1 Channel 130W S30A',
     // buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }
