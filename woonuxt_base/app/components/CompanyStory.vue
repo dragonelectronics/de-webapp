@@ -216,6 +216,7 @@ collaboration with LG
   { id: 55, year: '2026', title: 'Certificate of Appreciation', description: '', image: '/images/about/COFAv2.jpg' },
 
   { id: 56, year: '2026', title: 'Ruisseau Créole Shop – Beautifully Transformed!', description: 'Our Shop has been completely revamped, featuring a refreshed layout, a more spacious environment and a contemporary design. Every detail has been carefully considered to create a more comfortable and enjoyable shopping experience for our valued customers & visitors.', image: '/images/about/DRCREOP.jpg' },
+  { id: 57, year: '2026', title: 'Best MOT Performer Award', description: 'Our Service Technician has been awarded the Best MOT Performer at The 16th LG MEA Service e-Skill Olympiad, conducted by LG Electronics Middle East & Africa [LGEME]', image: '/images/about/MOT_certificae_WEB.webp' },
 
 ])
 
