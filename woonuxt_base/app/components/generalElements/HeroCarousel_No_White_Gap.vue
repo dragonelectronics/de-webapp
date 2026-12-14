@@ -164,16 +164,7 @@ type HeroPromotion = {
 
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
-  {
-    id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
-    name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
-    creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/eoyp/BOUNCE_EOYP2.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
-    paragraph: '',
-    buttonText: 'Shop now',
-  },
+
   {
     id: 'hero-xboom-party-speaker-120W-stage301-eoyp-promo-slide-2',
     name: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
@@ -194,6 +185,16 @@ const heroSlides: HeroPromotion[] = [
     //paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
     //buttonText: 'Shop now',
  },
+ {
+    id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
+    name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
+    creative_slot: 'hero_carousel_slide_1',
+    image: '/images/hero/eoyp/BOUNCE_EOYP2.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    ariaLabel: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
+    paragraph: '',
+    buttonText: 'Shop now',
+  },
 ]
 
 /** Edit `to` values for the right-side callout banners. */
