@@ -1,9 +1,10 @@
 <template>
   <div class="px-4 py-8">
     <div class="mx-auto w-full max-w-5xl">
-      <h1 class="text-2xl font-semibold tracking-tight mb-6">Terms &amp; Conditions</h1>
-      <h2 class="text-lg tracking-tight mb-6">Website and Buying Products Online</h2>
-
+<div class="bg-[#8B0000] text-white px-6 py-6 md:px-10 mb-8">
+  <h1 class="text-2xl md:text-3xl font-bold uppercase tracking-tight">Terms and Conditions</h1>
+  <h2 class="text-lg md:text-xl mt-2">Website and Buying Products Online</h2>
+</div>
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_18rem] gap-8 items-start">
       <article class="prose max-w-none">
         <h2 id="greeting" class="text-xl font-semibold mt-8 text-[#8B0000]">1. Greeting and General Terms</h2>
@@ -37,8 +38,8 @@
   <table class="w-full table-fixed border-collapse border border-[#e3c4c4] text-sm md:text-base">
     <thead>
       <tr class="bg-[#8B0000] text-left text-white">
-        <th class="border border-[#e3c4c4] px-4 py-3 font-bold">3.1 Delivery Queries</th>
-        <th class="border border-[#e3c4c4] px-4 py-3 font-bold">3.2 Query about Your Order</th>
+        <th class="border border-[#e3c4c4] px-4 py-3 font-bold text-white">3.1 Delivery Queries</th>
+        <th class="border border-[#e3c4c4] px-4 py-3 font-bold text-white">3.2 Query about Your Order</th>
       </tr>
     </thead>
     <tbody>
@@ -62,40 +63,25 @@
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">4.1</span> You must create an online account before placing an order on the Website.
 
 <span class="num">4.2 Registration Rules:</span>
-
-<span class="num">4.2.1</span> You can browse freely, but You must register to create a shopping cart, save a wish list, or make a purchase.
-
-<span class="num">4.2.2</span> Keep Your login details safe and do not share them with anyone.
-
-<span class="num">4.2.3</span> Keep Your account information accurate and notify DE immediately if Your details change.
-
-<span class="num">4.2.4</span> You are solely responsible for all orders and activity under Your account, as well as the accuracy of Your delivery address and contact details.
-
-<span class="num">4.2.5</span> By registering, You agree to these T&Cs and consent to receive DE updates, newsletters, and promotional offers via phone, SMS, WhatsApp, or e-mail.
+    <span class="num">4.2.1</span> You can browse freely, but You must register to create a shopping cart, save a wish list, or make a purchase.
+    <span class="num">4.2.2</span> Keep Your login details safe and do not share them with anyone.
+    <span class="num">4.2.3</span> Keep Your account information accurate and notify DE immediately if Your details change.
+    <span class="num">4.2.4</span> You are solely responsible for all orders and activity under Your account, as well as the accuracy of Your delivery address and contact details.
+    <span class="num">4.2.5</span> By registering, You agree to these T&Cs and consent to receive DE updates, newsletters, and promotional offers via phone, SMS, WhatsApp, or e-mail.
 
 <span class="num">4.3</span> DE will take all reasonable steps to protect Your Personal Data under Mauritius law.
 
 <span class="num">4.4 Required Registration Details and Account Management:</span>
-
-<span class="num">4.4.1 For Individuals:</span> Full first name[s] and surname [as shown on Your National Identity Card 'NIC'], date of birth, NIC or passport number, gender, home and mobile phone numbers, full residential address with postcode, and a valid e-mail address [used for login, receipts, invoices, and notices].
-
-<span class="num">4.4.2 For Companies | Corporate Entities:</span> Full registered company name, full name and job title of the company contact person, registered office address, VAT number [if registered], Business Registration Number [BRN], and telephone number.
-
-<span class="num">4.4.3</span> DE may accept, reject, or place conditions on any registration at its sole discretion without giving a reason.
-
-<span class="num">4.4.4</span> DE may ask You for extra documents or confirmation to verify Your registration.
-
-<span class="num">4.4.5</span> Once all details are received and approved, DE will send Your account confirmation by e-mail by the next business day.
-
-<span class="num">4.4.6</span> Your account will be automatically removed if You do not log in for 12 months.
-
-<span class="num">4.4.7</span> To close Your account manually, e-mail webmail@dragonelectronics.mu. We will complete this and confirm by e-mail by the next business day.
-
-<span class="num">4.4.8 Unauthorized Account Access:</span> If You suspect someone has hacked or used Your account without permission ['Unauthorized Use'], report it immediately by calling +230 206-1888 [ask for Online Sales Team] or e-mailing webmail@dragonelectronics.mu. DE is not liable for any loss caused by Unauthorized Use.
-
-<span class="num">4.4.9</span> You agree to compensate ['indemnify'] DE and its staff for any losses or costs resulting from Unauthorized Use of Your account or Your breach of these T&Cs.
-
-<span class="num">4.4.10</span> DE may suspend or cancel Your account at any time without notice if We suspect misuse, security breaches, or abusive language.</pre>
+    <span class="num">4.4.1 For Individuals:</span> Full first name[s] and surname [as shown on Your National Identity Card 'NIC'], date of birth, NIC or passport number, gender, home and mobile phone numbers, full residential address with postcode, and a valid e-mail address [used for login, receipts, invoices, and notices].
+    <span class="num">4.4.2 For Companies | Corporate Entities:</span> Full registered company name, full name and job title of the company contact person, registered office address, VAT number [if registered], Business Registration Number [BRN], and telephone number.
+    <span class="num">4.4.3</span> DE may accept, reject, or place conditions on any registration at its sole discretion without giving a reason.
+    <span class="num">4.4.4</span> DE may ask You for extra documents or confirmation to verify Your registration.
+    <span class="num">4.4.5</span> Once all details are received and approved, DE will send Your account confirmation by e-mail by the next business day.
+    <span class="num">4.4.6</span> Your account will be automatically removed if You do not log in for 12 months.
+    <span class="num">4.4.7</span> To close Your account manually, e-mail webmail@dragonelectronics.mu. We will complete this and confirm by e-mail by the next business day.
+    <span class="num">4.4.8 Unauthorized Account Access:</span> If You suspect someone has hacked or used Your account without permission ['Unauthorized Use'], report it immediately by calling +230 206-1888 [ask for Online Sales Team] or e-mailing webmail@dragonelectronics.mu. DE is not liable for any loss caused by Unauthorized Use.
+    <span class="num">4.4.9</span> You agree to compensate ['indemnify'] DE and its staff for any losses or costs resulting from Unauthorized Use of Your account or Your breach of these T&Cs.
+    <span class="num">4.4.10</span> DE may suspend or cancel Your account at any time without notice if We suspect misuse, security breaches, or abusive language.</pre>
 
         <h2 id="price" class="text-xl font-semibold mt-8 text-[#8B0000]">5. Pricing</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">5.1</span> Your order price is locked in at the advertised Website price as long as DE receives Your full payment within 48 hours of placing the order.
@@ -175,45 +161,47 @@
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">11.1</span> If You do not accept delivery or collect Your order within 30 days from the date of Your receipt or invoice, DE will charge a Storage Fee of Rs 350.00 [including VAT] per week, per Product.</pre>
 
         <h2 id="warranty" class="text-xl font-semibold mt-8 text-[#8B0000]">12. Product Warranty</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">12.1</span>  To keep Your product working properly, please read and keep the owner's manual and follow all safety, installation, and maintenance instructions.
+        <pre class="whitespace-pre-wrap leading-relaxed">
+<span class="num">12.1</span>  To keep Your product working properly, please read and keep the owner's manual and follow all safety, installation, and maintenance instructions.
 
-                <span class="num">12.2</span>  The terms below govern all DE product warranties ['DE Warranty'].
+<span class="num">12.2</span>  The terms below govern all DE product warranties ['DE Warranty'].
 
-                <span class="num">12.3</span>  Warranty repairs and services are handled at the DE Service Centre from Monday to Friday, 08:30 to 17:00.
+<span class="num">12.3</span>  Warranty repairs and services are handled at the DE Service Centre from Monday to Friday, 08:30 to 17:00.
 
-                <span class="num">12.4 What Is Covered:</span>  DE covers manufacturing defects ['Defects'] as long as You use the product for its intended purpose ['Stated Purpose']. Using a household appliance for commercial or industrial purpose voids the warranty. Your warranty starts on the date of purchase or delivery, whichever is later.
+<span class="num">12.4 What Is Covered:</span>  DE covers manufacturing defects ['Defects'] as long as You use the product for its intended purpose ['Stated Purpose']. Using a household appliance for commercial or industrial purpose voids the warranty. Your warranty starts on the date of purchase or delivery, whichever is later.
 
-                <span class="num">12.5</span>  DE may choose to either repair the defective product or replace faulty parts with new ones. Any removed faulty parts become the property of DE.
+<span class="num">12.5</span>  DE may choose to either repair the defective product or replace faulty parts with new ones. Any removed faulty parts become the property of DE.
 
-                <span class="num">12.6  6-Month Warranty on Accessories and Wear Parts:</span> Factory-included accessories and consumables [such as air filters, batteries, bulbs, carbon filters, data | HDMI cables, earphones, memory cards, microwave oven plates, chargers | power adapters, remote controls, and water filters for refrigerators] are covered against manufacturing defects for 6 months from the date of purchase or delivery, whichever is later.
+<span class="num">12.6  6-Month Warranty on Accessories and Wear Parts:</span> Factory-included accessories and consumables [such as air filters, batteries, bulbs, carbon filters, data | HDMI cables, earphones, memory cards, microwave oven plates, chargers | power adapters, remote controls, and water filters for refrigerators] are covered against manufacturing defects for 6 months from the date of purchase or delivery, whichever is later.
 
-                <span class="num">12.7 Data Backup for Laptops:</span>  Servicing laptops may require formatting storage drives, which erases all files. You must back up Your data before bringing Your laptop in for repair. DE is not responsible for any lost data.
+<span class="num">12.7 Data Backup for Laptops:</span>  Servicing laptops may require formatting storage drives, which erases all files. You must back up Your data before bringing Your laptop in for repair. DE is not responsible for any lost data.
 
-                <span class="num">12.8</span>  When bringing Your laptop for service, bring all original accessories [like the charger]. The DE Warranty does not cover third-party accessories, downloaded software, or internet service provider issues.
+<span class="num">12.8</span>  When bringing Your laptop for service, bring all original accessories [like the charger]. The DE Warranty does not cover third-party accessories, downloaded software, or internet service provider issues.
 
-                <span class="num">12.9 What Is NOT Covered [Warranty Exclusions]:</span> The DE Warranty does not apply in the following cases:
-<span class="num">[a]</span>  Products whose specifications explicitly exclude warranty coverage.
-<span class="num">[b]</span>  Minor exterior marks or casing blemishes that do not affect how the product works.
-<span class="num">[c]</span>  Issues occurring during setup where the product still meets all functional specifications.
-<span class="num">[d]</span>  Cosmetic damage such as rust, corrosion, paint peeling, chemical marks, or tea stains [stainless steel Products must be cleaned regularly].
-<span class="num">[e]</span>  Damage caused by improper installation done by a third party.
-<span class="num">[f]</span>  Using an appliance [such as an air conditioner] beyond its rated capacity or design limits.
-<span class="num">[g]</span>  Screens [TVs, IPTVs, monitors, digital signage] having fewer than 7 dead pixels, unless stated otherwise.
-<span class="num">[i]</span>  Products whose serial numbers, barcodes, or original labels have been removed or altered.
-<span class="num">[j]</span>  Damage caused by accidents, broken glass, theft, fire, flood, foreign matter entering the Product, lightning, storms, power surges | abnormal voltage, poor electrical grounding, water pressure issues, liquid spills | oxidation, excessive heat | dust | humidity, improper plug connection, improper storage or transport, mishandling, misuse, negligence, unauthorized repairs, tampering, unusual physical stress, non-genuine batteries or accessories, software viruses, or pests [insects, rodents, reptiles].
+<span class="num">12.9 What Is NOT Covered [Warranty Exclusions]:</span> The DE Warranty does not apply in the following cases:
+                       <span class="num">[a]</span>  Products whose specifications explicitly exclude warranty coverage.
+                       <span class="num">[b]</span>  Minor exterior marks or casing blemishes that do not affect how the product works.
+                       <span class="num">[c]</span>  Issues occurring during setup where the product still meets all functional specifications.
+                       <span class="num">[d]</span>  Cosmetic damage such as rust, corrosion, paint peeling, chemical marks, or tea stains [stainless steel Products must be cleaned regularly].
+                       <span class="num">[e]</span>  Damage caused by improper installation done by a third party.
+                       <span class="num">[f]</span>  Using an appliance [such as an air conditioner] beyond its rated capacity or design limits.
+                       <span class="num">[g]</span>  Screens [TVs, IPTVs, monitors, digital signage] having fewer than 7 dead pixels, unless stated otherwise.
+                       <span class="num">[i]</span>  Products whose serial numbers, barcodes, or original labels have been removed or altered.
+                       <span class="num">[j]</span>  Damage caused by accidents, broken glass, theft, fire, flood, foreign matter entering the Product, lightning, storms, power surges | abnormal voltage, poor electrical grounding, water pressure issues, liquid spills | oxidation, excessive heat | dust | humidity, improper plug connection, improper storage or transport, mishandling, misuse, negligence, unauthorized repairs, tampering, unusual physical stress, non-genuine batteries or accessories, software viruses, or pests [insects, rodents, reptiles].
 
 <span class="num">12.10</span>  Limit of Liability: DE's maximum responsibility under the warranty is to repair the product [or pay up to the product's current market price]. DE is not liable for indirect losses, lost time, personal injury, or damage to other property.
 
 <span class="num">12.11</span>  This warranty is governed by the Laws of Mauritius and does not reduce Your legal consumer rights.</pre>
 
         <h2 id="functionality-of-website" class="text-xl font-semibold mt-8 text-[#8B0000]">13. Website Availability and Online Safety</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">13.1</span>  We aim to provide reliable access to our Website at all times.
+        <pre class="whitespace-pre-wrap leading-relaxed">
+<span class="num">13.1</span>  We aim to provide reliable access to our Website at all times.
 
-                <span class="num">13.2</span>  We cannot guarantee the Website will always be free of technical errors. If You spot an issue, contact us via WhatsApp [+230 5288-1883], e-mail [webmail@dragonelectronics.mu].
+<span class="num">13.2</span>  We cannot guarantee the Website will always be free of technical errors. If You spot an issue, contact us via WhatsApp [+230 5288-1883], e-mail [webmail@dragonelectronics.mu].
 
-                <span class="num">13.3</span>  The Website may occasionally go offline for maintenance, during which an alert notice will appear.
+<span class="num">13.3</span>  The Website may occasionally go offline for maintenance, during which an alert notice will appear.
 
-                <span class="num">13.4</span>  We recommend using antivirus software and a firewall on Your device. DE is not liable for internet outages or external cyberattacks.</pre>
+<span class="num">13.4</span>  We recommend using antivirus software and a firewall on Your device. DE is not liable for internet outages or external cyberattacks.</pre>
 
         <h2 id="applicable-law-dispute" class="text-xl font-semibold mt-8 text-[#8B0000]">14. Governing Law and Resolving Disputes</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">14.1</span> These T&Cs are governed by the Laws of Mauritius.
@@ -291,8 +279,7 @@ useHead({
 .prose :where(li) { margin: 0.25rem 0; }
 .prose :where(h2) { scroll-margin-top: 6rem; }
 /* Clause numbers in brand dark red */
-.num { color: #8B0000; }
-/* Override Tailwind Typography defaults for pre/code so it matches site font */
+.num { color: #8B0000; font-weight: 700; }/* Override Tailwind Typography defaults for pre/code so it matches site font */
 .prose :where(pre) {
   background-color: transparent;
   color: inherit;
