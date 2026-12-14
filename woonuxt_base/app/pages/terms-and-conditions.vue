@@ -1,10 +1,11 @@
 <template>
   <div class="px-4 py-8">
     <div class="mx-auto w-full max-w-5xl">
-<div class="bg-[#8B0000] text-white px-6 py-6 md:px-10 mb-8">
-  <h1 class="text-2xl md:text-3xl font-bold uppercase tracking-tight">Terms and Conditions</h1>
-  <h2 class="text-lg md:text-xl mt-2">Website and Buying Products Online</h2>
-</div>
+      <div class="bg-[#8B0000] text-white px-6 py-6 md:px-10 mb-8">
+        <h1 class="text-2xl md:text-3xl font-bold uppercase tracking-tight">Terms and Conditions</h1>
+        <h2 class="text-lg md:text-xl mt-2">Website and Buying Products Online</h2>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_18rem] gap-8 items-start">
       <article class="prose max-w-none">
         <h2 id="greeting" class="text-xl font-semibold mt-8 text-[#8B0000]">1. Greeting and General Terms</h2>
@@ -90,7 +91,7 @@
 
 <span class="num">5.3</span> All prices are shown in Mauritian Rupees [Rs] and include 15% VAT [or the applicable tax rate at the time of order].
 
-<span class="num">5.4</span>All installation fees exclude electrical and plumbing works.</pre>
+<span class="num">5.4</span> All installation fees exclude electrical and plumbing works.</pre>
 
         <h2 id="offer-and-discount" class="text-xl font-semibold mt-8 text-[#8B0000]">6. Product Descriptions, Offers, and Discounts</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">6.1</span> Please rely on the written product features and specifications when ordering. Photos and videos are for visual guidance only and are not contractually binding. DE may change or end promotions at any time before Your order is confirmed.</pre>
@@ -100,108 +101,104 @@
 
 <span class="num">7.2</span> You can pay the full or agreed amount using either method below:</pre>
         <img src="/images/tc/DE_B_details(1).jpg" alt="DE Bank Details" class="my-4 max-w-full" loading="lazy" decoding="async" />
-        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">7.3</span> <span style="color: #8B0000;"><b>Credit Financing:</b></span> You may apply for financing through Rogers Capital Finance Ltd. [subject to their approval]. The current Annual Percentage Rate ['APR'] is 15% [or the applicable active at the time of purchase].</pre>
+        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">7.3 Credit Financing:</span> You may apply for financing through Rogers Capital Finance Ltd. [subject to their approval]. The current Annual Percentage Rate ['APR'] is 15% [or the applicable active at the time of purchase].</pre>
 
-        <h2 id="home-delivery" class="text-xl font-semibold mt-8" text-[#8B0000]>8. Home Delivery and Warehouse Pick-Up</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">8.1  Free Home Delivery:</span> Once paid in full, DE offers free delivery to Your home or another specified address, subject to certain conditions. Home delivery is not available for small domestic appliances or ['SDAs’], fans, or easy-to-carry products.
+        <h2 id="home-delivery" class="text-xl font-semibold mt-8 text-[#8B0000]">8. Home Delivery and Warehouse Pick-Up</h2>
+        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">8.1 Free Home Delivery:</span> Once paid in full, DE offers free delivery to Your home or another specified address, subject to certain conditions. Home delivery is not available for small domestic appliances ['SDAs'], fans, or easy-to-carry products.
 
 <span class="num">8.2</span> For SDAs, fans, or easy-to-carry products, You may collect Your order at any DE pick-up point ['DE Pick Up Point'].
 
 <span class="num">8.3</span> For Home Delivery, We aim to deliver between Monday and Saturday within 2 working days after receiving Your payment.
 
-<span class="num">8.4</span> Collection at DE Pick Up Point
-<span class="num">8.4.1</span> You can collect Your order during opening hours from any of our 8 DE Shops or Warehouse: 
-<span class="num">•</span> Dragon Electronics, Bagatelle Mall
-<span class="num">•</span> Dragon Electronics, Arcade Salaffa, Curepipe
-<span class="num">•</span> Dragon Electronics, Coeur de Ville Flacq
-<span class="num">•</span> Dragon Electronics, Grand Baie La Croisette
-<span class="num">•</span> Dragon Electronics, La Chaussée, Port Louis
-<span class="num">•</span> Dragon Electronics, Ruisseau Créole, Riviere Noire
-<span class="num">•</span> Dragon Electronics, Tribeca Mall, Trianon
-<span class="num">•</span> Dragon Electronics, Le Valentina, Phoenix
-<span class="num">•</span> Warehouse, GF Dragon House, Abattoir Road, Roche Bois
+<span class="num">8.4 Collection at DE Pick Up Point:</span>
+    <span class="num">8.4.1</span> You can collect Your order during opening hours from any of our 8 DE Shops or Warehouse:
+        <span class="num">•</span> Dragon Electronics, Bagatelle Mall
+        <span class="num">•</span> Dragon Electronics, Arcade Salaffa, Curepipe
+        <span class="num">•</span> Dragon Electronics, Coeur de Ville Flacq
+        <span class="num">•</span> Dragon Electronics, Grand Baie La Croisette
+        <span class="num">•</span> Dragon Electronics, La Chaussée, Port Louis
+        <span class="num">•</span> Dragon Electronics, Ruisseau Créole, Riviere Noire
+        <span class="num">•</span> Dragon Electronics, Tribeca Mall, Trianon
+        <span class="num">•</span> Dragon Electronics, Le Valentina, Phoenix
+        <span class="num">•</span> Warehouse, GF Dragon House, Abattoir Road, Roche Bois
+    <span class="num">8.4.2</span> We aim to have Your order ready for pick-up within 2 working days after receiving payment.
+    <span class="num">8.4.3</span> We will notify You by e-mail, SMS, or WhatsApp as soon as Your order is ready for collection.</pre>
 
-<span class="num">8.4.2</span> We aim to have Your order ready for pick-up within 2 working days after receiving payment.
-
-<span class="num">8.4.3</span>  We will notify You by e-mail, SMS, or WhatsApp as soon as Your order is ready for collection.</pre>
-
-        <h2 id="verification" class="text-xl font-semibold mt-8" text-[#8B0000]>9. Verification upon Delivery or Pick-Up</h2>
+        <h2 id="verification" class="text-xl font-semibold mt-8 text-[#8B0000]">9. Verification upon Delivery or Pick-Up</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">9.1</span> For home deliveries, our team will unpack, install, test, and briefly demonstrate Your product in front of You [or Your appointed representative]. You will then be asked to sign our Delivery Note.
 
-<span class="num">9.2</span> <span style="color: #8B0000;">Important:</span> Verify Your product carefully for any physical damage or missing items before signing the DE Delivery Note.
+<span class="num">9.2 Important:</span> Verify Your product carefully for any physical damage or missing items before signing the DE Delivery Note.
 
 <span class="num">9.3</span> Once You sign the DE Delivery Note and accept the Product, DE is no longer liable for external breakages, dents, or wrong Product.
 
 <span class="num">9.4</span> Delivery and collection schedules may be delayed by severe weather, public health rules, or other events outside DE's control ['force majeure'].
 
-<span class="num">9.5</span>  Delivery or collection is officially completed once the DE Delivery Note is signed.
+<span class="num">9.5</span> Delivery or collection is officially completed once the DE Delivery Note is signed.
 
-<span class="num">9.6</span>  You must present Your original NIC and Your purchase Receipt | Invoice before We can hand over Your product.
+<span class="num">9.6</span> You must present Your original NIC and Your purchase Receipt | Invoice before We can hand over Your product.
 
-<span class="num">9.7</span>  Home deliveries are made strictly to the address provided in Your order.
+<span class="num">9.7</span> Home deliveries are made strictly to the address provided in Your order.
 
-<span class="num">9.8</span>  <span style="color: #8B0000;">Appointing Someone Else to Receive Home Delivery:</span> If another person ['Representative'] will receive the delivery for You, You must notify DE in writing beforehand and send a copy of their NIC in advance. At delivery, that person must show their original NIC and Your purchase receipt.</pre>
+<span class="num">9.8 Appointing Someone Else to Receive Home Delivery:</span> If another person ['Representative'] will receive the delivery for You, You must notify DE in writing beforehand and send a copy of their NIC in advance. At delivery, that person must show their original NIC and Your purchase receipt.
 
-        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">9.9</span> Shop collection must be completed by You or Your authorized Representative.
+<span class="num">9.9</span> Shop collection must be completed by You or Your authorized Representative.
 
-<span class="num">9.10</span> <span style="color: #8B0000;">Appointing Someone Else for Warehouse or Shop Pick-Up:</span> Send DE a written request and a copy of the person's NIC in advance. At the warehouse or shop, they must present their original NIC along with Your Receipt | Invoice.
+<span class="num">9.10 Appointing Someone Else for Warehouse or Shop Pick-Up:</span> Send DE a written request and a copy of the person's NIC in advance. At the warehouse or shop, they must present their original NIC along with Your Receipt | Invoice.
 
-<span class="num">9.11</span>  For Your security, DE will refuse to hand over goods to a third party if the advance notice and ID requirements above are not met. DE is not liable for delays caused by incomplete verification.
+<span class="num">9.11</span> For Your security, DE will refuse to hand over goods to a third party if the advance notice and ID requirements above are not met. DE is not liable for delays caused by incomplete verification.
 
-<span class="num">9.12</span>  DE is not responsible for late or failed deliveries caused by wrong address details provided by You or events beyond our reasonable control.</pre>
+<span class="num">9.12</span> DE is not responsible for late or failed deliveries caused by wrong address details provided by You or events beyond our reasonable control.</pre>
 
         <h2 id="cancellation-refund-exchange" class="text-xl font-semibold mt-8 text-[#8B0000]">10. Cancellation, Refund, and Exchange Policy</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">10.1</span>  All sales are final. Products cannot be exchanged or refunded unless You received the wrong Product or a Product with a factory defect.
+        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">10.1</span> All sales are final. Products cannot be exchanged or refunded unless You received the wrong Product or a Product with a factory defect.
 
 <span class="num">10.2</span> If You request a return or exchange after paying for another reason, DE may review and approve it at its discretion. If approved, You must pay an Administrative Fee of Rs 500.00 [including VAT], plus a Transport Fee [at current rates] if the Product is already in transit or delivered.
 
-<span class="num">10.3</span> All fees paid for services are non-refundable</pre>
+<span class="num">10.3</span> All fees paid for services are non-refundable.</pre>
 
         <h2 id="storage-fee" class="text-xl font-semibold mt-8 text-[#8B0000]">11. Storage Fee</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">11.1</span> If You do not accept delivery or collect Your order within 30 days from the date of Your receipt or invoice, DE will charge a Storage Fee of Rs 350.00 [including VAT] per week, per Product.</pre>
 
         <h2 id="warranty" class="text-xl font-semibold mt-8 text-[#8B0000]">12. Product Warranty</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed">
-<span class="num">12.1</span>  To keep Your product working properly, please read and keep the owner's manual and follow all safety, installation, and maintenance instructions.
+        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">12.1</span> To keep Your product working properly, please read and keep the owner's manual and follow all safety, installation, and maintenance instructions.
 
-<span class="num">12.2</span>  The terms below govern all DE product warranties ['DE Warranty'].
+<span class="num">12.2</span> The terms below govern all DE product warranties ['DE Warranty'].
 
-<span class="num">12.3</span>  Warranty repairs and services are handled at the DE Service Centre from Monday to Friday, 08:30 to 17:00.
+<span class="num">12.3</span> Warranty repairs and services are handled at the DE Service Centre from Monday to Friday, 08:30 to 17:00.
 
-<span class="num">12.4 What Is Covered:</span>  DE covers manufacturing defects ['Defects'] as long as You use the product for its intended purpose ['Stated Purpose']. Using a household appliance for commercial or industrial purpose voids the warranty. Your warranty starts on the date of purchase or delivery, whichever is later.
+<span class="num">12.4 What Is Covered:</span> DE covers manufacturing defects ['Defects'] as long as You use the product for its intended purpose ['Stated Purpose']. Using a household appliance for commercial or industrial purpose voids the warranty. Your warranty starts on the date of purchase or delivery, whichever is later.
 
-<span class="num">12.5</span>  DE may choose to either repair the defective product or replace faulty parts with new ones. Any removed faulty parts become the property of DE.
+<span class="num">12.5</span> DE may choose to either repair the defective product or replace faulty parts with new ones. Any removed faulty parts become the property of DE.
 
-<span class="num">12.6  6-Month Warranty on Accessories and Wear Parts:</span> Factory-included accessories and consumables [such as air filters, batteries, bulbs, carbon filters, data | HDMI cables, earphones, memory cards, microwave oven plates, chargers | power adapters, remote controls, and water filters for refrigerators] are covered against manufacturing defects for 6 months from the date of purchase or delivery, whichever is later.
+<span class="num">12.6 6-Month Warranty on Accessories and Wear Parts:</span> Factory-included accessories and consumables [such as air filters, batteries, bulbs, carbon filters, data | HDMI cables, earphones, memory cards, microwave oven plates, chargers | power adapters, remote controls, and water filters for refrigerators] are covered against manufacturing defects for 6 months from the date of purchase or delivery, whichever is later.
 
-<span class="num">12.7 Data Backup for Laptops:</span>  Servicing laptops may require formatting storage drives, which erases all files. You must back up Your data before bringing Your laptop in for repair. DE is not responsible for any lost data.
+<span class="num">12.7 Data Backup for Laptops:</span> Servicing laptops may require formatting storage drives, which erases all files. You must back up Your data before bringing Your laptop in for repair. DE is not responsible for any lost data.
 
-<span class="num">12.8</span>  When bringing Your laptop for service, bring all original accessories [like the charger]. The DE Warranty does not cover third-party accessories, downloaded software, or internet service provider issues.
+<span class="num">12.8</span> When bringing Your laptop for service, bring all original accessories [like the charger]. The DE Warranty does not cover third-party accessories, downloaded software, or internet service provider issues.
 
 <span class="num">12.9 What Is NOT Covered [Warranty Exclusions]:</span> The DE Warranty does not apply in the following cases:
-                       <span class="num">[a]</span>  Products whose specifications explicitly exclude warranty coverage.
-                       <span class="num">[b]</span>  Minor exterior marks or casing blemishes that do not affect how the product works.
-                       <span class="num">[c]</span>  Issues occurring during setup where the product still meets all functional specifications.
-                       <span class="num">[d]</span>  Cosmetic damage such as rust, corrosion, paint peeling, chemical marks, or tea stains [stainless steel Products must be cleaned regularly].
-                       <span class="num">[e]</span>  Damage caused by improper installation done by a third party.
-                       <span class="num">[f]</span>  Using an appliance [such as an air conditioner] beyond its rated capacity or design limits.
-                       <span class="num">[g]</span>  Screens [TVs, IPTVs, monitors, digital signage] having fewer than 7 dead pixels, unless stated otherwise.
-                       <span class="num">[i]</span>  Products whose serial numbers, barcodes, or original labels have been removed or altered.
-                       <span class="num">[j]</span>  Damage caused by accidents, broken glass, theft, fire, flood, foreign matter entering the Product, lightning, storms, power surges | abnormal voltage, poor electrical grounding, water pressure issues, liquid spills | oxidation, excessive heat | dust | humidity, improper plug connection, improper storage or transport, mishandling, misuse, negligence, unauthorized repairs, tampering, unusual physical stress, non-genuine batteries or accessories, software viruses, or pests [insects, rodents, reptiles].
+    <span class="num">[a]</span> Products whose specifications explicitly exclude warranty coverage.
+    <span class="num">[b]</span> Minor exterior marks or casing blemishes that do not affect how the product works.
+    <span class="num">[c]</span> Issues occurring during setup where the product still meets all functional specifications.
+    <span class="num">[d]</span> Cosmetic damage such as rust, corrosion, paint peeling, chemical marks, or tea stains [stainless steel Products must be cleaned regularly].
+    <span class="num">[e]</span> Damage caused by improper installation done by a third party.
+    <span class="num">[f]</span> Using an appliance [such as an air conditioner] beyond its rated capacity or design limits.
+    <span class="num">[g]</span> Screens [TVs, IPTVs, monitors, digital signage] having fewer than 7 dead pixels, unless stated otherwise.
+    <span class="num">[h]</span> Products whose serial numbers, barcodes, or original labels have been removed or altered.
+    <span class="num">[i]</span> Damage caused by accidents, broken glass, theft, fire, flood, foreign matter entering the Product, lightning, storms, power surges | abnormal voltage, poor electrical grounding, water pressure issues, liquid spills | oxidation, excessive heat | dust | humidity, improper plug connection, improper storage or transport, mishandling, misuse, negligence, unauthorized repairs, tampering, unusual physical stress, non-genuine batteries or accessories, software viruses, or pests [insects, rodents, reptiles].
 
-<span class="num">12.10</span>  Limit of Liability: DE's maximum responsibility under the warranty is to repair the product [or pay up to the product's current market price]. DE is not liable for indirect losses, lost time, personal injury, or damage to other property.
+<span class="num">12.10 Limit of Liability:</span> DE's maximum responsibility under the warranty is to repair the product [or pay up to the product's current market price]. DE is not liable for indirect losses, lost time, personal injury, or damage to other property.
 
-<span class="num">12.11</span>  This warranty is governed by the Laws of Mauritius and does not reduce Your legal consumer rights.</pre>
+<span class="num">12.11</span> This warranty is governed by the Laws of Mauritius and does not reduce Your legal consumer rights.</pre>
 
         <h2 id="functionality-of-website" class="text-xl font-semibold mt-8 text-[#8B0000]">13. Website Availability and Online Safety</h2>
-        <pre class="whitespace-pre-wrap leading-relaxed">
-<span class="num">13.1</span>  We aim to provide reliable access to our Website at all times.
+        <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">13.1</span> We aim to provide reliable access to our Website at all times.
 
-<span class="num">13.2</span>  We cannot guarantee the Website will always be free of technical errors. If You spot an issue, contact us via WhatsApp [+230 5288-1883], e-mail [webmail@dragonelectronics.mu].
+<span class="num">13.2</span> We cannot guarantee the Website will always be free of technical errors. If You spot an issue, contact us via WhatsApp [+230 5288-1883], e-mail [webmail@dragonelectronics.mu].
 
-<span class="num">13.3</span>  The Website may occasionally go offline for maintenance, during which an alert notice will appear.
+<span class="num">13.3</span> The Website may occasionally go offline for maintenance, during which an alert notice will appear.
 
-<span class="num">13.4</span>  We recommend using antivirus software and a firewall on Your device. DE is not liable for internet outages or external cyberattacks.</pre>
+<span class="num">13.4</span> We recommend using antivirus software and a firewall on Your device. DE is not liable for internet outages or external cyberattacks.</pre>
 
         <h2 id="applicable-law-dispute" class="text-xl font-semibold mt-8 text-[#8B0000]">14. Governing Law and Resolving Disputes</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">14.1</span> These T&Cs are governed by the Laws of Mauritius.
@@ -213,7 +210,7 @@
         <h2 id="severability" class="text-xl font-semibold mt-8 text-[#8B0000]">15. Severability</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">15.1</span> If a court finds any single rule in these T&Cs invalid or unenforceable, all remaining rules will stay fully valid under the Laws of Mauritius.</pre>
 
-        <h2 id="disclaimer-liability" class="text-xl font-semibold mt-8">16. Disclaimer and Limitation of Liability</h2>
+        <h2 id="disclaimer-liability" class="text-xl font-semibold mt-8 text-[#8B0000]">16. Disclaimer and Limitation of Liability</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">16.1</span> To the fullest extent allowed by law, DE and its staff, partners, and suppliers are not liable for any direct, indirect, incidental, or consequential losses [including lost profits, lost data, or replacement costs] resulting from Your use of the Website or DE Products.
 
 <span class="num">16.2</span> Except as expressly written on the Website or in Section 12 [Product Warranty], DE makes no extra promises or guarantees regarding Website content or products.
@@ -222,7 +219,7 @@
 
 <span class="num">16.4</span> You use and browse this Website entirely at Your own risk.</pre>
 
-        <h2 id="indemnity" class="text-xl font-semibold mt-8">17. Customer Indemnity</h2>
+        <h2 id="indemnity" class="text-xl font-semibold mt-8 text-[#8B0000]">17. Customer Indemnity</h2>
         <pre class="whitespace-pre-wrap leading-relaxed"><span class="num">17.1</span> You agree to protect, defend, and compensate ['indemnify'] DE, its affiliates, officers, employees, and partners against any claims, damages, losses, or legal fees caused by Your breach of these T&Cs or misuse of the Website.</pre>
       </article>
 
@@ -279,7 +276,8 @@ useHead({
 .prose :where(li) { margin: 0.25rem 0; }
 .prose :where(h2) { scroll-margin-top: 6rem; }
 /* Clause numbers in brand dark red */
-.num { color: #8B0000; font-weight: 700; }/* Override Tailwind Typography defaults for pre/code so it matches site font */
+.num { color: #8B0000; font-weight: 700; }
+/* Override Tailwind Typography defaults for pre/code so it matches site font */
 .prose :where(pre) {
   background-color: transparent;
   color: inherit;
