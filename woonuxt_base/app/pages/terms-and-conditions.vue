@@ -108,15 +108,15 @@
           <div class="clause gap"><span class="num">8.3</span><span>For Home Delivery, We aim to deliver between Monday and Saturday within 2 working days after receiving Your payment.</span></div>
           <div class="clause gap"><span class="num">8.4</span><span><strong class="num">Collection at DE Pick Up Point:</strong></span></div>
           <div class="clause lvl-1"><span class="num">8.4.1</span><span>You can collect Your order during opening hours from any of our 8 DE Shops or Warehouse:</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Bagatelle Mall</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Arcade Salaffa, Curepipe</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Coeur de Ville Flacq</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Grand Baie La Croisette</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, La Chaussée, Port Louis</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Ruisseau Créole, Riviere Noire</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Tribeca Mall, Trianon</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Le Valentina, Phoenix</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Warehouse, GF Dragon House, Abattoir Road, Roche Bois</span></div>
+          <div class="clause lvl-2"><span class="num">1</span><span>Bagatelle Mall</span></div>
+          <div class="clause lvl-2"><span class="num">2</span><span>Arcade Salaffa, Curepipe</span></div>
+          <div class="clause lvl-2"><span class="num">3</span><span>Coeur de Ville Flacq</span></div>
+          <div class="clause lvl-2"><span class="num">4</span><span>Grand Baie La Croisette</span></div>
+          <div class="clause lvl-2"><span class="num">5</span><span>La Chaussée, Port Louis</span></div>
+          <div class="clause lvl-2"><span class="num">6</span><span>Ruisseau Créole, Riviere Noire</span></div>
+          <div class="clause lvl-2"><span class="num">7</span><span>Tribeca Mall</span></div>
+          <div class="clause lvl-2"><span class="num">8</span><span>Le Valentina, Phoenix</span></div>
+          <div class="clause lvl-2"><span class="num">9</span><span>Warehouse, Roche Bois</span></div>
           <div class="clause lvl-1"><span class="num">8.4.2</span><span>We aim to have Your order ready for pick-up within 2 working days after receiving payment.</span></div>
           <div class="clause lvl-1"><span class="num">8.4.3</span><span>We will notify You by e-mail, SMS, or WhatsApp as soon as Your order is ready for collection.</span></div>
         </div>
