@@ -107,16 +107,30 @@
           <div class="clause gap"><span class="num">8.2</span><span>For SDAs, fans, or easy-to-carry products, You may collect Your order at any DE pick-up point ['DE Pick Up Point'].</span></div>
           <div class="clause gap"><span class="num">8.3</span><span>For Home Delivery, We aim to deliver between Monday and Saturday within 2 working days after receiving Your payment.</span></div>
           <div class="clause gap"><span class="num">8.4</span><span><strong class="num">Collection at DE Pick Up Point:</strong></span></div>
-          <div class="clause lvl-1"><span class="num">8.4.1</span><span>You can collect Your order during opening hours from any of our 8 DE Shops or Warehouse:</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Bagatelle Mall</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Arcade Salaffa, Curepipe</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Coeur de Ville Flacq</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Grand Baie La Croisette</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, La Chaussée, Port Louis</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Ruisseau Créole, Riviere Noire</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Tribeca Mall, Trianon</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Dragon Electronics, Le Valentina, Phoenix</span></div>
-          <div class="clause lvl-2"><span class="num">•</span><span>Warehouse, GF Dragon House, Abattoir Road, Roche Bois</span></div>
+          <div class="clause lvl-1"><span class="num">8.4.1</span><span>You can collect Your order during opening hours from any of our {{ stores.length }} DE Shops or Warehouse:</span></div>
+          <div
+            v-for="store in stores"
+            :key="store.id"
+            class="clause lvl-2 store-pickup"
+          >
+            <span class="num">•</span>
+            <span>
+              <span class="block font-medium">{{ store.name }}</span>
+              <span v-if="store.address" class="block text-sm text-gray-700">{{ store.address }}</span>
+              <span
+                v-for="(line, i) in store.openingHours"
+                :key="`${store.id}-hours-${i}`"
+                class="block text-sm text-gray-700"
+              >{{ line }}</span>
+              <a
+                v-if="store.mapUrl"
+                :href="store.mapUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block text-sm font-medium text-primary hover:underline"
+              >Directions</a>
+            </span>
+          </div>
           <div class="clause lvl-1"><span class="num">8.4.2</span><span>We aim to have Your order ready for pick-up within 2 working days after receiving payment.</span></div>
           <div class="clause lvl-1"><span class="num">8.4.3</span><span>We will notify You by e-mail, SMS, or WhatsApp as soon as Your order is ready for collection.</span></div>
         </div>
@@ -144,30 +158,34 @@
           <div class="clause gap"><span class="num">10.3</span><span>All fees paid for services are non-refundable.</span></div>
         </div>
 
-8.4 Collection at DE Pick Up Point
-8.4.1 You can collect Your DE Product at any of the {{ stores.length }} DE Shops or Warehouse at applicable opening hours:</pre>
-        <ul class="list-none pl-0 my-3 space-y-4 not-prose">
-          <li v-for="store in stores" :key="store.id" class="leading-relaxed">
-            <p class="font-medium m-0">• {{ store.name }}</p>
-            <p v-if="store.address" class="m-0 mt-0.5 text-sm text-gray-700">{{ store.address }}</p>
-            <p
-              v-for="(line, i) in store.openingHours"
-              :key="`${store.id}-hours-${i}`"
-              class="m-0 mt-0.5 text-sm text-gray-700"
-            >
-              {{ line }}
-            </p>
-            <p v-if="store.mapUrl" class="m-0 mt-1">
-              <a
-                :href="store.mapUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-sm font-medium text-primary hover:underline"
-              >Directions</a>
-            </p>
-          </li>
-        </ul>
-        <pre class="whitespace-pre-wrap leading-relaxed">8.4.2 We will endeavour to make Your DE Product available for collection within 2 working days from the date DE has received Your payment.
+        <h2 id="storage-fee" class="text-xl font-semibold mt-8 text-[#8B0000]">11. Storage Fee</h2>
+        <div class="clauses">
+          <div class="clause"><span class="num">11.1</span><span>If You do not accept delivery or collect Your order within 30 days from the date of Your receipt or invoice, DE will charge a Storage Fee of Rs 350.00 [including VAT] per week, per Product.</span></div>
+        </div>
+
+        <h2 id="warranty" class="text-xl font-semibold mt-8 text-[#8B0000]">12. Product Warranty</h2>
+        <div class="clauses">
+          <div class="clause"><span class="num">12.1</span><span>To keep Your product working properly, please read and keep the owner's manual and follow all safety, installation, and maintenance instructions.</span></div>
+          <div class="clause gap"><span class="num">12.2</span><span>The terms below govern all DE product warranties ['DE Warranty'].</span></div>
+          <div class="clause gap"><span class="num">12.3</span><span>Warranty repairs and services are handled at the DE Service Centre from Monday to Friday, 08:30 to 17:00.</span></div>
+          <div class="clause gap"><span class="num">12.4</span><span><strong class="num">What Is Covered:</strong> DE covers manufacturing defects ['Defects'] as long as You use the product for its intended purpose ['Stated Purpose']. Using a household appliance for commercial or industrial purpose voids the warranty. Your warranty starts on the date of purchase or delivery, whichever is later.</span></div>
+          <div class="clause gap"><span class="num">12.5</span><span>DE may choose to either repair the defective product or replace faulty parts with new ones. Any removed faulty parts become the property of DE.</span></div>
+          <div class="clause gap"><span class="num">12.6</span><span><strong class="num">6-Month Warranty on Accessories and Wear Parts:</strong> Factory-included accessories and consumables [such as air filters, batteries, bulbs, carbon filters, data | HDMI cables, earphones, memory cards, microwave oven plates, chargers | power adapters, remote controls, and water filters for refrigerators] are covered against manufacturing defects for 6 months from the date of purchase or delivery, whichever is later.</span></div>
+          <div class="clause gap"><span class="num">12.7</span><span><strong class="num">Data Backup for Laptops:</strong> Servicing laptops may require formatting storage drives, which erases all files. You must back up Your data before bringing Your laptop in for repair. DE is not responsible for any lost data.</span></div>
+          <div class="clause gap"><span class="num">12.8</span><span>When bringing Your laptop for service, bring all original accessories [like the charger]. The DE Warranty does not cover third-party accessories, downloaded software, or internet service provider issues.</span></div>
+          <div class="clause gap"><span class="num">12.9</span><span><strong class="num">What Is NOT Covered [Warranty Exclusions]:</strong> The DE Warranty does not apply in the following cases:</span></div>
+          <div class="clause lvl-1"><span class="num">[a]</span><span>Products whose specifications explicitly exclude warranty coverage.</span></div>
+          <div class="clause lvl-1"><span class="num">[b]</span><span>Minor exterior marks or casing blemishes that do not affect how the product works.</span></div>
+          <div class="clause lvl-1"><span class="num">[c]</span><span>Issues occurring during setup where the product still meets all functional specifications.</span></div>
+          <div class="clause lvl-1"><span class="num">[d]</span><span>Cosmetic damage such as rust, corrosion, paint peeling, chemical marks, or tea stains [stainless steel Products must be cleaned regularly].</span></div>
+          <div class="clause lvl-1"><span class="num">[e]</span><span>Damage caused by improper installation done by a third party.</span></div>
+          <div class="clause lvl-1"><span class="num">[f]</span><span>Using an appliance [such as an air conditioner] beyond its rated capacity or design limits.</span></div>
+          <div class="clause lvl-1"><span class="num">[g]</span><span>Screens [TVs, IPTVs, monitors, digital signage] having fewer than 7 dead pixels, unless stated otherwise.</span></div>
+          <div class="clause lvl-1"><span class="num">[h]</span><span>Products whose serial numbers, barcodes, or original labels have been removed or altered.</span></div>
+          <div class="clause lvl-1"><span class="num">[i]</span><span>Damage caused by accidents, broken glass, theft, fire, flood, foreign matter entering the Product, lightning, storms, power surges | abnormal voltage, poor electrical grounding, water pressure issues, liquid spills | oxidation, excessive heat | dust | humidity, improper plug connection, improper storage or transport, mishandling, misuse, negligence, unauthorized repairs, tampering, unusual physical stress, non-genuine batteries or accessories, software viruses, or pests [insects, rodents, reptiles].</span></div>
+          <div class="clause gap"><span class="num">12.10</span><span><strong class="num">Limit of Liability:</strong> DE's maximum responsibility under the warranty is to repair the product [or pay up to the product's current market price]. DE is not liable for indirect losses, lost time, personal injury, or damage to other property.</span></div>
+          <div class="clause gap"><span class="num">12.11</span><span>This warranty is governed by the Laws of Mauritius and does not reduce Your legal consumer rights.</span></div>
+        </div>
 
         <h2 id="functionality-of-website" class="text-xl font-semibold mt-8 text-[#8B0000]">13. Website Availability and Online Safety</h2>
         <div class="clauses">
@@ -265,6 +283,7 @@ useHead({
 .clause.gap { margin-top: 1rem; }
 .clause.lvl-1 { padding-left: 1.5rem; }
 .clause.lvl-2 { padding-left: 3rem; }
+.clause.store-pickup { margin-top: 0.75rem; }
 .prose :where(code) {
   background-color: transparent;
   color: inherit;
