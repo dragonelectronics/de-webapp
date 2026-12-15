@@ -6,15 +6,20 @@ definePageMeta({
 
 /** Curated promo product databaseIds (SKU list order). Swap this array for future promos. */
 const PROMO_IDS = [
-  4199, 4200, 656, 715, 1323, 3839, 3196, 685, 706, 710, 707, 727, 734, 735, 729,
-  510, 643, 615, 649, 640, 659, 511, 658, 712, 655, 624, 732, 673, 682, 4254,
-  4138, 562, 678, 679, 2401, 622, 517, 733, 3198, 518, 519, 520, 1241, 3854,
-  3192, 3194, 2501, 44, 4479, 3861, 694, 2653, 2667, 2678, 3266, 532, 533, 534,
-  535, 537, 540, 543, 545, 546, 550, 2423, 551, 598, 595, 662, 2899, 3160, 3159,
-  2889, 2890, 2891, 2900, 2901, 2902, 2903, 3173, 3157, 3155, 2887, 2888, 4550,
-  650, 693, 574, 605, 575, 576, 40, 2058, 1382, 1380, 695, 2007, 38, 1373, 1378,
-  3260, 1259, 2515, 625, 626, 582, 583, 607, 84, 660, 2413, 704, 687, 683, 2101,
-  2094, 3165, 628, 651, 630, 612, 587, 195, 588, 174, 157, 2356, 2366, 4054,
+  4199, 4200, 656, 715, 1323, 3839, 3196, 685, 706, 710,
+  707, 727, 734, 735, 736, 728, 714, 729, 510, 643,
+  615, 649, 640, 659, 511, 658, 1997, 712, 655, 624,
+  732, 671, 673, 682, 4254, 4138, 678, 679, 2401, 517,
+  733, 3198, 518, 519, 520, 1241, 3854, 3192, 3195, 3194,
+  2501, 44, 690, 4479, 3861, 694, 2653, 2667, 2678, 3266,
+  532, 533, 534, 535, 537, 540, 543, 545, 546, 550,
+  2423, 551, 598, 595, 662, 4728, 3160, 3159, 2890, 4741,
+  2901, 2902, 2903, 3173, 3157, 3155, 2887, 2888, 4550, 650,
+  693, 574, 605, 575, 576, 40, 2058, 1380, 695, 38,
+  1373, 3260, 1259, 2515, 626, 3197, 582, 583, 607, 84,
+  660, 2413, 704, 687, 683, 2101, 2094, 3165, 628, 651,
+  630, 612, 587, 195, 588, 174, 157, 156, 2356, 2366,
+  4054,
 ];
 
 const { setProducts, updateProductList } = useProducts();
@@ -71,11 +76,11 @@ onActivated(() => {
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
-  title: 'Black Friday - Promo',
+  title: 'End of Year - Promo',
   ogUrl: `${baseUrl}/promo`,
-  description: 'Shop Black Friday promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
-  ogTitle: 'Black Friday - Promo | Dragon Electronics',
-  ogDescription: 'Shop Black Friday promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
+  description: 'Shop End of Year promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
+  ogTitle: 'End of Year - Promo | Dragon Electronics',
+  ogDescription: 'Shop End of Year promos at Dragon Electronics. Special deals on selected TVs, air conditioners, appliances and more — available in Mauritius.',
   twitterCard: 'summary_large_image',
 });
 useHead({
@@ -93,7 +98,7 @@ useHead({
       />
 
       <div class="flex-1 min-w-0">
-        <h1 class="text-2xl font-bold mt-8">Black Friday - Promo</h1>
+        <h1 class="text-2xl font-bold mt-8">End of Year - Promo</h1>
         <div class="flex items-center justify-between w-full gap-4 md:gap-8">
           <ShowFilterTrigger v-if="storeSettings?.showFilters" class="xl:hidden" />
           <ProductResultCount class="flex-1" />

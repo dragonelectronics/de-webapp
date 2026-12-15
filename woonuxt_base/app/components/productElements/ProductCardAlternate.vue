@@ -157,7 +157,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
         </div>
         
         <!-- Sale Badge -->
-        <div v-if="discountPercentage > 0" style="background-color: #000; color: #FE0000;" class="flex-shrink-0 rounded-[24px] px-4 sm:px-2 py-2 sm:py-2 min-w-[80px] sm:min-w-[80px]">
+        <div v-if="discountPercentage > 0" style="background-color: #ff0000; color: #FFFFFF;" class="flex-shrink-0 rounded-[24px] px-4 sm:px-2 py-2 sm:py-2 min-w-[80px] sm:min-w-[80px]">
           <div class="text-3xl sm:text-4xl font-bold text-center leading-none">
             {{ discountPercentage }}%
           </div>
@@ -213,7 +213,7 @@ const isAircon = computed(() => isAirConditioner(props.node));
             <div class="w-px h-4 bg-gray-300"></div>
             <div class="flex-1 text-center">
               <span class="font-semibold uppercase tracking-wide" style="color: #FE0000; font-size: 0.75rem;">
-                Discount
+                Save
               </span>
             </div>
             <div class="w-px h-4 bg-gray-300"></div>

@@ -5,7 +5,7 @@
         <!-- Left Side - Carousel (50% width) -->
         <div class="w-full min-[1024px]:w-1/2 relative flex flex-col min-[1024px]:min-h-0">
           <div
-            class="swiper carousel-v2 overflow-hidden border-2 border-black"
+            class="swiper carousel-v2 overflow-hidden border-2 border-white"
             :class="hasMultipleSlides ? 'carousel-v2--with-controls rounded-t-[60px]' : 'carousel-v2--single rounded-[60px]'"
             ref="swiperContainer"
           >
@@ -94,7 +94,7 @@
         <div class="w-full min-[1024px]:w-1/2 flex flex-col gap-6">
 
           <!-- Top right -->
-          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-white">
             <NuxtLink
               :to="sideCallouts.top.to"
               :aria-label="sideCallouts.top.ariaLabel"
@@ -119,7 +119,7 @@
           </div>
 
           <!-- Bottom right -->
-          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-red-500">
+          <div class="mx-4 relative overflow-hidden rounded-[1rem] md:rounded-[3rem] border-2 border-white">
             <NuxtLink
               :to="sideCallouts.bottom.to"
               :aria-label="sideCallouts.bottom.ariaLabel"
@@ -163,56 +163,58 @@ type HeroPromotion = {
 }
 
 /** Add more slides here when management requests additional carousel banners. */
-const heroSlides: HeroPromotion[] = [  {
-    id: 'hero-audio-stage-301-bfp-slide-1',
-    name: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
-    creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/bfp/stage301_bfpv2.webp',
-    to: '/audio/lg-xboom-party-speaker-2-way-3-speaker-120w-stage301',
-    ariaLabel: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
-    // paragraph: '',
-    // buttonText: 'Shop now',
-  },
+const heroSlides: HeroPromotion[] = [
+
   {
-    id: 'hero-audio-sb-s30a-slide-2',
-    name: 'LG Home Theater Sound Bar 2.1 Channel 130W S30A',
-    creative_slot: 'hero_carousel_slide_2',
-    image: '/images/hero/bfp/s30a_bfpv2.webp',
-    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
-    ariaLabel: 'LG Home Theater Sound Bar 2.1 Channel 130W S30A',
-    // paragraph: 'Control your vacuum directly from the handle for easy operation',
-    // buttonText: 'Shop now',
-  },
-  {
-   id: 'hero-audio-xboom-power-7000-slide-3',
+   id: 'hero-xboom-party-speaker-340W-power7000-eoyp-promo-slide-3',
    name: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
     creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/bfp/power700_bfpv2.webp',
+    image: '/images/hero/eoyp/POWER7000_EOYP.webp',
    to: '/audio/lg-xboom-party-speaker-2-1ch-340w-power7000',
    ariaLabel: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
     //paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
     //buttonText: 'Shop now',
- },
+  },
+  {
+    id: 'hero-xboom-party-speaker-120W-stage301-eoyp-promo-slide-2',
+    name: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
+    creative_slot: 'hero_carousel_slide_2',
+    image: '/images/hero/eoyp/STAGE301_EOYP.webp',
+    to: '/audio/lg-xboom-party-speaker-2-way-3-speaker-120w-stage301',
+    ariaLabel: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
+    // paragraph: 'Control your vacuum directly from the handle for easy operation',
+    // buttonText: 'Shop now',
+  },
+  {
+    id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
+    name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
+    creative_slot: 'hero_carousel_slide_1',
+    image: '/images/hero/eoyp/BOUNCE_EOYP2.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    ariaLabel: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
+    paragraph: '',
+    buttonText: 'Shop now',
+  },
 ]
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-kettle-sunrise-novpick-top-right',
-    name: 'LG Vacuum Cleaner Bagless 2000W VC5420NHT',
+    id: 'hero-tv-50NU850B6LA-eoyp-promo-top-right',
+    name: 'LG TV Nano UHD AI 50” 50NU850B6LA',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/bfp/VC5420NHT_bfpv2.webp',
-    to: '/vacuum-cleaner/lg-2000w-bagless-vacuum-cleaner-vc5420nht',
-    ariaLabel: 'LG Vacuum Cleaner Bagless 2000W VC5420NHT',
+    image: '/images/hero/eoyp/50UHD_EOYP.webp',
+    to: '/tv/lg-tv-nano-uhd-ai-50-50nu850b6la',
+    ariaLabel: 'LG TV Nano UHD AI 50” 50NU850B6LA',
     // buttonText: 'Shop now',
   },
   bottom: {
-    id: 'hero-audio-xboom-bounce-blackfriday-bottom-right',
-    name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
+    id: 'hero-sound-bar-s30a-eoyp-promo-bottom-right',
+    name: 'LG Home Theater Sound Bar 2.1 Channel 130W S30A',
     creative_slot: 'hero_bottom_right',
-    image: '/images/hero/bfp/bounce_bfp.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
+    image: '/images/hero/eoyp/S30A_EOYP.webp',
+    to: '/audio/lg-sound-bar-2-1-channel-130w-s30a',
+    ariaLabel: 'LG Home Theater Sound Bar 2.1 Channel 130W S30A',
     // buttonText: 'Buy Now',
   },
 } satisfies { top: HeroPromotion; bottom: HeroPromotion }

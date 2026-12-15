@@ -434,6 +434,11 @@ const specsSections = computed(() => {
   return sections;
 });
 
+// Tab label: "Specs & Dimensions" when the product has a dimension, otherwise "Specs"
+const specsTabLabel = computed(() =>
+  productSpecsHtml.value.dimension ? 'Specs & Dimensions' : 'Specs'
+);
+
 // Extract product documents (owner manual & energy certificate) from metaData
 const productDocuments = ref<any>(null);
 
@@ -754,7 +759,7 @@ onMounted(async () => {
                 {{ discountPercent }}%
               </span>
               <span class="font-semibold leading-tight" style="color: #ff0000;">
-                Discount Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
+                Save Rs {{ (parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')) - parseFloat(type.salePrice.replace(/[^0-9.]/g, ''))).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }}
               </span>
               <span class="text-gray-500 font-semibold leading-tight whitespace-nowrap">
                 Retail <span class="line-through">Rs {{ type.regularPrice ? parseFloat(type.regularPrice.replace(/[^0-9.]/g, '')).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '' }}</span>
@@ -856,7 +861,7 @@ onMounted(async () => {
             <div class="mb-6 md:mb-8">
               <nav class="border-b flex gap-4 md:gap-8 tabs-inline">
                 <button type="button" :class="activeTab === 0 ? 'active' : ''" @click.prevent="activeTab = 0">Key Features</button>
-                <button type="button" :class="activeTab === 1 ? 'active' : ''" @click.prevent="activeTab = 1">Dimensions & Specs</button>
+                <button type="button" :class="activeTab === 1 ? 'active' : ''" @click.prevent="activeTab = 1">{{ specsTabLabel }}</button>
               </nav>
               
               <div class="tab-contents-inline">

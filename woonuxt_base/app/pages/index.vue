@@ -11,11 +11,10 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [2901, 3159, 1380];
-const carousel2Ids = [587, 650, 651];
-const carousel3Ids = [543, 735, 2094];
-const carousel4Ids = [40, 510, 2413];
-
+const carousel1Ids = [519, 3198, 2901];  // FS4050T2-5, SUNRISE VIE, 65QNED72B6T
+const carousel2Ids = [3839, 4741, 2902]; // STAGE501, 55QNED70B6T, 75QNED72B6T
+const carousel3Ids = [4200, 656, 3159];  // POWER9000, XL9T, OLED65B66LA
+const carousel4Ids = [694, 517, 2667];   // S65TR, MD16GQSA1, S75TR
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
@@ -35,7 +34,7 @@ const [
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise
+  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
@@ -115,22 +114,24 @@ useHead({
   <main>
     <h1 class="sr-only">Dragon Electronics — Official LG, Ariston, Turbo Air &amp; Ufesa Distributor in Mauritius</h1>
     <div class="container mx-auto w-full mt-8 md:mt-0">
-      <img src="/images/banners/opts_mob.webp"
+      <img src="/images/hero/eoyp/opts_eoyp_desk.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time" loading="eager"
         fetchpriority="high" decoding="async" class="mt-4 w-full object-cover rounded-[30px] md:hidden">
-      <img src="/images/banners/opts_desk.webp"
+      <img src="/images/hero/eoyp/opts_eoyp_mob.webp"
         alt="Our Promise the Service — direct service, spare parts in stock, fast repair time" loading="eager"
         decoding="async" class="mt-6 hidden w-full h-auto object-cover rounded-[50px] md:block">
+
       <div class="relative mt-4 md:mt-6 hidden md:block">
-        <img src="/images/banners/opts_deskv2.webp" alt="Black Friday Promo — special deals while stock lasts"
+        <img src="/images/hero/eoyp/eoyp_desk.webp" alt="End of year Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full h-auto object-cover rounded-[50px]">
         <NuxtLink to="/promo"
-          class="promo-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs lg:text-sm xl:text-base px-5 py-2 lg:px-7 lg:py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
-          <span class="promo-cta-label">Explore all promos | Shop now</span>
+          class="promo-cta absolute left-3/4 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex flex-col items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide leading-tight text-sm px-6 py-2 min-[1024px]:text-lg min-[1024px]:px-9 min-[1024px]:py-2.5 lg:text-2xl lg:px-12 lg:py-3 xl:text-3xl xl:px-16 xl:py-3.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
+          <span class="promo-cta-label">Explore all promos</span>
+          <span class="promo-cta-label">Shop now</span>
         </NuxtLink>
       </div>
       <div class="relative mt-4 md:hidden">
-        <img src="/images/banners/bfp_mob.webp" alt="Black Friday Promo — special deals while stock lasts"
+        <img src="/images/hero/eoyp/eoyp_mob.webp" alt="End of year Promo — special deals while stock lasts"
           loading="eager" decoding="async" class="w-full object-cover rounded-[30px]">
         <NuxtLink to="/promo"
           class="promo-cta absolute bottom-[14%] left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap bg-white font-extrabold uppercase tracking-wide text-xs px-5 py-2.5 rounded-full shadow-md hover:bg-white/90 transition-colors">
@@ -138,6 +139,29 @@ useHead({
         </NuxtLink>
       </div>
     </div>
+
+    <!-- <div class="container">
+  <NuxtLink
+    to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0"
+    class="block mt-4 mb-10"
+  >
+    <img
+      src="/images/hero/after-bfp/crt_desk.webp"
+      alt="Contact Our Customer Relationship Team"
+      loading="lazy"
+      decoding="async"
+      class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black"
+    >
+    <img
+      src="/images/hero/after-bfp/crt_mob.webp"
+      alt="Contact Our Customer Relationship Team"
+      loading="lazy"
+      decoding="async"
+      class="md:hidden w-full object-cover rounded-[20px] border-2 border-black"
+    >
+  </NuxtLink>
+</div> -->
+
     <!-- <HeroBannerCarouselV2 /> -->
     <HeroCarousel_No_White_Gap />
     <!-- <NuxtLink to="/microwave/mw-convection/lg-solardom-microwave-grill-convection-steam-38l">
@@ -169,21 +193,35 @@ useHead({
       </NuxtLink>
     </div> -->
 
-    <HomepagePromoBanners />
+    <div class="container">
+      <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
+        <img src="/images/hero/eoyp/AC_BANNER_DESK_VM_EOYP3NS2.webp"
+          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter PROMO" loading="lazy" decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
+        <img src="/images/hero/eoyp/AC_BANNER_MOB_VM_EOYP3NS2.webp"
+          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter promo" loading="lazy" decoding="async"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
+      </NuxtLink>
+    </div>
+
+    <!-- <HomepagePromoBanners /> -->
 
 
 
     <section class="py-16 container gap-y-4">
       <div class="text-center mb-8 md:mb-10 px-4">
         <p class="text-sm md:text-base font-semibold uppercase tracking-widest text-accent mb-2">
-          BLACK FRIDAY BIG DISCOUNT!
+          END OF YEAR PROMO!
         </p>
+
         <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
-          Bigger Deals, <span class="text-primary">Bigger Savings on Your Favourite Products!</span>
+          End the Year with Big Deals,
+          <span class="text-primary">Even Bigger Savings!</span>
         </h2>
+
         <div class="flex items-center justify-center gap-3 mt-4" aria-hidden="true">
           <span class="h-px w-10 md:w-16 bg-accent/50" />
-          <Icon name="twemoji:high-voltage" size="20" class="text-accent" />
+          <Icon name="twemoji:wrapped-gift" size="24" class="text-accent" />
           <span class="h-px w-10 md:w-16 bg-accent/50" />
         </div>
       </div>
@@ -198,19 +236,10 @@ useHead({
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
-    <section>
+  <section>
       <ProductCarousel :products="carousel4" card-type="alternate" />
     </section>
 
-    <div class="container">
-      <NuxtLink to="/dishwashers/lg-dishwasher-with-truesteammade-in-korea-dfc435fp" class="block mb-10">
-        <img src="/images/hero/bfp/DFC435FP_bfp_desk.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
-          loading="lazy" decoding="async"
-          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-black">
-        <img src="/images/hero/bfp/DFC435FP_bfp_mob.webp" alt="LG Dishwasher With TrueSteam Made in Korea DFC435FP"
-          loading="lazy" decoding="async" class="md:hidden w-full object-cover rounded-[20px] border-2 border-black">
-      </NuxtLink>
-    </div>
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">
