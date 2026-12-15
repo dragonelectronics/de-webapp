@@ -166,6 +166,16 @@ type HeroPromotion = {
 const heroSlides: HeroPromotion[] = [
 
   {
+   id: 'hero-xboom-party-speaker-340W-power7000-eoyp-promo-slide-3',
+   name: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
+    creative_slot: 'hero_carousel_slide_3',
+    image: '/images/hero/eoyp/POWER7000_EOYP.webp',
+   to: '/audio/lg-xboom-party-speaker-2-1ch-340w-power7000',
+   ariaLabel: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
+    //paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
+    //buttonText: 'Shop now',
+  },
+  {
     id: 'hero-xboom-party-speaker-120W-stage301-eoyp-promo-slide-2',
     name: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
     creative_slot: 'hero_carousel_slide_2',
@@ -176,16 +186,6 @@ const heroSlides: HeroPromotion[] = [
     // buttonText: 'Shop now',
   },
   {
-   id: 'hero-xboom-party-speaker-340W-power7000-eoyp-promo-slide-3',
-   name: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
-    creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/eoyp/POWER7000_EOYP.webp',
-   to: '/audio/lg-xboom-party-speaker-2-1ch-340w-power7000',
-   ariaLabel: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
-    //paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
-    //buttonText: 'Shop now',
- },
- {
     id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
     name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
     creative_slot: 'hero_carousel_slide_1',
