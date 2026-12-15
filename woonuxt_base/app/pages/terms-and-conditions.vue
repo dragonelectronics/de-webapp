@@ -107,9 +107,9 @@
           <div class="clause gap"><span class="num">8.2</span><span>For SDAs, fans, or easy-to-carry products, You may collect Your order at any DE pick-up point ['DE Pick Up Point'].</span></div>
           <div class="clause gap"><span class="num">8.3</span><span>For Home Delivery, We aim to deliver between Monday and Saturday within 2 working days after receiving Your payment.</span></div>
           <div class="clause gap"><span class="num">8.4</span><span><strong class="num">Collection at DE Pick Up Point:</strong></span></div>
-          <div class="clause lvl-1"><span class="num">8.4.1</span><span>You can collect Your order during opening hours from any of our {{ stores.length }} DE Shops or Warehouse:</span></div>
+          <div class="clause lvl-1"><span class="num">8.4.1</span><span>You can collect Your order during opening hours from any of our {{ pickupStores.length }} DE Shops or Warehouse:</span></div>
           <div
-            v-for="store in stores"
+            v-for="store in pickupStores"
             :key="store.id"
             class="clause lvl-2 store-pickup"
           >
@@ -117,11 +117,14 @@
             <span>
               <span class="block font-medium">{{ store.name }}</span>
               <span v-if="store.address" class="block text-sm text-gray-700">{{ store.address }}</span>
-              <span
-                v-for="(line, i) in store.openingHours"
-                :key="`${store.id}-hours-${i}`"
-                class="block text-sm text-gray-700"
-              >{{ line }}</span>
+              <details v-if="store.openingHours.length" class="store-hours">
+                <summary class="text-sm text-primary cursor-pointer select-none">Opening hours</summary>
+                <span
+                  v-for="(line, i) in store.openingHours"
+                  :key="`${store.id}-hours-${i}`"
+                  class="block text-sm text-gray-700"
+                >{{ line }}</span>
+              </details>
               <a
                 v-if="store.mapUrl"
                 :href="store.mapUrl"
@@ -255,6 +258,14 @@
 <script setup lang="ts">
 import { stores } from '~/data/stores'
 
+/** T&Cs only: Roche Bois → Warehouse, A–Z (Warehouse last). */
+const pickupStores = computed(() =>
+  stores
+    .map((store) => (store.id === 8 ? { ...store, name: 'Warehouse' } : store))
+    .slice()
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
+)
+
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
@@ -284,6 +295,11 @@ useHead({
 .clause.lvl-1 { padding-left: 1.5rem; }
 .clause.lvl-2 { padding-left: 3rem; }
 .clause.store-pickup { margin-top: 0.75rem; }
+.store-hours { margin-top: 0.15rem; }
+.store-hours summary { list-style: none; }
+.store-hours summary::-webkit-details-marker { display: none; }
+.store-hours summary::after { content: ' ▾'; font-size: 0.75em; }
+.store-hours[open] summary::after { content: ' ▴'; }
 .prose :where(code) {
   background-color: transparent;
   color: inherit;
