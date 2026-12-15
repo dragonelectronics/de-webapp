@@ -88,9 +88,16 @@ const stores = [
     imageUrl: "/images/storefronts/DB/DB.jpg",
     openingHours: [
 
-      "Mon to Thu: 09:30 – 20:30",
-      "Fri & Sat: 09:30 – 22:00",
-      "Sun & Public Holidays: 09:30 – 17:00",
+          "Wed 16 – Thu 17 Dec: 09:30 – 23:00",
+      "Fri 18 – Thu 24 Dec: 09:30 – Midnight",
+      "Fri 25 Dec: 09:30 – 17:00",
+      "Sat 26 Dec: 09:30 – Midnight",
+      "Sun 27 – Wed 30 Dec: 09:30 – 23:00",
+      "Thu 31 Dec: 09:30 – 17:00",
+
+      // "Mon to Thu: 09:30 – 20:30",
+      // "Fri & Sat: 09:30 – 22:00",
+      // "Sun & Public Holidays: 09:30 – 17:00",
 
     ]
   },
@@ -105,9 +112,20 @@ const stores = [
     coordinates: [57.5233, -20.3162] as [number, number],
     imageUrl: "/images/storefronts/DC/DC.jpg",
     openingHours: [
-      "Mon to Wed & Fri to Sat: 09:30 – 17:00",
-      "Thu: 09:30 – 13:00",
-      "Sun & Public Holidays: Closed"
+      // "Mon to Wed & Fri to Sat: 09:30 – 17:00",
+      // "Thu: 09:30 – 13:00",
+      // "Sun & Public Holidays: Closed"
+            "Wed 16 Dec: 09:30 – 17:00",
+      "Thu 17 Dec: 09:30 – 13:00",
+      "Fri 18 – Sat 19 Dec: 09:30 – 17:00",
+      "Sun 20 Dec: 09:30 – 13:00",
+      "Mon 21 – Wed 23 Dec: 09:30 – 17:00",
+      "Thu 24 Dec: 09:30 – 20:00",
+      "Fri 25 Dec: 09:30 – 12:30",
+      "Sat 26 Dec: 09:30 – 17:00",
+      "Sun 27 Dec: 09:30 – 13:00",
+      "Mon 28 – Wed 30 Dec: 09:30 – 17:00",
+      "Thu 31 Dec: 09:30 – 14:00",
     ]
   },
   {
@@ -121,9 +139,22 @@ const stores = [
     coordinates: [57.7236, -20.1848] as [number, number],
     imageUrl: "/images/storefronts/DF/DF.jpg",
     openingHours: [
-      "Mon to Thu: 10:00 – 19:00",
-      "Fri to Sat: 10:00 – 20:00",
-      "Sun & Public Holidays: 10:00 – 14:00"
+      // "Mon to Thu: 10:00 – 19:00",
+      // "Fri to Sat: 10:00 – 20:00",
+      // "Sun & Public Holidays: 10:00 – 14:00"
+
+      "Wed 16 – Thu 17 Dec: 10:00 – 19:00",
+      "Fri 18 – Sat 19 Dec: 10:00 – 21:00",
+      "Sun 20 Dec: 10:00 – 19:00",
+      "Mon 21 Dec: 10:00 – 21:30",
+      "Tue 22 Dec: 10:00 – 22:00",
+      "Wed 23 – Thu 24 Dec: 10:00 – 22:30",
+      "Fri 25 Dec: 10:00 – 13:30",
+      "Sat 26 Dec: 10:00 – 22:00",
+      "Sun 27 Dec: 10:00 – 19:00",
+      "Mon 28 – Tue 29 Dec: 10:00 – 22:00",
+      "Wed 30 Dec: 10:00 – 22:30",
+      "Thu 31 Dec: 10:00 – 17:00",
  
     ]
   },
@@ -138,9 +169,17 @@ const stores = [
     coordinates: [57.5792, -20.0222] as [number, number],
     imageUrl: "/images/storefronts/DG/DG.jpg",
     openingHours: [
-      "Mon to Thu: 09:30 – 19:30",
-      "Fri to Sat: 09:30 – 20:30",
-      "Sun & Public Holidays: 09:30 – 16:00"
+      // "Mon to Thu: 09:30 – 19:30",
+      // "Fri to Sat: 09:30 – 20:30",
+      // "Sun & Public Holidays: 09:30 – 16:00"
+      "Wed 16 – Thu 17 Dec: 09:30 – 19:30",
+      "Fri 18 – Sat 19 Dec: 09:30 – 22:00",
+      "Sun 20 Dec: 09:30 – 20:00",
+      "Mon 21 – Wed 23 Dec: 09:30 – 22:00",
+      "Thu 24 Dec: 09:30 – Midnight",
+      "Fri 25 Dec: 09:30 – 16:00",
+      "Sat 26 – Wed 30 Dec: 09:30 – 20:30",
+      "Thu 31 Dec: 09:30 – 17:00",
     ]
   },
   {
@@ -154,9 +193,19 @@ const stores = [
     coordinates: [57.4908, -20.2941] as [number, number],
     imageUrl: "/images/storefronts/DV/DV.jpg",
     openingHours: [
-      "Mon to Thu: 09:30 – 20:00",
-      "Fri to Sat: 09:30 – 21:00",
-      "Sun & Public Holidays: 09:30 – 15:00"
+      // "Mon to Thu: 09:30 – 20:00",
+      // "Fri to Sat: 09:30 – 21:00",
+      // "Sun & Public Holidays: 09:30 – 15:00"
+      "Wed 16 – Thu 17 Dec: 09:30 – 20:00",
+      "Fri 18 Dec: 09:30 – 21:00",
+      "Sat 19 Dec: 09:30 – 23:00",
+      "Sun 20 Dec: 09:30 – 19:00",
+      "Mon 21 – Thu 24 Dec: 09:30 – 23:00",
+      "Fri 25 Dec: 09:30 – 13:00",
+      "Sat 26 Dec: 09:30 – 22:30",
+      "Sun 27 Dec: 09:30 – 20:00",
+      "Mon 28 – Wed 30 Dec: 09:30 – 22:30",
+      "Thu 31 Dec: 09:30 – 17:00",
     ]
   },
   {
@@ -170,9 +219,18 @@ const stores = [
     coordinates: [57.5012, -20.1636] as [number, number],
     imageUrl: "/images/storefronts/DP/DP.jpg",
     openingHours: [
-      "Mon to Fri: 09:00 – 17:00",
-      "Sat: 09:00 – 14:00",
-      "Sun & Public Holidays: Closed"
+      // "Mon to Fri: 09:00 – 17:00",
+      // "Sat: 09:00 – 14:00",
+      // "Sun & Public Holidays: Closed"
+      "Wed 16 – Fri 18 Dec: 09:00 – 17:00",
+      "Sat 19 Dec: 09:00 – 14:00",
+      "Sun 20 Dec: 09:00 – 13:00",
+      "Mon 21 – Thu 24 Dec: 09:00 – 17:00",
+      "Fri 25 Dec: Closed",
+      "Sat 26 Dec: 09:00 – 14:00",
+      "Sun 27 Dec: 09:00 – 13:00",
+      "Mon 28 – Wed 30 Dec: 09:00 – 17:00",
+      "Thu 31 Dec: 09:00 – 16:00",
     ]
   },
   {
@@ -186,9 +244,18 @@ const stores = [
     coordinates: [57.3681, -20.3419] as [number, number],
     imageUrl: "/images/storefronts/DRC/DRC.jpg",
     openingHours: [
-      "Mon to Fri: 09:30 – 17:00",
-      "Sat: 09:00 – 17:00",
-      "Sun & Public Holidays: Closed"
+      // "Mon to Fri: 09:30 – 17:00",
+      // "Sat: 09:00 – 17:00",
+      // "Sun & Public Holidays: Closed"
+      "Wed 16 – Fri 18 Dec: 09:30 – 17:00",
+       "Sat 19 Dec: 09:00 – 17:00",
+      "Sun 20 Dec: Closed",
+      "Mon 21 – Thu 24 Dec: 09:30 – 17:00",
+      "Fri 25 Dec: Closed",
+      "Sat 26 Dec: 09:00 – 17:00",
+      "Sun 27 Dec: Closed",
+      "Mon 28 – Wed 30 Dec: 09:30 – 17:00",
+      "Thu 31 Dec: 09:30 – 16:00",
     ]
   },
   // {
@@ -216,9 +283,18 @@ const stores = [
     coordinates: [ 57.506350066708514, -20.15363501531366] as [number, number],
     imageUrl: "/images/storefronts/DH/DH.jpg",
     openingHours: [
-      "Mon to Fri: 08:15 – 16:45",
-      "Sat: 08:30 – 12:00",
-      "Sun & Public Holidays: Closed"
+      // "Mon to Fri: 08:15 – 16:45",
+      // "Sat: 08:30 – 12:00",
+      // "Sun & Public Holidays: Closed"
+      "Wed 16 – Fri 18 Dec:  08:30 – 16:45",
+      "Sat 19 Dec: 08:30 – 12:00",
+      "Sun 20 Dec: Closed",
+      "Mon 21 – Thu 24 Dec: 08:30 – 16:45",
+      "Fri 25 Dec: Closed",
+      "Sat 26 Dec: 08:30 – 12:00",
+      "Sun 27 Dec: Closed",
+      "Mon 28 – Wed 30 Dec: 08:30 – 16:45",
+      "Thu 31 Dec: 08:30 – 12:00",
     ]
   },
   {
@@ -232,9 +308,15 @@ const stores = [
     coordinates: [57.4893, -20.2293] as [number, number],
     imageUrl: "/images/storefronts/DT/DT.jpg",
     openingHours: [
-       "Mon to Thu: 09:30 – 20:30",
-       "Fri to Sat: 09:30 – 22:00",
-       "Sun & Public Holidays: 09:30 – 17:00",
+      //  "Mon to Thu: 09:30 – 20:30",
+      //  "Fri to Sat: 09:30 – 22:00",
+      //  "Sun & Public Holidays: 09:30 – 17:00",
+      "Wed 16 – Thu 17 Dec: 09:30 – 23:00",
+      "Fri 18 – Thu 24 Dec: 09:30 – Midnight",
+      "Fri 25 Dec: 09:30 – 17:00",
+      "Sat 26 Dec: 09:30 – Midnight",
+      "Sun 27 – Wed 30 Dec: 09:30 – 23:00",
+      "Thu 31 Dec: 09:30 – 17:00",
     ]
   }
 ]
