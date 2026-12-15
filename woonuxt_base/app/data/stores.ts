@@ -214,32 +214,6 @@ export const stores: Store[] = [
   //   ]
   // },
   {
-    id: 8,
-    name: 'Roche Bois Shop',
-    markerLabel: 'Roche Bois Shop',
-    address: 'GF Dragon House, Abattoir Road, Roche Bois',
-    phone: '+230 241-3127',
-    whatsapp: '+230 5509-4094',
-    mapUrl:
-      'https://maps.google.com/?cid=14871269533085756616&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=MU&source=embed',
-    coordinates: [57.506350066708514, -20.15363501531366],
-    imageUrl: '/images/storefronts/DH/DH.jpg',
-    openingHours: [
-      // "Mon to Fri: 08:15 – 16:45",
-      // "Sat: 08:30 – 12:00",
-      // "Sun & Public Holidays: Closed"
-      "Wed 16 – Fri 18 Dec:  08:30 – 16:45",
-      "Sat 19 Dec: 08:30 – 12:00",
-      "Sun 20 Dec: Closed",
-      "Mon 21 – Thu 24 Dec: 08:30 – 16:45",
-      "Fri 25 Dec: Closed",
-      "Sat 26 Dec: 08:30 – 12:00",
-      "Sun 27 Dec: Closed",
-      "Mon 28 – Wed 30 Dec: 08:30 – 16:45",
-      "Thu 31 Dec: 08:30 – 12:00",
-    ],
-  },
-  {
     id: 9,
     name: 'Tribeca Mall',
     markerLabel: 'Tribeca Mall Shop',

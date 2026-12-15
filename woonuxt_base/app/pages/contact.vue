@@ -233,7 +233,7 @@ const handleSubmit = async () => {
           <!-- Warehouse -->
           <div class="bg-white rounded-lg border shadow-sm">
             <div class="p-4 border-b">
-              <h3 class="text-lg font-semibold">Warehouse</h3>
+              <h3 class="text-lg font-semibold">Warehouse, Roche Bois</h3>
             </div>
             <div class="p-4 space-y-3">
               <div class="flex items-start gap-3">
@@ -251,7 +251,7 @@ const handleSubmit = async () => {
                 <div>
                   <h4 class="font-semibold">Location</h4>
                   <a href="https://goo.gl/maps/pwhwHk69NBZ488qg8" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-primary transition-colors block">
-                    Ground Floor Dragon House<br>Pump Road, Roche Bois 11601<br>Republic of Mauritius
+                    Warehouse, Roche bois
                   </a>
                 </div>
               </div>

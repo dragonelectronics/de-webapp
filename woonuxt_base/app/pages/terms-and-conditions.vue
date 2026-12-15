@@ -261,21 +261,31 @@
 <script setup lang="ts">
 import { stores } from '~/data/stores'
 
-/** T&Cs only: Roche Bois → Warehouse, A–Z (Warehouse last). Address only when useful. */
-const pickupStores = computed(() =>
-  stores
-    .map((store) => {
-      if (store.id === 8) {
-        return { ...store, name: 'Warehouse', showAddress: true }
-      }
-      return { ...store, showAddress: false }
-    })
+/** Manual warehouse entry (not in stores.ts — edit here going forward). */
+const warehousePickup = {
+  id: 'warehouse',
+  name: 'Warehouse',
+  address: 'Warehouse, Roche bois',
+  showAddress: true,
+  mapUrl: 'https://goo.gl/maps/pwhwHk69NBZ488qg8',
+  openingHours: [
+    'Mon to Fri: 08:00 – 16:00',
+    'Sat: 08:00 – 12:00',
+    'Sun & Public Holidays: Closed',
+  ],
+}
+
+/** Shops A–Z from shared data, warehouse last. */
+const pickupStores = computed(() => {
+  const shops = stores
+    .map((store) => ({ ...store, showAddress: false }))
     .slice()
-    .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
-)
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
+  return [...shops, warehousePickup]
+})
 
 /** Shop count excludes Warehouse (phrase is "X DE Shops or Warehouse"). */
-const shopCount = computed(() => pickupStores.value.filter((s) => s.id !== 8).length)
+const shopCount = computed(() => stores.length)
 
 const { baseUrl } = useAppConfig();
 
