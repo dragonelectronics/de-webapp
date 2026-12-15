@@ -107,7 +107,7 @@
           <div class="clause gap"><span class="num">8.2</span><span>For SDAs, fans, or easy-to-carry products, You may collect Your order at any DE pick-up point ['DE Pick Up Point'].</span></div>
           <div class="clause gap"><span class="num">8.3</span><span>For Home Delivery, We aim to deliver between Monday and Saturday within 2 working days after receiving Your payment.</span></div>
           <div class="clause gap"><span class="num">8.4</span><span><strong class="num">Collection at DE Pick Up Point:</strong></span></div>
-          <div class="clause lvl-1"><span class="num">8.4.1</span><span>You can collect Your order during opening hours from any of our {{ pickupStores.length }} DE Shops or Warehouse:</span></div>
+          <div class="clause lvl-1"><span class="num">8.4.1</span><span>You can collect Your order during opening hours from any of our {{ shopCount }} DE Shops or Warehouse:</span></div>
           <div
             v-for="store in pickupStores"
             :key="store.id"
@@ -116,7 +116,10 @@
             <span class="num">•</span>
             <span>
               <span class="block font-medium">{{ store.name }}</span>
-              <span v-if="store.address" class="block text-sm text-gray-700">{{ store.address }}</span>
+              <span
+                v-if="store.showAddress && store.address"
+                class="block text-sm text-gray-700"
+              >{{ store.address }}</span>
               <details v-if="store.openingHours.length" class="store-hours">
                 <summary class="text-sm text-primary cursor-pointer select-none">Opening hours</summary>
                 <span
@@ -258,13 +261,21 @@
 <script setup lang="ts">
 import { stores } from '~/data/stores'
 
-/** T&Cs only: Roche Bois → Warehouse, A–Z (Warehouse last). */
+/** T&Cs only: Roche Bois → Warehouse, A–Z (Warehouse last). Address only when useful. */
 const pickupStores = computed(() =>
   stores
-    .map((store) => (store.id === 8 ? { ...store, name: 'Warehouse' } : store))
+    .map((store) => {
+      if (store.id === 8) {
+        return { ...store, name: 'Warehouse', showAddress: true }
+      }
+      return { ...store, showAddress: false }
+    })
     .slice()
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
 )
+
+/** Shop count excludes Warehouse (phrase is "X DE Shops or Warehouse"). */
+const shopCount = computed(() => pickupStores.value.filter((s) => s.id !== 8).length)
 
 const { baseUrl } = useAppConfig();
 
