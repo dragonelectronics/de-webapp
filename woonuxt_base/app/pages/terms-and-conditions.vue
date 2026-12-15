@@ -127,18 +127,29 @@ Should You have any query about Your order, please contact Us on the details bel
 8.3 We will strive to deliver Your DE Product between Monday and Saturday within 2 working days of the receipt of Your payment by DE. This will apply to Home Delivery.
 
 8.4 Collection at DE Pick Up Point
-8.4.1 You can collect Your DE Product at any of the 9 DE Shops or Warehouse at applicable opening hours:
-• Dragon Electronics, Bagatelle Mall
-• Dragon Electronics, Arcade Salaffa, Curepipe
-• Dragon Electronics, Coeur de Ville Flacq
-• Dragon Electronics, Grand Baie La Croisette
-• Dragon Electronics, La Chaussée, Port Louis
-• Dragon Electronics, Ruisseau Créole, Riviere Noire
-• Dragon Electronics, Tribeca Mall, Trianon
-• Dragon Electronics, Le Valentina, Phoenix
-• Warehouse, GF Dragon House, Abattoir Road, Roche Bois
-
-8.4.2 We will endeavour to make Your DE Product available for collection within 2 working days from the date DE has received Your payment.
+8.4.1 You can collect Your DE Product at any of the {{ stores.length }} DE Shops or Warehouse at applicable opening hours:</pre>
+        <ul class="list-none pl-0 my-3 space-y-4 not-prose">
+          <li v-for="store in stores" :key="store.id" class="leading-relaxed">
+            <p class="font-medium m-0">• {{ store.name }}</p>
+            <p v-if="store.address" class="m-0 mt-0.5 text-sm text-gray-700">{{ store.address }}</p>
+            <p
+              v-for="(line, i) in store.openingHours"
+              :key="`${store.id}-hours-${i}`"
+              class="m-0 mt-0.5 text-sm text-gray-700"
+            >
+              {{ line }}
+            </p>
+            <p v-if="store.mapUrl" class="m-0 mt-1">
+              <a
+                :href="store.mapUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm font-medium text-primary hover:underline"
+              >Directions</a>
+            </p>
+          </li>
+        </ul>
+        <pre class="whitespace-pre-wrap leading-relaxed">8.4.2 We will endeavour to make Your DE Product available for collection within 2 working days from the date DE has received Your payment.
 
 8.4.3 We will notify You, in the manner You have requested, by e-mail, SMS or WhatsApp when Your DE Product is ready to be collected at Your selected DE Pick Up Point.</pre>
 
@@ -273,6 +284,8 @@ Should You have any query about Your order, please contact Us on the details bel
 </template>
 
 <script setup lang="ts">
+import { stores } from '~/data/stores'
+
 const { baseUrl } = useAppConfig();
 
 useSeoMeta({
