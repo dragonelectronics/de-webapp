@@ -262,7 +262,7 @@ useHead({
 
 
 
-    <!-- Temporary hide the sections below -->
+    <!-- Temporary hide the setions below -->
     <ProductCategories />
 
     <!-- Shop by Brands Section -->
