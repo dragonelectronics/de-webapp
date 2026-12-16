@@ -12,7 +12,7 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
 }
 
 const carousel1Ids = [519, 3198, 2901];  // FS4050T2-5, SUNRISE VIE, 65QNED72B6T
-const carousel2Ids = [3839, 4741, 2902]; // STAGE501, 55QNED70B6T, 75QNED72B6T
+const carousel2Ids = [3839, 4741, 4911]; // STAGE501, 55QNED70B6T, 75QNED72B6T
 const carousel3Ids = [4200, 656, 3159];  // POWER9000, XL9T, OLED65B66LA
 const carousel4Ids = [694, 517, 2667];   // S65TR, MD16GQSA1, S75TR
 
