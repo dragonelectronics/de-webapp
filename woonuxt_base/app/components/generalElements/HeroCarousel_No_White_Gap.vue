@@ -164,7 +164,16 @@ type HeroPromotion = {
 
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
-
+  {
+    id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
+    name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
+    creative_slot: 'hero_carousel_slide_1',
+    image: '/images/hero/eoyp/BOUNCE_EOYP2.webp',
+    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
+    ariaLabel: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
+    paragraph: '',
+    buttonText: 'Shop now',
+  },
   {
    id: 'hero-xboom-party-speaker-340W-power7000-eoyp-promo-slide-3',
    name: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
@@ -184,16 +193,6 @@ const heroSlides: HeroPromotion[] = [
     ariaLabel: 'LG XBOOM Party Speaker Portable 2 Way 3 Speaker 120W STAGE301',
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
     // buttonText: 'Shop now',
-  },
-  {
-    id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
-    name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
-    creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/eoyp/BOUNCE_EOYP2.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
-    paragraph: '',
-    buttonText: 'Shop now',
   },
 ]
 
