@@ -165,6 +165,16 @@ type HeroPromotion = {
 /** Add more slides here when management requests additional carousel banners. */
 const heroSlides: HeroPromotion[] = [
   {
+    id: 'hero-dryer-9kg-RH90Y1MPTNP-eoyp-promo-slide-1',
+    name: 'LG Dryer HeatPump Condenser 9Kg RH90Y1MPTNP',
+    creative_slot: 'hero_carousel_slide_1_1',
+    image: '/images/hero/eoyp/eoyp_dryer.webp',
+    to: '/washing-machine-dryer/lg-dryer-heatpump-condenser-9kg-rh90y1mptnp',
+    ariaLabel: 'LG Dryer HeatPump Condenser 9Kg RH90Y1MPTNP',
+    paragraph: '',
+    buttonText: 'Shop now',
+  },
+  {
     id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
     name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
     creative_slot: 'hero_carousel_slide_1',
