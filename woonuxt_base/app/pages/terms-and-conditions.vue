@@ -101,6 +101,7 @@
         <div class="clauses">
           <p><span class="num">7.1</span> You must be a registered customer to buy online. All payments must be made in Mauritian Rupees [Rs], free of any bank transfer charges.</p>
           <p><span class="num">7.2</span> You can pay the full or agreed amount using either method below:</p>
+          <p>Accepted Payment Methods</p>
         </div>
         <img src="/images/tc/DE_B_details(1).jpg" alt="DE Bank Details" class="my-4 max-w-full" loading="lazy" decoding="async" />
         <div class="clauses">
@@ -205,7 +206,7 @@
         <h2 id="functionality-of-website" class="text-xl font-semibold mt-8 text-[#8B0000]">13. Website Availability and Online Safety</h2>
         <div class="clauses">
           <p><span class="num">13.1</span> We aim to provide reliable access to our Website at all times.</p>
-          <p><span class="num">13.2</span> We cannot guarantee the Website will always be free of technical errors. If You spot an issue, contact us via WhatsApp [+230 5288-1883], e-mail [webmail@dragonelectronics.mu].</p>
+          <p><span class="num">13.2</span> We cannot guarantee the Website will always be free of technical errors. If You spot an issue, contact us via WhatsApp [+230 5288-1888], e-mail [webmail@dragonelectronics.mu].</p>
           <p><span class="num">13.3</span> The Website may occasionally go offline for maintenance, during which an alert notice will appear.</p>
           <p><span class="num">13.4</span> We recommend using antivirus software and a firewall on Your device. DE is not liable for internet outages or external cyberattacks.</p>
         </div>
