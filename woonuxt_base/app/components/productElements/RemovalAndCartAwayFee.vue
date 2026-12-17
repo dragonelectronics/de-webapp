@@ -53,7 +53,7 @@
         </label>
       </div>
       <p
-        v-if="isBuiltInProduct && showCartAwayOnlyOption"
+        v-if="showDisclaimer"
         class="text-xs text-gray-500 mt-3"
       >
         Removal is not applicable for this product. We offer a Cart Away service only.
@@ -78,16 +78,11 @@ const emit = defineEmits<{
   'selection-changed': [items: Array<{ name: string; price: number }>];
 }>();
 
-const { isAirConditioner, isSmallAppliance } = useProductExtensions();
+const { isSmallAppliance } = useProductExtensions();
 
 const selectedRemoval = ref(false);
 const selectedRemovalCartAway = ref(false);
 const selectedCartAway = ref(false);
-
-const isBuiltInProduct = computed(() => {
-  const categories = props?.product?.productCategories?.nodes;
-  return Array.isArray(categories) && categories.some((c: any) => c?.slug === 'built-in-appliance');
-});
 
 const showSection = computed(() => {
   if (!props.product || !props.fees) return false;
@@ -108,23 +103,29 @@ const removalOnlyPrice = computed(() => {
 });
 
 const showRemovalFeeOption = computed(() => {
-  if (!props.product || removalOnlyPrice.value <= 0) return false;
-  return isAirConditioner(props.product);
+  return !!props.product && removalOnlyPrice.value > 0 && !isSmallAppliance(props.product);
 });
 
 const showRemovalCartAwayOption = computed(() => {
   if (!props.product || !props.fees?.removal_cartaway_fee || props.fees.removal_cartaway_fee <= 0) return false;
-  return isAirConditioner(props.product);
+  return !isSmallAppliance(props.product);
 });
 
 const showCartAwayOnlyOption = computed(() => {
   if (!props.product || !props.fees?.cartaway_fee || props.fees.cartaway_fee <= 0) return false;
-  return !isAirConditioner(props.product) && !isSmallAppliance(props.product);
+  return !isSmallAppliance(props.product);
+});
+
+const hasRemovalOption = computed(() => {
+  return showRemovalFeeOption.value || showRemovalCartAwayOption.value;
 });
 
 const sectionTitle = computed(() => {
-  const hasRemoval = showRemovalFeeOption.value || showRemovalCartAwayOption.value;
-  return hasRemoval ? 'Removal | Cart Away Fee' : 'Cart Away Fee';
+  return hasRemovalOption.value ? 'Removal | Cart Away Fee' : 'Cart Away Fee';
+});
+
+const showDisclaimer = computed(() => {
+  return showCartAwayOnlyOption.value && !hasRemovalOption.value;
 });
 
 const formatPrice = (price: number) => {
