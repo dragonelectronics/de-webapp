@@ -2,7 +2,7 @@
   <div v-if="showSection" class="mb-6 md:mb-8">
     <div class="flex items-center gap-2 mb-4">
       <Icon name="ion:warning" class="w-5 h-5 text-amber-500 flex-shrink-0" aria-hidden="true" />
-      <h3 class="text-lg font-semibold">Removal | Cart Away Fee</h3>
+      <h3 class="text-lg font-semibold">{{ sectionTitle }}</h3>
     </div>
     <div class="p-4 border rounded-lg" style="background-color: #F5F5F5;">
       <div class="space-y-2">
@@ -120,6 +120,11 @@ const showRemovalCartAwayOption = computed(() => {
 const showCartAwayOnlyOption = computed(() => {
   if (!props.product || !props.fees?.cartaway_fee || props.fees.cartaway_fee <= 0) return false;
   return !isAirConditioner(props.product) && !isSmallAppliance(props.product);
+});
+
+const sectionTitle = computed(() => {
+  const hasRemoval = showRemovalFeeOption.value || showRemovalCartAwayOption.value;
+  return hasRemoval ? 'Removal | Cart Away Fee' : 'Cart Away Fee';
 });
 
 const formatPrice = (price: number) => {
