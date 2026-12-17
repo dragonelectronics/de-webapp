@@ -235,13 +235,13 @@
         <div class="clauses">
           <p><span class="num">17.1</span> You agree to protect, defend, and compensate ['indemnify'] DE, its affiliates, officers, employees, and partners against any claims, damages, losses, or legal fees caused by Your breach of these T&Cs or misuse of the Website.</p>
         </div>
-      </article>
 
-      <div id="customer-acknowledgement" class="not-prose mt-10 border border-[#C40653] bg-[#fdf2f2] px-5 py-5 md:px-6 scroll-mt-24">
-  <h2 class="text-lg font-semibold text-[#C40653]">Customer Acknowledgement</h2>
-  <p class="mt-3 font-bold leading-loose">By clicking ‘Accept’ on the Website or proceeding with an online registration or purchase, You confirm that You have read, understood, and agreed to be bound by these Terms &amp; Conditions.</p>
-  <p class="mt-3"><strong>Action:</strong><span class="ml-4">[&nbsp;&nbsp;&nbsp;] Reject</span><span class="ml-10">[&nbsp;&nbsp;&nbsp;] Accept</span></p>
-</div>
+        <div id="customer-acknowledgement" class="not-prose mt-10 border border-[#C40653] bg-[#fdf2f2] px-5 py-5 md:px-6 scroll-mt-24">
+          <h2 class="text-lg font-semibold text-[#C40653]">Customer Acknowledgement</h2>
+          <p class="mt-3 font-bold leading-loose">By clicking ‘Accept’ on the Website or proceeding with an online registration or purchase, You confirm that You have read, understood, and agreed to be bound by these Terms &amp; Conditions.</p>
+          <p class="mt-3"><strong>Action:</strong><span class="ml-4">[&nbsp;&nbsp;&nbsp;] Reject</span><span class="ml-10">[&nbsp;&nbsp;&nbsp;] Accept</span></p>
+        </div>
+      </article>
 
       <aside class="hidden lg:block sticky top-24">
         <div class="bg-white border rounded-lg p-4 shadow-sm">
