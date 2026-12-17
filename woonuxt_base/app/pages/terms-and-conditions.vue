@@ -25,7 +25,7 @@
           <p><span class="num">2.2</span> All personal information ['Personal Data'] You share when registering, browsing, or buying will be kept confidential and handled according to Mauritius data protection laws.</p>
           <p><span class="num">2.3</span> DE collects Your Personal Data when You register, place an order, give feedback, join our newsletter, answer surveys, or browse the Website.</p>
           <p><span class="num">2.4</span> You have the right to view, correct, delete, or restrict how DE uses Your Personal Data, and You may withdraw Your consent at any time for legitimate reasons.</p>
-          <p><span class="num">2.5</span> Individuals must register using their own real name and details—never someone else's. Companies must provide the business details listed in Section 4.4.2.</p>
+          <p><span class="num">2.5</span> Individuals must register using their own real name and details—never someone else's. Companies must provide the business details listed in Section 4.3.2.</p>
         </div>
 
 <div class="not-prose mt-8">
