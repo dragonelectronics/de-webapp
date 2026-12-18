@@ -209,12 +209,12 @@ const heroSlides: HeroPromotion[] = [
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-tv-50NU850B6LA-eoyp-promo-top-right',
-    name: 'LG TV Nano UHD AI 50” 50NU850B6LA',
+    id: 'hero-electric-fan-NEPALNROBLE-eoyp-promo-top-right',
+    name: 'UFESA Fan Ceiling',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/eoyp/50UHD_EOYP.webp',
-    to: '/tv/lg-tv-nano-uhd-ai-50-50nu850b6la',
-    ariaLabel: 'LG TV Nano UHD AI 50” 50NU850B6LA',
+    image: '/images/hero/eoyp/NEPAL_N_ROBLE.webp',
+    to: '/electric-fan/ufesa-electric-ceiling-fan-nepal-n-robble',
+    ariaLabel: 'UFESA Fan Ceiling',
     // buttonText: 'Shop now',
   },
   bottom: {
