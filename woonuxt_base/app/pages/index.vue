@@ -11,9 +11,10 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [4741, 2901, 4728]; // 55QNED70B6T, 65QNED72B6T, 50NU850B6LA
-const carousel2Ids = [650, 40, 695];     // MS3032JAS, GN-H702HLHL, GC-B459FMFW
-const carousel3Ids = [607, 615, 2094];   // VC5420NHT, AGS72F/BK, T13V8TEHTX
+const carousel1Ids = [1241, 2901, 2094]; // NEPAL N ROBLE, 65QNED72B6T, T13V8TEHTX
+const carousel2Ids = [3196, 4741, 40];   // PHOENIX, 55QNED70B6T, GN-H702HLHL
+const carousel3Ids = [650, 4728, 615];   // MS3032JAS, 50NU850B6LA, AGS72F/BK
+const carousel4Ids = [607, 695, 727];    // VC5420NHT, GC-B459FMFW, AO235HX
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
@@ -21,6 +22,8 @@ const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
 const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
+const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
+
 
 const [
   { data, error: categoriesError },
@@ -28,16 +31,18 @@ const [
   { data: c1Data },
   { data: c2Data },
   { data: c3Data },
+  { data: c4Data },
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise,
+  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
 const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
+const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
 
 
 if (categoriesError.value) {
@@ -191,10 +196,10 @@ useHead({
 
     <div class="container">
       <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
-        <img src="/images/hero/eoyp/AC_BANNER_DESK_VM_EOYP3NS2.webp"
+        <img src="/images/hero/eoyp/ACv2 .webp"
           alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter PROMO" loading="lazy" decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
-        <img src="/images/hero/eoyp/AC_BANNER_MOB_VM_EOYP3NS2.webp"
+        <img src="/images/hero/eoyp/ACMobilev2.webp"
           alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter promo" loading="lazy" decoding="async"
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
       </NuxtLink>
@@ -232,9 +237,9 @@ useHead({
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
-  <!-- <section>
+  <section>
       <ProductCarousel :products="carousel4" card-type="alternate" />
-    </section> -->
+    </section>
 
 
     <!-- <div class="container">
