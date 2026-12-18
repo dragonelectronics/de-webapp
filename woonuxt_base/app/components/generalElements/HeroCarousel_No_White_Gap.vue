@@ -168,7 +168,7 @@ const heroSlides: HeroPromotion[] = [
     id: 'hero-dryer-9kg-RH90Y1MPTNP-eoyp-promo-slide-1',
     name: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
     creative_slot: 'hero_carousel_slide_1_1',
-    image: '/images/hero/eoyp/FS4050T2-5.webp',
+    image: '/images/hero/eoyp/FS4050T25.webp',
     to: '/electric-fan/dragon-electronics-16-stand-fan',
     ariaLabel: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
     // paragraph: '',
