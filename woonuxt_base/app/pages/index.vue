@@ -11,10 +11,9 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [519, 3198, 2901];  // FS4050T2-5, SUNRISE VIE, 65QNED72B6T
-const carousel2Ids = [3839, 4741, 4911]; // STAGE501, 55QNED70B6T, 75QNED72B6T
-const carousel3Ids = [4200, 656, 3159];  // POWER9000, XL9T, OLED65B66LA
-const carousel4Ids = [694, 517, 2667];   // S65TR, MD16GQSA1, S75TR
+const carousel1Ids = [4741, 2901, 4728]; // 55QNED70B6T, 65QNED72B6T, 50NU850B6LA
+const carousel2Ids = [650, 40, 695];     // MS3032JAS, GN-H702HLHL, GC-B459FMFW
+const carousel3Ids = [607, 615, 2094];   // VC5420NHT, AGS72F/BK, T13V8TEHTX
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
@@ -236,9 +235,9 @@ useHead({
       <ProductCarousel :products="carousel3" card-type="alternate" />
     </section>
 
-  <section>
+  <!-- <section>
       <ProductCarousel :products="carousel4" card-type="alternate" />
-    </section>
+    </section> -->
 
 
     <!-- <div class="container">
