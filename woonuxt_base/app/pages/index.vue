@@ -21,7 +21,6 @@ const brandsPromise = useAsyncGql('getProductBrands');
 const carousel1Promise = useAsyncGql('getProducts', { include: carousel1Ids, first: 3 });
 const carousel2Promise = useAsyncGql('getProducts', { include: carousel2Ids, first: 3 });
 const carousel3Promise = useAsyncGql('getProducts', { include: carousel3Ids, first: 3 });
-const carousel4Promise = useAsyncGql('getProducts', { include: carousel4Ids, first: 3 });
 
 const [
   { data, error: categoriesError },
@@ -29,18 +28,16 @@ const [
   { data: c1Data },
   { data: c2Data },
   { data: c3Data },
-  { data: c4Data }
 
 ] = await Promise.all([
   categoriesPromise, brandsPromise,
-  carousel1Promise, carousel2Promise, carousel3Promise, carousel4Promise,
+  carousel1Promise, carousel2Promise, carousel3Promise,
 ]);
 
 const productCategories = data.value?.productCategories?.nodes || [];
 const carousel1 = computed(() => orderNodesByInclude(c1Data.value?.products?.nodes || [], carousel1Ids));
 const carousel2 = computed(() => orderNodesByInclude(c2Data.value?.products?.nodes || [], carousel2Ids));
 const carousel3 = computed(() => orderNodesByInclude(c3Data.value?.products?.nodes || [], carousel3Ids));
-const carousel4 = computed(() => orderNodesByInclude(c4Data.value?.products?.nodes || [], carousel4Ids));
 
 
 if (categoriesError.value) {
