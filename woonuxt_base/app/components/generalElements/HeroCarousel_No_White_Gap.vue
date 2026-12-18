@@ -166,33 +166,13 @@ type HeroPromotion = {
 const heroSlides: HeroPromotion[] = [
   {
     id: 'hero-dryer-9kg-RH90Y1MPTNP-eoyp-promo-slide-1',
-    name: 'LG Dryer HeatPump Condenser 9Kg RH90Y1MPTNP',
+    name: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
     creative_slot: 'hero_carousel_slide_1_1',
-    image: '/images/hero/eoyp/eoyp_dryer.webp',
-    to: '/washing-machine-dryer/lg-dryer-heatpump-condenser-9kg-rh90y1mptnp',
-    ariaLabel: 'LG Dryer HeatPump Condenser 9Kg RH90Y1MPTNP',
-    paragraph: '',
-    buttonText: 'Shop now',
-  },
-  {
-    id: 'hero-xboom-bounce-40w-BOUNCE-eoyp-promo-slide-1',
-    name: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
-    creative_slot: 'hero_carousel_slide_1',
-    image: '/images/hero/eoyp/BOUNCE_EOYP2.webp',
-    to: '/audio/lg-2-1ch-40w-xboom-party-speaker-bounce',
-    ariaLabel: 'LG XBOOM Party Speaker Portable 40W BOUNCE',
-    paragraph: '',
-    buttonText: 'Shop now',
-  },
-  {
-   id: 'hero-xboom-party-speaker-340W-power7000-eoyp-promo-slide-3',
-   name: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
-    creative_slot: 'hero_carousel_slide_3',
-    image: '/images/hero/eoyp/POWER7000_EOYP.webp',
-   to: '/audio/lg-xboom-party-speaker-2-1ch-340w-power7000',
-   ariaLabel: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
-    //paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
-    //buttonText: 'Shop now',
+    image: '/images/hero/eoyp/FS4050T2-5.webp',
+    to: '/electric-fan/dragon-electronics-16-stand-fan',
+    ariaLabel: 'Dragon Electronics Fan Stand 16” FS4050T2-5',
+    // paragraph: '',
+    // buttonText: 'Shop now',
   },
   {
     id: 'hero-xboom-party-speaker-120W-stage301-eoyp-promo-slide-2',
@@ -204,17 +184,28 @@ const heroSlides: HeroPromotion[] = [
     // paragraph: 'Control your vacuum directly from the handle for easy operation',
     // buttonText: 'Shop now',
   },
+  {
+   id: 'hero-xboom-party-speaker-340W-power7000-eoyp-promo-slide-3',
+   name: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
+    creative_slot: 'hero_carousel_slide_3',
+    image: '/images/hero/eoyp/POWER7000_EOYP.webp',
+   to: '/audio/lg-xboom-party-speaker-2-1ch-340w-power7000',
+   ariaLabel: 'LG XBOOM Party Speaker 2.1Ch 340W POWER7000',
+    //paragraph: 'Juicy Inside Crispy Outside. Cooks 4 times faster than a traditional oven',
+    //buttonText: 'Shop now',
+  },
+
 ]
 
 /** Edit `to` values for the right-side callout banners. */
 const sideCallouts = {
   top: {
-    id: 'hero-electric-fan-NEPALNROBLE-eoyp-promo-top-right',
-    name: 'UFESA Fan Ceiling',
+    id: 'hero-dragon-confort-website-launch-top-right',
+    name: 'Dragon Comfort',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/eoyp/NEPAL_N_ROBLE.webp',
-    to: '/electric-fan/ufesa-electric-ceiling-fan-nepal-n-robble',
-    ariaLabel: 'UFESA Fan Ceiling',
+    image: '/images/hero/eoyp/DCL.webp',
+    to: 'https://dragoncomfort.mu/',
+    ariaLabel: 'Dragon Comfort is a new company, powered by Dragon Electronics. We offer a range of Sofas, Mattresses, Beds and Outdoor Furniture, carefully selected for comfort, modern design and everyday living.',
     // buttonText: 'Shop now',
   },
   bottom: {
