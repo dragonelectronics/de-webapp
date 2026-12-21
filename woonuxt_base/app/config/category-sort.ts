@@ -8,6 +8,8 @@ export const CATEGORY_SORT_ROOT_SLUGS = [
   'built-in-appliance',    // Built-In Appliance
   'refrigerator-freezer',  // Refrigerator & Freezer
   'washing-machine-dryer', // Washer & Dryer
+  'audio',                 // Audio
+  'kitchen-hood',                 // kitchen hood
 ] as const;
 
 export function isCategorySortEnabled(slug?: string | null): boolean {
