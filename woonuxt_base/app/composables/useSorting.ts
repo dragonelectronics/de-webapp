@@ -1,3 +1,5 @@
+import { isCategorySortEnabled } from '~/config/category-sort';
+
 // Example: ?orderby=price&order=asc
 
 export function useSorting() {
@@ -26,9 +28,29 @@ export function useSorting() {
 
   const isSortingActive = computed<boolean>(() => !!(route.query.orderby || route.query.order));
 
+  // Returns the product's subcategory name within the current root category page
+  function getSubcategoryName(product: Product, rootSlug: string): string {
+    const nodes = ((product as any)?.productCategories?.nodes || []) as Array<{
+      slug?: string;
+      name?: string;
+      parent?: { node?: { slug?: string } } | null;
+    }>;
+    // 1) Prefer a direct child of the current page category
+    const child = nodes.find((c) => c.parent?.node?.slug === rootSlug);
+    if (child?.name) return child.name;
+    // 2) Otherwise any category that isn't the page category itself
+    const other = nodes.find((c) => c.slug && c.slug !== rootSlug);
+    if (other?.name) return other.name;
+    // 3) Fallback: the page category name
+    return nodes.find((c) => c.slug === rootSlug)?.name || '';
+  }
+
   function sortProducts(products: Product[]): Product[] {
     const orderQuery = getOrderQuery();
-    const orderby: string = orderQuery.orderBy || 'price';
+    const rootSlug = (route.params.categorySlug as string) || '';
+    let orderby: string = orderQuery.orderBy || 'price';
+    // Category sort only applies on the enabled category pages
+    if (orderby === 'category' && !isCategorySortEnabled(rootSlug)) orderby = 'price';
     const order: string = orderQuery.order || 'ASC';
 
     return products.sort((a: Product, b: Product) => {
@@ -55,6 +77,14 @@ export function useSorting() {
           return order !== 'DESC' ? bRating - aRating : aRating - bRating;
         case 'discount':
           return order !== 'DESC' ? bDiscount - aDiscount : aDiscount - bDiscount;
+        case 'category': {
+          const aCat = getSubcategoryName(a, rootSlug);
+          const bCat = getSubcategoryName(b, rootSlug);
+          const byCat = order !== 'DESC'
+            ? aCat.localeCompare(bCat, undefined, { sensitivity: 'base' })
+            : bCat.localeCompare(aCat, undefined, { sensitivity: 'base' });
+          return byCat !== 0 ? byCat : aName.localeCompare(bName, undefined, { sensitivity: 'base' });
+        }
         case 'alphabetically':
           return order !== 'DESC' ? aName.localeCompare(bName) : bName.localeCompare(aName);
         default:
