@@ -1,10 +1,16 @@
 <script setup>
+import { isCategorySortEnabled } from '~/config/category-sort';
+
 const { getOrderQuery, setOrderQuery } = await useSorting();
 const appConfig = useAppConfig();
+const route = useRoute();
 const storeSettings = appConfig?.storeSettings ?? {};
 const selectedOrder = ref(getOrderQuery());
 const orderby = ref(selectedOrder.value.orderBy || 'price');
 const order = ref(selectedOrder.value.order || 'ASC');
+
+// "Category A–Z" only on AC, Built-In, Refrigerator, Washer pages
+const showCategorySort = computed(() => isCategorySortEnabled(route.params.categorySlug));
 
 // Update the URL when the checkbox is changed
 watch([orderby, order], () => {
@@ -25,6 +31,9 @@ watch([orderby, order], () => {
       <option value="price">{{ $t('messages.shop.price') }} {{ orderby === 'price' ? (order === 'ASC' ? '↑' : '↓') : '' }}</option>
       <option v-if="storeSettings.showReviews" value="rating">{{ $t('messages.shop.rating') }}</option>
       <option value="discount">{{ $t('messages.shop.discount') }}</option>
+      <option v-if="showCategorySort" value="category">
+        {{ $t('messages.shop.category', 1) }} {{ orderby === 'category' ? (order === 'ASC' ? 'A–Z' : 'Z–A') : 'A–Z' }}
+      </option>
     </select>
   </div>
 </template>
