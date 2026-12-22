@@ -11,10 +11,10 @@ function orderNodesByInclude<T extends { databaseId?: number }>(nodes: T[], incl
   });
 }
 
-const carousel1Ids = [1241, 2901, 2094]; // NEPAL N ROBLE, 65QNED72B6T, T13V8TEHTX
-const carousel2Ids = [3196, 4741, 40];   // PHOENIX, 55QNED70B6T, GN-H702HLHL
-const carousel3Ids = [650, 4728, 615];   // MS3032JAS, 50NU850B6LA, AGS72F/BK
-const carousel4Ids = [607, 695, 727];    // VC5420NHT, GC-B459FMFW, AO235HX
+const carousel1Ids = [519, 4741, 650];  // FS4050T2-5, 55QNED70B6T, MS3032JAS
+const carousel2Ids = [595, 2094, 44];   // THUNDER BL/A/90, T13V8TEHTX, UA8 F1C X
+const carousel3Ids = [615, 40, 678];    // AGS 72 F/BK, GN-H702HLHL, DFC435FP
+const carousel4Ids = [734, 695, 517];   // AO 435H B, GC-B459FMFW, MD16GQSA1
 
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
