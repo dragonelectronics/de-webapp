@@ -1,8 +1,12 @@
 <script setup lang="ts">
 // Shows the current category's products under one heading per sub-category.
+// Groups are ordered by their cheapest product (stock is ignored).
 // Filters and the Sort menu still apply inside each group.
 const props = defineProps<{ parentSlug: string }>();
 const { products } = useProducts();
+
+// Current selling price (promo price when on promo)
+const priceOf = (p: any) => parseFloat(p.rawPrice) || Infinity;
 
 const groups = computed(() => {
   const map = new Map<string, { slug: string; name: string; items: any[] }>();
@@ -15,10 +19,15 @@ const groups = computed(() => {
     map.get(slug)!.items.push(product);
   }
 
-  // A-Z, with "Other" always last
-  return [...map.values()].sort(
-    (a, b) => Number(a.slug === 'other') - Number(b.slug === 'other') || a.name.localeCompare(b.name),
-  );
+  // Cheapest group first, "Other" always last
+  return [...map.values()]
+    .map((group) => ({ ...group, minPrice: Math.min(...group.items.map(priceOf)) }))
+    .sort(
+      (a, b) =>
+        Number(a.slug === 'other') - Number(b.slug === 'other') ||
+        a.minPrice - b.minPrice ||
+        a.name.localeCompare(b.name),
+    );
 });
 
 function jumpTo(slug: string) {
