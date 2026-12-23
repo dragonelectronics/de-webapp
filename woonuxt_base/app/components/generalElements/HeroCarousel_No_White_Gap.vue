@@ -203,7 +203,7 @@ const sideCallouts = {
     id: 'hero-dragon-confort-website-launch-top-right',
     name: 'Dragon Comfort',
     creative_slot: 'hero_top_right',
-    image: '/images/hero/eoyp/DCL.webp',
+    image: '/images/hero/eoyp/FollowLaunchComfort.webp',
     to: 'https://dragoncomfort.mu/',
     ariaLabel: 'Dragon Comfort is a new company, powered by Dragon Electronics. We offer a range of Sofas, Mattresses, Beds and Outdoor Furniture, carefully selected for comfort, modern design and everyday living.',
     // buttonText: 'Shop now',
