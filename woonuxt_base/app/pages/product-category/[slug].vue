@@ -21,6 +21,8 @@ const storeSettings = appConfig?.storeSettings || { showFilters: true, showOrder
 const route = useRoute();
 const { t } = useI18n();
 const slug = computed(() => route.params.categorySlug as string);
+// Pages that show products grouped by sub-category
+const groupedPages = ['menu-aircon', 'audio', 'built-in-appliance', 'kitchen-hood', 'washing-machine-dryer', 'refrigerator-freezer'];
 
 const { data } = await useAsyncGql('getProducts', { slug: slug.value, first: 150 });
 const productsInCategory = computed(() => (data.value?.products?.nodes || []) as Product[]);
@@ -96,14 +98,15 @@ useHead({
         <h1 v-if="categoryInfo?.name" class="text-2xl font-bold mt-8">{{ categoryInfo.name }}</h1>
         <div class="flex items-center justify-between w-full gap-4 md:gap-8">
           <ShowFilterTrigger v-if="storeSettings?.showFilters" class="xl:hidden" />
-          <ProductResultCount class="flex-1" />
+          <ProductResultCount class="flex-1" :class="{ invisible: groupedPages.includes(slug) }" />
           <OrderByDropdown class="hidden md:inline-flex" v-if="storeSettings?.showOrderByDropdown" />
         </div>
         
         <!-- Banner Above Grid -->
         <CategoryBanners position="above-grid" />
         
-        <ProductGrid card-type="alternate" />
+        <ProductGridByCategory v-if="groupedPages.includes(slug)" :parent-slug="slug" />
+        <ProductGrid v-else card-type="alternate" />
       </div>
     </div>
   </div>
