@@ -196,10 +196,10 @@ useHead({
 
     <div class="container">
       <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
-        <img src="/images/hero/eoyp/ACv2 .webp"
+        <img src="/images/hero/eoyp/ACv3.webp"
           alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter PROMO" loading="lazy" decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
-        <img src="/images/hero/eoyp/ACMobilev2.webp"
+        <img src="/images/hero/eoyp/ACmobilev3.webp"
           alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter promo" loading="lazy" decoding="async"
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
       </NuxtLink>
