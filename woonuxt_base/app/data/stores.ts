@@ -31,7 +31,7 @@ export const stores: Store[] = [
       "Fri 25 Dec: 09:30 – 17:00",
       "Sat 26 Dec: 09:30 – Midnight",
       "Sun 27 – Wed 30 Dec: 09:30 – 23:00",
-      "Thu 31 Dec: 09:30 – 17:00",
+      "Thu 31 Dec: 09:30 – 19:00",
 
       // "Mon to Thu: 09:30 – 20:30",
       // "Fri & Sat: 09:30 – 22:00",
