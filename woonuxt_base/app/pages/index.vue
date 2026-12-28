@@ -195,12 +195,12 @@ useHead({
     </div> -->
 
     <div class="container">
-      <NuxtLink to="/menu-aircon?filter=category[dualcool-vm-series]" class="block mb-10">
-        <img src="/images/hero/eoyp/ACv3.webp"
-          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter PROMO" loading="lazy" decoding="async"
+      <NuxtLink to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t" class="block mb-10">
+        <img src="/images/hero/eoyp/65-QNED-BANNER.webp"
+          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
           class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
-        <img src="/images/hero/eoyp/ACmobilev3.webp"
-          alt="LG Air Conditioner Wall Mounted DUALCOOL Inverter promo" loading="lazy" decoding="async"
+        <img src="/images/hero/eoyp/65-QNED-BANNER-MOBILE.webp"
+          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
           class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
       </NuxtLink>
     </div>
