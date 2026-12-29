@@ -1,5 +1,6 @@
 /**
- * Mapbox town/locality geocode proxy — Mauritius only (country=mu)
+ * Town suggestions — Mauritius only.
+ * Searches our own list first (server/data/mauritius-towns.ts), then Mapbox if nothing matches.
  * GET /api/ac-calculator/places?q=
  */
 export default defineEventHandler(async (event) => {
@@ -9,6 +10,9 @@ export default defineEventHandler(async (event) => {
   if (q.length < 2) {
     throw createError({ statusCode: 400, message: 'Query must be at least 2 characters' })
   }
+
+  const localPlaces = searchMauritiusTowns(q)
+  if (localPlaces.length) return { places: localPlaces }
 
   const config = useRuntimeConfig(event)
   const token = (config.public.MAPBOX_TOKEN as string) || process.env.MAPBOX_TOKEN || ''
