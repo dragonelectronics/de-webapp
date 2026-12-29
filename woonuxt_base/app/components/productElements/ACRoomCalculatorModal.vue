@@ -611,6 +611,11 @@ onBeforeUnmount(() => {
                           {{ place.label }}
                         </li>
                       </ul>
+
+                      <p class="text-xs text-gray-400 mt-1">
+                        Town data ©
+                        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="underline">OpenStreetMap contributors</a>
+                      </p>
                     </div>
                   </div>
 
