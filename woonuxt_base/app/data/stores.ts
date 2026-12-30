@@ -29,8 +29,8 @@ export const stores: Store[] = [
 
       "Wed 30 Dec: 09:30 – 23:00",
       "Thu 31 Dec: 09:30 – 19:00",
-      "Fri 01 Dec to Sat 02 Jan: Closed",
-      "Normal Operations Resumed on SUN 03 JAN",
+      "Fri 01 Jan to Sat 02 Jan: Closed",
+      "Normal Operations Resumed on Sun 03 Jan",
       "Mon to Thu: 09:30 – 20:30",
       "Fri & Sat: 09:30 – 22:00",
       "Sun & Public Holidays: 09:30 – 17:00",
@@ -53,8 +53,8 @@ export const stores: Store[] = [
       // "Sun & Public Holidays: Closed"
       "Wed 30 Dec: 09:30 – 17:00",
       "Thu 31 Dec: 09:30 – 14:00",
-      "Fri 01 Dec to Sun 03 Jan: Closed",
-      "Normal Operations Resumed on MON 04 JAN",
+      "Fri 01 Jan to Sun 03 Jan: Closed",
+      "Normal Operations Resumed on Mon 04 Jan",
       "Mon to Wed & Fri to Sat: 09:30 – 17:00",
       "Thu: 09:30 – 13:00",
       "Sun & Public Holidays: Closed"
@@ -77,8 +77,8 @@ export const stores: Store[] = [
       // "Sun & Public Holidays: 10:00 – 14:00"
       "Wed 30 Dec: 10:00 – 22:30",
       "Thu 31 Dec: 10:00 – 17:00",
-      "Fri 01 Dec to Sat 02 Jan: Closed",
-      "Normal Operations Resumed on SUN 03 JAN",
+      "Fri 01 Jan to Sat 02 Jan: Closed",
+      "Normal Operations Resumed on Sun 03 Jan",
             "Mon to Thu: 10:00 – 19:00",
       "Fri to Sat: 10:00 – 20:00",
       "Sun & Public Holidays: 10:00 – 14:00"
@@ -101,8 +101,8 @@ export const stores: Store[] = [
       // "Sun & Public Holidays: 09:30 – 16:00"
       "Wed 30 Dec: 09:30 – 20:30",
       "Thu 31 Dec: 09:30 – 17:00",
-      "Fri 01 Dec to Sat 02 Jan: Closed",
-      "Normal Operations Resumed on SUN 03 JAN",
+      "Fri 01 Jan to Sat 02 Jan: Closed",
+      "Normal Operations Resumed on Sun 03 Jan",
       "Mon to Thu: 09:30 – 19:30",
       "Fri to Sat: 09:30 – 20:30",
       "Sun & Public Holidays: 09:30 – 16:00"
@@ -123,8 +123,8 @@ export const stores: Store[] = [
 
       " Wed 30 Dec: 09:30 – 22:30",
       "Thu 31 Dec: 09:30 – 17:00",
-      "Fri 01 Dec to Sat 02 Jan: Closed",
-      "Normal Operations Resumed on SUN 03 JAN",
+      "Fri 01 Jan to Sat 02 Jan: Closed",
+      "Normal Operations Resumed on Sun 03 Jan",
       "Mon to Thu: 09:30 – 20:00",
       "Fri to Sat: 09:30 – 21:00",
       "Sun & Public Holidays: 09:30 – 15:00"
@@ -144,8 +144,8 @@ export const stores: Store[] = [
     openingHours: [
       "Wed 30 Dec: 09:00 – 17:00",
       "Thu 31 Dec: 09:00 – 16:00",
-      "Fri 01 Dec to Sun 03 Jan: Closed",
-      "Normal Operations Resumed on MON 04 JAN",
+      "Fri 01 Jan to Sun 03 Jan: Closed",
+      "Normal Operations Resumed on Mon 04 Jan",
       "Mon to Fri: 09:00 – 17:00",
       "Sat: 09:00 – 14:00",
       "Sun & Public Holidays: Closed"
@@ -166,8 +166,8 @@ export const stores: Store[] = [
     openingHours: [
       "Wed 30 Dec: 09:30 – 17:00",
       "Thu 31 Dec: 09:30 – 16:00",
-      "Fri 01 Dec to Sun 03 Jan: Closed",
-      "Normal Operations Resumed on MON 04 JAN",
+      "Fri 01 Jan to Sun 03 Jan: Closed",
+      "Normal Operations Resumed on Mon 04 Jan",
       "Mon to Fri: 09:30 – 17:00",
       "Sat: 09:00 – 17:00",
       "Sun & Public Holidays: Closed"
@@ -204,8 +204,8 @@ export const stores: Store[] = [
       //  "Sun & Public Holidays: 09:30 – 17:00",
       "Wed 30 Dec: 09:30 – 23:00",
       "Thu 31 Dec: 09:30 – 17:00",
-      "Fri 01 Dec to Sat 02 Jan: Closed",
-      "Normal Operations Resumed on SUN 03 JAN",
+      "Fri 01 Jan to Sat 02 Jan: Closed",
+      "Normal Operations Resumed on Sun 03 Jan",
        "Mon to Thu: 09:30 – 20:30",
        "Fri to Sat: 09:30 – 22:00",
        "Sun & Public Holidays: 09:30 – 17:00",
