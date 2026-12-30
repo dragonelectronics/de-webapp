@@ -16,6 +16,33 @@ const carousel2Ids = [595, 651, 44];   // THUNDER BL/A/90, F4Y7RRPYP, UA8 F1C X
 const carousel3Ids = [615, 40, 1241];    // AGS 72 F/BK, GN-H702HLHL, NEPAL N ROBLE
 const carousel4Ids = [734, 695, 517];   // AO 435H B, GC-B459FMFW, MD16GQSA1
 
+// End of year banner carousel (fade, 10 seconds per slide)
+const eoypSlides = [
+  {
+    to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
+    desktop: '/images/hero/eoyp/65-QNED-BANNER.webp',
+    mobile: '/images/hero/eoyp/65-QNED-BANNER-MOBILE.webp',
+    alt: 'LG TV QNED AI MiniLED 65',
+  },
+  {
+    to: '/promo', // TODO: confirm link for this banner
+    desktop: '/images/hero/eoyp/DesktopWEBClosureHours.webp',
+    mobile: '/images/hero/eoyp/MOBILEBANNERWEBCLOSURE.webp',
+    alt: 'End of year promotion', // TODO: match the banner text
+  },
+];
+
+const activeSlide = ref(0);
+let slideTimer: ReturnType<typeof setInterval> | undefined;
+
+onMounted(() => {
+  slideTimer = setInterval(() => {
+    activeSlide.value = (activeSlide.value + 1) % eoypSlides.length;
+  }, 10000);
+});
+
+onBeforeUnmount(() => clearInterval(slideTimer));
+
 // Fire all data fetches in parallel (categories, brands, carousels)
 const categoriesPromise = useAsyncGql('getProductCategories', { first: 6 });
 const brandsPromise = useAsyncGql('getProductBrands');
@@ -195,14 +222,17 @@ useHead({
     </div> -->
 
     <div class="container">
-      <NuxtLink to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t" class="block mb-10">
-        <img src="/images/hero/eoyp/65-QNED-BANNER.webp"
-          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
-          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
-        <img src="/images/hero/eoyp/65-QNED-BANNER-MOBILE.webp"
-          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
-          class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
-      </NuxtLink>
+      <div class="grid mb-10">
+        <NuxtLink v-for="(slide, i) in eoypSlides" :key="slide.desktop" :to="slide.to"
+          class="[grid-area:1/1] block transition-[opacity,visibility] duration-1000 ease-in-out"
+          :class="i === activeSlide ? 'opacity-100 visible' : 'opacity-0 invisible'">
+          <picture>
+            <source media="(min-width: 768px)" :srcset="slide.desktop">
+            <img :src="slide.mobile" :alt="slide.alt" loading="lazy" decoding="async"
+              class="block w-full object-cover rounded-[20px] border-2 border-white">
+          </picture>
+        </NuxtLink>
+      </div>
     </div>
 
     <!-- <HomepagePromoBanners /> -->
