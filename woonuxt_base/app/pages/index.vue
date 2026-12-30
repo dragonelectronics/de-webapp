@@ -17,20 +17,20 @@ const carousel3Ids = [615, 40, 1241];    // AGS 72 F/BK, GN-H702HLHL, NEPAL N RO
 const carousel4Ids = [734, 695, 517];   // AO 435H B, GC-B459FMFW, MD16GQSA1
 
 // End of year banner carousel (fade, 10 seconds per slide)
-const eoypSlides = [
-  {
-    to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
-    desktop: '/images/hero/eoyp/65-QNED-BANNER.webp',
-    mobile: '/images/hero/eoyp/65-QNED-BANNER-MOBILE.webp',
-    alt: 'LG TV QNED AI MiniLED 65',
-  },
-  {
-    to: '/promo', // TODO: confirm link for this banner
-    desktop: '/images/hero/eoyp/DesktopWEBClosureHours.webp',
-    mobile: '/images/hero/eoyp/MOBILEBANNERWEBCLOSURE.webp',
-    alt: 'End of year promotion', // TODO: match the banner text
-  },
-];
+// const eoypSlides = [
+//   {
+//     to: '/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t',
+//     desktop: '/images/hero/eoyp/65-QNED-BANNER.webp',
+//     mobile: '/images/hero/eoyp/65-QNED-BANNER-MOBILE.webp',
+//     alt: 'LG TV QNED AI MiniLED 65',
+//   },
+//   {
+//     to: '/promo', // TODO: confirm link for this banner
+//     desktop: '/images/hero/eoyp/DesktopWEBClosureHours.webp',
+//     mobile: '/images/hero/eoyp/MOBILEBANNERWEBCLOSURE.webp',
+//     alt: 'End of year promotion', // TODO: match the banner text
+//   },
+// ];
 
 const activeSlide = ref(0);
 let slideTimer: ReturnType<typeof setInterval> | undefined;
@@ -221,7 +221,7 @@ useHead({
       </NuxtLink>
     </div> -->
 
-    <div class="container">
+    <!----<div class="container">
       <div class="grid mb-10">
         <NuxtLink v-for="(slide, i) in eoypSlides" :key="slide.desktop" :to="slide.to"
           class="[grid-area:1/1] block transition-[opacity,visibility] duration-1000 ease-in-out"
@@ -233,6 +233,17 @@ useHead({
           </picture>
         </NuxtLink>
       </div>
+    </div>-->
+
+        <div class="container">
+      <NuxtLink to="/tv/lg-qned-miniled-4k-smart-tv-65-65qned72b6t" class="block mb-10">
+        <img src="/images/hero/eoyp/65-QNED-BANNER.webp"
+          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
+        <img src="/images/hero/eoyp/65-QNED-BANNER-MOBILE.webp"
+          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
+      </NuxtLink>
     </div>
 
     <!-- <HomepagePromoBanners /> -->
@@ -271,6 +282,17 @@ useHead({
       <ProductCarousel :products="carousel4" card-type="alternate" />
     </section>
 
+
+            <div class="container">
+      <NuxtLink class="block mb-10">
+        <img src="/images/hero/eoyp/DesktopWEBClosureHours.webp"
+          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
+        <img src="/images/hero/eoyp/MOBILEBANNERWEBCLOSURE.webp"
+          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
+      </NuxtLink>
+    </div>
 
     <!-- <div class="container">
       <NuxtLink to="https://api.whatsapp.com/send/?phone=23052881888&text&type=phone_number&app_absent=0" class="block mb-10">

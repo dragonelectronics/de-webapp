@@ -80,6 +80,16 @@ const handleSubmit = async () => {
 
 <template>
   <div class="min-h-screen bg-white">
+                <div class="container">
+      <NuxtLink class="block mb-10">
+        <img src="/images/hero/eoyp/DesktopWEBClosureHours.webp"
+          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
+          class="hidden md:block w-full object-cover rounded-[20px] border-2 border-white">
+        <img src="/images/hero/eoyp/MOBILEBANNERWEBCLOSURE.webp"
+          alt="LG TV QNED AI MiniLED 65" loading="lazy" decoding="async"
+          class="md:hidden w-full object-cover rounded-[20px] border-2 border-white">
+      </NuxtLink>
+    </div>
     <main class="container mx-auto px-4 py-8">
       <!-- Hero Section -->
       <section class="text-center mb-12">
