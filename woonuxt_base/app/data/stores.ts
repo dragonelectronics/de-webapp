@@ -187,6 +187,22 @@ export const stores: Store[] = [
   //     "Our shop is temporarily closed for renovation. Stay tuned for updates on our reopening date. We thank you for your understanding",
   //   ]
   // },
+    {
+    id: 11, 
+    name: "Roche Bois",
+    markerLabel: "Roche Bois Shop",
+    address: "Dragon House, Pump Road, Roche Bois",
+    phone: "+230 241-3127",
+    whatsapp: "", // TODO: shop WhatsApp number
+    mapUrl: "https://maps.google.com/?cid=14871269533085756616",
+    coordinates: [57.5063512, -20.1536325] as [number, number],
+    imageUrl: "/images/storefronts/DH/DH.jpg", 
+    openingHours: [
+      "Mon to Fri: 08:15 - 16:45",
+      "Sat: 08:30 - 12:00",
+      "Sun & Public Holidays: Closed",
+    ],
+  },
   {
     id: 9,
     name: 'Tribeca Mall',
